@@ -1,0 +1,5 @@
+artifact_id	kind	stable_url	sha256	stored_in_repo	observed_content	accessed
+HU2025_MAIN	publisher_page	https://www.sciencedirect.com/science/article/pii/S1359511325000108	NA	no	Abstract highlights section snippets and bibliographic metadata	2026-07-16
+HU2024_PREPRINT	preprint_landing	https://doi.org/10.22541/au.172589642.27229496/v1	NA	no	Crossref metadata and author preprint identifier; full page blocked by Cloudflare in current environment	2026-07-16
+HU2025_SUPP1	official_supplement_docx	https://ars.els-cdn.com/content/image/1-s2.0-S1359511325000108-mmc1.docx	d89f955d298da6bdc992ce14bdb87e857f7cfd0435f9bb4e5ca349628ea7f9ee	no	Table S1 with 20 candidate genes annotations reaction equations rationales directions and reported percentage changes	2026-07-16
+HU2025_SUPP2	official_supplement_xlsx	https://ars.els-cdn.com/content/image/1-s2.0-S1359511325000108-mmc2.xlsx	6301b44fe37ca989e51821b6924e335451f19e7d887b47d7ee0c469cf9cd023a	no	One sheet with Biomass EPA and Difference columns for 108 protein-demand records	2026-07-16
