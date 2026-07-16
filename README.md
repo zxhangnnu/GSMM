@@ -34,8 +34,8 @@
 
 - GitHub 仓库在项目完成并通过公开发布审查前保持私有。
 - `main` 只保存双方验收通过的内容；禁止直接提交或直接推送。
-- 每项独立修改使用独立分支，完成验证后自动形成说明清晰的提交。
-- 只有项目所有者验收和技术验收均通过后，才允许创建 PR。
+- 每项独立修改使用独立分支；每次提交前必须由独立子智能体复核差异、验证结果和提交备注。
+- 子智能体通过后可以提交和创建 PR，但只有项目所有者能够决定分支是否最终合并。
 - 研究数据、模型参数和结论必须保留来源、处理方式及验证证据。
 
-详细流程见 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [版本控制规范](docs/governance/version-control.md)。
+详细流程见 [CONTRIBUTING.md](CONTRIBUTING.md)、[版本控制规范](docs/governance/version-control.md) 和 [Loop Engineering 工作流](docs/governance/loop-engineering.md)。

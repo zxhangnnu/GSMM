@@ -8,7 +8,7 @@ if [[ "$branch" == "main" || "$branch" == "master" ]]; then
   exit 1
 fi
 
-if [[ -n "$branch" ]] && [[ ! "$branch" =~ ^(feat|fix|docs|research|data|model|refactor|test|build|ci|chore)/[a-z0-9][a-z0-9._/-]*$ ]]; then
+if [[ -n "$branch" ]] && [[ ! "$branch" =~ ^(loop|feat|fix|docs|research|data|model|refactor|test|build|ci|chore)/[a-z0-9][a-z0-9._/-]*$ ]]; then
   echo "ERROR: Branch '$branch' does not follow the project naming convention." >&2
   exit 1
 fi

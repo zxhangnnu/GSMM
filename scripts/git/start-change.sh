@@ -7,7 +7,7 @@ if [[ $# -ne 1 ]]; then
 fi
 
 branch="$1"
-if [[ ! "$branch" =~ ^(feat|fix|docs|research|data|model|refactor|test|build|ci|chore)/[a-z0-9][a-z0-9._/-]*$ ]]; then
+if [[ ! "$branch" =~ ^(loop|feat|fix|docs|research|data|model|refactor|test|build|ci|chore)/[a-z0-9][a-z0-9._/-]*$ ]]; then
   echo "ERROR: Invalid branch name '$branch'." >&2
   exit 2
 fi

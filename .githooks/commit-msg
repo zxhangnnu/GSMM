@@ -9,9 +9,46 @@ if [[ ! "$subject" =~ ^(feat|fix|docs|research|data|model|refactor|test|build|ci
   exit 1
 fi
 
-for field in Changes Method Validation; do
+for field in Changes Method Validation Review-Agent Review-Verdict Reviewed-Tree Reviewed-Message; do
   if ! grep -Eq "^${field}: .+" "$message_file"; then
     echo "ERROR: Commit body must contain '${field}: ...'." >&2
     exit 1
   fi
 done
+
+if ! grep -Eq '^Review-Verdict: PASS$' "$message_file"; then
+  echo "ERROR: An independent subagent must return Review-Verdict: PASS." >&2
+  exit 1
+fi
+
+reviewed_tree="$(sed -n 's/^Reviewed-Tree: //p' "$message_file" | tail -n 1)"
+if [[ ! "$reviewed_tree" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "ERROR: Reviewed-Tree must be a full Git tree SHA-1." >&2
+  exit 1
+fi
+
+staged_tree="$(git write-tree)"
+if [[ "$reviewed_tree" != "$staged_tree" ]]; then
+  echo "ERROR: Staged tree changed after subagent review." >&2
+  echo "Reviewed: $reviewed_tree" >&2
+  echo "Current:  $staged_tree" >&2
+  exit 1
+fi
+
+reviewed_message="$(sed -n 's/^Reviewed-Message: //p' "$message_file" | tail -n 1)"
+if [[ ! "$reviewed_message" =~ ^[0-9a-f]{64}$ ]]; then
+  echo "ERROR: Reviewed-Message must be a SHA-256 digest." >&2
+  exit 1
+fi
+
+changes_line="$(grep -m1 '^Changes: ' "$message_file")"
+method_line="$(grep -m1 '^Method: ' "$message_file")"
+validation_line="$(grep -m1 '^Validation: ' "$message_file")"
+current_message="$({ printf '%s\n' "$subject" "$changes_line" "$method_line" "$validation_line"; } | sha256sum | awk '{print $1}')"
+
+if [[ "$reviewed_message" != "$current_message" ]]; then
+  echo "ERROR: Commit description changed after subagent review." >&2
+  echo "Reviewed: $reviewed_message" >&2
+  echo "Current:  $current_message" >&2
+  exit 1
+fi
