@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+message_file="$1"
+subject="$(head -n 1 "$message_file")"
+
+if [[ ! "$subject" =~ ^(feat|fix|docs|research|data|model|refactor|test|build|ci|chore|perf|revert)(\([a-z0-9._/-]+\))?!?:\ .{1,72}$ ]]; then
+  echo "ERROR: Commit subject must use Conventional Commits and a concise summary." >&2
+  exit 1
+fi
+
+for field in Changes Method Validation; do
+  if ! grep -Eq "^${field}: .+" "$message_file"; then
+    echo "ERROR: Commit body must contain '${field}: ...'." >&2
+    exit 1
+  fi
+done
