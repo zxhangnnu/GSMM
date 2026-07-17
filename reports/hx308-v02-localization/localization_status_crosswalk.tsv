@@ -1,0 +1,15 @@
+domain	raw_status	source_run_status	observation_status	available_for_scoring	notes
+general	completed_prediction	completed	call	true	Tool ran and returned a prediction/call
+general	available_prediction	completed	call	true	Legacy available plus prediction state
+general	completed_support	completed	support	true	Completed observation supports the hypothesis
+general	completed_no_support	completed	no_support	true	Completed interpretable observation is explicitly non-supporting
+general	completed_hit	completed	hit	true	Completed search returned a hit
+general	no_hit	completed	no_hit	false	Completed search without a hit; not biological negative evidence
+general	no_prediction	completed	no_call	false	Completed predictor without a call; not an opposite-location call
+general	not_licensed	not_run_unlicensed	not_applicable	false	Software, weights or service not licensed/authorized
+general	not_run_license	not_run_unlicensed	not_applicable	false	Legacy license-blocked alias
+general	invalid_length	not_run_invalid_input	not_applicable	false	Input violates documented length constraints
+general	invalid_characters	not_run_invalid_input	not_applicable	false	Input contains characters rejected by the tool
+general	not_run	not_run_out_of_scope	not_applicable	false	Planned-out or not-yet-run source
+general	not_applicable	not_run_out_of_scope	not_applicable	false	Source is outside the declared biological or modeling scope
+general	error	failed_runtime	not_applicable	false	Runtime failed and no interpretable observation exists

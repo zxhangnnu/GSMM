@@ -6,6 +6,7 @@
 
 ### Added
 
+- 建立 iHX308 v0.2 全蛋白定位运行账本与保守共识：以 9,326 条冻结蛋白为主键，完整保留 WoLF PSORT/TMbed 已运行标签、分数和拓扑；为 DeepLoc 2.1、TargetP 2.0 和 SignalP 6.0/6.0i 生成各 9,326 行 `not_run_unlicensed + not_applicable` raw-schema 记录，不伪造预测或把未运行当阴性。冻结 333 条定位/拓扑冲突和 3,111 个强制复核蛋白，并明确当前单来源区室与拓扑证据不足以单独解除 localization-sensitive 激活门禁。
 - 冻结 iHX308 v0.2 分层参考模型库：登记并物化 15 个精确版本模型，额外锁定 5 个代码/数据/支持资源的 release、commit、DOI、许可证、SHA-256 和适用/禁迁移范围；下载与 ZIP 解压实施字节上限、路径和重复成员防护。逐模型执行 SBML/COBRA JSON 导入、质量/电荷、GPR、区室、标识符、目标模块和光合排除质检；对 3 个光合来源按文本命中与冻结的叶绿体/类囊体区室并集生成 2,634 条实体级排除。13 个模型可进入逐实体筛选，`iRhto1120C/N` 按同一相关 source family 记录，AlphaGEM 已取得可审计工件但仅作 candidate-only，旧式 `iCY1170_DHA` 因结构错误无法无损导入而保持格式阻塞。
 - 增加 iHX308 v0.2 Step 0/1 可重现基线构建器：逐项校验 v0.1 tag、manifest 工件、9,326 蛋白输入、Full/simulation-ready 集合差、1,058/1,052 裁决和 10/7 任务状态；将冻结 MEMOTE 的质量错误、blocked、计量循环和能量循环逐反应证据固化为 4,046 行反应基线及 P0–P4 队列，并显式记录 v0.1 high-confidence 为 `not_applicable`。
 - 增加 v0.2 gene/reaction 证据评分权重、运行/观察状态 crosswalk 和脂质/PUFA/甾醇/萜类/β-氧化优先级配置，所有权重、去相关和枚举规则均进入版本控制而非脚本暗藏。

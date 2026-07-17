@@ -1,0 +1,169 @@
+{
+  "canonical_states": {
+    "localization_evidence_status": [
+      "provisional_not_activation_sufficient",
+      "provisional_conflict_requires_review"
+    ],
+    "observation_status": [
+      "call",
+      "support",
+      "no_support",
+      "hit",
+      "no_hit",
+      "no_call",
+      "not_applicable"
+    ],
+    "source_run_status": [
+      "completed",
+      "not_run_unlicensed",
+      "not_run_invalid_input",
+      "not_run_out_of_scope",
+      "failed_runtime"
+    ]
+  },
+  "conflict_fields": [
+    "conflict_id",
+    "gene_id",
+    "rule_id",
+    "severity",
+    "conflict_status",
+    "wolf_primary_compartment",
+    "wolf_primary_score",
+    "tmbed_condition",
+    "tmbed_signal_peptide",
+    "tmbed_any_tm",
+    "tmbed_multipass",
+    "wolf_evidence_id",
+    "tmbed_evidence_id",
+    "modern_tool_confirmation_status",
+    "reason"
+  ],
+  "consensus_fields": [
+    "gene_id",
+    "protein_length",
+    "sequence_sha256",
+    "contains_unknown_residue",
+    "deeploc_source_run_status",
+    "deeploc_observation_status",
+    "targetp_source_run_status",
+    "targetp_observation_status",
+    "signalp_source_run_status",
+    "signalp_observation_status",
+    "wolf_source_run_status",
+    "wolf_observation_status",
+    "wolf_primary_raw",
+    "wolf_primary_compartment",
+    "wolf_primary_score",
+    "wolf_all_scores",
+    "wolf_fallback_chunked",
+    "wolf_fallback_chunk_count",
+    "tmbed_source_run_status",
+    "tmbed_observation_status",
+    "tmbed_signal_peptide",
+    "tmbed_signal_segment",
+    "tmbed_alpha_tm_count",
+    "tmbed_alpha_tm_segments",
+    "tmbed_beta_tm_count",
+    "tmbed_beta_tm_segments",
+    "tmbed_any_tm",
+    "tmbed_multipass",
+    "tmbed_chunked",
+    "tmbed_orientation_reliable",
+    "provisional_compartment",
+    "compartment_evidence_basis",
+    "compartment_consensus_status",
+    "topology_evidence_basis",
+    "topology_consensus_status",
+    "authorization_gaps",
+    "conflict_count",
+    "conflict_rule_ids",
+    "localization_evidence_status"
+  ],
+  "freeze_date": "2026-07-17",
+  "missing_value_rule": "Empty strings are unavailable fields; NA is not emitted in generated tables.",
+  "primary_keys": {
+    "conflicts": [
+      "conflict_id"
+    ],
+    "consensus": [
+      "gene_id"
+    ],
+    "modern_raw": [
+      "gene_id"
+    ],
+    "review_queue": [
+      "gene_id"
+    ],
+    "run_ledger": [
+      "tool_id"
+    ]
+  },
+  "raw_fields": [
+    "gene_id",
+    "protein_length",
+    "sequence_sha256",
+    "tool_id",
+    "selected_version",
+    "source_family",
+    "baseline_mode",
+    "forced_review_mode",
+    "organism_mode",
+    "raw_status",
+    "source_run_status",
+    "observation_status",
+    "available_for_scoring",
+    "authorized_for_local_run",
+    "executed",
+    "prediction_label",
+    "probabilities_json",
+    "sorting_signal",
+    "cleavage_site",
+    "input_truncated",
+    "input_start_1based",
+    "input_end_1based",
+    "would_truncate_fast",
+    "would_truncate_slow",
+    "raw_output_path",
+    "raw_output_sha256",
+    "notes"
+  ],
+  "review_fields": [
+    "gene_id",
+    "review_reasons",
+    "highest_priority",
+    "modern_tool_requirement",
+    "deeploc_required_mode",
+    "targetp_required_output",
+    "signalp_required_mode",
+    "current_compartment",
+    "current_tmbed_any_tm",
+    "current_tmbed_signal_peptide",
+    "review_status"
+  ],
+  "rules": [
+    "not_run_unlicensed is unavailable evidence, never a biological negative or zero score.",
+    "WoLF PSORT is the only executed compartment predictor and remains provisional.",
+    "TMbed supplies topology and signal-peptide calls, not a complete compartment call.",
+    "No localization-sensitive activation is cleared by this bundle alone.",
+    "DeepLoc middle-truncation flags describe a future run requirement; no sequence was truncated or run."
+  ],
+  "run_ledger_fields": [
+    "tool_id",
+    "selected_version",
+    "source_family",
+    "raw_status",
+    "source_run_status",
+    "observation_status",
+    "available_for_scoring",
+    "authorized_for_local_run",
+    "executed",
+    "protein_rows",
+    "baseline_mode",
+    "forced_review_mode",
+    "organism_mode",
+    "source_url",
+    "license_or_access_boundary",
+    "evidence_role"
+  ],
+  "schema_version": "ihx308-v0.2-localization-1"
+}

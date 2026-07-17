@@ -1,0 +1,6 @@
+rule_id	severity	wolf_primary_compartments	tmbed_condition	conflict_status	reason
+LOC001	high	extracellular	multipass	conflict	WoLF extracellular primary localization conflicts with a TMbed multipass topology and requires manual review.
+LOC002	medium	cytosol;nucleus;cytoskeleton;cytosol|nucleus	multipass	conflict	A WoLF soluble primary compartment conflicts with a TMbed multipass topology.
+LOC003	medium	plasma_membrane	no_tm	review_required	WoLF plasma-membrane localization lacks a TMbed transmembrane segment; peripheral or lipid-anchored localization remains possible.
+LOC004	medium	cytosol;nucleus;cytoskeleton;cytosol|nucleus	signal_peptide	conflict	A TMbed signal peptide conflicts with a WoLF soluble primary compartment.
+LOC005	low	mitochondrion;peroxisome;cytosol|mitochondrion;cytosol|peroxisome;mitochondrion|nucleus	signal_peptide	review_required	TMbed signal-peptide topology and WoLF organelle targeting may represent signal-class ambiguity; modern targeting tools are required.

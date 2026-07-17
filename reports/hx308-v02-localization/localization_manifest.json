@@ -1,0 +1,211 @@
+{
+  "artifacts": {
+    "conflicts": {
+      "bytes": 79139,
+      "path": "reports/hx308-v02-localization/localization_conflicts.tsv",
+      "rows": 333,
+      "sha256": "739ecd7c24775f8129bbfeb1317eb9aa7f07538d7e3b8dc9a3822ee4939928ed"
+    },
+    "consensus": {
+      "bytes": 4686846,
+      "path": "reports/hx308-v02-localization/localization_consensus.tsv",
+      "rows": 9326,
+      "sha256": "25b8db2cb3ef1fa719733c028694431b5bc82f5c69b70f33a878d2356ab9abf4"
+    },
+    "deeploc_raw": {
+      "bytes": 3721347,
+      "path": "reports/hx308-v02-localization/deeploc_raw.tsv",
+      "rows": 9326,
+      "sha256": "2e1bd683a581c245227c662eae1d1689e806f323f75f186e02eea6f33606a43f"
+    },
+    "readme": {
+      "bytes": 1540,
+      "path": "reports/hx308-v02-localization/README.md",
+      "sha256": "94cf023f73bbcdab81b9013d1f17d8740e7d8b77883d7323b3379583f0e1c7d2"
+    },
+    "review_queue": {
+      "bytes": 805312,
+      "path": "reports/hx308-v02-localization/localization_review_queue.tsv",
+      "rows": 3111,
+      "sha256": "479888f2c489d515cdb0d4b577fd99a51f892c17bebf712fa0dbbe6fcf25dbde"
+    },
+    "schema": {
+      "bytes": 4264,
+      "path": "reports/hx308-v02-localization/localization_schema.json",
+      "sha256": "41981f69875e461854aee4bfd1dbf0fe82de10b4346b75d41a4e9cc617f49135"
+    },
+    "signalp_raw": {
+      "bytes": 3498579,
+      "path": "reports/hx308-v02-localization/signalp_raw.tsv",
+      "rows": 9326,
+      "sha256": "eb5d7878c97910fdb59ad5288f946616e74c9aa34867e034b63b82c829a78101"
+    },
+    "source_run_ledger": {
+      "bytes": 2166,
+      "path": "reports/hx308-v02-localization/localization_source_run_ledger.tsv",
+      "rows": 5,
+      "sha256": "b925c333cb78900a851af2e4811a6bbe9916c3535e381c9d46100f61d4b40ee6"
+    },
+    "status_crosswalk": {
+      "bytes": 1520,
+      "path": "reports/hx308-v02-localization/localization_status_crosswalk.tsv",
+      "rows": 14,
+      "sha256": "732b2e9bf254aafbf523562c009cf917e0dc3444ee73404d2526a5785906d503"
+    },
+    "targetp_raw": {
+      "bytes": 3218799,
+      "path": "reports/hx308-v02-localization/targetp_raw.tsv",
+      "rows": 9326,
+      "sha256": "320f4107fdeca22d105e5f1433c88745de54cf9b67f4fa422d05a7c80853107e"
+    }
+  },
+  "build_command": "./.venv/modeling/bin/python scripts/build_hx308_v02_localization.py",
+  "counts": {
+    "conflict_proteins": 332,
+    "conflict_rows": 333,
+    "conflicts_by_rule": {
+      "LOC001": 66,
+      "LOC002": 106,
+      "LOC003": 97,
+      "LOC004": 36,
+      "LOC005": 28
+    },
+    "deeploc_fast_middle_truncation_required": 1023,
+    "deeploc_rows": 9326,
+    "deeploc_slow_middle_truncation_required": 33,
+    "modern_not_run_unlicensed_rows": 27978,
+    "protein_count": 9326,
+    "review_queue_proteins": 3111,
+    "signalp_rows": 9326,
+    "targetp_rows": 9326,
+    "tmbed_any_tm": 1855,
+    "tmbed_completed_rows": 9326,
+    "tmbed_multipass": 1430,
+    "tmbed_signal_peptides": 471,
+    "wolf_completed_rows": 9326
+  },
+  "created": "2026-07-17",
+  "executed_evidence": {
+    "full_localization_topology": {
+      "bytes": 1959494,
+      "path": "data/processed/hx308/localization/hx308_localization_topology.tsv",
+      "record_count": 9326,
+      "sha256": "7b6a096aa1d57f95dd61927784b9b0db4ef426b8725726a07b9f9cc1556f9321",
+      "tracking_policy": "ignored_rebuildable"
+    },
+    "raw_protein_input": {
+      "bytes": 5847628,
+      "path": "data/raw/hx308/intake/02_genome_annotation/HX.308.pep",
+      "record_count": 9326,
+      "sha256": "e784a0c31d93e619097caaccc66a4a50d33b780f02b10aea57822ee360575bec",
+      "tracking_policy": "ignored_raw_input"
+    },
+    "tmbed_merged_predictions": {
+      "bytes": 10917822,
+      "path": "data/interim/hx308/localization/hx308_tmbed.pred",
+      "record_count": 9371,
+      "sha256": "c18ecbcb2720ff356c1dd7500d1b821e7e7d47b80e5ce118389138cae6339967",
+      "tracking_policy": "ignored_rebuildable"
+    },
+    "wolfpsort_fallback": {
+      "bytes": 710,
+      "path": "data/interim/hx308/localization/hx308_wolfpsort_fallback.out",
+      "record_count": 11,
+      "sha256": "9e3d6b574096a59d11c4949f85bf1e9f96533b677fe4fd28dfc62296a90f6143",
+      "tracking_policy": "ignored_rebuildable"
+    },
+    "wolfpsort_primary": {
+      "bytes": 422509,
+      "path": "data/interim/hx308/localization/hx308_wolfpsort_fungi.out",
+      "record_count": 9324,
+      "sha256": "82640e81717eeea40ea55b9f0d1f3883c93111194f8b41e52a1babf4fe29cb0f",
+      "tracking_policy": "ignored_rebuildable"
+    }
+  },
+  "inputs": {
+    "conflict_policy": {
+      "bytes": 997,
+      "path": "config/hx308_v02_localization_conflict_rules.tsv",
+      "rows": 5,
+      "sha256": "1226f18ab6aa0bb1bf4136eafb84b5103113c721c07aa3bb5cbf0c16ff1d0ab5"
+    },
+    "legacy_output_manifest": {
+      "bytes": 2750,
+      "path": "reports/hx308-localization/output_manifest.tsv",
+      "rows": 12,
+      "sha256": "f7efb97f846eb40b1e3a6c87afdd167d2d0b28b440dbe3e463d3d74c4f6b8df3"
+    },
+    "run_policy": {
+      "bytes": 2543,
+      "path": "config/hx308_v02_localization_runs.tsv",
+      "rows": 5,
+      "sha256": "042369694337ddf80cacb2cd6988f42011406f7e354c93e38dbea1dd94f60700"
+    },
+    "source_inventory": {
+      "bytes": 4700,
+      "path": "config/hx308_localization_sources.tsv",
+      "rows": 10,
+      "sha256": "6f0c17d8e77c4440fbd89bd515d70bfbf26edca8ff8541802755f033bae200d2"
+    },
+    "status_crosswalk": {
+      "bytes": 1520,
+      "path": "config/hx308_v02_status_crosswalk.tsv",
+      "rows": 14,
+      "sha256": "732b2e9bf254aafbf523562c009cf917e0dc3444ee73404d2526a5785906d503"
+    },
+    "topology": {
+      "bytes": 1959494,
+      "path": "data/processed/hx308/localization/hx308_localization_topology.tsv",
+      "rows": 9326,
+      "sha256": "7b6a096aa1d57f95dd61927784b9b0db4ef426b8725726a07b9f9cc1556f9321"
+    }
+  },
+  "qa_status": "PASS_WITH_DECLARED_UNLICENSED_GAPS",
+  "schema_version": "ihx308-v0.2-localization-manifest-1",
+  "source_boundaries": {
+    "deeploc": {
+      "access_date": "2026-07-16",
+      "inventory_status": "not_run_license_gated",
+      "license_or_access_boundary": "Web access is free but HX308 upload was not authorized; portable package requires an academic request by an authorized institutional user",
+      "selected_version": "2.1",
+      "source_run_status": "not_run_unlicensed",
+      "source_url": "https://services.healthtech.dtu.dk/services/DeepLoc-2.1/"
+    },
+    "signalp": {
+      "access_date": "2026-07-16",
+      "inventory_status": "not_run_license_gated",
+      "license_or_access_boundary": "HX308 upload was not authorized; portable 6.0i package requires an academic request or other DTU authorization",
+      "selected_version": "6.0_server;6.0i_portable",
+      "source_run_status": "not_run_unlicensed",
+      "source_url": "https://services.healthtech.dtu.dk/services/SignalP-6.0/"
+    },
+    "targetp": {
+      "access_date": "2026-07-16",
+      "inventory_status": "not_run_license_gated",
+      "license_or_access_boundary": "HX308 upload was not authorized; portable package download/license requires an authorized institutional user",
+      "selected_version": "2.0",
+      "source_run_status": "not_run_unlicensed",
+      "source_url": "https://services.healthtech.dtu.dk/services/TargetP-2.0/"
+    },
+    "tmbed": {
+      "access_date": "2026-07-16",
+      "inventory_status": "executed",
+      "license_or_access_boundary": "Apache-2.0 code; ProtT5 weights are internal-only because the pinned model card lacks an explicit license",
+      "selected_version": "1.0.2_commit_e87e5dd49738766ad3952fe043c25996827c056d",
+      "source_run_status": "completed",
+      "source_url": "https://github.com/BioinfoMachineLearning/TMbed"
+    },
+    "wolfpsort": {
+      "access_date": "2026-07-16",
+      "inventory_status": "executed",
+      "license_or_access_boundary": "Internal academic use only pending clarification of conflicting GPLv3 and on-site non-profit terms",
+      "selected_version": "0.2_commit_23786c0d17738c0ae1ce7e96d8131b551f50141d",
+      "source_run_status": "completed",
+      "source_url": "https://github.com/fmaguire/WoLFPSort"
+    }
+  },
+  "tool_versions": {
+    "cobra": "0.31.1",
+    "python": "3.12.13"
+  }
+}

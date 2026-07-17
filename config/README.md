@@ -14,3 +14,5 @@
 - `hx308_v02_reference_compartment_exclusions.tsv`：光合参考模型中禁止迁移到异养 HX308 的模型局部区室 ID、源名称、解释角色和冻结排除计数。
 - `hx308_v02_reference_module_patterns.tsv`：参考模型目标模块与光合反应文字筛选规则。
 - `hx308_v02_reference_supporting_resources.tsv`：论文关联代码、数据、模型仓库和补充材料的冻结登记。
+- `hx308_v02_localization_runs.tsv`：v0.2 定位工具版本、模式、授权、canonical 运行状态、输入限制和证据角色。
+- `hx308_v02_localization_conflict_rules.tsv`：WoLF PSORT 区室与 TMbed 拓扑的版本化冲突/复核规则。
