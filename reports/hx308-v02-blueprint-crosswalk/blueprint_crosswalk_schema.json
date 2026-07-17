@@ -1,0 +1,499 @@
+{
+  "enums": {
+    "lipid_pathway_blueprint.tsv.binding_selector_kind": [
+      "documented_gap",
+      "explicit_reaction_ids",
+      "lipid_override_type"
+    ],
+    "lipid_pathway_blueprint.tsv.binding_status": [
+      "frozen_accounting_binding",
+      "frozen_candidate_binding",
+      "network_gap"
+    ],
+    "lipid_pathway_blueprint.tsv.completion_status": [
+      "network_gap",
+      "represented_active_balanced_candidate",
+      "represented_active_gate_incomplete",
+      "represented_inactive_or_full_only"
+    ],
+    "lipid_pathway_blueprint.tsv.direction_gate": [
+      "resolved",
+      "unresolved_until_supported"
+    ],
+    "lipid_pathway_blueprint.tsv.domain": [
+      "lipid"
+    ],
+    "lipid_pathway_blueprint.tsv.gpr_gate": [
+      "applicable",
+      "complex_or_fusion",
+      "system_complex",
+      "complex_or_isozyme"
+    ],
+    "lipid_pathway_blueprint.tsv.identity_gate": [
+      "unique_small_molecule",
+      "chain_specific_or_conserved_aggregate",
+      "domain_architecture",
+      "chain_specific",
+      "position_specific",
+      "explicit_task_species",
+      "conserved_aggregate",
+      "class_or_explicit_task_species",
+      "resource_accounting"
+    ],
+    "lipid_pathway_blueprint.tsv.required_for_v02": [
+      "false",
+      "true"
+    ],
+    "lipid_pathway_blueprint.tsv.review_status": [
+      "candidate_set_frozen_requires_v02_hard_gate_adjudication"
+    ],
+    "lipid_pathway_blueprint.tsv.transport_gate": [
+      "not_applicable",
+      "as_needed",
+      "required",
+      "required_if_compartment_split",
+      "required_if_er"
+    ],
+    "lipid_species_scope.yaml.evidence_resolution": [
+      "reference_defined_task_species",
+      "hypothesis"
+    ],
+    "lipid_species_scope.yaml.identity_status": [
+      "exact_structural_annotation",
+      "positional_conflict_with_v01",
+      "new_explicit_isomer",
+      "exact_structure_but_legacy_name_ambiguous",
+      "not_equivalent_to_generic_v01_pool",
+      "generic_pool"
+    ],
+    "lipid_species_scope.yaml.required_for_v02_task": [
+      "false",
+      "true"
+    ],
+    "mapping_conflicts.tsv.conflict_type": [
+      "multiple_canonical_candidates",
+      "multiple_exact_stoichiometry_candidates",
+      "stereo_or_positional_identity_ambiguous",
+      "generic_pool_not_exact_identity"
+    ],
+    "mapping_conflicts.tsv.entity_type": [
+      "metabolite",
+      "reaction"
+    ],
+    "mapping_conflicts.tsv.resolution_status": [
+      "unresolved"
+    ],
+    "mapping_conflicts.tsv.simulation_gate": [
+      "blocked_until_resolved"
+    ],
+    "metabolite_crosswalk.tsv.compartment_status": [
+      "exact",
+      "unresolved",
+      "not_applicable"
+    ],
+    "metabolite_crosswalk.tsv.identity_conflict": [
+      "none",
+      "multiple_candidates",
+      "no_match",
+      "positional_isomer",
+      "generic_pool",
+      "generic_pool_and_explicit_task_species_not_equivalent"
+    ],
+    "metabolite_crosswalk.tsv.mapping_confidence": [
+      "high",
+      "medium_high",
+      "medium",
+      "low",
+      "none"
+    ],
+    "metabolite_crosswalk.tsv.mapping_status": [
+      "exact",
+      "compartment_unresolved",
+      "stereo_positional_ambiguous",
+      "generic_pool",
+      "conflict",
+      "unmapped"
+    ],
+    "pathway_completion_matrix.tsv.completion_status": [
+      "network_gap",
+      "represented_active_balanced_candidate",
+      "represented_active_gate_incomplete",
+      "represented_inactive_or_full_only"
+    ],
+    "pathway_completion_matrix.tsv.domain": [
+      "lipid",
+      "terpenoid"
+    ],
+    "pathway_completion_matrix.tsv.remaining_gate": [
+      "reaction_identity_direction_gpr_compartment_transport_network_safety",
+      "network_completion_and_all_hard_gates"
+    ],
+    "pathway_completion_matrix.tsv.required_for_v02": [
+      "false",
+      "true"
+    ],
+    "reaction_crosswalk.tsv.boundary_status": [
+      "consistent",
+      "conflict",
+      "not_evaluated"
+    ],
+    "reaction_crosswalk.tsv.cofactor_carrier_status": [
+      "included_in_exact_match",
+      "not_evaluated"
+    ],
+    "reaction_crosswalk.tsv.compartment_status": [
+      "included_in_participant_identity",
+      "not_evaluated"
+    ],
+    "reaction_crosswalk.tsv.direction_status": [
+      "consistent",
+      "bounds_conflict_requires_review",
+      "reverse_chemistry_requires_direction_review",
+      "unresolved",
+      "not_evaluated"
+    ],
+    "reaction_crosswalk.tsv.identity_conflict": [
+      "none",
+      "duplicate_target",
+      "unmapped"
+    ],
+    "reaction_crosswalk.tsv.mapping_confidence": [
+      "high",
+      "none"
+    ],
+    "reaction_crosswalk.tsv.mapping_status": [
+      "exact_stoichiometry",
+      "conflict",
+      "unmapped"
+    ],
+    "reaction_crosswalk.tsv.participant_mapping_status": [
+      "complete_compartment_resolved",
+      "incomplete",
+      "incomplete_compartment_unresolved"
+    ],
+    "reaction_crosswalk.tsv.proton_water_status": [
+      "included_in_exact_match",
+      "not_evaluated"
+    ],
+    "reaction_crosswalk.tsv.stoichiometry_status": [
+      "exact",
+      "not_exact_or_not_evaluated"
+    ],
+    "terpenoid_pathway_blueprint.tsv.binding_selector_kind": [
+      "explicit_reaction_ids"
+    ],
+    "terpenoid_pathway_blueprint.tsv.binding_status": [
+      "frozen_candidate_binding"
+    ],
+    "terpenoid_pathway_blueprint.tsv.completion_status": [
+      "network_gap",
+      "represented_active_balanced_candidate",
+      "represented_active_gate_incomplete",
+      "represented_inactive_or_full_only"
+    ],
+    "terpenoid_pathway_blueprint.tsv.direction_gate": [
+      "resolved",
+      "unresolved_until_supported"
+    ],
+    "terpenoid_pathway_blueprint.tsv.domain": [
+      "terpenoid"
+    ],
+    "terpenoid_pathway_blueprint.tsv.gpr_gate": [
+      "applicable"
+    ],
+    "terpenoid_pathway_blueprint.tsv.identity_gate": [
+      "unique_small_molecule",
+      "chain_specific",
+      "stereo_specific"
+    ],
+    "terpenoid_pathway_blueprint.tsv.required_for_v02": [
+      "false",
+      "true"
+    ],
+    "terpenoid_pathway_blueprint.tsv.review_status": [
+      "candidate_set_frozen_requires_v02_hard_gate_adjudication"
+    ],
+    "terpenoid_pathway_blueprint.tsv.transport_gate": [
+      "not_applicable",
+      "as_needed",
+      "required_if_er"
+    ],
+    "unmapped_reference_entities.tsv.entity_status": [
+      "unmapped",
+      "excluded_by_applicability_policy"
+    ],
+    "unmapped_reference_entities.tsv.entity_type": [
+      "metabolite",
+      "reaction"
+    ],
+    "unmapped_reference_entities.tsv.reason_code": [
+      "no_unique_identifier_match",
+      "participant_mapping_incomplete",
+      "compartment_unresolved_participant",
+      "no_exact_stoichiometry_match",
+      "phototrophic_or_forbidden_compartment"
+    ]
+  },
+  "foreign_keys": [
+    {
+      "from": "metabolite_crosswalk.tsv.reference_id",
+      "to": "reports/hx308-v02-reference-models/reference_model_registry.tsv.reference_id"
+    },
+    {
+      "from": "reaction_crosswalk.tsv.reference_id",
+      "to": "reports/hx308-v02-reference-models/reference_model_registry.tsv.reference_id"
+    },
+    {
+      "from": "mapping_conflicts.tsv.reference_id",
+      "to": "reports/hx308-v02-reference-models/reference_model_registry.tsv.reference_id"
+    },
+    {
+      "from": "unmapped_reference_entities.tsv.reference_id",
+      "to": "reports/hx308-v02-reference-models/reference_model_registry.tsv.reference_id"
+    }
+  ],
+  "missing_values": "Empty fields mean unavailable/not applicable only where the row status makes that explicit; never biological no-support.",
+  "primary_keys": {
+    "lipid_pathway_blueprint.tsv": [
+      "blueprint_id"
+    ],
+    "lipid_species_scope.yaml": [
+      "species_id"
+    ],
+    "mapping_conflicts.tsv": [
+      "conflict_id"
+    ],
+    "metabolite_crosswalk.tsv": [
+      "reference_id",
+      "reference_metabolite_id"
+    ],
+    "pathway_completion_matrix.tsv": [
+      "blueprint_id"
+    ],
+    "reaction_crosswalk.tsv": [
+      "reference_id",
+      "reference_reaction_id"
+    ],
+    "terpenoid_pathway_blueprint.tsv": [
+      "blueprint_id"
+    ],
+    "unmapped_reference_entities.tsv": [
+      "reference_id",
+      "entity_type",
+      "entity_id"
+    ]
+  },
+  "schema_version": "1.0.0",
+  "tables": {
+    "lipid_pathway_blueprint.tsv": {
+      "fields": [
+        "blueprint_id",
+        "domain",
+        "module",
+        "step_name",
+        "required_for_v02",
+        "required_compartments",
+        "carrier_requirement",
+        "search_terms",
+        "excluded_terms",
+        "identity_gate",
+        "direction_gate",
+        "gpr_gate",
+        "transport_gate",
+        "notes",
+        "binding_selector_kind",
+        "binding_selector_value",
+        "binding_selection_basis",
+        "binding_status",
+        "candidate_reaction_count",
+        "active_candidate_count",
+        "active_balanced_count",
+        "candidate_reaction_ids",
+        "completion_status",
+        "review_status"
+      ],
+      "primary_key": [
+        "blueprint_id"
+      ],
+      "row_count": 32
+    },
+    "lipid_species_scope.yaml": {
+      "fields": [
+        "species_id",
+        "common_name",
+        "lipid_class",
+        "carrier_form",
+        "compartment",
+        "carbon_count",
+        "double_bond_count",
+        "double_bond_positions",
+        "configuration",
+        "sn_definition",
+        "formula",
+        "charge",
+        "composition_definition",
+        "evidence_resolution",
+        "required_for_v02_task",
+        "v01_candidate_id",
+        "identity_status",
+        "source_basis"
+      ],
+      "primary_key": [
+        "species_id"
+      ],
+      "row_count": 20
+    },
+    "mapping_conflicts.tsv": {
+      "fields": [
+        "conflict_id",
+        "reference_id",
+        "entity_type",
+        "entity_id",
+        "conflict_type",
+        "candidate_hx308_ids",
+        "evidence_basis",
+        "resolution_status",
+        "simulation_gate",
+        "reviewer",
+        "review_date",
+        "rationale"
+      ],
+      "primary_key": [
+        "conflict_id"
+      ],
+      "row_count": 2602
+    },
+    "metabolite_crosswalk.tsv": {
+      "fields": [
+        "reference_id",
+        "reference_metabolite_id",
+        "reference_name",
+        "reference_compartment",
+        "reference_formula",
+        "reference_charge",
+        "hx308_metabolite_id",
+        "hx308_name",
+        "hx308_compartment",
+        "mapping_method",
+        "mapping_confidence",
+        "mapping_status",
+        "matched_identifier",
+        "identity_conflict",
+        "compartment_status",
+        "lipid_class",
+        "carbon_count",
+        "double_bond_count",
+        "double_bond_positions",
+        "configuration",
+        "carrier_form",
+        "sn_definition",
+        "reviewer",
+        "review_date",
+        "rationale"
+      ],
+      "primary_key": [
+        "reference_id",
+        "reference_metabolite_id"
+      ],
+      "row_count": 27483
+    },
+    "pathway_completion_matrix.tsv": {
+      "fields": [
+        "blueprint_id",
+        "domain",
+        "module",
+        "required_for_v02",
+        "candidate_reaction_count",
+        "active_candidate_count",
+        "active_balanced_count",
+        "completion_status",
+        "remaining_gate"
+      ],
+      "primary_key": [
+        "blueprint_id"
+      ],
+      "row_count": 41
+    },
+    "reaction_crosswalk.tsv": {
+      "fields": [
+        "reference_id",
+        "reference_reaction_id",
+        "reference_name",
+        "hx308_reaction_id",
+        "hx308_name",
+        "mapping_method",
+        "mapping_confidence",
+        "mapping_status",
+        "identity_conflict",
+        "participant_mapping_status",
+        "stoichiometry_status",
+        "proton_water_status",
+        "cofactor_carrier_status",
+        "direction_status",
+        "compartment_status",
+        "boundary_status",
+        "reference_bounds",
+        "hx308_bounds",
+        "target_modules",
+        "reviewer",
+        "review_date",
+        "rationale"
+      ],
+      "primary_key": [
+        "reference_id",
+        "reference_reaction_id"
+      ],
+      "row_count": 32951
+    },
+    "terpenoid_pathway_blueprint.tsv": {
+      "fields": [
+        "blueprint_id",
+        "domain",
+        "module",
+        "step_name",
+        "required_for_v02",
+        "required_compartments",
+        "carrier_requirement",
+        "search_terms",
+        "excluded_terms",
+        "identity_gate",
+        "direction_gate",
+        "gpr_gate",
+        "transport_gate",
+        "notes",
+        "binding_selector_kind",
+        "binding_selector_value",
+        "binding_selection_basis",
+        "binding_status",
+        "candidate_reaction_count",
+        "active_candidate_count",
+        "active_balanced_count",
+        "candidate_reaction_ids",
+        "completion_status",
+        "review_status"
+      ],
+      "primary_key": [
+        "blueprint_id"
+      ],
+      "row_count": 9
+    },
+    "unmapped_reference_entities.tsv": {
+      "fields": [
+        "reference_id",
+        "entity_type",
+        "entity_id",
+        "entity_name",
+        "entity_status",
+        "reason_code",
+        "details",
+        "review_date"
+      ],
+      "primary_key": [
+        "reference_id",
+        "entity_type",
+        "entity_id"
+      ],
+      "row_count": 42485
+    }
+  }
+}

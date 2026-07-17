@@ -1,0 +1,319 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1219,
+      "sha256": "a5846ac01d621bd73122cac2e13a611fb015b6a995e036da471f05a517785ea9"
+    },
+    "blueprint_crosswalk_schema.json": {
+      "bytes": 13313,
+      "sha256": "14ed30578ae83de157e8fd1b431b6c378427909a76a9201d090a961b90cfc3fe"
+    },
+    "lipid_pathway_blueprint.tsv": {
+      "bytes": 17120,
+      "sha256": "cf68507af462d0af9eb29c98b41c3a6c29dd2afe05c8e0e93143839ac573b8c4"
+    },
+    "lipid_species_scope.yaml": {
+      "bytes": 15245,
+      "sha256": "11274601b26ad7e5a4cf3f9b9ebbfa74ec7d75921bd1fc4d7f614eb0f1f79c47"
+    },
+    "mapping_conflicts.tsv": {
+      "bytes": 645500,
+      "sha256": "64f9cc48d37d14254552508f164124c6bc271a16ca4c2093305cdaf0cf9a6a7c"
+    },
+    "metabolite_crosswalk.tsv": {
+      "bytes": 5883353,
+      "sha256": "26c0914e600455ed187094806168c85c1a840aa54060d82fc90cc90d454d70f4"
+    },
+    "pathway_completion_matrix.tsv": {
+      "bytes": 5785,
+      "sha256": "a12821b098d3413163bab08a27a63d09127cdede31de058ad5f54aa04be7c48d"
+    },
+    "reaction_crosswalk.tsv": {
+      "bytes": 9973814,
+      "sha256": "4c4a293cb5087d35e68473d64b7cb717b95b026f299712eba96cca2904da8e23"
+    },
+    "terpenoid_pathway_blueprint.tsv": {
+      "bytes": 4393,
+      "sha256": "05f93508243883440c65a8849a85856661cbfdb91f89f8e0a7cb672505b263f9"
+    },
+    "unmapped_reference_entities.tsv": {
+      "bytes": 6580426,
+      "sha256": "dcfcf9c6c85d3a7a1fd952dd2604aadabfff0d01cc4e9e87bc6a0cc25519651d"
+    }
+  },
+  "build_command": "python scripts/build_hx308_v02_blueprint.py",
+  "claims": {
+    "direction_inherited_from_undirected_mapping": false,
+    "generic_or_positional_mapping_enters_reaction_signature": false,
+    "hx308_lipidomics_available": false,
+    "name_only_high_confidence_mapping_allowed": false,
+    "reference_species_are_hx308_measurements": false
+  },
+  "counts": {
+    "explicit_lipid_species": 10,
+    "lipid_blueprint_steps": 32,
+    "lipid_species": 20,
+    "mapped_metabolites": 11338,
+    "mapped_reactions": 6673,
+    "mapping_conflicts": 2602,
+    "metabolite_crosswalk_rows": 27483,
+    "metabolite_mapping_status_counts": {
+      "compartment_unresolved": 1924,
+      "conflict": 1786,
+      "exact": 9384,
+      "generic_pool": 29,
+      "stereo_positional_ambiguous": 1,
+      "unmapped": 14359
+    },
+    "network_gaps": 4,
+    "reaction_crosswalk_rows": 32951,
+    "reaction_mapping_status_counts": {
+      "conflict": 786,
+      "exact_stoichiometry": 6673,
+      "unmapped": 25492
+    },
+    "required_task_species": 9,
+    "terpenoid_blueprint_steps": 9,
+    "unmapped_or_excluded_entities": 42485
+  },
+  "environment": {
+    "cobra": "0.31.1",
+    "libsbml": "5.21.1",
+    "python": "3.12.13"
+  },
+  "freeze_date": "2026-07-17",
+  "inputs": {
+    "config/hx308_stage1_lipid_overrides.tsv": "df9649fb4040e3e1c6d9a2ae753646a5017cb73f9040996b5ebc1d628bb53bb0",
+    "config/hx308_v02_blueprint_reaction_bindings.tsv": "41fd859ad5e68319dea8e755d146a5bbefc83b73e65ee35365ab73bb9fa259d3",
+    "config/hx308_v02_lipid_species.tsv": "29d3339034c65f3dd3c06f242d1dab2a3cbbf4a04d8dbbc110b1671b41f08aa1",
+    "config/hx308_v02_pathway_blueprint.tsv": "55e819a16c06ac5685f70383602797324f2e6aacc82b309ff0a596b4c1968c60",
+    "models/hx308/stage1/v0.1/models/iHX308-GEM-v0.1-simulation-ready.json": "c11a8d92b94e86309f11bbf32ec122e3a01fa74956670bdbf39e165689a1cb77",
+    "models/hx308/stage1/v0.1/models/iHX308-GENRE-v0.1-full.json": "7ad6384258ccbc30bf3c1b8c285d7e3d75177f4af6354067564ad1980430d094",
+    "reports/hx308-v02-reference-models/reference_model_manifest.json": "18b7f612abf7a1ee35c317c1caf66d24c479d5f8556a0c9a5852bf7159d19c23"
+  },
+  "qa_status": "PASS",
+  "reference_reconciliation": {
+    "eligible_reference_ids": [
+      "iVS1191",
+      "iCS1079",
+      "iYali4",
+      "iYali5",
+      "eciYali5",
+      "iRhto1108C",
+      "rhtoGEM",
+      "iRhto1120C",
+      "iRhto1120N",
+      "iNS934",
+      "iSO1949",
+      "iLB1027_lipid",
+      "Yeast9"
+    ],
+    "reconciliation": {
+      "Yeast9": {
+        "metabolite_status_accounted": 2748,
+        "metabolites_accounted": 2748,
+        "metabolites_compartment_unresolved": 226,
+        "metabolites_conflict": 257,
+        "metabolites_exact": 943,
+        "metabolites_generic_pool": 3,
+        "metabolites_mapped": 1172,
+        "metabolites_total": 2748,
+        "metabolites_unmapped": 1319,
+        "reactions_accounted": 4102,
+        "reactions_blocked_compartment_unresolved": 514,
+        "reactions_conflict": 92,
+        "reactions_mapped": 665,
+        "reactions_total": 4102,
+        "reactions_unmapped": 3345
+      },
+      "eciYali5": {
+        "metabolite_status_accounted": 2582,
+        "metabolites_accounted": 2582,
+        "metabolites_conflict": 5,
+        "metabolites_exact": 155,
+        "metabolites_mapped": 155,
+        "metabolites_total": 2582,
+        "metabolites_unmapped": 2422,
+        "reactions_accounted": 3968,
+        "reactions_conflict": 41,
+        "reactions_mapped": 41,
+        "reactions_total": 3968,
+        "reactions_unmapped": 3886
+      },
+      "iCS1079": {
+        "metabolite_status_accounted": 1454,
+        "metabolites_accounted": 1454,
+        "metabolites_compartment_unresolved": 148,
+        "metabolites_conflict": 34,
+        "metabolites_exact": 1014,
+        "metabolites_generic_pool": 3,
+        "metabolites_mapped": 1165,
+        "metabolites_total": 1454,
+        "metabolites_unmapped": 255,
+        "reactions_accounted": 1610,
+        "reactions_blocked_compartment_unresolved": 186,
+        "reactions_conflict": 54,
+        "reactions_mapped": 745,
+        "reactions_total": 1610,
+        "reactions_unmapped": 811
+      },
+      "iLB1027_lipid": {
+        "metabolite_status_accounted": 2172,
+        "metabolites_accounted": 2172,
+        "metabolites_conflict": 8,
+        "metabolites_exact": 416,
+        "metabolites_mapped": 416,
+        "metabolites_total": 2172,
+        "metabolites_unmapped": 1748,
+        "reactions_accounted": 4456,
+        "reactions_conflict": 10,
+        "reactions_excluded": 691,
+        "reactions_mapped": 71,
+        "reactions_total": 4456,
+        "reactions_unmapped": 3684
+      },
+      "iNS934": {
+        "metabolite_status_accounted": 1985,
+        "metabolites_accounted": 1985,
+        "metabolites_total": 1985,
+        "metabolites_unmapped": 1985,
+        "reactions_accounted": 2345,
+        "reactions_excluded": 963,
+        "reactions_total": 2345,
+        "reactions_unmapped": 1382
+      },
+      "iRhto1108C": {
+        "metabolite_status_accounted": 2038,
+        "metabolites_accounted": 2038,
+        "metabolites_compartment_unresolved": 279,
+        "metabolites_conflict": 258,
+        "metabolites_exact": 938,
+        "metabolites_generic_pool": 6,
+        "metabolites_mapped": 1223,
+        "metabolites_total": 2038,
+        "metabolites_unmapped": 557,
+        "reactions_accounted": 2251,
+        "reactions_blocked_compartment_unresolved": 441,
+        "reactions_conflict": 87,
+        "reactions_mapped": 616,
+        "reactions_total": 2251,
+        "reactions_unmapped": 1548
+      },
+      "iRhto1120C": {
+        "metabolite_status_accounted": 2097,
+        "metabolites_accounted": 2097,
+        "metabolites_compartment_unresolved": 280,
+        "metabolites_conflict": 273,
+        "metabolites_exact": 941,
+        "metabolites_generic_pool": 6,
+        "metabolites_mapped": 1227,
+        "metabolites_total": 2097,
+        "metabolites_unmapped": 597,
+        "reactions_accounted": 2320,
+        "reactions_blocked_compartment_unresolved": 450,
+        "reactions_conflict": 87,
+        "reactions_mapped": 617,
+        "reactions_total": 2320,
+        "reactions_unmapped": 1616
+      },
+      "iRhto1120N": {
+        "metabolite_status_accounted": 2097,
+        "metabolites_accounted": 2097,
+        "metabolites_compartment_unresolved": 280,
+        "metabolites_conflict": 273,
+        "metabolites_exact": 941,
+        "metabolites_generic_pool": 6,
+        "metabolites_mapped": 1227,
+        "metabolites_total": 2097,
+        "metabolites_unmapped": 597,
+        "reactions_accounted": 2320,
+        "reactions_blocked_compartment_unresolved": 450,
+        "reactions_conflict": 87,
+        "reactions_mapped": 617,
+        "reactions_total": 2320,
+        "reactions_unmapped": 1616
+      },
+      "iSO1949": {
+        "metabolite_status_accounted": 3018,
+        "metabolites_accounted": 3018,
+        "metabolites_compartment_unresolved": 495,
+        "metabolites_conflict": 341,
+        "metabolites_exact": 1076,
+        "metabolites_mapped": 1571,
+        "metabolites_total": 3018,
+        "metabolites_unmapped": 1106,
+        "reactions_accounted": 3485,
+        "reactions_blocked_compartment_unresolved": 321,
+        "reactions_conflict": 16,
+        "reactions_excluded": 980,
+        "reactions_mapped": 765,
+        "reactions_total": 3485,
+        "reactions_unmapped": 1724
+      },
+      "iVS1191": {
+        "metabolite_status_accounted": 1657,
+        "metabolites_accounted": 1657,
+        "metabolites_conflict": 32,
+        "metabolites_exact": 1555,
+        "metabolites_generic_pool": 3,
+        "metabolites_mapped": 1559,
+        "metabolites_stereo_positional_ambiguous": 1,
+        "metabolites_total": 1657,
+        "metabolites_unmapped": 66,
+        "reactions_accounted": 2095,
+        "reactions_conflict": 139,
+        "reactions_mapped": 1798,
+        "reactions_total": 2095,
+        "reactions_unmapped": 158
+      },
+      "iYali4": {
+        "metabolite_status_accounted": 1671,
+        "metabolites_accounted": 1671,
+        "metabolites_compartment_unresolved": 13,
+        "metabolites_conflict": 60,
+        "metabolites_exact": 421,
+        "metabolites_mapped": 434,
+        "metabolites_total": 1671,
+        "metabolites_unmapped": 1177,
+        "reactions_accounted": 1924,
+        "reactions_blocked_compartment_unresolved": 24,
+        "reactions_conflict": 58,
+        "reactions_mapped": 171,
+        "reactions_total": 1924,
+        "reactions_unmapped": 1695
+      },
+      "iYali5": {
+        "metabolite_status_accounted": 1687,
+        "metabolites_accounted": 1687,
+        "metabolites_conflict": 5,
+        "metabolites_exact": 155,
+        "metabolites_mapped": 155,
+        "metabolites_total": 1687,
+        "metabolites_unmapped": 1527,
+        "reactions_accounted": 1986,
+        "reactions_conflict": 41,
+        "reactions_mapped": 33,
+        "reactions_total": 1986,
+        "reactions_unmapped": 1912
+      },
+      "rhtoGEM": {
+        "metabolite_status_accounted": 2277,
+        "metabolites_accounted": 2277,
+        "metabolites_compartment_unresolved": 203,
+        "metabolites_conflict": 240,
+        "metabolites_exact": 829,
+        "metabolites_generic_pool": 2,
+        "metabolites_mapped": 1034,
+        "metabolites_total": 2277,
+        "metabolites_unmapped": 1003,
+        "reactions_accounted": 2723,
+        "reactions_blocked_compartment_unresolved": 451,
+        "reactions_conflict": 74,
+        "reactions_mapped": 534,
+        "reactions_total": 2723,
+        "reactions_unmapped": 2115
+      }
+    }
+  },
+  "schema_version": "1.0.0"
+}
