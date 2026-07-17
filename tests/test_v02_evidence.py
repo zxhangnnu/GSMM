@@ -276,7 +276,8 @@ def test_atomic_evidence_has_raw_locators_metrics_licenses_and_resolved_links() 
     sources = read_tsv(OUT / "evidence_source_registry.tsv")
     genes = read_tsv(OUT / "gene_reaction_evidence_matrix.tsv")
     reactions = read_tsv(OUT / "reaction_existence_evidence.tsv")
-    assert len(atomic) == 91516
+    manifest = json.loads((OUT / "evidence_manifest.json").read_text())
+    assert len(atomic) == manifest["counts"]["atomic_evidence_rows"] == 96312
     assert len({row["atomic_evidence_id"] for row in atomic}) == len(atomic)
     assert len(detail_by_id) == len(atomic)
     assert {
@@ -287,6 +288,9 @@ def test_atomic_evidence_has_raw_locators_metrics_licenses_and_resolved_links() 
     assert all(index_by_id[row["atomic_evidence_id"]]["detail_class"] == "adjudication" for row in adjudication_details)
     source_by_id = {row["source_id"]: row for row in sources}
     assert len(source_by_id) == len(sources) == 13
+    assert source_by_id["SRC006"]["source_version"] == (
+        "DeepLoc-2.1+TargetP-2.0+SignalP-6.0i-Fast+WoLF-PSORT-0.2+TMbed-1.0.2"
+    )
     line_counts: dict[str, int] = {}
     for source in sources:
         path = ROOT / source["source_path"]
@@ -498,6 +502,9 @@ def test_schema_drives_headers_keys_enums_relations_counts_and_hashes() -> None:
         "data/processed/hx308/annotation/hx308_swissprot_best_hits.tsv",
         "data/processed/hx308/annotation/interpro109.0/hx308_all_proteins_gene_evidence.tsv",
         "reports/hx308-v02-localization/localization_consensus.tsv",
+        "reports/hx308-v02-localization/localization_manifest.json",
+        "reports/hx308-v02-localization/localization_conflicts.tsv",
+        "reports/hx308-v02-localization/localization_review_queue.tsv",
         "reports/hx308-v02-blueprint-crosswalk/reaction_crosswalk.tsv",
         "reports/hx308-v02-reference-models/reference_model_registry.tsv",
         "config/hx308_stage1_media_exchange_mapping.tsv",
@@ -506,6 +513,13 @@ def test_schema_drives_headers_keys_enums_relations_counts_and_hashes() -> None:
         "reports/hx308-gpr/transport-complex-completion/incomplete_complex_queue.tsv",
     }
     assert set(manifest["inputs"]) == expected_inputs
+    assert manifest["localization_qa_status"] == (
+        "PASS_WITH_DECLARED_SIGNALP_SLOW_MODEL_GAP"
+    )
+    assert manifest["claims"]["modern_localization_baselines_completed"] is True
+    assert manifest["claims"]["deeploc_accurate_review_completed"] is True
+    assert manifest["claims"]["targetp_long_review_completed"] is True
+    assert manifest["claims"]["signalp_slow_sequential_review_completed"] is False
     for relative, digest in manifest["inputs"].items():
         assert hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == digest
     actual_artifacts = {

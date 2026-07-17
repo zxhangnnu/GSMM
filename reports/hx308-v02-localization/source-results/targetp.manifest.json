@@ -1,0 +1,24 @@
+{
+  "environment_id": "targetp20-linux-x86_64-native",
+  "normalized_bytes": 2602601,
+  "normalized_sha256": "cdebe57472f5e289291c5b71a31ce18041c3a7754e534a2819682e6ef198f456",
+  "protein_rows": 9326,
+  "raw_outputs": [
+    {
+      "batch_id": "01",
+      "bytes": 196121,
+      "raw_output_id": "licensed-runtime:outputs/targetp-full/batch-01/hx308_targetp_batch_01_summary.targetp2",
+      "rows": 4662,
+      "sha256": "1a1a8a9b7cea620d9a7bbddc144ca48b1d53eed654db7b7a16252151541047d0"
+    },
+    {
+      "batch_id": "02",
+      "bytes": 195096,
+      "raw_output_id": "licensed-runtime:outputs/targetp-full/batch-02/hx308_targetp_batch_02_summary.targetp2",
+      "rows": 4664,
+      "sha256": "1f70400a8118a3e6a14834eef34a9d444dbca5cde324eeb964e206de4a65a423"
+    }
+  ],
+  "schema_version": "ihx308-v02-normalized-localization-source-1",
+  "tool_id": "targetp"
+}

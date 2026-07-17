@@ -1,50 +1,50 @@
 {
   "artifacts": {
     "conflicts": {
-      "bytes": 79139,
+      "bytes": 2249130,
       "path": "reports/hx308-v02-localization/localization_conflicts.tsv",
-      "rows": 333,
-      "sha256": "739ecd7c24775f8129bbfeb1317eb9aa7f07538d7e3b8dc9a3822ee4939928ed"
+      "rows": 5433,
+      "sha256": "79907c8e4c9a1d20290dd4ede25bd736fc71566bc905f8af64cdb1691ae0c314"
     },
     "consensus": {
-      "bytes": 4686846,
+      "bytes": 10983774,
       "path": "reports/hx308-v02-localization/localization_consensus.tsv",
       "rows": 9326,
-      "sha256": "25b8db2cb3ef1fa719733c028694431b5bc82f5c69b70f33a878d2356ab9abf4"
+      "sha256": "135b214fb46da2a24441cc05c1181d0c0aa6747750556ba33fed8388a3620081"
     },
     "deeploc_raw": {
-      "bytes": 3721347,
+      "bytes": 10732909,
       "path": "reports/hx308-v02-localization/deeploc_raw.tsv",
       "rows": 9326,
-      "sha256": "2e1bd683a581c245227c662eae1d1689e806f323f75f186e02eea6f33606a43f"
+      "sha256": "26466b287d96935a9148ff95775af160065466941d606be9f0b18ebfaf3d08db"
     },
     "readme": {
-      "bytes": 1540,
+      "bytes": 2261,
       "path": "reports/hx308-v02-localization/README.md",
-      "sha256": "94cf023f73bbcdab81b9013d1f17d8740e7d8b77883d7323b3379583f0e1c7d2"
+      "sha256": "cf1b4563860632c93b21cf82d50721ac64f263b824ce420791afae5e27b977b1"
     },
     "review_queue": {
-      "bytes": 805312,
+      "bytes": 2250602,
       "path": "reports/hx308-v02-localization/localization_review_queue.tsv",
-      "rows": 3111,
-      "sha256": "479888f2c489d515cdb0d4b577fd99a51f892c17bebf712fa0dbbe6fcf25dbde"
+      "rows": 6091,
+      "sha256": "665eb0cfda303c8e4f1d606d2c1b5faafb73d95d7eca378a27e657bd0cfbcc0a"
     },
     "schema": {
-      "bytes": 4264,
+      "bytes": 5076,
       "path": "reports/hx308-v02-localization/localization_schema.json",
-      "sha256": "41981f69875e461854aee4bfd1dbf0fe82de10b4346b75d41a4e9cc617f49135"
+      "sha256": "10cf894370de1ec13f3ed9dce96296dd473dddf8c8af64c5f4461588c5e759b6"
     },
     "signalp_raw": {
-      "bytes": 3498579,
+      "bytes": 5590109,
       "path": "reports/hx308-v02-localization/signalp_raw.tsv",
       "rows": 9326,
-      "sha256": "eb5d7878c97910fdb59ad5288f946616e74c9aa34867e034b63b82c829a78101"
+      "sha256": "c84756e162216ca4c73ae882d3a34dcd548184d1a8857f93b7fd41e1f2822f76"
     },
     "source_run_ledger": {
-      "bytes": 2166,
+      "bytes": 2199,
       "path": "reports/hx308-v02-localization/localization_source_run_ledger.tsv",
       "rows": 5,
-      "sha256": "b925c333cb78900a851af2e4811a6bbe9916c3535e381c9d46100f61d4b40ee6"
+      "sha256": "1a591c79d1b99be4b3ae29c0b751ba6394d9d8c87bf91109514ec832e4250d61"
     },
     "status_crosswalk": {
       "bytes": 1520,
@@ -53,30 +53,45 @@
       "sha256": "732b2e9bf254aafbf523562c009cf917e0dc3444ee73404d2526a5785906d503"
     },
     "targetp_raw": {
-      "bytes": 3218799,
+      "bytes": 5505953,
       "path": "reports/hx308-v02-localization/targetp_raw.tsv",
       "rows": 9326,
-      "sha256": "320f4107fdeca22d105e5f1433c88745de54cf9b67f4fa422d05a7c80853107e"
+      "sha256": "93d8680148cb3e85357b093ff8c56da7c9d75cbae9bf0c4b414ff9a7594542b7"
     }
   },
   "build_command": "./.venv/modeling/bin/python scripts/build_hx308_v02_localization.py",
   "counts": {
-    "conflict_proteins": 332,
-    "conflict_rows": 333,
+    "conflict_proteins": 4691,
+    "conflict_rows": 5433,
     "conflicts_by_rule": {
       "LOC001": 66,
       "LOC002": 106,
       "LOC003": 97,
       "LOC004": 36,
-      "LOC005": 28
+      "LOC005": 28,
+      "LOC006": 4580,
+      "LOC007": 32,
+      "LOC008": 19,
+      "LOC009": 126,
+      "LOC010": 297,
+      "LOC011": 46
     },
+    "deeploc_accurate_review_missing": 0,
+    "deeploc_accurate_review_rows": 6091,
     "deeploc_fast_middle_truncation_required": 1023,
     "deeploc_rows": 9326,
     "deeploc_slow_middle_truncation_required": 33,
-    "modern_not_run_unlicensed_rows": 27978,
+    "modern_completed_baseline_rows": 27978,
     "protein_count": 9326,
-    "review_queue_proteins": 3111,
+    "review_queue_basis_conflict_proteins": 4950,
+    "review_queue_basis_conflict_rows": 5700,
+    "review_queue_frozen_execution_rows": 6091,
+    "review_queue_proteins": 6091,
     "signalp_rows": 9326,
+    "signalp_slow_review_missing": 6091,
+    "signalp_slow_review_rows": 0,
+    "targetp_long_review_missing": 0,
+    "targetp_long_review_rows": 6091,
     "targetp_rows": 9326,
     "tmbed_any_tm": 1855,
     "tmbed_completed_rows": 9326,
@@ -135,23 +150,40 @@
       "rows": 12,
       "sha256": "f7efb97f846eb40b1e3a6c87afdd167d2d0b28b440dbe3e463d3d74c4f6b8df3"
     },
+    "licensed_package_acceptance": {
+      "bytes": 3699,
+      "path": "reports/hx308-v02-localization/licensed_package_acceptance.json",
+      "sha256": "f1f3ab0d754f9513c09fbeb9ccb242d7d3a069d29df647d7966fb42795c64085"
+    },
+    "modern_conflict_policy": {
+      "bytes": 1180,
+      "path": "config/hx308_v02_localization_modern_conflict_rules.tsv",
+      "rows": 6,
+      "sha256": "3fb87f02c5ed9f650490bd4c26516748bf5c85e28899aaab3b5cdd5c17feffd4"
+    },
     "run_policy": {
-      "bytes": 2543,
+      "bytes": 2681,
       "path": "config/hx308_v02_localization_runs.tsv",
       "rows": 5,
-      "sha256": "042369694337ddf80cacb2cd6988f42011406f7e354c93e38dbea1dd94f60700"
+      "sha256": "430daeda6de3e1c755f46cdddc8907f360bd5f8dddb7832d7b0dfe842931c942"
     },
     "source_inventory": {
-      "bytes": 4700,
+      "bytes": 5258,
       "path": "config/hx308_localization_sources.tsv",
       "rows": 10,
-      "sha256": "6f0c17d8e77c4440fbd89bd515d70bfbf26edca8ff8541802755f033bae200d2"
+      "sha256": "7e2c98fa4115571679b5565173bc7e1dc86d87f2148b2d1c633bc2fa58283e6f"
     },
     "status_crosswalk": {
       "bytes": 1520,
       "path": "config/hx308_v02_status_crosswalk.tsv",
       "rows": 14,
       "sha256": "732b2e9bf254aafbf523562c009cf917e0dc3444ee73404d2526a5785906d503"
+    },
+    "tool_environment_map": {
+      "bytes": 1960,
+      "path": "config/hx308_v02_localization_tool_envs.tsv",
+      "rows": 3,
+      "sha256": "36010ca0643c663cb92172700edd009efd259cad9e81e6882c6103e5bedc41a6"
     },
     "topology": {
       "bytes": 1959494,
@@ -160,31 +192,88 @@
       "sha256": "7b6a096aa1d57f95dd61927784b9b0db4ef426b8725726a07b9f9cc1556f9321"
     }
   },
-  "qa_status": "PASS_WITH_DECLARED_UNLICENSED_GAPS",
+  "normalized_source_results": {
+    "deeploc_accurate_review": {
+      "bytes": 4797518,
+      "path": "reports/hx308-v02-localization/source-results/deeploc-accurate.tsv",
+      "rows": 6091,
+      "sha256": "2102a178add2c0edc959e9b320adb1a4bd476d72fc50b386b1b4486c5f6c093b"
+    },
+    "deeploc_accurate_review_manifest": {
+      "bytes": 3824,
+      "path": "reports/hx308-v02-localization/source-results/deeploc-accurate.manifest.json",
+      "sha256": "addaea7c517df2d97cdf83c1ca83a58b73e3656f3dad87a76972faeab2d55aef"
+    },
+    "deeploc_baseline": {
+      "bytes": 7286399,
+      "path": "reports/hx308-v02-localization/source-results/deeploc-fast.tsv",
+      "rows": 9326,
+      "sha256": "c4641e1fd95af9e82afff574ffda25ece5d2011c0663e0e1f601dc80161a4287"
+    },
+    "deeploc_baseline_manifest": {
+      "bytes": 5360,
+      "path": "reports/hx308-v02-localization/source-results/deeploc-fast.manifest.json",
+      "sha256": "9f77a322f4a854e28c1e508a0a27632de05950c581627d8f0efacf73c09f9354"
+    },
+    "signalp_baseline": {
+      "bytes": 2444281,
+      "path": "reports/hx308-v02-localization/source-results/signalp-fast.tsv",
+      "rows": 9326,
+      "sha256": "9cb31d4e6836ac9ba28b01e81517a60ecc0b80adfac9ca030194443f87bd9dde"
+    },
+    "signalp_baseline_manifest": {
+      "bytes": 12434,
+      "path": "reports/hx308-v02-localization/source-results/signalp-fast.manifest.json",
+      "sha256": "66bf61526caf2c151b197b2a28b9af4a7cabb7306c5ad0020c4cecccec876fbd"
+    },
+    "targetp_baseline": {
+      "bytes": 2602601,
+      "path": "reports/hx308-v02-localization/source-results/targetp.tsv",
+      "rows": 9326,
+      "sha256": "cdebe57472f5e289291c5b71a31ce18041c3a7754e534a2819682e6ef198f456"
+    },
+    "targetp_baseline_manifest": {
+      "bytes": 868,
+      "path": "reports/hx308-v02-localization/source-results/targetp.manifest.json",
+      "sha256": "136accf9728831fb3df5de583f672d9ae7b1dcf9481114aafcb170b117f594d7"
+    },
+    "targetp_long_review": {
+      "bytes": 1671040,
+      "path": "reports/hx308-v02-localization/source-results/targetp-long.tsv",
+      "rows": 6091,
+      "sha256": "aaa374830ba9b25239dfc58bb96b0e4fc6e71320fe77db11b147ab56ecade456"
+    },
+    "targetp_long_review_manifest": {
+      "bytes": 1205,
+      "path": "reports/hx308-v02-localization/source-results/targetp-long.manifest.json",
+      "sha256": "78086a5f515d79bf3343ba1a754e344e449b12d771cce730302ad77f8ddcefb5"
+    }
+  },
+  "qa_status": "PASS_WITH_DECLARED_SIGNALP_SLOW_MODEL_GAP",
   "schema_version": "ihx308-v0.2-localization-manifest-1",
   "source_boundaries": {
     "deeploc": {
-      "access_date": "2026-07-16",
-      "inventory_status": "not_run_license_gated",
-      "license_or_access_boundary": "Web access is free but HX308 upload was not authorized; portable package requires an academic request by an authorized institutional user",
+      "access_date": "2026-07-17",
+      "inventory_status": "executed_local_authorized",
+      "license_or_access_boundary": "User-provided licensed local package; package, bundled weights, license text and holder information must remain outside Git; HX308 was not uploaded",
       "selected_version": "2.1",
-      "source_run_status": "not_run_unlicensed",
+      "source_run_status": "completed",
       "source_url": "https://services.healthtech.dtu.dk/services/DeepLoc-2.1/"
     },
     "signalp": {
-      "access_date": "2026-07-16",
-      "inventory_status": "not_run_license_gated",
-      "license_or_access_boundary": "HX308 upload was not authorized; portable 6.0i package requires an academic request or other DTU authorization",
-      "selected_version": "6.0_server;6.0i_portable",
-      "source_run_status": "not_run_unlicensed",
+      "access_date": "2026-07-17",
+      "inventory_status": "executed_local_authorized_fast",
+      "license_or_access_boundary": "User-provided licensed Fast local package; package, model, license text and holder information must remain outside Git; HX308 was not uploaded",
+      "selected_version": "6.0i_fast",
+      "source_run_status": "completed",
       "source_url": "https://services.healthtech.dtu.dk/services/SignalP-6.0/"
     },
     "targetp": {
-      "access_date": "2026-07-16",
-      "inventory_status": "not_run_license_gated",
-      "license_or_access_boundary": "HX308 upload was not authorized; portable package download/license requires an authorized institutional user",
+      "access_date": "2026-07-17",
+      "inventory_status": "executed_local_authorized",
+      "license_or_access_boundary": "User-provided licensed local package; binary, libraries, license text and holder information must remain outside Git; HX308 was not uploaded",
       "selected_version": "2.0",
-      "source_run_status": "not_run_unlicensed",
+      "source_run_status": "completed",
       "source_url": "https://services.healthtech.dtu.dk/services/TargetP-2.0/"
     },
     "tmbed": {

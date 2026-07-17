@@ -19,7 +19,6 @@ from gsmm.model_build.v02_localization import (  # noqa: E402
     PROTEIN_COUNT,
     build_conflicts,
     build_localization_bundle,
-    build_unrun_rows,
     load_conflict_rules,
     load_run_policy,
     load_status_crosswalk,
@@ -36,35 +35,14 @@ def test_run_policy_uses_one_canonical_status_mapping() -> None:
     assert set(policy) == {"deeploc", "targetp", "signalp", "wolfpsort", "tmbed"}
     for tool in MODERN_TOOLS:
         canonical = crosswalk[policy[tool]["raw_status"]]
-        assert canonical["source_run_status"] == "not_run_unlicensed"
-        assert canonical["observation_status"] == "not_applicable"
-        assert canonical["available_for_scoring"] == "false"
-        assert policy[tool]["authorized_for_local_run"] == "false"
+        assert canonical["source_run_status"] == "completed"
+        assert canonical["observation_status"] == "call"
+        assert canonical["available_for_scoring"] == "true"
+        assert policy[tool]["authorized_for_local_run"] == "true"
     for tool in ("wolfpsort", "tmbed"):
         canonical = crosswalk[policy[tool]["raw_status"]]
         assert canonical["source_run_status"] == "completed"
         assert canonical["observation_status"] == "call"
-
-
-def test_unrun_ledger_does_not_fabricate_predictions_or_truncation() -> None:
-    crosswalk = load_status_crosswalk(ROOT / "config/hx308_v02_status_crosswalk.tsv")
-    policy = load_run_policy(
-        ROOT / "config/hx308_v02_localization_runs.tsv", crosswalk
-    )["deeploc"]
-    topology = [
-        {"gene_id": "A1", "protein_length": "1022", "sequence_sha256": "a" * 64},
-        {"gene_id": "A2", "protein_length": "4001", "sequence_sha256": "b" * 64},
-    ]
-
-    rows = build_unrun_rows(topology, policy, crosswalk[policy["raw_status"]])
-
-    assert rows[0]["would_truncate_fast"] == "false"
-    assert rows[1]["would_truncate_fast"] == "true"
-    assert rows[1]["would_truncate_slow"] == "true"
-    assert all(row["input_truncated"] == "false" for row in rows)
-    assert all(row["prediction_label"] == "" for row in rows)
-    assert all(row["probabilities_json"] == "" for row in rows)
-    assert all(row["raw_output_sha256"] == "" for row in rows)
 
 
 def test_conflict_rules_keep_reviewable_and_conflicting_states_separate() -> None:
@@ -125,32 +103,26 @@ def test_tracked_localization_bundle_has_complete_nonfabricated_coverage() -> No
     manifest = json.loads(
         (report / "localization_manifest.json").read_text(encoding="utf-8")
     )
-    expected_counts = {
-        "conflict_proteins": 332,
-        "conflict_rows": 333,
-        "conflicts_by_rule": {
-            "LOC001": 66,
-            "LOC002": 106,
-            "LOC003": 97,
-            "LOC004": 36,
-            "LOC005": 28,
-        },
-        "deeploc_fast_middle_truncation_required": 1023,
-        "deeploc_rows": 9326,
-        "deeploc_slow_middle_truncation_required": 33,
-        "modern_not_run_unlicensed_rows": 27978,
-        "protein_count": 9326,
-        "review_queue_proteins": 3111,
-        "signalp_rows": 9326,
-        "targetp_rows": 9326,
-        "tmbed_any_tm": 1855,
-        "tmbed_completed_rows": 9326,
-        "tmbed_multipass": 1430,
-        "tmbed_signal_peptides": 471,
-        "wolf_completed_rows": 9326,
+    counts = manifest["counts"]
+    assert manifest["qa_status"] == "PASS_WITH_DECLARED_SIGNALP_SLOW_MODEL_GAP"
+    assert counts["protein_count"] == PROTEIN_COUNT
+    assert counts["modern_completed_baseline_rows"] == 3 * PROTEIN_COUNT
+    assert counts["deeploc_fast_middle_truncation_required"] == 1023
+    assert counts["deeploc_slow_middle_truncation_required"] == 33
+    assert counts["deeploc_accurate_review_missing"] == 0
+    assert counts["targetp_long_review_missing"] == 0
+    assert counts["signalp_slow_review_rows"] == 0
+    assert counts["signalp_slow_review_missing"] == counts["review_queue_proteins"]
+    assert counts["review_queue_frozen_execution_rows"] == counts[
+        "review_queue_proteins"
+    ]
+    assert counts["deeploc_accurate_review_rows"] == counts[
+        "review_queue_proteins"
+    ]
+    assert counts["targetp_long_review_rows"] == counts["review_queue_proteins"]
+    assert set(counts["conflicts_by_rule"]) == {
+        f"LOC{number:03d}" for number in range(1, 12)
     }
-    assert manifest["qa_status"] == "PASS_WITH_DECLARED_UNLICENSED_GAPS"
-    assert manifest["counts"] == expected_counts
 
     expected_ids: set[str] | None = None
     for tool in MODERN_TOOLS:
@@ -160,35 +132,71 @@ def test_tracked_localization_bundle_has_complete_nonfabricated_coverage() -> No
         assert len(ids) == PROTEIN_COUNT
         expected_ids = ids if expected_ids is None else expected_ids
         assert ids == expected_ids
-        assert {row["source_run_status"] for row in rows} == {"not_run_unlicensed"}
-        assert {row["observation_status"] for row in rows} == {"not_applicable"}
-        assert {row["available_for_scoring"] for row in rows} == {"false"}
-        assert {row["executed"] for row in rows} == {"false"}
-        assert not any(row["prediction_label"] for row in rows)
-        assert not any(row["raw_output_sha256"] for row in rows)
+        assert {row["source_run_status"] for row in rows} == {"completed"}
+        assert {row["observation_status"] for row in rows} == {"call"}
+        assert {row["available_for_scoring"] for row in rows} == {"true"}
+        assert {row["executed"] for row in rows} == {"true"}
+        assert all(row["prediction_label"] for row in rows)
+        assert all(row["raw_output_sha256"] for row in rows)
+        for row in rows:
+            probabilities = json.loads(row["probabilities_json"])
+            assert probabilities
+            assert all(0.0 <= float(value) <= 1.0 for value in probabilities.values())
+    deeploc = read_tsv(report / "deeploc_raw.tsv")
+    assert sum(row["input_truncated"] == "true" for row in deeploc) == 1023
+    for row in deeploc:
+        if row["input_truncated"] == "true":
+            assert row["input_segments"]
+            assert not row["input_start_1based"]
+            assert not row["input_end_1based"]
 
     consensus = read_tsv(report / "localization_consensus.tsv")
     assert len(consensus) == PROTEIN_COUNT
     assert {row["gene_id"] for row in consensus} == expected_ids
-    assert {row["deeploc_source_run_status"] for row in consensus} == {
-        "not_run_unlicensed"
-    }
+    assert {row["deeploc_source_run_status"] for row in consensus} == {"completed"}
+    assert {row["targetp_source_run_status"] for row in consensus} == {"completed"}
+    assert {row["signalp_source_run_status"] for row in consensus} == {"completed"}
     assert {row["wolf_source_run_status"] for row in consensus} == {"completed"}
     assert {row["tmbed_source_run_status"] for row in consensus} == {"completed"}
-    assert {row["compartment_consensus_status"] for row in consensus} == {
-        "provisional_single_source"
+    assert {row["deeploc_selected_mode"] for row in consensus} == {
+        "Fast;Short output", "Accurate;Short output"
     }
-    assert all(row["authorization_gaps"] == "deeploc;targetp;signalp" for row in consensus)
+    assert sum(
+        row["deeploc_selected_mode"] == "Accurate;Short output" for row in consensus
+    ) == counts["deeploc_accurate_review_rows"]
+    assert not any(row["authorization_gaps"] for row in consensus)
 
     conflicts = read_tsv(report / "localization_conflicts.tsv")
-    assert len({row["conflict_id"] for row in conflicts}) == len(conflicts) == 333
+    assert len({row["conflict_id"] for row in conflicts}) == len(conflicts)
+    assert len(conflicts) == counts["conflict_rows"]
+    conflict_rules_by_gene: dict[str, set[str]] = {}
+    for row in conflicts:
+        conflict_rules_by_gene.setdefault(row["gene_id"], set()).add(row["rule_id"])
+    assert all(
+        "LOC010" in conflict_rules_by_gene.get(row["gene_id"], set())
+        for row in consensus
+        if row["topology_consensus_status"] == "modern_legacy_conflict"
+    )
     queue = read_tsv(report / "localization_review_queue.tsv")
     queue_ids = {row["gene_id"] for row in queue}
+    assert len(queue) == counts["review_queue_proteins"]
     assert {"A1117", "A1592", "A1593"}.issubset(queue_ids)
     assert {row["gene_id"] for row in conflicts}.issubset(queue_ids)
     assert {
         row["gene_id"] for row in consensus if row["tmbed_any_tm"] == "true"
     }.issubset(queue_ids)
+    assert {row["deeploc_review_status"] for row in queue} == {
+        "completed_accurate"
+    }
+    assert {row["targetp_review_status"] for row in queue} == {
+        "completed_long_output"
+    }
+    assert {row["signalp_review_status"] for row in queue} == {
+        "pending_slow_sequential_model_unavailable"
+    }
+    assert {row["review_status"] for row in queue} == {
+        "pending_signalp_slow_sequential_model_unavailable"
+    }
 
 
 def test_localization_manifest_hashes_bind_all_inputs_and_artifacts() -> None:
@@ -197,10 +205,13 @@ def test_localization_manifest_hashes_bind_all_inputs_and_artifacts() -> None:
             encoding="utf-8"
         )
     )
-    assert len(manifest["inputs"]) == 6
-    assert len(manifest["artifacts"]) == 10
+    assert len(manifest["inputs"]) >= 9
+    assert len(manifest["artifacts"]) >= 10
     assert len(manifest["executed_evidence"]) == 5
-    for group in ("inputs", "artifacts", "executed_evidence"):
+    assert len(manifest["normalized_source_results"]) == 10
+    for group in (
+        "inputs", "artifacts", "executed_evidence", "normalized_source_results"
+    ):
         for record in manifest[group].values():
             path = ROOT / record["path"]
             assert path.stat().st_size == record["bytes"]

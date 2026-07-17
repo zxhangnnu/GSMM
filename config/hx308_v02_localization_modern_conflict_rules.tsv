@@ -1,0 +1,7 @@
+rule_id	severity	condition	conflict_status	reason
+LOC006	medium	deeploc_wolf_disjoint	review_required	DeepLoc and WoLF PSORT compartment calls have no mapped compartment in common; DeepLoc review mode or orthogonal evidence is required before localization-sensitive activation.
+LOC007	high	targetp_mtp_deeploc_not_mitochondrial	conflict	TargetP predicts an mTP while DeepLoc does not call mitochondrion; the N-terminal targeting and whole-protein localization evidence disagree.
+LOC008	medium	signalp_sp_deeploc_not_secretory	review_required	SignalP predicts a secretory signal peptide while DeepLoc does not call an extracellular or endomembrane compartment.
+LOC009	medium	signalp_tmbed_signal_disagreement	review_required	SignalP and TMbed disagree on the presence of an N-terminal signal peptide; cleavage-aware review is required.
+LOC010	medium	deeploc_tmbed_tm_disagreement	review_required	DeepLoc membrane type and TMbed disagree in either direction on whether the protein is transmembrane.
+LOC011	high	deeploc_plastid_call	conflict	DeepLoc calls plastid localization in the frozen non-plastid HX308 organism context; this requires orthogonal evidence and taxonomic review.

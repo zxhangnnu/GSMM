@@ -1,0 +1,30 @@
+{
+  "environment_id": "targetp20-linux-x86_64-native",
+  "normalized_bytes": 1671040,
+  "normalized_sha256": "aaa374830ba9b25239dfc58bb96b0e4fc6e71320fe77db11b147ab56ecade456",
+  "protein_rows": 6091,
+  "raw_outputs": [
+    {
+      "batch_id": "001",
+      "bytes": 136677,
+      "long_output_bytes": 8862863,
+      "long_output_files": 3111,
+      "long_output_tree_sha256": "eb3fee9f9c7801229f8c5296c422294177ef66d62be1ff0e28edc1f1119ebc16",
+      "raw_output_id": "licensed-runtime:outputs/targetp-long/batch-001/hx308_targetp_summary.targetp2",
+      "rows": 3111,
+      "sha256": "bb622df5b581375fcc0579803d5842d335649f0f091c0c3e2393f26d25157413"
+    },
+    {
+      "batch_id": "001",
+      "bytes": 120172,
+      "long_output_bytes": 8342109,
+      "long_output_files": 2980,
+      "long_output_tree_sha256": "466b745866c1df427786c212237dea7dc3fcfffa73ad5d4dd8e49b3e9f1a7d34",
+      "raw_output_id": "licensed-runtime:outputs/targetp-long-delta/batch-001/hx308_targetp_summary.targetp2",
+      "rows": 2980,
+      "sha256": "2db6d816fe70c2db4e24559209e5c8fe4870ad895a3e558f357faedb17e7e9f0"
+    }
+  ],
+  "schema_version": "ihx308-v02-normalized-localization-source-1",
+  "tool_id": "targetp-long"
+}

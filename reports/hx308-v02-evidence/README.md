@@ -13,6 +13,10 @@ The reaction status registry is provisional and non-activating. Modeling
 constructs use `modeling_construct_gate.tsv`, never receive biological
 reaction scores, and are closed when their role gate fails. Existing GPRs are
 copied byte-for-byte; candidate inventories never invent Boolean logic.
+The context axis uses the completed DeepLoc 2.1, TargetP 2.0 Non-plant and
+SignalP 6.0i Fast/Eukarya baselines plus the completed DeepLoc Accurate and
+TargetP Long forced-review outputs. SignalP slow_sequential remains an explicit
+review-only model gap and is never recoded as an unlicensed baseline.
 `atomic_evidence_ledger.tsv` is the normalized foreign-key index;
 `atomic_evidence_source_records.tsv` preserves raw source rows and metrics,
 while `atomic_evidence_adjudications.tsv` records reaction-specific expected

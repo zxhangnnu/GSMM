@@ -1,0 +1,143 @@
+{
+  "environment_id": "deeploc21-default-cuda126-overlay",
+  "normalized_bytes": 7286399,
+  "normalized_sha256": "c4641e1fd95af9e82afff574ffda25ece5d2011c0663e0e1f601dc80161a4287",
+  "protein_rows": 9326,
+  "raw_outputs": [
+    {
+      "batch_id": "001",
+      "bytes": 165214,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-001/results_20260717-190740.csv",
+      "rows": 500,
+      "sha256": "c96ae9442b336c71106f10be315df1067cea6257b6bed147756e7947e1beef7b"
+    },
+    {
+      "batch_id": "002",
+      "bytes": 164457,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-002/results_20260717-190741.csv",
+      "rows": 500,
+      "sha256": "a92c93d921b5dd193f81bce71a61d0cd33ae7e7a543f2a2811c142f377d72747"
+    },
+    {
+      "batch_id": "003",
+      "bytes": 164996,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-003/results_20260717-190818.csv",
+      "rows": 500,
+      "sha256": "ded2223cf6738b7999a7da8063f5b3e64d2b6a5cc869746ea5a52fee47e63ec3"
+    },
+    {
+      "batch_id": "004",
+      "bytes": 164099,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-004/results_20260717-190818.csv",
+      "rows": 500,
+      "sha256": "5297231b24f05934c4789cb8847064b7e6047c21f93b9c8881c150aa151137db"
+    },
+    {
+      "batch_id": "005",
+      "bytes": 163983,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-005/results_20260717-190856.csv",
+      "rows": 500,
+      "sha256": "9b7033e0d25a03280623cf4fe3d3cef0853539f1dea8d16dcf75cf3c2c829590"
+    },
+    {
+      "batch_id": "006",
+      "bytes": 164832,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-006/results_20260717-190856.csv",
+      "rows": 500,
+      "sha256": "a6ee98104bf483d9a6c85594d2bd64309018142f4f9d4b7f778156ca0783049c"
+    },
+    {
+      "batch_id": "007",
+      "bytes": 164246,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-007/results_20260717-190932.csv",
+      "rows": 500,
+      "sha256": "1947f79535f9d3e452d6f40074ed5ca7bdbe9bb55a60c81cea43ae9e7536d48d"
+    },
+    {
+      "batch_id": "008",
+      "bytes": 164361,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-008/results_20260717-190933.csv",
+      "rows": 500,
+      "sha256": "e54049eec710f98042b6ba06aa082f19d4b4019ae55f0b1829ccacf0ec8f1820"
+    },
+    {
+      "batch_id": "009",
+      "bytes": 164776,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-009/results_20260717-191010.csv",
+      "rows": 500,
+      "sha256": "1cf757701581e83a366fd872bdf5b98f4c9d4be6e03ed60960e4701d1d8ff9e9"
+    },
+    {
+      "batch_id": "010",
+      "bytes": 163835,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-010/results_20260717-191010.csv",
+      "rows": 500,
+      "sha256": "4b5b09c0984381c072337ebbb1cdd870e9d33c523fc980939c34c3f67059416c"
+    },
+    {
+      "batch_id": "011",
+      "bytes": 165222,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-011/results_20260717-191047.csv",
+      "rows": 500,
+      "sha256": "3a1c1af60a72143da5d03729e18ba927d181d15385b322e5ee1d96ed2d47009f"
+    },
+    {
+      "batch_id": "012",
+      "bytes": 165024,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-012/results_20260717-191047.csv",
+      "rows": 500,
+      "sha256": "027b8250ccdf9a6659811c9a0bab3e3dcd9dc13eaada12737fd57e26113aa8ac"
+    },
+    {
+      "batch_id": "013",
+      "bytes": 164648,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-013/results_20260717-191124.csv",
+      "rows": 500,
+      "sha256": "86c6ded2722dbb4e601e1993450635e35434c3994fa425901cb0f101844a2dab"
+    },
+    {
+      "batch_id": "014",
+      "bytes": 164806,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-014/results_20260717-191124.csv",
+      "rows": 500,
+      "sha256": "0cb8f0988a7b2367aed0027d5148a0fe7a7b25c430521d0fa864c80a8881cd18"
+    },
+    {
+      "batch_id": "015",
+      "bytes": 164683,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-015/results_20260717-191202.csv",
+      "rows": 500,
+      "sha256": "1c9f2a46812ed8a5fc05a2a822031b5e7db850aed77063a14988c5a86e577931"
+    },
+    {
+      "batch_id": "016",
+      "bytes": 164397,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-016/results_20260717-191201.csv",
+      "rows": 500,
+      "sha256": "6968ac48c281b567d6f95cf8ede470bfe9b5c5e9748d6d846fc8ca8f5a529956"
+    },
+    {
+      "batch_id": "017",
+      "bytes": 164606,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-017/results_20260717-191238.csv",
+      "rows": 500,
+      "sha256": "f1ec97d0aa19a8aaed200284d251ce23dc86711ee64be4b73b7131ba2fbde2ed"
+    },
+    {
+      "batch_id": "018",
+      "bytes": 164623,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-018/results_20260717-191239.csv",
+      "rows": 500,
+      "sha256": "2028f24487929f367495c7bbdac796df201a65da9669b93ff8e3cf032f8f5ac2"
+    },
+    {
+      "batch_id": "019",
+      "bytes": 107080,
+      "raw_output_id": "licensed-runtime:outputs/deeploc-fast/batch-019/results_20260717-191307.csv",
+      "rows": 326,
+      "sha256": "e38a1684eded85b29493e9f9559b0dfbc7a329c8c826af7cf29809ad4f71ef8a"
+    }
+  ],
+  "schema_version": "ihx308-v02-normalized-localization-source-1",
+  "tool_id": "deeploc-fast"
+}

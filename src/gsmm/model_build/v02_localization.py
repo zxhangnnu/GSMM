@@ -25,8 +25,9 @@ RAW_FIELDS = (
     "selected_version", "source_family", "baseline_mode", "forced_review_mode",
     "organism_mode", "raw_status", "source_run_status", "observation_status",
     "available_for_scoring", "authorized_for_local_run", "executed",
-    "prediction_label", "probabilities_json", "sorting_signal",
-    "cleavage_site", "input_truncated", "input_start_1based", "input_end_1based",
+    "run_scope", "run_mode", "prediction_label", "probabilities_json",
+    "sorting_signal", "membrane_type", "cleavage_site", "input_truncated",
+    "input_length", "input_segments", "input_start_1based", "input_end_1based",
     "would_truncate_fast", "would_truncate_slow", "raw_output_path",
     "raw_output_sha256", "notes",
 )
@@ -36,6 +37,13 @@ CONSENSUS_FIELDS = (
     "deeploc_source_run_status", "deeploc_observation_status",
     "targetp_source_run_status", "targetp_observation_status",
     "signalp_source_run_status", "signalp_observation_status",
+    "deeploc_selected_mode", "deeploc_prediction_label",
+    "deeploc_probabilities_json", "deeploc_sorting_signal",
+    "deeploc_membrane_type", "deeploc_input_truncated", "deeploc_input_segments",
+    "targetp_prediction_label", "targetp_probabilities_json",
+    "targetp_sorting_signal", "targetp_cleavage_site",
+    "signalp_prediction_label", "signalp_probabilities_json",
+    "signalp_sorting_signal", "signalp_cleavage_site",
     "wolf_source_run_status", "wolf_observation_status", "wolf_primary_raw",
     "wolf_primary_compartment", "wolf_primary_score", "wolf_all_scores",
     "wolf_fallback_chunked", "wolf_fallback_chunk_count",
@@ -46,7 +54,7 @@ CONSENSUS_FIELDS = (
     "tmbed_orientation_reliable", "provisional_compartment",
     "compartment_evidence_basis", "compartment_consensus_status",
     "topology_evidence_basis", "topology_consensus_status",
-    "authorization_gaps", "conflict_count", "conflict_rule_ids",
+    "authorization_gaps", "forced_review_gaps", "conflict_count", "conflict_rule_ids",
     "localization_evidence_status",
 )
 
@@ -55,13 +63,15 @@ CONFLICT_FIELDS = (
     "wolf_primary_compartment", "wolf_primary_score", "tmbed_condition",
     "tmbed_signal_peptide", "tmbed_any_tm", "tmbed_multipass",
     "wolf_evidence_id", "tmbed_evidence_id", "modern_tool_confirmation_status",
-    "reason",
+    "deeploc_prediction_label", "targetp_prediction_label",
+    "signalp_prediction_label", "modern_evidence_ids", "reason",
 )
 
 REVIEW_FIELDS = (
     "gene_id", "review_reasons", "highest_priority", "modern_tool_requirement",
     "deeploc_required_mode", "targetp_required_output", "signalp_required_mode",
     "current_compartment", "current_tmbed_any_tm", "current_tmbed_signal_peptide",
+    "deeploc_review_status", "targetp_review_status", "signalp_review_status",
     "review_status",
 )
 
@@ -245,18 +255,56 @@ def map_source_inventory(
     return mapped
 
 
-def build_unrun_rows(
+def load_completed_rows(
     topology: Sequence[Mapping[str, str]],
     policy: Mapping[str, str],
     canonical: Mapping[str, str],
+    normalized_path: Path,
 ) -> list[dict[str, str]]:
-    if canonical["source_run_status"] != "not_run_unlicensed":
-        raise ValueError("Modern unrun ledgers require not_run_unlicensed status")
+    """Import a complete, normalized local-tool baseline without touching licensed assets."""
+    if canonical["source_run_status"] != "completed":
+        raise ValueError(f"{policy['tool_id']}: completed source requires completed policy")
+    manifest_path = normalized_path.with_suffix(".manifest.json")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest["normalized_sha256"] != sha256(normalized_path):
+        raise ValueError(f"Normalized source hash mismatch: {normalized_path}")
+    source_rows = read_tsv(normalized_path)
+    if int(manifest["protein_rows"]) != len(source_rows):
+        raise ValueError(f"Normalized source row count mismatch: {normalized_path}")
+    by_id = {row["gene_id"]: row for row in source_rows}
+    if len(by_id) != len(source_rows):
+        raise ValueError(f"Duplicate normalized predictions in {normalized_path}")
+    expected = {row["gene_id"] for row in topology}
+    if set(by_id) != expected:
+        missing = sorted(expected - set(by_id))
+        extra = sorted(set(by_id) - expected)
+        raise ValueError(
+            f"{policy['tool_id']}: normalized coverage mismatch; "
+            f"missing={missing[:10]}, extra={extra[:10]}"
+        )
+    output: list[dict[str, str]] = []
     tool = policy["tool_id"]
-    rows: list[dict[str, str]] = []
     for protein in topology:
+        source = by_id[protein["gene_id"]]
+        if source["tool_id"] != tool:
+            raise ValueError(f"{protein['gene_id']}: normalized tool mismatch")
+        if source["selected_version"] != policy["selected_version"]:
+            raise ValueError(f"{protein['gene_id']}: normalized version mismatch")
+        if source["run_scope"] != "full_baseline":
+            raise ValueError(f"{protein['gene_id']}: baseline run scope mismatch")
+        try:
+            probabilities = json.loads(source["probabilities_json"])
+        except json.JSONDecodeError as error:
+            raise ValueError(
+                f"{protein['gene_id']}: invalid normalized probability JSON"
+            ) from error
+        if not probabilities or any(
+            not 0.0 <= float(value) <= 1.0 for value in probabilities.values()
+        ):
+            raise ValueError(f"{protein['gene_id']}: invalid normalized probabilities")
         length = int(protein["protein_length"])
-        rows.append({
+        truncated = as_bool(source["input_truncated"])
+        output.append({
             "gene_id": protein["gene_id"],
             "protein_length": str(length),
             "sequence_sha256": protein["sequence_sha256"],
@@ -271,28 +319,50 @@ def build_unrun_rows(
             "observation_status": canonical["observation_status"],
             "available_for_scoring": canonical["available_for_scoring"],
             "authorized_for_local_run": policy["authorized_for_local_run"],
-            "executed": "false",
-            "prediction_label": "",
-            "probabilities_json": "",
-            "sorting_signal": "",
-            "cleavage_site": "",
-            "input_truncated": "false",
-            "input_start_1based": "",
-            "input_end_1based": "",
+            "executed": "true",
+            "run_scope": source["run_scope"],
+            "run_mode": source["run_mode"],
+            "prediction_label": source["prediction_label"],
+            "probabilities_json": source["probabilities_json"],
+            "sorting_signal": source["sorting_signal"],
+            "membrane_type": source.get("membrane_type", ""),
+            "cleavage_site": source["cleavage_site"],
+            "input_truncated": source["input_truncated"],
+            "input_length": source["input_length"] or str(length),
+            "input_segments": source["input_segments"],
+            "input_start_1based": "" if truncated else "1",
+            "input_end_1based": "" if truncated else str(length),
             "would_truncate_fast": (
                 str(length > 1022).lower() if tool == "deeploc" else ""
             ),
             "would_truncate_slow": (
                 str(length > 4000).lower() if tool == "deeploc" else ""
             ),
-            "raw_output_path": "",
-            "raw_output_sha256": "",
+            "raw_output_path": source["raw_output_id"],
+            "raw_output_sha256": source["raw_output_sha256"],
             "notes": (
-                "No prediction exists: local software/weights were not authorized "
-                "and HX308 sequences were not uploaded to an external service."
+                "Authorized local baseline completed; normalized result preserves the "
+                "raw external output identifier and SHA-256 without tracking licensed assets."
             ),
         })
-    return rows
+    return output
+
+
+def load_review_results(path: Path) -> dict[str, dict[str, str]]:
+    if not path.is_file():
+        return {}
+    manifest = json.loads(path.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    if manifest["normalized_sha256"] != sha256(path):
+        raise ValueError(f"Forced-review source hash mismatch: {path}")
+    rows = read_tsv(path)
+    if int(manifest["protein_rows"]) != len(rows):
+        raise ValueError(f"Forced-review row count mismatch: {path}")
+    if any(row["run_scope"] != "forced_review" for row in rows):
+        raise ValueError(f"Non-review row found in forced-review source: {path}")
+    result = {row["gene_id"]: row for row in rows}
+    if len(result) != len(rows):
+        raise ValueError(f"Duplicate forced-review results in {path}")
+    return result
 
 
 def load_conflict_rules(path: Path) -> list[dict[str, Any]]:
@@ -325,7 +395,10 @@ def _condition_matches(row: Mapping[str, str], condition: str) -> bool:
 def build_conflicts(
     topology: Sequence[Mapping[str, str]],
     rules: Sequence[Mapping[str, Any]],
+    modern_rows: Mapping[str, Mapping[str, Mapping[str, str]]] | None = None,
+    deeploc_review_rows: Mapping[str, Mapping[str, str]] | None = None,
 ) -> list[dict[str, str]]:
+    deeploc_review_rows = deeploc_review_rows or {}
     conflicts: list[dict[str, str]] = []
     for protein in topology:
         compartment = protein["wolf_primary_compartment"]
@@ -334,9 +407,17 @@ def build_conflicts(
                 continue
             if not _condition_matches(protein, rule["tmbed_condition"]):
                 continue
+            gene_id = protein["gene_id"]
+            modern = {
+                tool: modern_rows.get(tool, {}).get(gene_id, {})
+                for tool in MODERN_TOOLS
+            } if modern_rows else {tool: {} for tool in MODERN_TOOLS}
+            deep_is_review = gene_id in deeploc_review_rows
+            if deep_is_review:
+                modern["deeploc"] = deeploc_review_rows[gene_id]
             conflicts.append({
                 "conflict_id": f"{rule['rule_id']}:{protein['gene_id']}",
-                "gene_id": protein["gene_id"],
+                "gene_id": gene_id,
                 "rule_id": rule["rule_id"],
                 "severity": rule["severity"],
                 "conflict_status": rule["conflict_status"],
@@ -348,7 +429,149 @@ def build_conflicts(
                 "tmbed_multipass": protein["tmbed_multipass"],
                 "wolf_evidence_id": f"wolfpsort:{protein['gene_id']}",
                 "tmbed_evidence_id": f"tmbed:{protein['gene_id']}",
-                "modern_tool_confirmation_status": "not_run_unlicensed",
+                "modern_tool_confirmation_status": (
+                    "accurate_review_completed" if deep_is_review
+                    else "baseline_completed" if modern_rows
+                    else "not_run_unlicensed"
+                ),
+                "deeploc_prediction_label": modern["deeploc"].get("prediction_label", ""),
+                "targetp_prediction_label": modern["targetp"].get("prediction_label", ""),
+                "signalp_prediction_label": modern["signalp"].get("prediction_label", ""),
+                "modern_evidence_ids": (
+                    ";".join([
+                        f"deeploc:{gene_id}:{'accurate' if deep_is_review else 'fast'}",
+                        f"targetp:{gene_id}:baseline",
+                        f"signalp:{gene_id}:fast",
+                    ])
+                    if modern_rows else ""
+                ),
+                "reason": rule["reason"],
+            })
+    return sorted(conflicts, key=lambda row: (row["gene_id"], row["rule_id"]))
+
+
+DEEPLOC_COMPARTMENT_MAP = {
+    "Cytoplasm": "cytosol",
+    "Nucleus": "nucleus",
+    "Extracellular": "extracellular",
+    "Cell membrane": "plasma_membrane",
+    "Mitochondrion": "mitochondrion",
+    "Plastid": "plastid",
+    "Endoplasmic reticulum": "endoplasmic_reticulum",
+    "Lysosome/Vacuole": "lysosome_vacuole",
+    "Golgi apparatus": "golgi",
+    "Peroxisome": "peroxisome",
+}
+
+
+def deeploc_compartments(label: str) -> set[str]:
+    compartments = {
+        DEEPLOC_COMPARTMENT_MAP[item]
+        for item in label.split("|")
+        if item in DEEPLOC_COMPARTMENT_MAP
+    }
+    if "lysosome_vacuole" in compartments:
+        compartments.remove("lysosome_vacuole")
+        compartments.update({"lysosome", "vacuole"})
+    return compartments
+
+
+def load_modern_conflict_rules(path: Path) -> list[dict[str, str]]:
+    rows = read_tsv(path)
+    allowed = {
+        "deeploc_wolf_disjoint",
+        "targetp_mtp_deeploc_not_mitochondrial",
+        "signalp_sp_deeploc_not_secretory",
+        "signalp_tmbed_signal_disagreement",
+        "deeploc_tmbed_tm_disagreement",
+        "deeploc_plastid_call",
+    }
+    if len({row["rule_id"] for row in rows}) != len(rows):
+        raise ValueError("Duplicate modern localization conflict rule")
+    for row in rows:
+        if row["condition"] not in allowed:
+            raise ValueError(f"Unsupported modern conflict condition: {row}")
+    return rows
+
+
+def _modern_condition_matches(
+    condition: str,
+    protein: Mapping[str, str],
+    deeploc: Mapping[str, str],
+    targetp: Mapping[str, str],
+    signalp: Mapping[str, str],
+) -> bool:
+    deep = deeploc_compartments(deeploc["prediction_label"])
+    wolf = set(protein["wolf_primary_compartment"].split("|"))
+    if condition == "deeploc_wolf_disjoint":
+        return bool(deep) and deep.isdisjoint(wolf)
+    if condition == "targetp_mtp_deeploc_not_mitochondrial":
+        return targetp["prediction_label"] == "mTP" and "mitochondrion" not in deep
+    if condition == "signalp_sp_deeploc_not_secretory":
+        secretory = {
+            "extracellular", "endoplasmic_reticulum", "golgi", "lysosome",
+            "vacuole", "plasma_membrane",
+        }
+        return signalp["prediction_label"] == "SP" and deep.isdisjoint(secretory)
+    if condition == "signalp_tmbed_signal_disagreement":
+        return (signalp["prediction_label"] == "SP") != as_bool(
+            protein["tmbed_signal_peptide"]
+        )
+    if condition == "deeploc_tmbed_tm_disagreement":
+        deep_transmembrane = (
+            "Transmembrane" in deeploc.get("membrane_type", "").split("|")
+        )
+        return deep_transmembrane != as_bool(protein["tmbed_any_tm"])
+    if condition == "deeploc_plastid_call":
+        return "plastid" in deep
+    raise ValueError(condition)
+
+
+def build_modern_conflicts(
+    topology: Sequence[Mapping[str, str]],
+    modern_rows: Mapping[str, Mapping[str, Mapping[str, str]]],
+    review_rows: Mapping[str, Mapping[str, str]],
+    rules: Sequence[Mapping[str, str]],
+) -> list[dict[str, str]]:
+    conflicts: list[dict[str, str]] = []
+    for protein in topology:
+        gene_id = protein["gene_id"]
+        baseline_deep = modern_rows["deeploc"][gene_id]
+        deeploc = review_rows.get(gene_id, baseline_deep)
+        targetp = modern_rows["targetp"][gene_id]
+        signalp = modern_rows["signalp"][gene_id]
+        for rule in rules:
+            if not _modern_condition_matches(
+                rule["condition"], protein, deeploc, targetp, signalp
+            ):
+                continue
+            evidence_ids = [
+                f"deeploc:{gene_id}:{'accurate' if gene_id in review_rows else 'fast'}",
+                f"targetp:{gene_id}:baseline",
+                f"signalp:{gene_id}:fast",
+            ]
+            conflicts.append({
+                "conflict_id": f"{rule['rule_id']}:{gene_id}",
+                "gene_id": gene_id,
+                "rule_id": rule["rule_id"],
+                "severity": rule["severity"],
+                "conflict_status": rule["conflict_status"],
+                "wolf_primary_compartment": protein["wolf_primary_compartment"],
+                "wolf_primary_score": protein["wolf_primary_score"],
+                "tmbed_condition": rule["condition"],
+                "tmbed_signal_peptide": protein["tmbed_signal_peptide"],
+                "tmbed_any_tm": protein["tmbed_any_tm"],
+                "tmbed_multipass": protein["tmbed_multipass"],
+                "wolf_evidence_id": f"wolfpsort:{gene_id}",
+                "tmbed_evidence_id": f"tmbed:{gene_id}",
+                "modern_tool_confirmation_status": (
+                    "accurate_review_completed" if gene_id in review_rows
+                    else "baseline_completed_review_required"
+                ),
+                "deeploc_prediction_label": deeploc["prediction_label"],
+                "targetp_prediction_label": targetp["prediction_label"],
+                "signalp_prediction_label": signalp["prediction_label"],
+                "modern_evidence_ids": ";".join(evidence_ids),
                 "reason": rule["reason"],
             })
     return sorted(conflicts, key=lambda row: (row["gene_id"], row["rule_id"]))
@@ -359,6 +582,10 @@ def build_consensus(
     policy: Mapping[str, Mapping[str, str]],
     status_crosswalk: Mapping[str, Mapping[str, str]],
     conflicts: Sequence[Mapping[str, str]],
+    modern_rows: Mapping[str, Mapping[str, Mapping[str, str]]],
+    deeploc_review_rows: Mapping[str, Mapping[str, str]],
+    targetp_review_rows: Mapping[str, Mapping[str, str]],
+    review_ids: set[str],
 ) -> list[dict[str, str]]:
     conflict_ids: dict[str, list[str]] = defaultdict(list)
     for row in conflicts:
@@ -371,6 +598,32 @@ def build_consensus(
     for protein in topology:
         gene_id = protein["gene_id"]
         rules = sorted(conflict_ids.get(gene_id, []))
+        deep_baseline = modern_rows["deeploc"][gene_id]
+        deep = deeploc_review_rows.get(gene_id, deep_baseline)
+        targetp = modern_rows["targetp"][gene_id]
+        signalp = modern_rows["signalp"][gene_id]
+        deep_compartments = deeploc_compartments(deep["prediction_label"])
+        wolf_compartments = set(protein["wolf_primary_compartment"].split("|"))
+        compartment_agreement = bool(deep_compartments & wolf_compartments)
+        if compartment_agreement:
+            compartment_status = "supported_modern_legacy"
+            compartment_basis = "deeploc+wolfpsort_agreement"
+        else:
+            compartment_status = "modern_legacy_conflict"
+            compartment_basis = "deeploc+wolfpsort_disjoint"
+        deep_transmembrane = "Transmembrane" in deep.get("membrane_type", "").split("|")
+        tmbed_tm = as_bool(protein["tmbed_any_tm"])
+        if deep_transmembrane == tmbed_tm:
+            topology_status = "supported_modern_legacy"
+        else:
+            topology_status = "modern_legacy_conflict"
+        review_gaps: list[str] = []
+        if gene_id in review_ids:
+            if gene_id not in deeploc_review_rows:
+                review_gaps.append("deeploc_accurate")
+            if gene_id not in targetp_review_rows:
+                review_gaps.append("targetp_long_output")
+            review_gaps.append("signalp_slow_sequential_model_unavailable")
         rows.append({
             "gene_id": gene_id,
             "protein_length": protein["protein_length"],
@@ -382,6 +635,21 @@ def build_consensus(
             "targetp_observation_status": statuses["targetp"]["observation_status"],
             "signalp_source_run_status": statuses["signalp"]["source_run_status"],
             "signalp_observation_status": statuses["signalp"]["observation_status"],
+            "deeploc_selected_mode": deep["run_mode"],
+            "deeploc_prediction_label": deep["prediction_label"],
+            "deeploc_probabilities_json": deep["probabilities_json"],
+            "deeploc_sorting_signal": deep["sorting_signal"],
+            "deeploc_membrane_type": deep.get("membrane_type", ""),
+            "deeploc_input_truncated": deep["input_truncated"],
+            "deeploc_input_segments": deep["input_segments"],
+            "targetp_prediction_label": targetp["prediction_label"],
+            "targetp_probabilities_json": targetp["probabilities_json"],
+            "targetp_sorting_signal": targetp["sorting_signal"],
+            "targetp_cleavage_site": targetp["cleavage_site"],
+            "signalp_prediction_label": signalp["prediction_label"],
+            "signalp_probabilities_json": signalp["probabilities_json"],
+            "signalp_sorting_signal": signalp["sorting_signal"],
+            "signalp_cleavage_site": signalp["cleavage_site"],
             "wolf_source_run_status": statuses["wolfpsort"]["source_run_status"],
             "wolf_observation_status": statuses["wolfpsort"]["observation_status"],
             "wolf_primary_raw": protein["wolf_primary_raw"],
@@ -402,17 +670,18 @@ def build_consensus(
             "tmbed_multipass": protein["tmbed_multipass"],
             "tmbed_chunked": protein["tmbed_chunked"],
             "tmbed_orientation_reliable": protein["tmbed_orientation_reliable"],
-            "provisional_compartment": protein["wolf_primary_compartment"],
-            "compartment_evidence_basis": "wolfpsort_fungi_only",
-            "compartment_consensus_status": "provisional_single_source",
-            "topology_evidence_basis": "tmbed_only",
-            "topology_consensus_status": "provisional_single_source",
-            "authorization_gaps": ";".join(MODERN_TOOLS),
+            "provisional_compartment": ";".join(sorted(deep_compartments)),
+            "compartment_evidence_basis": compartment_basis,
+            "compartment_consensus_status": compartment_status,
+            "topology_evidence_basis": "deeploc_membrane_type+tmbed",
+            "topology_consensus_status": topology_status,
+            "authorization_gaps": "",
+            "forced_review_gaps": ";".join(review_gaps),
             "conflict_count": str(len(rules)),
             "conflict_rule_ids": ";".join(rules),
             "localization_evidence_status": (
-                "provisional_conflict_requires_review" if rules
-                else "provisional_not_activation_sufficient"
+                "modern_conflict_requires_review" if rules
+                else "modern_baseline_completed_not_activation_sufficient"
             ),
         })
     return rows
@@ -426,6 +695,9 @@ def build_review_queue(
     root: Path,
     topology: Sequence[Mapping[str, str]],
     conflicts: Sequence[Mapping[str, str]],
+    deeploc_review_rows: Mapping[str, Mapping[str, str]],
+    targetp_review_rows: Mapping[str, Mapping[str, str]],
+    frozen_review_ids: set[str] | None = None,
 ) -> list[dict[str, str]]:
     reasons: dict[str, set[str]] = defaultdict(set)
     priority: dict[str, str] = {}
@@ -479,24 +751,43 @@ def build_review_queue(
             if row["v02_priority"] == "P0" or gene_id not in priority:
                 priority[gene_id] = row["v02_priority"]
 
+    for gene_id in frozen_review_ids or set():
+        reasons[gene_id].add("frozen_baseline_review_set")
+        priority.setdefault(gene_id, "P1")
+
     unknown = sorted(set(reasons) - set(topology_by_id))
     if unknown:
         raise ValueError(f"Review queue genes absent from frozen proteome: {unknown[:10]}")
     output: list[dict[str, str]] = []
     for gene_id in sorted(reasons):
         protein = topology_by_id[gene_id]
+        deep_status = (
+            "completed_accurate" if gene_id in deeploc_review_rows
+            else "pending_accurate"
+        )
+        target_status = (
+            "completed_long_output" if gene_id in targetp_review_rows
+            else "pending_long_output"
+        )
         output.append({
             "gene_id": gene_id,
             "review_reasons": ";".join(sorted(reasons[gene_id])),
             "highest_priority": priority.get(gene_id, "P1"),
             "modern_tool_requirement": "required_before_localization_sensitive_activation",
-            "deeploc_required_mode": "High-quality (Slow);Short output",
+            "deeploc_required_mode": "High-quality (Accurate/Slow);Short output",
             "targetp_required_output": "Long output;Non-plant",
             "signalp_required_mode": "Slow;Short output;Eukarya",
             "current_compartment": protein["wolf_primary_compartment"],
             "current_tmbed_any_tm": protein["tmbed_any_tm"],
             "current_tmbed_signal_peptide": protein["tmbed_signal_peptide"],
-            "review_status": "pending_authorized_modern_tools_or_orthogonal_evidence",
+            "deeploc_review_status": deep_status,
+            "targetp_review_status": target_status,
+            "signalp_review_status": "pending_slow_sequential_model_unavailable",
+            "review_status": (
+                "pending_signalp_slow_sequential_model_unavailable"
+                if deep_status.startswith("completed") and target_status.startswith("completed")
+                else "pending_required_review_modes"
+            ),
         })
     return output
 
@@ -576,17 +867,17 @@ def _schema() -> dict[str, Any]:
                 "not_applicable",
             ],
             "localization_evidence_status": [
-                "provisional_not_activation_sufficient",
-                "provisional_conflict_requires_review",
+                "modern_baseline_completed_not_activation_sufficient",
+                "modern_conflict_requires_review",
             ],
         },
         "missing_value_rule": "Empty strings are unavailable fields; NA is not emitted in generated tables.",
         "rules": [
             "not_run_unlicensed is unavailable evidence, never a biological negative or zero score.",
-            "WoLF PSORT is the only executed compartment predictor and remains provisional.",
-            "TMbed supplies topology and signal-peptide calls, not a complete compartment call.",
-            "No localization-sensitive activation is cleared by this bundle alone.",
-            "DeepLoc middle-truncation flags describe a future run requirement; no sequence was truncated or run.",
+            "DeepLoc Fast, TargetP Non-plant and SignalP Fast/Eukarya are complete local baselines.",
+            "DeepLoc middle truncation preserves both retained sequence segments and original length.",
+            "SignalP slow_sequential is a forced-review gap only because its model is absent.",
+            "Baseline completion alone does not clear localization-sensitive activation gates.",
         ],
         "raw_fields": list(RAW_FIELDS),
         "consensus_fields": list(CONSENSUS_FIELDS),
@@ -602,28 +893,43 @@ def _readme(counts: Mapping[str, Any]) -> str:
         "",
         f"Freeze date: `{FREEZE_DATE}`. Frozen proteome: **{counts['protein_count']:,} proteins**.",
         "",
-        "WoLF PSORT and TMbed have complete executed calls for every protein. DeepLoc 2.1, "
-        "TargetP 2.0 and SignalP 6.0/6.0i were verified as the current protocol-selected "
-        "versions but were not run: no authorized local package/weights were present and HX308 "
-        "sequences were not uploaded to third-party services.",
+        "DeepLoc 2.1 Fast, TargetP 2.0 Non-plant and SignalP 6.0i Fast/Eukarya "
+        "have complete authorized local calls for every protein, alongside the earlier WoLF "
+        "PSORT and TMbed evidence. HX308 sequences were never uploaded to third-party services.",
         "",
         "| Tool | Rows | Canonical run status | Observation status | Role |",
         "| --- | ---: | --- | --- | --- |",
-        f"| DeepLoc 2.1 | {counts['deeploc_rows']:,} | not_run_unlicensed | not_applicable | compartment/membrane/sorting signal |",
-        f"| TargetP 2.0 | {counts['targetp_rows']:,} | not_run_unlicensed | not_applicable | mitochondrial/secretory targeting |",
-        f"| SignalP 6.0 | {counts['signalp_rows']:,} | not_run_unlicensed | not_applicable | signal peptide and cleavage |",
+        f"| DeepLoc 2.1 Fast | {counts['deeploc_rows']:,} | completed | call | compartment/membrane/sorting signal |",
+        f"| TargetP 2.0 Non-plant | {counts['targetp_rows']:,} | completed | call | mitochondrial/secretory targeting |",
+        f"| SignalP 6.0i Fast/Eukarya | {counts['signalp_rows']:,} | completed | call | signal peptide and cleavage |",
         f"| WoLF PSORT 0.2 | {counts['wolf_completed_rows']:,} | completed | call | provisional compartment |",
         f"| TMbed 1.0.2 | {counts['tmbed_completed_rows']:,} | completed | call | SP/TM topology |",
         "",
-        "The three `*_raw.tsv` files are per-protein raw-schema run ledgers with blank prediction "
-        "fields. They deliberately do not fabricate output for tools that were not run. "
-        "`localization_consensus.tsv` preserves WoLF labels/scores and TMbed topology without "
-        "renaming them as modern-tool consensus.",
+        "The three `*_raw.tsv` files preserve per-protein predictions, probabilities, modes, "
+        "truncation metadata and external raw-output hashes. `source-results/` contains the "
+        "normalized import layer, never licensed packages, weights, license text or holder data.",
+        "",
+        "SignalP slow_sequential remains pending because that model was not supplied. This is "
+        "a forced-review-mode gap only; it does not change the completed SignalP Fast baseline "
+        "to an unlicensed or unrun state.",
         "",
         f"The frozen forced-review queue contains **{counts['review_queue_proteins']:,} proteins** "
         f"and the rule-based conflict table contains **{counts['conflict_rows']:,} rows** across "
         f"**{counts['conflict_proteins']:,} proteins**. These are review priorities, not automatic "
         "rejections or activation decisions.",
+        "",
+        "## Reuse the external tool environments",
+        "",
+        "Set `GSMM_LICENSED_LOCALIZATION_RUNTIME` to the permission-restricted external runtime. "
+        "The exact tool-to-environment, executable and CUDA mapping is frozen in "
+        "`config/hx308_v02_localization_tool_envs.tsv`. The runner resumes completed batches "
+        "by default and does not install a separate CUDA runtime.",
+        "",
+        "```bash",
+        ".venv/modeling/bin/python scripts/run_hx308_v02_localization_tools.py check --tool deeploc-fast",
+        ".venv/modeling/bin/python scripts/run_hx308_v02_localization_tools.py check --tool targetp",
+        ".venv/modeling/bin/python scripts/run_hx308_v02_localization_tools.py check --tool signalp-fast",
+        "```",
         "",
         "## Rebuild",
         "",
@@ -641,8 +947,18 @@ def build_localization_bundle(root: Path, output_dir: Path) -> dict[str, Any]:
     status_path = root / "config/hx308_v02_status_crosswalk.tsv"
     run_policy_path = root / "config/hx308_v02_localization_runs.tsv"
     conflict_policy_path = root / "config/hx308_v02_localization_conflict_rules.tsv"
+    modern_conflict_policy_path = (
+        root / "config/hx308_v02_localization_modern_conflict_rules.tsv"
+    )
     source_inventory_path = root / "config/hx308_localization_sources.tsv"
     legacy_manifest_path = root / "reports/hx308-localization/output_manifest.tsv"
+    source_result_paths = {
+        "deeploc": output_dir / "source-results/deeploc-fast.tsv",
+        "targetp": output_dir / "source-results/targetp.tsv",
+        "signalp": output_dir / "source-results/signalp-fast.tsv",
+    }
+    deeploc_review_path = output_dir / "source-results/deeploc-accurate.tsv"
+    targetp_review_path = output_dir / "source-results/targetp-long.tsv"
 
     topology = read_tsv(topology_path)
     validate_topology(topology)
@@ -654,15 +970,42 @@ def build_localization_bundle(root: Path, output_dir: Path) -> dict[str, Any]:
     status_crosswalk = load_status_crosswalk(status_path)
     policy = load_run_policy(run_policy_path, status_crosswalk)
     source_inventory = map_source_inventory(read_tsv(source_inventory_path))
-    conflicts = build_conflicts(topology, load_conflict_rules(conflict_policy_path))
-    consensus = build_consensus(topology, policy, status_crosswalk, conflicts)
-    review_queue = build_review_queue(root, topology, conflicts)
     raw_rows = {
-        tool: build_unrun_rows(
-            topology, policy[tool], status_crosswalk[policy[tool]["raw_status"]]
+        tool: load_completed_rows(
+            topology, policy[tool], status_crosswalk[policy[tool]["raw_status"]],
+            source_result_paths[tool],
         )
         for tool in MODERN_TOOLS
     }
+    modern_rows = {
+        tool: {row["gene_id"]: row for row in rows}
+        for tool, rows in raw_rows.items()
+    }
+    deeploc_review_rows = load_review_results(deeploc_review_path)
+    targetp_review_rows = load_review_results(targetp_review_path)
+    legacy_rules = load_conflict_rules(conflict_policy_path)
+    modern_conflict_rules = load_modern_conflict_rules(modern_conflict_policy_path)
+    baseline_conflicts = build_conflicts(topology, legacy_rules, modern_rows)
+    baseline_conflicts.extend(build_modern_conflicts(
+        topology, modern_rows, {}, modern_conflict_rules,
+    ))
+    baseline_conflicts.sort(key=lambda row: (row["gene_id"], row["rule_id"]))
+    conflicts = build_conflicts(
+        topology, legacy_rules, modern_rows, deeploc_review_rows
+    )
+    conflicts.extend(build_modern_conflicts(
+        topology, modern_rows, deeploc_review_rows, modern_conflict_rules,
+    ))
+    conflicts.sort(key=lambda row: (row["gene_id"], row["rule_id"]))
+    review_queue = build_review_queue(
+        root, topology, baseline_conflicts, deeploc_review_rows, targetp_review_rows,
+        set(deeploc_review_rows) | set(targetp_review_rows),
+    )
+    consensus = build_consensus(
+        topology, policy, status_crosswalk, conflicts, modern_rows,
+        deeploc_review_rows, targetp_review_rows,
+        {row["gene_id"] for row in review_queue},
+    )
     run_ledger = build_run_ledger(policy, status_crosswalk)
 
     if any(len(rows) != PROTEIN_COUNT for rows in raw_rows.values()):
@@ -701,7 +1044,10 @@ def build_localization_bundle(root: Path, output_dir: Path) -> dict[str, Any]:
         "deeploc_rows": len(raw_rows["deeploc"]),
         "targetp_rows": len(raw_rows["targetp"]),
         "signalp_rows": len(raw_rows["signalp"]),
-        "modern_not_run_unlicensed_rows": sum(map(len, raw_rows.values())),
+        "modern_completed_baseline_rows": sum(map(len, raw_rows.values())),
+        "deeploc_accurate_review_rows": len(deeploc_review_rows),
+        "targetp_long_review_rows": len(targetp_review_rows),
+        "signalp_slow_review_rows": 0,
         "wolf_completed_rows": PROTEIN_COUNT,
         "tmbed_completed_rows": PROTEIN_COUNT,
         "deeploc_fast_middle_truncation_required": sum(
@@ -716,7 +1062,21 @@ def build_localization_bundle(root: Path, output_dir: Path) -> dict[str, Any]:
         "conflict_rows": len(conflicts),
         "conflict_proteins": len({row["gene_id"] for row in conflicts}),
         "conflicts_by_rule": dict(sorted(conflict_counts.items())),
+        "review_queue_basis_conflict_rows": len(baseline_conflicts),
+        "review_queue_basis_conflict_proteins": len({
+            row["gene_id"] for row in baseline_conflicts
+        }),
+        "review_queue_frozen_execution_rows": len(
+            set(deeploc_review_rows) | set(targetp_review_rows)
+        ),
         "review_queue_proteins": len(review_queue),
+        "deeploc_accurate_review_missing": sum(
+            row["gene_id"] not in deeploc_review_rows for row in review_queue
+        ),
+        "targetp_long_review_missing": sum(
+            row["gene_id"] not in targetp_review_rows for row in review_queue
+        ),
+        "signalp_slow_review_missing": len(review_queue),
     }
     readme_path.write_text(_readme(counts), encoding="utf-8")
 
@@ -724,7 +1084,12 @@ def build_localization_bundle(root: Path, output_dir: Path) -> dict[str, Any]:
     manifest: dict[str, Any] = {
         "schema_version": "ihx308-v0.2-localization-manifest-1",
         "created": FREEZE_DATE,
-        "qa_status": "PASS_WITH_DECLARED_UNLICENSED_GAPS",
+        "qa_status": (
+            "PASS_WITH_DECLARED_SIGNALP_SLOW_MODEL_GAP"
+            if counts["deeploc_accurate_review_missing"] == 0
+            and counts["targetp_long_review_missing"] == 0
+            else "PASS_BASELINES_WITH_PENDING_FORCED_REVIEW_MODES"
+        ),
         "build_command": "./.venv/modeling/bin/python scripts/build_hx308_v02_localization.py",
         "counts": counts,
         "tool_versions": {
@@ -738,6 +1103,17 @@ def build_localization_bundle(root: Path, output_dir: Path) -> dict[str, Any]:
             "conflict_policy": _artifact(
                 conflict_policy_path, root, rows=len(load_conflict_rules(conflict_policy_path))
             ),
+            "modern_conflict_policy": _artifact(
+                modern_conflict_policy_path, root,
+                rows=len(load_modern_conflict_rules(modern_conflict_policy_path)),
+            ),
+            "tool_environment_map": _artifact(
+                root / "config/hx308_v02_localization_tool_envs.tsv", root,
+                rows=len(read_tsv(root / "config/hx308_v02_localization_tool_envs.tsv")),
+            ),
+            "licensed_package_acceptance": _artifact(
+                output_dir / "licensed_package_acceptance.json", root
+            ),
             "source_inventory": _artifact(
                 source_inventory_path, root, rows=len(read_tsv(source_inventory_path))
             ),
@@ -746,6 +1122,40 @@ def build_localization_bundle(root: Path, output_dir: Path) -> dict[str, Any]:
             ),
         },
         "executed_evidence": executed_evidence,
+        "normalized_source_results": {
+            **{
+                f"{tool}_baseline": _artifact(
+                    source_result_paths[tool], root, rows=PROTEIN_COUNT
+                )
+                for tool in MODERN_TOOLS
+            },
+            **{
+                f"{tool}_baseline_manifest": _artifact(
+                    source_result_paths[tool].with_suffix(".manifest.json"), root
+                )
+                for tool in MODERN_TOOLS
+            },
+            **(
+                {"deeploc_accurate_review": _artifact(
+                    deeploc_review_path, root, rows=len(deeploc_review_rows)
+                )} if deeploc_review_path.is_file() else {}
+            ),
+            **(
+                {"deeploc_accurate_review_manifest": _artifact(
+                    deeploc_review_path.with_suffix(".manifest.json"), root
+                )} if deeploc_review_path.is_file() else {}
+            ),
+            **(
+                {"targetp_long_review": _artifact(
+                    targetp_review_path, root, rows=len(targetp_review_rows)
+                )} if targetp_review_path.is_file() else {}
+            ),
+            **(
+                {"targetp_long_review_manifest": _artifact(
+                    targetp_review_path.with_suffix(".manifest.json"), root
+                )} if targetp_review_path.is_file() else {}
+            ),
+        },
         "source_boundaries": {
             tool: {
                 "selected_version": policy[tool]["selected_version"],

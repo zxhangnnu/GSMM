@@ -1,0 +1,300 @@
+{
+  "environment_id": "signalp60i-default-cuda126-overlay",
+  "normalized_bytes": 2444281,
+  "normalized_sha256": "9cb31d4e6836ac9ba28b01e81517a60ecc0b80adfac9ca030194443f87bd9dde",
+  "protein_rows": 9326,
+  "raw_outputs": [
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 306370,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-001/output.json",
+          "sha256": "555fcd6e3a313292bde4aed47cfaa1c84ecf4553aff89c8140efbde92fd34ffc"
+        },
+        {
+          "bytes": 2571,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-001/output.gff3",
+          "sha256": "9d51a7045324d32a34412d94c32f376041eee0c9519155cc82541ab5947dc7fd"
+        },
+        {
+          "bytes": 5675,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-001/region_output.gff3",
+          "sha256": "153be817c63df9f49b883ccf3fd8ec250d9b543d665bb9e2e656c6fa550637c6"
+        },
+        {
+          "bytes": 39761,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-001/processed_entries.fasta",
+          "sha256": "54bb5dcd5478c0ccd162537bc22034dba37456b92827e79adabf25ba85bbb49e"
+        }
+      ],
+      "batch_id": "001",
+      "bytes": 32138,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-001/prediction_results.txt",
+      "rows": 1000,
+      "sha256": "1a2544745e608393d984152463035149eaa3216f5149590f662741b6f4e364c6"
+    },
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 305831,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-002/output.json",
+          "sha256": "21b867f31ba10e420885769231bff8980d0a8c8a3d29c0203a4f9a3c0e5013a6"
+        },
+        {
+          "bytes": 2305,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-002/output.gff3",
+          "sha256": "3165d6a515ddebb9160b0b18097f78af9681aa83bf03952b03b6d8a37a9b7543"
+        },
+        {
+          "bytes": 5069,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-002/region_output.gff3",
+          "sha256": "025aa107a7d12f04193ffc9de6c7b8c5b2efb14b9f8f05f33d88dfe03478ec21"
+        },
+        {
+          "bytes": 46588,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-002/processed_entries.fasta",
+          "sha256": "0adeacca7d56b838f2043646197b67a8c0b4dc3eb1eb35bc7d68d9a8ba9d58dc"
+        }
+      ],
+      "batch_id": "002",
+      "bytes": 32028,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-002/prediction_results.txt",
+      "rows": 1000,
+      "sha256": "25656622076f5eafd384f4e31c9e63b74739eef859d737db23ed3fef10e5fe09"
+    },
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 306745,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-003/output.json",
+          "sha256": "62b14f77de0a699f9e9db190b881c435bd4c891eb4e1fbe1689457137ff51e10"
+        },
+        {
+          "bytes": 2845,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-003/output.gff3",
+          "sha256": "ce51b7d5bb0f9c986ac32687ed298a55e6305db913e6454870451291b4fedc77"
+        },
+        {
+          "bytes": 6270,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-003/region_output.gff3",
+          "sha256": "ca4035da0a1c8b678dc2a2b9392b8ad18c6a6ac7dba6137a23a5cd76747f319a"
+        },
+        {
+          "bytes": 37825,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-003/processed_entries.fasta",
+          "sha256": "8e51f5012c91bec89b800376bf59a29af688f2c4cd161a660983a7a56545e15e"
+        }
+      ],
+      "batch_id": "003",
+      "bytes": 32248,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-003/prediction_results.txt",
+      "rows": 1000,
+      "sha256": "1e1ccebfff4e8f64e7970f49404791c50fd9c9e49a7da517cc2021128c30b644"
+    },
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 306080,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-004/output.json",
+          "sha256": "02010d95d8945f47a9051078ff905285055d79a0ab17d349264bf86e54582ebd"
+        },
+        {
+          "bytes": 2412,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-004/output.gff3",
+          "sha256": "3b3175283863a2e73f05826de6c26d1e13d6e031418a831de7d7a230bf105231"
+        },
+        {
+          "bytes": 5311,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-004/region_output.gff3",
+          "sha256": "49c38989cd28e2830292fb791c4fa657beb08001dedb94412a05e2963b1450a4"
+        },
+        {
+          "bytes": 29941,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-004/processed_entries.fasta",
+          "sha256": "8fd174ba13c734b0d585810a4d9afaeb8ba3e201398ca1d45d5d288ea7fd80f7"
+        }
+      ],
+      "batch_id": "004",
+      "bytes": 32072,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-004/prediction_results.txt",
+      "rows": 1000,
+      "sha256": "7d109479e2666255435f636af07c6b21c22fb28bf6bd832b816f4726d003e67c"
+    },
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 306573,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-005/output.json",
+          "sha256": "e384a375ede4ee50191d5d097f36bced8ac50b847d56fdf64a719146d9703dcb"
+        },
+        {
+          "bytes": 2731,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-005/output.gff3",
+          "sha256": "be7deedf042e6ebe020e2396ff6b1f24af7982bcb73cf4c3b2c351a78881ee7c"
+        },
+        {
+          "bytes": 6025,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-005/region_output.gff3",
+          "sha256": "428406b5f973b1a27bb00df45976b092777b918a716dfe28977ef4a576fa1313"
+        },
+        {
+          "bytes": 28592,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-005/processed_entries.fasta",
+          "sha256": "b47adae3bc0727715bb41102655795baa6c673e623052eaed605c0155266241a"
+        }
+      ],
+      "batch_id": "005",
+      "bytes": 32204,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-005/prediction_results.txt",
+      "rows": 1000,
+      "sha256": "26c5f8e1dff5783c59e90b3e6d526070acbdcc91b08c735803ad6a2d563e3996"
+    },
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 305841,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-006/output.json",
+          "sha256": "8771d9a4cf2ff5ec74caa8235f773c0a9cb7db25a816f2e9cf5f95fa4ec57eb7"
+        },
+        {
+          "bytes": 2233,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-006/output.gff3",
+          "sha256": "86f06e685c26ac2949185115614250b873ba5fbfa90ea154d180874147d3e30f"
+        },
+        {
+          "bytes": 4944,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-006/region_output.gff3",
+          "sha256": "19715f5e10c2a22d1d3231999e2e5d9b4ec422887affd06b294bd298449665c7"
+        },
+        {
+          "bytes": 22218,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-006/processed_entries.fasta",
+          "sha256": "74eaeaeb819e1a5f3e39cd14a8f02ccb27b821c4d7cf9d12b3044a0de43cf7cd"
+        }
+      ],
+      "batch_id": "006",
+      "bytes": 32006,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-006/prediction_results.txt",
+      "rows": 1000,
+      "sha256": "194f282c95708c3658b681be7c8895ed2762d06b4c4d1a6b89c37a5b83b25214"
+    },
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 305697,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-007/output.json",
+          "sha256": "7103681a4eb502f58d1cac332c8621f95b0bd9cb5602571158bb6d794c6f7be8"
+        },
+        {
+          "bytes": 2184,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-007/output.gff3",
+          "sha256": "0b04f50557261440e7418cef0bb7c7f47b2ad30e51beda5d2b246eec36fe6335"
+        },
+        {
+          "bytes": 4834,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-007/region_output.gff3",
+          "sha256": "422d798e1bcb8f064a688eb363bcfd0319a474b4104834f546a971e93f6f623c"
+        },
+        {
+          "bytes": 22915,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-007/processed_entries.fasta",
+          "sha256": "4faf305638d1aec83767844a9849e35804f5a93face082e06ec41d4d1c61cc33"
+        }
+      ],
+      "batch_id": "007",
+      "bytes": 31984,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-007/prediction_results.txt",
+      "rows": 1000,
+      "sha256": "617b9790bfb126cadbb3d5962786dfb3d8fe5537d7bef79eda83ffd050309182"
+    },
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 307170,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-008/output.json",
+          "sha256": "c31c1dd62a33c1f47ab93b4d36715daf1c08726d560346d5de43285b78f65bd3"
+        },
+        {
+          "bytes": 3166,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-008/output.gff3",
+          "sha256": "178cec1004b814f1b9b53f6cf4f4a2722a854b3adc2bdcef2b6cfb4e8f9534df"
+        },
+        {
+          "bytes": 6988,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-008/region_output.gff3",
+          "sha256": "3a015dcb1810671eeb4dd214c4be993b24241fff86c7581e58e6566e747bb031"
+        },
+        {
+          "bytes": 44024,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-008/processed_entries.fasta",
+          "sha256": "db41f4fab886046e421e3e07f8ca5a76ac69f36355b7547f555110ebee3b774c"
+        }
+      ],
+      "batch_id": "008",
+      "bytes": 32380,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-008/prediction_results.txt",
+      "rows": 1000,
+      "sha256": "c780b4918728a2c385c41a04729d3bea26fa4cfc57cabe8c733fd62ea4b6443c"
+    },
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 306605,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-009/output.json",
+          "sha256": "1ae019b9973537f7ef43cf2cc2d019c571f000276c804908290efe175b33749b"
+        },
+        {
+          "bytes": 2680,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-009/output.gff3",
+          "sha256": "7f89b38c1293847664ddc88018f18734a89f01456e4b6c2ede85ed99c7f087eb"
+        },
+        {
+          "bytes": 5911,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-009/region_output.gff3",
+          "sha256": "361dbf767ce0c5dceb6ab7896ca10f35af17970c17ac705253ea28dc74939578"
+        },
+        {
+          "bytes": 24142,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-009/processed_entries.fasta",
+          "sha256": "78cd0bd550bedef0a386ba1e9883cca345ebaa0032763981eec3107cbd64dfef"
+        }
+      ],
+      "batch_id": "009",
+      "bytes": 32182,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-009/prediction_results.txt",
+      "rows": 1000,
+      "sha256": "e4647edb576cd28024dbf6281b7516902cc3f65bb30caaefadd8c51f968a140a"
+    },
+    {
+      "auxiliary_outputs": [
+        {
+          "bytes": 100492,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-010/output.json",
+          "sha256": "4608be1f2f2ddaffdf41dab648e322aaa5e86068072a2c99d6b4c2ea808f7792"
+        },
+        {
+          "bytes": 993,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-010/output.gff3",
+          "sha256": "de2ce1a2e4c42e827031c6e71f7e7b77ba46e2d694c1ab45705d562bb5c66b93"
+        },
+        {
+          "bytes": 2179,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-010/region_output.gff3",
+          "sha256": "c519f4738bbaf9db5ec48a064bfa76551425d93f357d42352b0c83db19502a54"
+        },
+        {
+          "bytes": 10656,
+          "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-010/processed_entries.fasta",
+          "sha256": "f522b71a9d1e41db4578e9d7bcfc024b9f339e3e02b9fee022ef8b67ac11bf94"
+        }
+      ],
+      "batch_id": "010",
+      "bytes": 10606,
+      "raw_output_id": "licensed-runtime:outputs/signalp-fast/batch-010/prediction_results.txt",
+      "rows": 326,
+      "sha256": "40f93eb293a64b7bbf911f7f0af3e00e47331220275f25ac4304260592b7c41c"
+    }
+  ],
+  "schema_version": "ihx308-v02-normalized-localization-source-1",
+  "tool_id": "signalp-fast"
+}

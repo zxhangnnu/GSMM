@@ -244,12 +244,53 @@ def _grade(final: float, coverage: float, observed: float | None) -> tuple[str, 
     return "D", "true" if limited else "false"
 
 
-def _normalize_compartment(value: str) -> str:
-    return {
+def _normalize_compartments(value: str) -> set[str]:
+    mapping = {
         "cytosol": "c", "mitochondrion": "m", "peroxisome": "x",
         "endoplasmic_reticulum": "r", "extracellular": "e",
-        "plasma_membrane": "e",
-    }.get(value, value)
+        "plasma_membrane": "e", "nucleus": "n", "golgi": "g",
+        "lysosome": "l", "vacuole": "v", "plastid": "p",
+    }
+    return {
+        mapping.get(item, item)
+        for item in value.split(";")
+        if item
+    }
+
+
+def validate_localization_bundle(root: Path) -> dict[str, Any]:
+    report = root / "reports/hx308-v02-localization"
+    manifest_path = report / "localization_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    counts = manifest["counts"]
+    if manifest["qa_status"] != "PASS_WITH_DECLARED_SIGNALP_SLOW_MODEL_GAP":
+        raise ValueError("Final localization bundle has not passed its declared-gap gate")
+    if (
+        counts["protein_count"] != 9326
+        or counts["modern_completed_baseline_rows"] != 3 * 9326
+        or counts["deeploc_accurate_review_missing"] != 0
+        or counts["targetp_long_review_missing"] != 0
+    ):
+        raise ValueError("Final localization bundle does not have complete required coverage")
+    consensus_path = report / "localization_consensus.tsv"
+    consensus_record = manifest["artifacts"]["consensus"]
+    if (
+        consensus_record["sha256"] != sha256(consensus_path)
+        or consensus_record["bytes"] != consensus_path.stat().st_size
+    ):
+        raise ValueError("Localization consensus differs from its frozen manifest")
+    rows = read_tsv(consensus_path)
+    if len(rows) != 9326 or len({row["gene_id"] for row in rows}) != 9326:
+        raise ValueError("Localization consensus does not cover the frozen proteome")
+    if any(
+        row[f"{tool}_source_run_status"] != "completed"
+        for row in rows
+        for tool in ("deeploc", "targetp", "signalp")
+    ):
+        raise ValueError("Modern localization baseline is not completed for every protein")
+    if any(row["authorization_gaps"] for row in rows):
+        raise ValueError("Final localization consensus still contains authorization gaps")
+    return manifest
 
 
 def _resolve_candidate_rows(
@@ -412,9 +453,10 @@ def build_gene_matrix(
             ),
         )
         reaction_compartments = reaction_by_id[reaction_id].compartments
-        provisional_match = bool(
-            loc and _normalize_compartment(loc["provisional_compartment"]) in reaction_compartments
+        predicted_compartments = (
+            _normalize_compartments(loc["provisional_compartment"]) if loc else set()
         )
+        provisional_match = bool(predicted_compartments & reaction_compartments)
         independent_label = "3plus" if independent >= 3 else "2plus" if independent >= 2 else str(independent)
         evolution_label = (
             f"rbh=true;independent_count={independent_label}" if rbh
@@ -438,13 +480,23 @@ def build_gene_matrix(
             mechanism_label = "interpro_completed_no_reaction_support"
         else:
             mechanism_label = "completed_no_hit"
-        context_label = (
-            "hard_localization_conflict=true" if hard_localization
-            else f"localization={loc_label}" if loc_label
-            else "provisional_compartment_match=true" if provisional_match
-            else "localization_completed_no_reaction_support" if loc
-            else "completed_no_hit"
-        )
+        if hard_localization:
+            context_label = "hard_localization_conflict=true"
+        elif (
+            provisional_match
+            and loc.get("compartment_consensus_status") == "supported_modern_legacy"
+        ):
+            context_label = "modern_legacy_compartment_match=true"
+        elif loc_label and loc and not provisional_match:
+            context_label = "legacy_support_modern_compartment_conflict=true"
+        elif provisional_match:
+            context_label = "modern_compartment_match=true"
+        elif loc:
+            context_label = "modern_compartment_no_support=true"
+        elif loc_label:
+            context_label = f"localization={loc_label}"
+        else:
+            context_label = "completed_no_hit"
         labels = {
             "E_evolution": evolution_label,
             "E_structure": "not_run_out_of_scope",
@@ -731,7 +783,7 @@ def build_atomic_evidence(
         ("SRC003", "E_function", "data/processed/hx308/annotation/hx308_gene_ko_full_evidence.tsv", "ko_eggnog_annotation", "KOfamScan-1.3.0+eggNOG-mapper-2.1.15", "completed", "mixed_upstream_terms", "KOfam/KEGG access terms; eggNOG CC-BY-4.0"),
         ("SRC004", "E_function", "data/processed/hx308/annotation/hx308_swissprot_best_hits.tsv", "swissprot_reviewed_homology", "UniProtKB-Swiss-Prot-freeze-2026-07", "completed", "CC-BY-4.0", "https://www.uniprot.org/help/license"),
         ("SRC005", "E_mechanism", "data/processed/hx308/annotation/interpro109.0/hx308_all_proteins_gene_evidence.tsv", "interpro_domain_annotation", "InterProScan-5.78-109.0", "completed", "EMBL-EBI_terms_of_use", "https://www.ebi.ac.uk/about/terms-of-use"),
-        ("SRC006", "E_context", "reports/hx308-v02-localization/localization_consensus.tsv", "localization_topology_prediction", "WoLF-PSORT+TMbed-frozen-consensus", "completed", "mixed_tool_terms_derived_calls", "tool versions and authorization ledger in hx308-v02-localization"),
+        ("SRC006", "E_context", "reports/hx308-v02-localization/localization_consensus.tsv", "localization_topology_prediction", "DeepLoc-2.1+TargetP-2.0+SignalP-6.0i-Fast+WoLF-PSORT-0.2+TMbed-1.0.2", "completed", "mixed_tool_terms_derived_calls", "tool versions, local authorization and the slow_sequential gap are frozen in hx308-v02-localization"),
         ("SRC007", "E_structure", "config/hx308_v02_evidence_label_scores.tsv", "structure_availability_policy", "not-run-out-of-scope-policy", "not_run_out_of_scope", "project_internal_policy", "repository governance"),
         ("SRC008", "R_reference_consensus;direction_conflict", "reports/hx308-v02-blueprint-crosswalk/reaction_crosswalk.tsv", "qualified_reference_models", "v0.2-qualified-reference-crosswalk", "completed", "mixed_reference_model_licenses", "reports/hx308-v02-reference-models/reference_model_registry.tsv"),
         ("SRC011", "R_species", "config/hx308_v02_evidence_label_scores.tsv", "species_evidence_availability_policy", "no-reaction-resolved-HX308-source-in-this-pass", "not_run_out_of_scope", "project_internal_policy", "repository governance"),
@@ -1360,9 +1412,15 @@ def build_secondary_outputs(
             "gene_id": row["gene_id"], "provisional_compartment": row["provisional_compartment"],
             "compartment_consensus_status": row["compartment_consensus_status"],
             "topology_consensus_status": row["topology_consensus_status"],
-            "conflict_count": row["conflict_count"], "authorization_gaps": row["authorization_gaps"],
+            "deeploc_selected_mode": row["deeploc_selected_mode"],
+            "deeploc_prediction_label": row["deeploc_prediction_label"],
+            "targetp_prediction_label": row["targetp_prediction_label"],
+            "signalp_prediction_label": row["signalp_prediction_label"],
+            "conflict_count": row["conflict_count"],
+            "authorization_gaps": row["authorization_gaps"],
+            "forced_review_gaps": row["forced_review_gaps"],
             "assignment_status": "provisional_not_activation_sufficient",
-            "activation_gate": "requires_modern_tool_or_orthogonal_strong_evidence",
+            "activation_gate": "requires_manual_resolution_or_orthogonal_strong_evidence",
         }
         for row in localization
     ]
@@ -1577,8 +1635,8 @@ def _schema(outputs: Mapping[str, tuple[Sequence[str], Sequence[Mapping[str, str
         "gene_model_repair_candidates.tsv.validation_status": ["no_repair_required", "requires_transcript_or_read_validation"],
         "reaction_existence_evidence.tsv.v01_simulation_status": ["active", "inactive_retained"],
         "orphan_reaction_registry.tsv.v01_simulation_status": ["active", "inactive_retained"],
-        "compartment_assignments.tsv.compartment_consensus_status": ["provisional_single_source"],
-        "compartment_assignments.tsv.topology_consensus_status": ["provisional_single_source"],
+        "compartment_assignments.tsv.compartment_consensus_status": ["supported_modern_legacy", "modern_legacy_conflict"],
+        "compartment_assignments.tsv.topology_consensus_status": ["supported_modern_legacy", "modern_legacy_conflict"],
         "compartment_assignments.tsv.assignment_status": ["provisional_not_activation_sufficient"],
         "transport_completion.tsv.v02_completion_status": ["candidate_queue_only"],
         "transport_completion.tsv.simulation_gate": ["no_automatic_activation"],
@@ -1677,6 +1735,7 @@ def build_evidence_bundle(root: Path, output_dir: Path) -> dict[str, object]:
     rules_path = root / "config/hx308_v02_evidence_label_scores.tsv"
     full = load_json_model(full_path)
     baseline = read_tsv(baseline_path)
+    localization_manifest = validate_localization_bundle(root)
     if len(baseline) != len(full.reactions) or {row["reaction_id"] for row in baseline} != {reaction.id for reaction in full.reactions}:
         raise ValueError("Evidence baseline must cover every frozen v0.1 Full reaction")
     rules = load_label_rules(rules_path)
@@ -1757,6 +1816,10 @@ The reaction status registry is provisional and non-activating. Modeling
 constructs use `modeling_construct_gate.tsv`, never receive biological
 reaction scores, and are closed when their role gate fails. Existing GPRs are
 copied byte-for-byte; candidate inventories never invent Boolean logic.
+The context axis uses the completed DeepLoc 2.1, TargetP 2.0 Non-plant and
+SignalP 6.0i Fast/Eukarya baselines plus the completed DeepLoc Accurate and
+TargetP Long forced-review outputs. SignalP slow_sequential remains an explicit
+review-only model gap and is never recoded as an unlicensed baseline.
 `atomic_evidence_ledger.tsv` is the normalized foreign-key index;
 `atomic_evidence_source_records.tsv` preserves raw source rows and metrics,
 while `atomic_evidence_adjudications.tsv` records reaction-specific expected
@@ -1785,6 +1848,9 @@ python scripts/build_hx308_v02_evidence.py
         root / "data/processed/hx308/annotation/hx308_swissprot_best_hits.tsv",
         root / "data/processed/hx308/annotation/interpro109.0/hx308_all_proteins_gene_evidence.tsv",
         root / "reports/hx308-v02-localization/localization_consensus.tsv",
+        root / "reports/hx308-v02-localization/localization_manifest.json",
+        root / "reports/hx308-v02-localization/localization_conflicts.tsv",
+        root / "reports/hx308-v02-localization/localization_review_queue.tsv",
         root / "reports/hx308-v02-blueprint-crosswalk/reaction_crosswalk.tsv",
         root / "reports/hx308-v02-reference-models/reference_model_registry.tsv",
         root / "config/hx308_stage1_media_exchange_mapping.tsv",
@@ -1812,9 +1878,13 @@ python scripts/build_hx308_v02_evidence.py
             "unavailable_source_treated_as_negative": False,
             "score_automatically_activates_reaction": False,
             "structure_search_completed": False,
-            "modern_localization_tools_completed": False,
+            "modern_localization_baselines_completed": True,
+            "deeploc_accurate_review_completed": True,
+            "targetp_long_review_completed": True,
+            "signalp_slow_sequential_review_completed": False,
             "provisional_status_is_final_curation": False,
         },
+        "localization_qa_status": localization_manifest["qa_status"],
         "inputs": {str(path.relative_to(root)): sha256(path) for path in input_paths},
         "artifacts": artifacts,
         "environment": {

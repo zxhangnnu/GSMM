@@ -1,8 +1,8 @@
 {
   "canonical_states": {
     "localization_evidence_status": [
-      "provisional_not_activation_sufficient",
-      "provisional_conflict_requires_review"
+      "modern_baseline_completed_not_activation_sufficient",
+      "modern_conflict_requires_review"
     ],
     "observation_status": [
       "call",
@@ -36,6 +36,10 @@
     "wolf_evidence_id",
     "tmbed_evidence_id",
     "modern_tool_confirmation_status",
+    "deeploc_prediction_label",
+    "targetp_prediction_label",
+    "signalp_prediction_label",
+    "modern_evidence_ids",
     "reason"
   ],
   "consensus_fields": [
@@ -49,6 +53,21 @@
     "targetp_observation_status",
     "signalp_source_run_status",
     "signalp_observation_status",
+    "deeploc_selected_mode",
+    "deeploc_prediction_label",
+    "deeploc_probabilities_json",
+    "deeploc_sorting_signal",
+    "deeploc_membrane_type",
+    "deeploc_input_truncated",
+    "deeploc_input_segments",
+    "targetp_prediction_label",
+    "targetp_probabilities_json",
+    "targetp_sorting_signal",
+    "targetp_cleavage_site",
+    "signalp_prediction_label",
+    "signalp_probabilities_json",
+    "signalp_sorting_signal",
+    "signalp_cleavage_site",
     "wolf_source_run_status",
     "wolf_observation_status",
     "wolf_primary_raw",
@@ -75,6 +94,7 @@
     "topology_evidence_basis",
     "topology_consensus_status",
     "authorization_gaps",
+    "forced_review_gaps",
     "conflict_count",
     "conflict_rule_ids",
     "localization_evidence_status"
@@ -114,11 +134,16 @@
     "available_for_scoring",
     "authorized_for_local_run",
     "executed",
+    "run_scope",
+    "run_mode",
     "prediction_label",
     "probabilities_json",
     "sorting_signal",
+    "membrane_type",
     "cleavage_site",
     "input_truncated",
+    "input_length",
+    "input_segments",
     "input_start_1based",
     "input_end_1based",
     "would_truncate_fast",
@@ -138,14 +163,17 @@
     "current_compartment",
     "current_tmbed_any_tm",
     "current_tmbed_signal_peptide",
+    "deeploc_review_status",
+    "targetp_review_status",
+    "signalp_review_status",
     "review_status"
   ],
   "rules": [
     "not_run_unlicensed is unavailable evidence, never a biological negative or zero score.",
-    "WoLF PSORT is the only executed compartment predictor and remains provisional.",
-    "TMbed supplies topology and signal-peptide calls, not a complete compartment call.",
-    "No localization-sensitive activation is cleared by this bundle alone.",
-    "DeepLoc middle-truncation flags describe a future run requirement; no sequence was truncated or run."
+    "DeepLoc Fast, TargetP Non-plant and SignalP Fast/Eukarya are complete local baselines.",
+    "DeepLoc middle truncation preserves both retained sequence segments and original length.",
+    "SignalP slow_sequential is a forced-review gap only because its model is absent.",
+    "Baseline completion alone does not clear localization-sensitive activation gates."
   ],
   "run_ledger_fields": [
     "tool_id",

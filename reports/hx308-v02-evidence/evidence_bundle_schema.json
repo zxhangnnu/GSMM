@@ -185,10 +185,12 @@
       "provisional_not_activation_sufficient"
     ],
     "compartment_assignments.tsv.compartment_consensus_status": [
-      "provisional_single_source"
+      "supported_modern_legacy",
+      "modern_legacy_conflict"
     ],
     "compartment_assignments.tsv.topology_consensus_status": [
-      "provisional_single_source"
+      "supported_modern_legacy",
+      "modern_legacy_conflict"
     ],
     "complex_completion.tsv.review_status": [
       "draft_incomplete_missing_complex_leaf"
@@ -1033,7 +1035,7 @@
       "primary_key": [
         "atomic_evidence_id"
       ],
-      "row_count": 35194
+      "row_count": 39990
     },
     "atomic_evidence_ledger.tsv": {
       "fields": [
@@ -1050,7 +1052,7 @@
       "primary_key": [
         "atomic_evidence_id"
       ],
-      "row_count": 91516
+      "row_count": 96312
     },
     "atomic_evidence_source_records.tsv": {
       "fields": [
@@ -1116,7 +1118,7 @@
       "primary_key": [
         "queue_id"
       ],
-      "row_count": 5868
+      "row_count": 5848
     },
     "compartment_assignments.tsv": {
       "fields": [
@@ -1124,8 +1126,13 @@
         "provisional_compartment",
         "compartment_consensus_status",
         "topology_consensus_status",
+        "deeploc_selected_mode",
+        "deeploc_prediction_label",
+        "targetp_prediction_label",
+        "signalp_prediction_label",
         "conflict_count",
         "authorization_gaps",
+        "forced_review_gaps",
         "assignment_status",
         "activation_gate"
       ],
@@ -1190,7 +1197,7 @@
       "primary_key": [
         "rule_id"
       ],
-      "row_count": 39
+      "row_count": 41
     },
     "evidence_score_calibration.tsv": {
       "fields": [
@@ -1291,7 +1298,7 @@
       "primary_key": [
         "candidate_id"
       ],
-      "row_count": 5621
+      "row_count": 5629
     },
     "gene_model_repair_candidates.tsv": {
       "fields": [

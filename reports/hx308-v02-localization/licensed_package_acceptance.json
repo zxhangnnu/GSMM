@@ -1,0 +1,77 @@
+{
+  "schema_version": "ihx308-v02-licensed-localization-acceptance-1",
+  "checked_date": "2026-07-17",
+  "privacy_boundary": {
+    "hx308_external_upload": false,
+    "license_contents_tracked": false,
+    "license_holder_information_tracked": false,
+    "licensed_packages_or_weights_tracked": false,
+    "runtime_location_policy": "outside_repository_via_GSMM_LICENSED_LOCALIZATION_RUNTIME"
+  },
+  "cuda_reuse": {
+    "policy": "reuse_existing_default_cuda_without_per_tool_cuda_download",
+    "pytorch": "2.7.1",
+    "cuda_runtime": "12.6",
+    "gpu_acceptance": "PASS",
+    "devices": "2 x NVIDIA GeForce RTX 4090"
+  },
+  "tools": {
+    "deeploc": {
+      "version": "2.1",
+      "environment_id": "deeploc21-default-cuda126-overlay",
+      "archive_sha256": "c1cb684e91858c7dff76f81d829a16363257e5a023d23d0e7cc59ef843053e16",
+      "license_sha256": "1012c4ab0666374a43b7cc2c5d6e7b36e5346792f439b463e64c3f10e74d6dae",
+      "archive_regular_payload_bytes": 110035511,
+      "archive_members": 116,
+      "gzip_integrity": "PASS",
+      "tar_path_and_type_safety": "PASS",
+      "license_readability_and_product_terms": "PASS",
+      "fast_smoke": "PASS_5_OF_5",
+      "accurate_smoke": "PASS_5_OF_5_WITH_FROZEN_FP16_PROTT5_ENCODER",
+      "fast_baseline": "PASS_9326_OF_9326",
+      "accurate_forced_review": "PASS_6091_OF_6091",
+      "accurate_middle_truncation_rows": 22,
+      "esm1b_weights_sha256": "0569754efaff7dcb7e068c27367bc73f10afb4b450ea30aac30d9bc60783a8b1",
+      "esm1b_contact_regression_sha256": "77193a8814f0db0b36a03aebb1a311adc6b4745f463c04839defc15407bbb28a",
+      "accurate_embedding_dependency": {
+        "model": "Rostlab/prot_t5_xl_half_uniref50-enc",
+        "revision": "94a6abc029ae13029317b140b7424e012bf8dfbf",
+        "weights_sha256": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157",
+        "reuse": "existing_frozen_public_encoder_no_download"
+      }
+    },
+    "targetp": {
+      "version": "2.0 Linux x86_64",
+      "environment_id": "targetp20-linux-x86_64-native",
+      "archive_sha256": "d99d8390a7a47641095c1ff24624295ae42534b53a9196f49051848244de3ae1",
+      "license_sha256": "f889f6a2c0d38bd90b2ee5ff4fb297edab6d991fd434196e4dede841de127b8c",
+      "archive_regular_payload_bytes": 672235393,
+      "archive_members": 17,
+      "gzip_integrity": "PASS",
+      "tar_path_and_type_safety": "PASS",
+      "shared_library_resolution": "PASS",
+      "license_readability_and_product_terms": "PASS",
+      "bundled_example_short_nonplant": "PASS_AFTER_TIMESTAMP_NORMALIZATION",
+      "short_nonplant_baseline": "PASS_9326_OF_9326",
+      "long_output_forced_review": "PASS_6091_OF_6091",
+      "short_long_prediction_consistency": "PASS_6091_OF_6091"
+    },
+    "signalp": {
+      "version": "6.0i Fast",
+      "environment_id": "signalp60i-default-cuda126-overlay",
+      "archive_sha256": "c099e8ab7732572d98940b8210926b9a0f6c3913cc12630cfe1c0698adb68f2c",
+      "license_sha256": "040c4750e22fd35e136ec48656496ebed9cbed78cb1045675ce0117a9c42fad1",
+      "archive_regular_payload_bytes": 1630843900,
+      "archive_members": 23,
+      "gzip_integrity": "PASS",
+      "tar_path_and_type_safety": "PASS",
+      "license_readability_and_product_terms": "PASS",
+      "cpu_model_sha256": "d80f9ffd6b2005f42cad47e4de7b6070356b7c5c07721915a77e429fe15a07a4",
+      "gpu_converted_model_sha256": "ccd11c02f9d4205f11cb3e91c2740375238b9464564dfda0a218d1d91c48e49d",
+      "gpu_smoke": "PASS_5_OF_5_LABELS_AND_CLEAVAGE_SITES",
+      "gpu_cpu_probability_tolerance": "maximum_observed_absolute_difference_below_1e-5",
+      "fast_eukarya_baseline": "PASS_9326_OF_9326",
+      "slow_sequential_review": "PENDING_MODEL_NOT_SUPPLIED"
+    }
+  }
+}
