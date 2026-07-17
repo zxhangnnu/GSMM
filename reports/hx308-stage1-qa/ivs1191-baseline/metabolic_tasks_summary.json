@@ -1,0 +1,16 @@
+{
+  "model_scope": "iVS1191-baseline",
+  "model_path": "data/external/hx308/reference_models/models/iVS1191.xml",
+  "model_sha256": "7dc70852cbdf9d2bf80ed214986c956e6e3cddb2ffd0f9e497b80ce28f9eb1be",
+  "definition_sha256": "be0ea5dfdfaf9cab00f75be71141d1a7a6149df34137b9638d0dbaf168120aa4",
+  "binding_sha256": "1bd8d46c84c4e2720c06cfc014cef7c9676c1894f83426b546762d86011dd9b5",
+  "task_count": 17,
+  "status_counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_CONFIGURED": 17,
+    "ERROR": 0
+  },
+  "required_task_gate": "INCOMPLETE",
+  "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes"
+}

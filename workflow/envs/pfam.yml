@@ -1,0 +1,7 @@
+name: hx308-pfam
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - hmmer=3.4

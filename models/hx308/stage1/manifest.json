@@ -1,0 +1,131 @@
+{
+  "model_version": "iHX308-GEM-v0.1-stage1",
+  "status": "comprehensive_stage1_draft_not_release_accepted",
+  "primary_artifact": "iHX308-GEM-v0.1.xml",
+  "artifact_relationship": {
+    "artifact_files": 3,
+    "sbml_content_states": 2,
+    "comprehensive_aliases": [
+      "iHX308-GEM-v0.1.xml",
+      "iHX308-GENRE-v0.1-full-reconstruction.xml"
+    ],
+    "relationship": "identical biological content at this freeze; distinct role and model ID/name only",
+    "comprehensive_content_fingerprint_sha256": "30fa630e25161f1efeff190f3ca8d1d92753478fdaa2894eb0f129a4cac08dbd",
+    "high_confidence_subset_is_distinct": true,
+    "candidate_only_knowledge_location": "reports/hx308-stage1-union/full_reconstruction_ledger.tsv"
+  },
+  "counts": {
+    "reactions": 4046,
+    "metabolites": 3634,
+    "genes": 1650,
+    "reactions_with_gpr": 2126,
+    "candidate_evidence_genes": 1944,
+    "total_formal_or_candidate_evidence_genes": 1944,
+    "simulation_active_reactions": 2988,
+    "disabled_repair_reactions": 1058,
+    "nonzero_default_bound_reactions": 2750,
+    "zero_bound_reactions": 1296,
+    "active_flag_zero_bound_reactions": 238
+  },
+  "enzyme_catalog": {
+    "genes": 1650,
+    "constraint_ready": 1021,
+    "not_ready": 629
+  },
+  "template_gene_reconciliation": {
+    "authoritative_template_genes": 1657,
+    "present_in_formal_active_model_gpr": 1563,
+    "retained_as_candidate": 1657,
+    "present_in_full_evidence_layer": 1657,
+    "absent_from_full_evidence_layer": 0,
+    "reason_counts": {
+      "candidate_only_disabled_or_unresolved_chemistry_not_a_formal_GPR": 92,
+      "candidate_only_due_chemistry_GPR_granularity_conflict_MCOATA_component_vs_manual_PfaABC_processive_system": 1,
+      "candidate_only_due_chemistry_GPR_granularity_conflict_standalone_EAR_reductase_vs_manual_processive_FAS_Pfa_system": 1,
+      "present_in_formal_active_model_GPR": 1563
+    },
+    "ledger": "/data/p232701007/projectsAgents/research/GSMM/reports/hx308-stage1-union/high_recall_gene_reconciliation.tsv"
+  },
+  "metabolic_task_gate": {
+    "model_scope": "iHX308-GEM-v0.1",
+    "model_path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_simulation_ready_draft.xml",
+    "model_sha256": "8f240c168da51c3a7e6c313b8544f57e4c6f6f3bb695835695db0c37d9564f6e",
+    "definition_sha256": "1d64e65dfc183522e518729e7489978fcbe2aea8be74722e4d5d63b180f3fea9",
+    "binding_sha256": "b00f1066353abb4104961b7d269a6518f77691e63d6e45402411b5f9c90ac951",
+    "task_count": 17,
+    "status_counts": {
+      "PASS": 10,
+      "FAIL": 0,
+      "NOT_CONFIGURED": 7,
+      "ERROR": 0
+    },
+    "required_task_gate": "INCOMPLETE",
+    "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes"
+  },
+  "sbml_roundtrip": {
+    "status": "PASS",
+    "libsbml_error_count": 0,
+    "roundtrip_changed_gprs": 0
+  },
+  "memote": {
+    "model_path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_simulation_ready_draft.xml",
+    "model_sha256": "8f240c168da51c3a7e6c313b8544f57e4c6f6f3bb695835695db0c37d9564f6e",
+    "baseline_only": false,
+    "acceptance_scope": "candidate_model_qa",
+    "command_argv": [
+      "/data/p232701007/projectsAgents/research/GSMM/.venv/modeling/bin/memote",
+      "run",
+      "--ignore-git",
+      "--filename",
+      "/data/p232701007/projectsAgents/research/GSMM/reports/hx308-stage1-qa/final-memote/memote.json.gz",
+      "--solver",
+      "glpk",
+      "--solver-timeout",
+      "10",
+      "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_simulation_ready_draft.xml"
+    ],
+    "exit_code": 0,
+    "versions": {
+      "memote": "0.17.0",
+      "cobra": "0.31.1",
+      "python": "3.12.13"
+    },
+    "memote_total_score": 0.708706311627855,
+    "gate_interpretation": "informational; never sufficient without SBML, chemistry, energy, GPR and metabolic-task gates",
+    "artifacts": {
+      "memote.json.gz": "c75cb916eb27e51f15d609e370f76bbb4591ba49c6c26675d1970546556524c9",
+      "memote.scored.json.gz": "1a3789b2c732dd42b7405ffea6426c13f168a2ed47dc8a947d6a440af10f8325",
+      "memote.html": "5ed57bdca306e372b2708b53f6df7bcdaf1bc81831e7c4db0e3a0ff63ab21898",
+      "memote_scorecard.tsv": "6c4a1120e78fd89638f968ee0c27f6f531cd328c015c05fca5138efa00d60f06",
+      "memote_stdout.txt": "16afc4393728603a496a6ae48b62122e70ba875a0b922ff2fb61c50d46205639",
+      "memote_stderr.txt": "ab40deee0238ade00080cf4bf157a3f4302589581a7602d6ae11a41304ff2bb3"
+    }
+  },
+  "artifacts": {
+    "simulation_ready": {
+      "path": "iHX308-GEM-v0.1.xml",
+      "sha256": "8f240c168da51c3a7e6c313b8544f57e4c6f6f3bb695835695db0c37d9564f6e",
+      "bytes": 23148403,
+      "generated_source": "data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_simulation_ready_draft.xml"
+    },
+    "full_reconstruction": {
+      "path": "iHX308-GENRE-v0.1-full-reconstruction.xml",
+      "sha256": "06cb86e33e851fa5e08a5a8f8f3d325edb32a056bd46001f1f5a85f48d69e51e",
+      "bytes": 23148421,
+      "generated_source": "data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_full_reconstruction_draft.xml"
+    },
+    "high_confidence_subset": {
+      "path": "iHX308-GEM-v0.1-high-confidence-subset.xml",
+      "sha256": "13a5b153a37796866b8526f0f94acd8de6a7498720588edd612a3eb5a01845ec",
+      "bytes": 10323388,
+      "generated_source": "data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_high_confidence_curated_subset.xml"
+    },
+    "simulation_ready_json": {
+      "path": "iHX308-GEM-v0.1.json",
+      "sha256": "aa1051b27c4affa5e0e5eb8bd35b715c600823a4903907874d75fbbf08190851",
+      "bytes": 7431588,
+      "generated_source": "iHX308-GEM-v0.1.xml"
+    }
+  },
+  "build_summary": "data/processed/hx308/model/stage1_multireference_union/full_reconstruction_summary.json"
+}

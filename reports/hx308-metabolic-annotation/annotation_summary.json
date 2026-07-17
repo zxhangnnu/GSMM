@@ -1,0 +1,19 @@
+{
+  "gene_count": 9326,
+  "evidence_tiers": {
+    "direct_identifier": 1668,
+    "excluded": 1,
+    "supporting_annotation": 5325,
+    "unresolved": 2332
+  },
+  "genes_with_ko": 1569,
+  "unique_ko_ids": 1246,
+  "genes_with_ec": 877,
+  "unique_ec_numbers": 674,
+  "genes_with_tcdb": 297,
+  "genes_with_pfam": 6721,
+  "genes_with_go": 6721,
+  "excluded_gene_ids": [
+    "A6800"
+  ]
+}

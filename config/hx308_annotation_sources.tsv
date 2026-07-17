@@ -1,0 +1,6 @@
+source_id	purpose	version_or_release	official_url	accessed	license_or_usage	local_root	status
+SUPPLIER_ANNO	initial HX-308 gene annotation	supplier delivery; assembly metadata pending	local project-owner delivery	2026-07-16	project data; do not redistribute raw payload	data/raw/hx308/intake/02_genome_annotation	available_audited
+KEGG_REST	KO to reaction, enzyme, module and pathway cross-references	KEGG database state 2026-07-15 to 2026-07-16	https://rest.kegg.jp	2026-07-16	academic use only; maximum 3 API calls per second	data/external/hx308/kegg/2026-07-16	available_snapshotted
+KOFAM	de novo full-proteome KO assignment	KOfam 2026-06-01; KEGG release 118.0	https://www.genome.jp/ftp/db/kofam/	2026-07-16	local research use; do not redistribute database payload	data/external/hx308/kofam/2026-06-01	downloaded_verified_scan_complete
+KOFAMSCAN	adaptive-threshold KOfam search software	1.3.0	https://www.genome.jp/ftp/tools/kofam_scan/kofam_scan-1.3.0.tar.gz	2026-07-16	MIT	data/external/hx308/kofam/kofam_scan-1.3.0.tar.gz	downloaded_verified
+IVS1191_COMPONENTS	manually curated thraustochytrid gene/reaction/localization evidence	publication supplement	10.1002/bit.27726	2026-07-16	to verify on retrieval	data/external/hx308/reference_models/sources/ivs1191	pending publisher HTTP 403

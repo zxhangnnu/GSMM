@@ -1,0 +1,201 @@
+{
+  "scope": "complete-proteome Aurli1-to-HX-308 bidirectional orthology evidence for iCS1079/iCY1170_DHA GPR leaves",
+  "aurli1_proteins": 14859,
+  "hx308_proteins": 9326,
+  "aurli1_queries_with_hits": 10210,
+  "hx308_queries_with_hits": 8832,
+  "classification_counts_all_aurli1": {
+    "ambiguous": 492,
+    "one_way": 1808,
+    "rbh": 7910,
+    "unmapped": 4649
+  },
+  "quality_counts_all_aurli1": {
+    "high_coverage": 6762,
+    "no_hit": 4649,
+    "partial_or_low_identity": 3448
+  },
+  "near_best_candidate_rows": 11350,
+  "model_leaf_classification_counts": {
+    "iCS1079": {
+      "ambiguous": 32,
+      "one_way": 75,
+      "rbh": 938,
+      "unmapped": 29
+    },
+    "iCY1170_DHA": {
+      "ambiguous": 37,
+      "one_way": 87,
+      "rbh": 1013,
+      "unmapped": 33
+    }
+  },
+  "model_reaction_orthology_status_counts": {
+    "all_leaves_rbh": 2106,
+    "partly_or_not_rbh": 568
+  },
+  "lipid_unique_model_leaf_classification_counts": {
+    "DES": {
+      "rbh": 10,
+      "unmapped": 2
+    },
+    "ELO": {
+      "rbh": 6
+    },
+    "FAS": {
+      "rbh": 18
+    },
+    "PL": {
+      "ambiguous": 1,
+      "one_way": 5,
+      "rbh": 75,
+      "unmapped": 4
+    },
+    "PUFA_synthase": {
+      "one_way": 6,
+      "rbh": 24
+    },
+    "TAG": {
+      "rbh": 4
+    },
+    "beta_oxidation": {
+      "ambiguous": 2,
+      "rbh": 42
+    },
+    "lipolysis": {
+      "rbh": 20,
+      "unmapped": 1
+    }
+  },
+  "priority_lipid_genes": {
+    "configured": 51,
+    "with_any_Aurli1_best_hit": 43,
+    "with_high_coverage_RBH": 37
+  },
+  "diamond": {
+    "version": "diamond version 2.2.4",
+    "parameters": {
+      "max_target_seqs": 50,
+      "evalue": 1e-05,
+      "sensitivity": "very-sensitive",
+      "near_best_bitscore_ratio": 0.95
+    },
+    "commands": [
+      [
+        "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/software/diamond-2.2.4/diamond",
+        "makedb",
+        "--in",
+        "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/aurli1_proteome/Aurli1_GeneCatalog_proteins_20120618.aa.fasta",
+        "--db",
+        "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/aurli1_orthology/aurli1"
+      ],
+      [
+        "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/software/diamond-2.2.4/diamond",
+        "makedb",
+        "--in",
+        "/data/p232701007/projectsAgents/research/GSMM/data/raw/hx308/intake/02_genome_annotation/HX.308.pep",
+        "--db",
+        "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/aurli1_orthology/hx308"
+      ],
+      [
+        "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/software/diamond-2.2.4/diamond",
+        "blastp",
+        "--query",
+        "/data/p232701007/projectsAgents/research/GSMM/data/raw/hx308/intake/02_genome_annotation/HX.308.pep",
+        "--db",
+        "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/aurli1_orthology/aurli1",
+        "--out",
+        "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/aurli1_orthology/hx308_vs_aurli1.tsv",
+        "--max-target-seqs",
+        "50",
+        "--evalue",
+        "1e-5",
+        "--very-sensitive",
+        "--threads",
+        "32",
+        "--outfmt",
+        "6",
+        "qseqid",
+        "sseqid",
+        "pident",
+        "length",
+        "mismatch",
+        "gapopen",
+        "qstart",
+        "qend",
+        "sstart",
+        "send",
+        "evalue",
+        "bitscore",
+        "qlen",
+        "slen",
+        "qcovhsp",
+        "scovhsp"
+      ],
+      [
+        "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/software/diamond-2.2.4/diamond",
+        "blastp",
+        "--query",
+        "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/aurli1_proteome/Aurli1_GeneCatalog_proteins_20120618.aa.fasta",
+        "--db",
+        "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/aurli1_orthology/hx308",
+        "--out",
+        "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/aurli1_orthology/aurli1_vs_hx308.tsv",
+        "--max-target-seqs",
+        "50",
+        "--evalue",
+        "1e-5",
+        "--very-sensitive",
+        "--threads",
+        "32",
+        "--outfmt",
+        "6",
+        "qseqid",
+        "sseqid",
+        "pident",
+        "length",
+        "mismatch",
+        "gapopen",
+        "qstart",
+        "qend",
+        "sstart",
+        "send",
+        "evalue",
+        "bitscore",
+        "qlen",
+        "slen",
+        "qcovhsp",
+        "scovhsp"
+      ]
+    ],
+    "search_executed_this_run": false,
+    "raw_hit_rows": {
+      "hx308_vs_aurli1": 65676,
+      "aurli1_vs_hx308": 70038
+    }
+  },
+  "source": {
+    "dataset": "JGI Aurli1 GeneCatalog proteins (2012-06-18)",
+    "original_database": "JGI MycoCosm Aurli1",
+    "retrieval_source": "https://github.com/phylogenomic/laby_proteomics",
+    "retrieval_commit": "e4d658fa225e13652f4f220af2baf9dfb1250cfa",
+    "retrieval_path": "Proteomics/input_fasta/Aurli1_GeneCatalog_proteins_20120618.aa.fasta",
+    "retrieval_blob": "d256f086d7583458c8b6c6c99e4fe1beb4f80ce7",
+    "supporting_article": "https://doi.org/10.1371/journal.pone.0326651",
+    "license_or_usage": "The GitHub repository declares no license (GitHub API /license returned 404 on 2026-07-16). Treat the proteome as research evidence only; preserve JGI attribution and do not redistribute it.",
+    "accessed": "2026-07-16"
+  },
+  "input_hashes": {
+    "aurli1_fasta": "0ec7702edb184543ed9fed2b9d496cb9ee87da1963d98824e00ea725753b33e2",
+    "hx308_fasta": "e784a0c31d93e619097caaccc66a4a50d33b780f02b10aea57822ee360575bec"
+  },
+  "accepted_hx_gprs": 0,
+  "safety_invariant": "RBH and near-best results prioritize curation but never create an accepted GPR, complex AND, isoenzyme OR, reaction specificity, or compartment assignment.",
+  "outputs": {
+    "all_orthology": "data/processed/hx308/gpr/aurli1_orthology/aurli1_to_hx308_orthology.tsv",
+    "near_best_candidates": "data/processed/hx308/gpr/aurli1_orthology/aurli1_near_best_hx_candidates.tsv",
+    "model_leaf_orthology": "reports/hx308-gpr/aurli1-orthology/model_leaf_orthology.tsv",
+    "lipid_leaf_audit": "reports/hx308-gpr/aurli1-orthology/lipid_leaf_audit.tsv",
+    "priority_lipid_gene_orthology": "reports/hx308-gpr/aurli1-orthology/priority_lipid_gene_orthology.tsv"
+  }
+}

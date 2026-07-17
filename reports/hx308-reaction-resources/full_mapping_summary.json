@@ -1,0 +1,37 @@
+{
+  "reaction_candidate_rows": 5489,
+  "reaction_candidate_genes": 1447,
+  "rhea_chemistry_rows": 3625,
+  "modelseed_crossreferenced_rows": 5076,
+  "candidate_grades": {
+    "B_review": 4416,
+    "A_candidate": 1073
+  },
+  "transport_candidate_rows": 297,
+  "transport_exact_tcdb_matches": 297,
+  "transport_grades": {
+    "C": 90,
+    "B": 207
+  },
+  "lipid_candidate_rows": 325,
+  "lipid_candidate_genes": 308,
+  "lipid_categories": {
+    "tag_phospholipid_synthesis": 169,
+    "beta_oxidation": 41,
+    "lipolysis": 86,
+    "elongase_desaturase": 24,
+    "pufa_synthase_pks": 3,
+    "type_i_fas": 2
+  },
+  "pufa_orf_members": [
+    "A1117",
+    "A1592",
+    "A1593"
+  ],
+  "limitations": [
+    "Rhea and ModelSEED direction fields are database priors, not condition-specific thermodynamic bounds.",
+    "TCDB accession matches identify reference systems/families; substrate, coupling, membrane and direction remain candidates.",
+    "TranSyT was not run because the web database has no exposed version and project protein upload was not authorized.",
+    "PUFA synthase overall chemistry is not invented when databases lack a balanced DHA/EPA lumped reaction; ORF-A/B/C module evidence remains partial."
+  ]
+}

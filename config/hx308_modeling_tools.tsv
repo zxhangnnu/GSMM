@@ -1,0 +1,7 @@
+tool_id	purpose	version	official_url	accessed	license	local_environment	status
+COBRAPY	constraint-based model construction and analysis	0.31.1	https://github.com/opencobra/cobrapy	2026-07-16	LGPL-2.1-or-later	.venv/modeling	installed_import_verified
+LIBSBML	SBML Level 3/FBC read-write validation	5.21.1	https://github.com/sbmlteam/libsbml	2026-07-16	LGPL-2.1	.venv/modeling	installed_import_verified
+MEMOTE	GEM test and quality report	0.17.0	https://github.com/opencobra/memote	2026-07-16	Apache-2.0	.venv/modeling	installed_cli_verified
+EQUILIBRATOR_API	conditional thermodynamic estimates	0.7.0	https://github.com/equilibrator/equilibrator-api	2026-07-16	MIT	.venv/modeling	installed_import_verified
+OPENPYXL	read author-supplied XLSX evidence tables reproducibly	3.1.5	https://openpyxl.readthedocs.io/	2026-07-16	MIT	.venv/modeling	installed_import_verified
+RAVEN	independent multi-template/KEGG reconstruction method comparison	2.11.2	https://github.com/SysBioChalmers/RAVEN/releases/tag/v2.11.2	2026-07-16	GPL-3.0	unavailable_no_matlab_or_octave	current_release_reviewed_not_executed; Python evidence-ledger workflow retained

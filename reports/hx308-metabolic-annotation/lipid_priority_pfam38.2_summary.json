@@ -1,0 +1,1031 @@
+{
+  "target_protein_count": 51,
+  "proteins_with_pfam_domain": 50,
+  "domain_hit_count": 124,
+  "unique_pfam_accessions": 49,
+  "hits_per_gene": {
+    "A0015": 2,
+    "A0187": 1,
+    "A0680": 1,
+    "A0682": 1,
+    "A0697": 1,
+    "A1117": 3,
+    "A1240": 1,
+    "A1592": 17,
+    "A1593": 5,
+    "A1724": 3,
+    "A1762": 1,
+    "A2118": 1,
+    "A2235": 1,
+    "A2267": 2,
+    "A2597": 7,
+    "A2745": 2,
+    "A2750": 2,
+    "A3492": 12,
+    "A3679": 1,
+    "A3727": 1,
+    "A4323": 2,
+    "A4441": 2,
+    "A4585": 2,
+    "A4661": 2,
+    "A5023": 5,
+    "A5041": 4,
+    "A5399": 1,
+    "A5802": 1,
+    "A5908": 5,
+    "A5914": 1,
+    "A5946": 1,
+    "A6239": 1,
+    "A6268": 2,
+    "A6269": 1,
+    "A6275": 1,
+    "A6382": 1,
+    "A6563": 5,
+    "A7337": 2,
+    "A7524": 1,
+    "A7740": 1,
+    "A7795": 1,
+    "A7867": 2,
+    "A7868": 2,
+    "A7869": 2,
+    "A8596": 1,
+    "A8616": 1,
+    "A8671": 1,
+    "A8897": 1,
+    "A9230": 4,
+    "A9299": 3
+  },
+  "architectures": {
+    "A0015": [
+      {
+        "pfam_accession": "PF00173",
+        "pfam_name": "Cyt-b5",
+        "alignment_start": 82,
+        "alignment_end": 153,
+        "independent_evalue": "9.5e-21"
+      },
+      {
+        "pfam_accession": "PF00487",
+        "pfam_name": "FA_desaturase",
+        "alignment_start": 211,
+        "alignment_end": 476,
+        "independent_evalue": "6.5e-31"
+      }
+    ],
+    "A0187": [
+      {
+        "pfam_accession": "PF01553",
+        "pfam_name": "Acyltransferase",
+        "alignment_start": 136,
+        "alignment_end": 265,
+        "independent_evalue": "1.3e-23"
+      }
+    ],
+    "A0680": [
+      {
+        "pfam_accession": "PF01734",
+        "pfam_name": "Patatin",
+        "alignment_start": 326,
+        "alignment_end": 550,
+        "independent_evalue": "4.8e-27"
+      }
+    ],
+    "A0682": [
+      {
+        "pfam_accession": "PF08235",
+        "pfam_name": "LNS2",
+        "alignment_start": 134,
+        "alignment_end": 303,
+        "independent_evalue": "1.9e-12"
+      }
+    ],
+    "A0697": [
+      {
+        "pfam_accession": "PF10230",
+        "pfam_name": "LIDHydrolase",
+        "alignment_start": 88,
+        "alignment_end": 349,
+        "independent_evalue": "1.3e-52"
+      }
+    ],
+    "A1117": [
+      {
+        "pfam_accession": "PF07977",
+        "pfam_name": "FabA",
+        "alignment_start": 274,
+        "alignment_end": 401,
+        "independent_evalue": "1.4e-33"
+      },
+      {
+        "pfam_accession": "PF07977",
+        "pfam_name": "FabA",
+        "alignment_start": 810,
+        "alignment_end": 939,
+        "independent_evalue": "6.3e-28"
+      },
+      {
+        "pfam_accession": "PF21607",
+        "pfam_name": "FabD_helical_ins",
+        "alignment_start": 1347,
+        "alignment_end": 1428,
+        "independent_evalue": "1.3e-27"
+      }
+    ],
+    "A1240": [
+      {
+        "pfam_accession": "PF01151",
+        "pfam_name": "ELO",
+        "alignment_start": 78,
+        "alignment_end": 314,
+        "independent_evalue": "4.7e-63"
+      }
+    ],
+    "A1592": [
+      {
+        "pfam_accession": "PF00109",
+        "pfam_name": "ketoacyl-synt",
+        "alignment_start": 15,
+        "alignment_end": 293,
+        "independent_evalue": "1.3e-52"
+      },
+      {
+        "pfam_accession": "PF02801",
+        "pfam_name": "Ketoacyl-synt_C",
+        "alignment_start": 301,
+        "alignment_end": 420,
+        "independent_evalue": "1e-35"
+      },
+      {
+        "pfam_accession": "PF16197",
+        "pfam_name": "KAsynt_C_assoc",
+        "alignment_start": 432,
+        "alignment_end": 510,
+        "independent_evalue": "6.4e-11"
+      },
+      {
+        "pfam_accession": "PF00698",
+        "pfam_name": "Acyl_transf_1",
+        "alignment_start": 721,
+        "alignment_end": 886,
+        "independent_evalue": "3.4e-14"
+      },
+      {
+        "pfam_accession": "PF00550",
+        "pfam_name": "PP-binding",
+        "alignment_start": 1094,
+        "alignment_end": 1159,
+        "independent_evalue": "5.7e-07"
+      },
+      {
+        "pfam_accession": "PF00550",
+        "pfam_name": "PP-binding",
+        "alignment_start": 1203,
+        "alignment_end": 1268,
+        "independent_evalue": "1.4e-06"
+      },
+      {
+        "pfam_accession": "PF00550",
+        "pfam_name": "PP-binding",
+        "alignment_start": 1314,
+        "alignment_end": 1379,
+        "independent_evalue": "1.1e-06"
+      },
+      {
+        "pfam_accession": "PF00550",
+        "pfam_name": "PP-binding",
+        "alignment_start": 1425,
+        "alignment_end": 1490,
+        "independent_evalue": "1.1e-06"
+      },
+      {
+        "pfam_accession": "PF00550",
+        "pfam_name": "PP-binding",
+        "alignment_start": 1541,
+        "alignment_end": 1606,
+        "independent_evalue": "1.1e-06"
+      },
+      {
+        "pfam_accession": "PF00550",
+        "pfam_name": "PP-binding",
+        "alignment_start": 1652,
+        "alignment_end": 1717,
+        "independent_evalue": "1.1e-06"
+      },
+      {
+        "pfam_accession": "PF00550",
+        "pfam_name": "PP-binding",
+        "alignment_start": 1756,
+        "alignment_end": 1821,
+        "independent_evalue": "1.1e-06"
+      },
+      {
+        "pfam_accession": "PF00550",
+        "pfam_name": "PP-binding",
+        "alignment_start": 1867,
+        "alignment_end": 1932,
+        "independent_evalue": "1.1e-06"
+      },
+      {
+        "pfam_accession": "PF00550",
+        "pfam_name": "PP-binding",
+        "alignment_start": 1971,
+        "alignment_end": 2036,
+        "independent_evalue": "1.1e-06"
+      },
+      {
+        "pfam_accession": "PF08659",
+        "pfam_name": "KR",
+        "alignment_start": 2322,
+        "alignment_end": 2548,
+        "independent_evalue": "8.5e-27"
+      },
+      {
+        "pfam_accession": "PF00106",
+        "pfam_name": "adh_short",
+        "alignment_start": 2409,
+        "alignment_end": 2555,
+        "independent_evalue": "7.7e-10"
+      },
+      {
+        "pfam_accession": "PF21089",
+        "pfam_name": "PKS_DH_N",
+        "alignment_start": 2602,
+        "alignment_end": 2690,
+        "independent_evalue": "4.5e-06"
+      },
+      {
+        "pfam_accession": "PF14765",
+        "pfam_name": "PS-DH",
+        "alignment_start": 2743,
+        "alignment_end": 2864,
+        "independent_evalue": "9.2e-11"
+      }
+    ],
+    "A1593": [
+      {
+        "pfam_accession": "PF00109",
+        "pfam_name": "ketoacyl-synt",
+        "alignment_start": 16,
+        "alignment_end": 277,
+        "independent_evalue": "4.1e-25"
+      },
+      {
+        "pfam_accession": "PF02801",
+        "pfam_name": "Ketoacyl-synt_C",
+        "alignment_start": 285,
+        "alignment_end": 395,
+        "independent_evalue": "1.4e-25"
+      },
+      {
+        "pfam_accession": "PF00109",
+        "pfam_name": "ketoacyl-synt",
+        "alignment_start": 470,
+        "alignment_end": 732,
+        "independent_evalue": "1.5e-31"
+      },
+      {
+        "pfam_accession": "PF02801",
+        "pfam_name": "Ketoacyl-synt_C",
+        "alignment_start": 755,
+        "alignment_end": 854,
+        "independent_evalue": "7.8e-08"
+      },
+      {
+        "pfam_accession": "PF21607",
+        "pfam_name": "FabD_helical_ins",
+        "alignment_start": 1887,
+        "alignment_end": 1968,
+        "independent_evalue": "8e-27"
+      }
+    ],
+    "A1724": [
+      {
+        "pfam_accession": "PF14749",
+        "pfam_name": "Acyl-CoA_ox_N",
+        "alignment_start": 35,
+        "alignment_end": 149,
+        "independent_evalue": "5.2e-18"
+      },
+      {
+        "pfam_accession": "PF22924",
+        "pfam_name": "ACOX_C_alpha1",
+        "alignment_start": 302,
+        "alignment_end": 480,
+        "independent_evalue": "6.9e-51"
+      },
+      {
+        "pfam_accession": "PF01756",
+        "pfam_name": "ACOX",
+        "alignment_start": 526,
+        "alignment_end": 704,
+        "independent_evalue": "4.7e-45"
+      }
+    ],
+    "A1762": [
+      {
+        "pfam_accession": "PF01569",
+        "pfam_name": "PAP2",
+        "alignment_start": 119,
+        "alignment_end": 333,
+        "independent_evalue": "5.8e-18"
+      }
+    ],
+    "A2118": [
+      {
+        "pfam_accession": "PF01553",
+        "pfam_name": "Acyltransferase",
+        "alignment_start": 503,
+        "alignment_end": 613,
+        "independent_evalue": "3.9e-23"
+      }
+    ],
+    "A2235": [
+      {
+        "pfam_accession": "PF01569",
+        "pfam_name": "PAP2",
+        "alignment_start": 240,
+        "alignment_end": 455,
+        "independent_evalue": "8.1e-13"
+      }
+    ],
+    "A2267": [
+      {
+        "pfam_accession": "PF00108",
+        "pfam_name": "Thiolase_N",
+        "alignment_start": 6,
+        "alignment_end": 262,
+        "independent_evalue": "2.9e-62"
+      },
+      {
+        "pfam_accession": "PF02803",
+        "pfam_name": "Thiolase_C",
+        "alignment_start": 270,
+        "alignment_end": 392,
+        "independent_evalue": "1.4e-41"
+      }
+    ],
+    "A2597": [
+      {
+        "pfam_accession": "PF00698",
+        "pfam_name": "Acyl_transf_1",
+        "alignment_start": 6,
+        "alignment_end": 120,
+        "independent_evalue": "1.5e-08"
+      },
+      {
+        "pfam_accession": "PF00109",
+        "pfam_name": "ketoacyl-synt",
+        "alignment_start": 405,
+        "alignment_end": 625,
+        "independent_evalue": "1.7e-41"
+      },
+      {
+        "pfam_accession": "PF02801",
+        "pfam_name": "Ketoacyl-synt_C",
+        "alignment_start": 650,
+        "alignment_end": 768,
+        "independent_evalue": "4e-36"
+      },
+      {
+        "pfam_accession": "PF16197",
+        "pfam_name": "KAsynt_C_assoc",
+        "alignment_start": 796,
+        "alignment_end": 866,
+        "independent_evalue": "1e-07"
+      },
+      {
+        "pfam_accession": "PF07992",
+        "pfam_name": "Pyr_redox_2",
+        "alignment_start": 1520,
+        "alignment_end": 1724,
+        "independent_evalue": "3e-09"
+      },
+      {
+        "pfam_accession": "PF00890",
+        "pfam_name": "FAD_binding_2",
+        "alignment_start": 1522,
+        "alignment_end": 1563,
+        "independent_evalue": "0.0002"
+      },
+      {
+        "pfam_accession": "PF13450",
+        "pfam_name": "NAD_binding_8",
+        "alignment_start": 1524,
+        "alignment_end": 1581,
+        "independent_evalue": "2.5e-07"
+      }
+    ],
+    "A2745": [
+      {
+        "pfam_accession": "PF00173",
+        "pfam_name": "Cyt-b5",
+        "alignment_start": 227,
+        "alignment_end": 290,
+        "independent_evalue": "6.7e-11"
+      },
+      {
+        "pfam_accession": "PF00487",
+        "pfam_name": "FA_desaturase",
+        "alignment_start": 357,
+        "alignment_end": 536,
+        "independent_evalue": "6.1e-10"
+      }
+    ],
+    "A2750": [
+      {
+        "pfam_accession": "PF04083",
+        "pfam_name": "Abhydro_lipase",
+        "alignment_start": 693,
+        "alignment_end": 747,
+        "independent_evalue": "7.4e-15"
+      },
+      {
+        "pfam_accession": "PF00561",
+        "pfam_name": "Abhydrolase_1",
+        "alignment_start": 729,
+        "alignment_end": 887,
+        "independent_evalue": "1.2e-05"
+      }
+    ],
+    "A3492": [
+      {
+        "pfam_accession": "PF16073",
+        "pfam_name": "SAT",
+        "alignment_start": 31,
+        "alignment_end": 238,
+        "independent_evalue": "2.3e-16"
+      },
+      {
+        "pfam_accession": "PF08354",
+        "pfam_name": "Fas1-AflB-like_hel",
+        "alignment_start": 630,
+        "alignment_end": 995,
+        "independent_evalue": "2.3e-128"
+      },
+      {
+        "pfam_accession": "PF01575",
+        "pfam_name": "MaoC_dehydratas",
+        "alignment_start": 1446,
+        "alignment_end": 1547,
+        "independent_evalue": "2.1e-15"
+      },
+      {
+        "pfam_accession": "PF00698",
+        "pfam_name": "Acyl_transf_1",
+        "alignment_start": 1569,
+        "alignment_end": 1934,
+        "independent_evalue": "4.2e-44"
+      },
+      {
+        "pfam_accession": "PF18325",
+        "pfam_name": "Fas_alpha_ACP",
+        "alignment_start": 2112,
+        "alignment_end": 2271,
+        "independent_evalue": "3.5e-43"
+      },
+      {
+        "pfam_accession": "PF18325",
+        "pfam_name": "Fas_alpha_ACP",
+        "alignment_start": 2304,
+        "alignment_end": 2386,
+        "independent_evalue": "9.8e-14"
+      },
+      {
+        "pfam_accession": "PF18314",
+        "pfam_name": "FAS_I_H",
+        "alignment_start": 2443,
+        "alignment_end": 2530,
+        "independent_evalue": "4.9e-20"
+      },
+      {
+        "pfam_accession": "PF18314",
+        "pfam_name": "FAS_I_H",
+        "alignment_start": 2561,
+        "alignment_end": 2667,
+        "independent_evalue": "2.7e-10"
+      },
+      {
+        "pfam_accession": "PF00106",
+        "pfam_name": "adh_short",
+        "alignment_start": 2835,
+        "alignment_end": 3035,
+        "independent_evalue": "3.7e-07"
+      },
+      {
+        "pfam_accession": "PF00109",
+        "pfam_name": "ketoacyl-synt",
+        "alignment_start": 3344,
+        "alignment_end": 3555,
+        "independent_evalue": "2.5e-17"
+      },
+      {
+        "pfam_accession": "PF02801",
+        "pfam_name": "Ketoacyl-synt_C",
+        "alignment_start": 3669,
+        "alignment_end": 3758,
+        "independent_evalue": "1.4e-08"
+      },
+      {
+        "pfam_accession": "PF01648",
+        "pfam_name": "ACPS",
+        "alignment_start": 3947,
+        "alignment_end": 4048,
+        "independent_evalue": "7.1e-14"
+      }
+    ],
+    "A3679": [
+      {
+        "pfam_accession": "PF01569",
+        "pfam_name": "PAP2",
+        "alignment_start": 122,
+        "alignment_end": 264,
+        "independent_evalue": "6.8e-24"
+      }
+    ],
+    "A3727": [
+      {
+        "pfam_accession": "PF01151",
+        "pfam_name": "ELO",
+        "alignment_start": 87,
+        "alignment_end": 294,
+        "independent_evalue": "8e-37"
+      }
+    ],
+    "A4323": [
+      {
+        "pfam_accession": "PF00173",
+        "pfam_name": "Cyt-b5",
+        "alignment_start": 29,
+        "alignment_end": 84,
+        "independent_evalue": "4.3e-08"
+      },
+      {
+        "pfam_accession": "PF00487",
+        "pfam_name": "FA_desaturase",
+        "alignment_start": 164,
+        "alignment_end": 422,
+        "independent_evalue": "8e-28"
+      }
+    ],
+    "A4441": [
+      {
+        "pfam_accession": "PF08235",
+        "pfam_name": "LNS2",
+        "alignment_start": 106,
+        "alignment_end": 325,
+        "independent_evalue": "2.7e-44"
+      },
+      {
+        "pfam_accession": "PF09949",
+        "pfam_name": "APP1_cat",
+        "alignment_start": 143,
+        "alignment_end": 252,
+        "independent_evalue": "1.4e-06"
+      }
+    ],
+    "A4585": [
+      {
+        "pfam_accession": "PF22624",
+        "pfam_name": "AASDHPPT_N",
+        "alignment_start": 43,
+        "alignment_end": 137,
+        "independent_evalue": "1e-24"
+      },
+      {
+        "pfam_accession": "PF01648",
+        "pfam_name": "ACPS",
+        "alignment_start": 141,
+        "alignment_end": 222,
+        "independent_evalue": "2.2e-12"
+      }
+    ],
+    "A4661": [
+      {
+        "pfam_accession": "PF00173",
+        "pfam_name": "Cyt-b5",
+        "alignment_start": 12,
+        "alignment_end": 80,
+        "independent_evalue": "3.6e-19"
+      },
+      {
+        "pfam_accession": "PF00487",
+        "pfam_name": "FA_desaturase",
+        "alignment_start": 164,
+        "alignment_end": 488,
+        "independent_evalue": "1.8e-27"
+      }
+    ],
+    "A5023": [
+      {
+        "pfam_accession": "PF00378",
+        "pfam_name": "ECH_1",
+        "alignment_start": 17,
+        "alignment_end": 202,
+        "independent_evalue": "4.7e-38"
+      },
+      {
+        "pfam_accession": "PF16113",
+        "pfam_name": "ECH_2",
+        "alignment_start": 28,
+        "alignment_end": 251,
+        "independent_evalue": "7.4e-29"
+      },
+      {
+        "pfam_accession": "PF02737",
+        "pfam_name": "3HCDH_N",
+        "alignment_start": 305,
+        "alignment_end": 482,
+        "independent_evalue": "1.3e-59"
+      },
+      {
+        "pfam_accession": "PF00725",
+        "pfam_name": "3HCDH",
+        "alignment_start": 485,
+        "alignment_end": 573,
+        "independent_evalue": "3.4e-13"
+      },
+      {
+        "pfam_accession": "PF00725",
+        "pfam_name": "3HCDH",
+        "alignment_start": 608,
+        "alignment_end": 694,
+        "independent_evalue": "3.9e-09"
+      }
+    ],
+    "A5041": [
+      {
+        "pfam_accession": "PF00561",
+        "pfam_name": "Abhydrolase_1",
+        "alignment_start": 46,
+        "alignment_end": 117,
+        "independent_evalue": "8.8e-06"
+      },
+      {
+        "pfam_accession": "PF02089",
+        "pfam_name": "Palm_thioest",
+        "alignment_start": 52,
+        "alignment_end": 133,
+        "independent_evalue": "1.5e-07"
+      },
+      {
+        "pfam_accession": "PF02450",
+        "pfam_name": "LCAT",
+        "alignment_start": 66,
+        "alignment_end": 122,
+        "independent_evalue": "5.9e-05"
+      },
+      {
+        "pfam_accession": "PF07819",
+        "pfam_name": "PGAP1",
+        "alignment_start": 75,
+        "alignment_end": 123,
+        "independent_evalue": "5e-07"
+      }
+    ],
+    "A5399": [
+      {
+        "pfam_accession": "PF01553",
+        "pfam_name": "Acyltransferase",
+        "alignment_start": 124,
+        "alignment_end": 248,
+        "independent_evalue": "2.9e-20"
+      }
+    ],
+    "A5802": [
+      {
+        "pfam_accession": "PF09949",
+        "pfam_name": "APP1_cat",
+        "alignment_start": 312,
+        "alignment_end": 483,
+        "independent_evalue": "5.3e-07"
+      }
+    ],
+    "A5908": [
+      {
+        "pfam_accession": "PF00378",
+        "pfam_name": "ECH_1",
+        "alignment_start": 7,
+        "alignment_end": 196,
+        "independent_evalue": "1.9e-36"
+      },
+      {
+        "pfam_accession": "PF16113",
+        "pfam_name": "ECH_2",
+        "alignment_start": 20,
+        "alignment_end": 238,
+        "independent_evalue": "1.5e-19"
+      },
+      {
+        "pfam_accession": "PF02737",
+        "pfam_name": "3HCDH_N",
+        "alignment_start": 295,
+        "alignment_end": 476,
+        "independent_evalue": "5.1e-55"
+      },
+      {
+        "pfam_accession": "PF00725",
+        "pfam_name": "3HCDH",
+        "alignment_start": 480,
+        "alignment_end": 584,
+        "independent_evalue": "4.8e-18"
+      },
+      {
+        "pfam_accession": "PF00725",
+        "pfam_name": "3HCDH",
+        "alignment_start": 619,
+        "alignment_end": 706,
+        "independent_evalue": "1.5e-09"
+      }
+    ],
+    "A5914": [
+      {
+        "pfam_accession": "PF00487",
+        "pfam_name": "FA_desaturase",
+        "alignment_start": 83,
+        "alignment_end": 392,
+        "independent_evalue": "5.1e-18"
+      }
+    ],
+    "A5946": [
+      {
+        "pfam_accession": "PF00487",
+        "pfam_name": "FA_desaturase",
+        "alignment_start": 1634,
+        "alignment_end": 1895,
+        "independent_evalue": "3.3e-33"
+      }
+    ],
+    "A6239": [
+      {
+        "pfam_accession": "PF01151",
+        "pfam_name": "ELO",
+        "alignment_start": 41,
+        "alignment_end": 270,
+        "independent_evalue": "4.6e-58"
+      }
+    ],
+    "A6268": [
+      {
+        "pfam_accession": "PF00755",
+        "pfam_name": "Carn_acyltransf",
+        "alignment_start": 186,
+        "alignment_end": 388,
+        "independent_evalue": "1.5e-60"
+      },
+      {
+        "pfam_accession": "PF00755",
+        "pfam_name": "Carn_acyltransf",
+        "alignment_start": 452,
+        "alignment_end": 847,
+        "independent_evalue": "5.9e-98"
+      }
+    ],
+    "A6269": [
+      {
+        "pfam_accession": "PF01151",
+        "pfam_name": "ELO",
+        "alignment_start": 27,
+        "alignment_end": 246,
+        "independent_evalue": "6.1e-41"
+      }
+    ],
+    "A6275": [
+      {
+        "pfam_accession": "PF01151",
+        "pfam_name": "ELO",
+        "alignment_start": 137,
+        "alignment_end": 399,
+        "independent_evalue": "3.4e-68"
+      }
+    ],
+    "A6382": [
+      {
+        "pfam_accession": "PF01553",
+        "pfam_name": "Acyltransferase",
+        "alignment_start": 34,
+        "alignment_end": 161,
+        "independent_evalue": "2.1e-18"
+      }
+    ],
+    "A6563": [
+      {
+        "pfam_accession": "PF00378",
+        "pfam_name": "ECH_1",
+        "alignment_start": 47,
+        "alignment_end": 252,
+        "independent_evalue": "2.4e-45"
+      },
+      {
+        "pfam_accession": "PF16113",
+        "pfam_name": "ECH_2",
+        "alignment_start": 50,
+        "alignment_end": 228,
+        "independent_evalue": "1.2e-27"
+      },
+      {
+        "pfam_accession": "PF02737",
+        "pfam_name": "3HCDH_N",
+        "alignment_start": 348,
+        "alignment_end": 531,
+        "independent_evalue": "9.1e-55"
+      },
+      {
+        "pfam_accession": "PF00725",
+        "pfam_name": "3HCDH",
+        "alignment_start": 533,
+        "alignment_end": 628,
+        "independent_evalue": "1.6e-21"
+      },
+      {
+        "pfam_accession": "PF00725",
+        "pfam_name": "3HCDH",
+        "alignment_start": 662,
+        "alignment_end": 744,
+        "independent_evalue": "9.6e-05"
+      }
+    ],
+    "A7310": [],
+    "A7337": [
+      {
+        "pfam_accession": "PF00108",
+        "pfam_name": "Thiolase_N",
+        "alignment_start": 87,
+        "alignment_end": 344,
+        "independent_evalue": "2.7e-76"
+      },
+      {
+        "pfam_accession": "PF02803",
+        "pfam_name": "Thiolase_C",
+        "alignment_start": 354,
+        "alignment_end": 473,
+        "independent_evalue": "3.7e-44"
+      }
+    ],
+    "A7524": [
+      {
+        "pfam_accession": "PF00755",
+        "pfam_name": "Carn_acyltransf",
+        "alignment_start": 31,
+        "alignment_end": 637,
+        "independent_evalue": "1.2e-167"
+      }
+    ],
+    "A7740": [
+      {
+        "pfam_accession": "PF00487",
+        "pfam_name": "FA_desaturase",
+        "alignment_start": 127,
+        "alignment_end": 403,
+        "independent_evalue": "1.6e-25"
+      }
+    ],
+    "A7795": [
+      {
+        "pfam_accession": "PF03982",
+        "pfam_name": "DAGAT",
+        "alignment_start": 525,
+        "alignment_end": 778,
+        "independent_evalue": "3.5e-34"
+      }
+    ],
+    "A7867": [
+      {
+        "pfam_accession": "PF03007",
+        "pfam_name": "WS_DGAT_cat",
+        "alignment_start": 139,
+        "alignment_end": 355,
+        "independent_evalue": "1.3e-18"
+      },
+      {
+        "pfam_accession": "PF06974",
+        "pfam_name": "WS_DGAT_C",
+        "alignment_start": 405,
+        "alignment_end": 543,
+        "independent_evalue": "3.6e-13"
+      }
+    ],
+    "A7868": [
+      {
+        "pfam_accession": "PF03007",
+        "pfam_name": "WS_DGAT_cat",
+        "alignment_start": 87,
+        "alignment_end": 304,
+        "independent_evalue": "1e-14"
+      },
+      {
+        "pfam_accession": "PF06974",
+        "pfam_name": "WS_DGAT_C",
+        "alignment_start": 354,
+        "alignment_end": 493,
+        "independent_evalue": "2.6e-13"
+      }
+    ],
+    "A7869": [
+      {
+        "pfam_accession": "PF03007",
+        "pfam_name": "WS_DGAT_cat",
+        "alignment_start": 84,
+        "alignment_end": 299,
+        "independent_evalue": "2.3e-11"
+      },
+      {
+        "pfam_accession": "PF06974",
+        "pfam_name": "WS_DGAT_C",
+        "alignment_start": 349,
+        "alignment_end": 486,
+        "independent_evalue": "2.6e-15"
+      }
+    ],
+    "A8596": [
+      {
+        "pfam_accession": "PF03982",
+        "pfam_name": "DAGAT",
+        "alignment_start": 632,
+        "alignment_end": 846,
+        "independent_evalue": "5.3e-34"
+      }
+    ],
+    "A8616": [
+      {
+        "pfam_accession": "PF03982",
+        "pfam_name": "DAGAT",
+        "alignment_start": 212,
+        "alignment_end": 504,
+        "independent_evalue": "9.1e-91"
+      }
+    ],
+    "A8671": [
+      {
+        "pfam_accession": "PF01151",
+        "pfam_name": "ELO",
+        "alignment_start": 72,
+        "alignment_end": 266,
+        "independent_evalue": "1.5e-32"
+      }
+    ],
+    "A8897": [
+      {
+        "pfam_accession": "PF00755",
+        "pfam_name": "Carn_acyltransf",
+        "alignment_start": 33,
+        "alignment_end": 392,
+        "independent_evalue": "3.4e-86"
+      }
+    ],
+    "A9230": [
+      {
+        "pfam_accession": "PF14749",
+        "pfam_name": "Acyl-CoA_ox_N",
+        "alignment_start": 16,
+        "alignment_end": 130,
+        "independent_evalue": "2.8e-11"
+      },
+      {
+        "pfam_accession": "PF02770",
+        "pfam_name": "Acyl-CoA_dh_M",
+        "alignment_start": 132,
+        "alignment_end": 243,
+        "independent_evalue": "5.5e-08"
+      },
+      {
+        "pfam_accession": "PF22924",
+        "pfam_name": "ACOX_C_alpha1",
+        "alignment_start": 299,
+        "alignment_end": 462,
+        "independent_evalue": "9.7e-50"
+      },
+      {
+        "pfam_accession": "PF01756",
+        "pfam_name": "ACOX",
+        "alignment_start": 513,
+        "alignment_end": 680,
+        "independent_evalue": "2.3e-33"
+      }
+    ],
+    "A9299": [
+      {
+        "pfam_accession": "PF14749",
+        "pfam_name": "Acyl-CoA_ox_N",
+        "alignment_start": 39,
+        "alignment_end": 153,
+        "independent_evalue": "1.2e-06"
+      },
+      {
+        "pfam_accession": "PF22924",
+        "pfam_name": "ACOX_C_alpha1",
+        "alignment_start": 303,
+        "alignment_end": 469,
+        "independent_evalue": "5.2e-46"
+      },
+      {
+        "pfam_accession": "PF01756",
+        "pfam_name": "ACOX",
+        "alignment_start": 515,
+        "alignment_end": 688,
+        "independent_evalue": "8.1e-34"
+      }
+    ]
+  },
+  "pfam_release": "Pfam38.2",
+  "hmmer_cutoff": "gathering_threshold"
+}

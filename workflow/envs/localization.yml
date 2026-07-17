@@ -1,0 +1,16 @@
+name: hx308-localization
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10.12
+  - pytorch=2.7.1
+  - pytorch-cuda=12.6
+  - h5py=3.16.0
+  - pip
+  - pip:
+      - transformers==4.53.2
+      - sentencepiece==0.2.0
+      - typer==0.16.0
+      - git+https://github.com/BioinfoMachineLearning/TMbed.git@e87e5dd49738766ad3952fe043c25996827c056d

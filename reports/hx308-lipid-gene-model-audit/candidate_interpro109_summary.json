@@ -1,0 +1,29 @@
+{
+  "expected_proteins": 3,
+  "proteins_with_any_match": 3,
+  "proteins_without_any_match": [],
+  "match_rows": 63,
+  "analysis_match_counts": {
+    "CDD": 6,
+    "Gene3D": 11,
+    "MobiDBLite": 15,
+    "NCBIfam": 2,
+    "PANTHER": 3,
+    "PIRSF": 1,
+    "Pfam": 10,
+    "ProSiteProfiles": 2,
+    "SMART": 1,
+    "SUPERFAMILY": 12
+  },
+  "unique_signature_accessions": 28,
+  "proteins_with_interpro_entry": 3,
+  "unique_interpro_accessions": 17,
+  "proteins_with_go_terms": 3,
+  "scope": "provisional_reannotated_lipid_gene_models",
+  "interproscan_release": "5.78-109.0",
+  "interpro_release": "109.0",
+  "input_fasta_sha256": "80f83e5916fd4352a8d53c9ca818ff14b322c16fd924b858014467c2f0d357d3",
+  "interpro_tsv_sha256": "7ef095e06e46c8b10129112fb1d4a15c46acbbad78ba25ae9e15e870f0dada71",
+  "key_lipid_architectures": {},
+  "interpretation": "Domain matches support candidate adjudication; they do not independently create reactions or GPRs."
+}

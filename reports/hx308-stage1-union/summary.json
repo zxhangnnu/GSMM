@@ -1,0 +1,313 @@
+{
+  "status": "draft_not_release_accepted",
+  "scope": "three-reference authoritative chemistry union with evidence-gated HX GPRs",
+  "cluster_count": 3487,
+  "base": {
+    "reactions": 2095,
+    "metabolites": 1657,
+    "genes": 473
+  },
+  "union": {
+    "reactions": 2191,
+    "metabolites": 1750,
+    "genes": 576
+  },
+  "added": {
+    "reactions": 96,
+    "metabolites": 93,
+    "genes": 103
+  },
+  "reactions_with_gpr": 944,
+  "unique_hx_genes_in_gpr": 576,
+  "cluster_action_counts": {
+    "add_balanced_reaction_with_supported_gpr": 93,
+    "add_union_gpr_to_base_reaction": 88,
+    "reject_chemistry_gate": 784,
+    "reject_chemistry_without_supported_gpr": 449,
+    "reject_lipid_without_manual_override": 197,
+    "retain_base": 707,
+    "retain_base_without_union_gpr": 1169
+  },
+  "chemistry_status_counts": {
+    "base_iVS_existing": 1964,
+    "chemistry_accepted": 559,
+    "invalid_blank_species_reference": 3,
+    "mass_or_charge_unbalanced": 44,
+    "metabolite_identity_conflict": 847,
+    "new_metabolite_missing_formula_or_charge": 70
+  },
+  "gpr_grade_counts": {
+    "A_curated": 1,
+    "B_supported": 1206,
+    "C_candidate": 350,
+    "U": 1930
+  },
+  "gpr_decision_state_counts": {
+    "accepted": 944,
+    "unresolved": 2599
+  },
+  "gpr_decision_grade_counts": {
+    "A_curated": 1,
+    "A_curated_chemistry_B_supported_GPR": 3,
+    "B_supported": 1259,
+    "C_candidate": 350,
+    "U": 1930
+  },
+  "candidate_gene_space": 1452,
+  "candidate_gene_fraction_accepted": 0.39669421487603307,
+  "full_metabolic_candidate_universe": 5007,
+  "full_metabolic_candidate_fraction_in_union_gpr": 0.11503894547633313,
+  "authoritative_external_patch": {
+    "authority": "external_chemistry_patch candidate_adjudication + reaction_patch",
+    "input_candidates": 981,
+    "patch_reactions": 5,
+    "integration_ready_rows": 3,
+    "active_reactions_merged": 3,
+    "direction_pending_not_merged": 2,
+    "accepted_patch_genes": 5,
+    "patch_summary": {
+      "scope": "standalone evidence patch outside iVS1191+iCS1079+iCY1170; not gapfill; not merged into core or lipid",
+      "input_candidates": 981,
+      "input_chemistry_states": {
+        "A_balanced_database_chemistry_candidate": 482,
+        "B_Rhea_curated_requires_compound_crosswalk": 236,
+        "C_chemistry_unresolved": 263
+      },
+      "accepted_patch_reactions": 5,
+      "accepted_patch_genes": 5,
+      "accepted_patch_metabolites": 23,
+      "accepted_by_chemistry_source": {
+        "ModelSEED_v1.1.2_KEGG_exact_alias": 3,
+        "Rhea_141_master_ChEBI_to_ModelSEED_unique_crosswalk": 2
+      },
+      "integration_ready_reactions": 3,
+      "patch_only_direction_pending_reactions": 2,
+      "ec_ready_reactions": 3,
+      "ec_not_ready_reactions": 2,
+      "rhea_crosswalk": {
+        "rows": 244,
+        "resolved_balanced": 48,
+        "unresolved_C": 196
+      },
+      "top_rejection_reasons": {
+        "no_gene_passes_KO_InterPro_localization_topology_gate": 721,
+        "KO_maps_multiple_global_KEGG_substrate_reactions_without_specificity_evidence": 636,
+        "chemistry_unresolved_C": 263,
+        "rhea_chebi_crosswalk_not_unique_balanced": 188,
+        "multiple_KOs_complex_or_subunit_logic_unresolved": 183,
+        "lipid_priority_scope_excluded_from_external_patch": 60,
+        "unresolved_modelseed_direction": 43,
+        "accepted_gene_localization_compartment_conflict": 26,
+        "exact_chemistry_duplicate_of_three_model_union": 11,
+        "InterPro_indicates_complex_subunit_but_complete_GPR_logic_unknown": 11,
+        "conflicting_modelseed_direction_records": 8,
+        "ambiguous_union_metabolite_crosswalk": 2
+      },
+      "safety": {
+        "union_model_mutated": false,
+        "gapfill_used": false,
+        "core_or_lipid_decisions_modified": false,
+        "all_patch_reactions_mass_charge_balanced": true,
+        "partial_or_fusion_can_enter_GSMM_but_ec_ready_false": true
+      },
+      "output_model": {
+        "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/external_chemistry_patch/hx308_external_chemistry_patch.xml",
+        "sha256": "ad8287b86585bf55c2ec2d2cc4b4cfb6e11ce61a24d644b4699f3075cb808935",
+        "sbml_qa": "PASS"
+      }
+    },
+    "input_hashes": {
+      "patch_model": "ad8287b86585bf55c2ec2d2cc4b4cfb6e11ce61a24d644b4699f3075cb808935",
+      "reaction_patch": "99bc013b8038677cc75aaf8a83c0369e826b3d6f37094ab02c876bcd66de2fd1",
+      "candidate_adjudication": "54477b9aefd4cfe22b57ff5169becb7f23187e09f353a1617ec7dafd48f90cda",
+      "patch_summary": "9abbaead5ac58aa3b905b324eece361ed73cd77720cfdc743421be9e4cb880ed"
+    }
+  },
+  "interpro_rescue_policy": {
+    "reaction_level_proposals": 15,
+    "manually_adjudicated_and_accepted": 15,
+    "automatically_accepted": 0,
+    "policy": "InterPro evidence alone never auto-enters; the 15 proposals were accepted only through the comprehensive manual reaction gate."
+  },
+  "scaffold_gpr_layer": {
+    "comprehensive_nonlipid_reactions": 646,
+    "manual_lipid_reactions": 114,
+    "total_scaffold_gpr_reactions": 760,
+    "scaffold_genes": 473,
+    "interpro_manual_accepted_reactions": 15,
+    "unique_gene_ids": 473,
+    "comprehensive_decisions_sha256": "4ccb5086c576563de26937446a5fa13553ba207877b033bfb48b790268e81f95",
+    "lipid_overrides_sha256": "df9649fb4040e3e1c6d9a2ae753646a5017cb73f9040996b5ebc1d628bb53bb0"
+  },
+  "annotation_enrichment": {
+    "evidence_scope": "full_5473_KO_gene_and_1447_reaction_resource_tables",
+    "counts": {
+      "full_proteome_gene_count": 9326,
+      "current_core_gpr_gene_count": 576,
+      "full_proteome_genes_with_ko": 5473,
+      "ko_evidence_genes_not_in_current_gpr": 4902,
+      "full_proteome_genes_with_swissprot_homolog": 5968,
+      "full_proteome_genes_with_eggnog_annotation": 7524,
+      "full_proteome_genes_with_reaction_candidate": 1447,
+      "reaction_candidate_genes_not_in_current_gpr": 962,
+      "metabolites_sbo_simple_chemical": 1750,
+      "gene_products_sbo_gene": 576,
+      "sbo_reaction_categories": {
+        "biochemical": 1480,
+        "biomass": 9,
+        "demand": 2,
+        "exchange": 224,
+        "maintenance": 1,
+        "sink": 6,
+        "transport": 469
+      },
+      "sbo_reactions_changed": 98,
+      "genes_with_ko": 571,
+      "genes_with_swissprot_homolog": 576,
+      "genes_with_eggnog": 576,
+      "genes_with_localization": 576,
+      "reactions_passing_exact_mapping_gate": 393,
+      "reactions_with_standard_rhea_added": 388,
+      "reactions_with_standard_modelseed_added": 61
+    },
+    "report_directory": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_multireference_union/annotation_enrichment"
+  },
+  "icy_traceable_parser": {
+    "source_path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/reference_models/models/iCY1170_DHA_biorxiv_L3.xml",
+    "source_sha256": "9da54045714e3153a4b8d7e6a070584a47d64211e112875a98c480deaa467be1",
+    "libsbml_errors": 0,
+    "invalid_species": [
+      "index=713;raw_id=__91__c__93__;name=h->",
+      "index=752;raw_id=__91__c__93__;name=h2o->",
+      "index=1564;raw_id=__91__c__93__;name=+akg"
+    ],
+    "reactions_referencing_invalid_species": 3,
+    "source_reactions": 1769,
+    "parsed_reactions": 1766
+  },
+  "safety": {
+    "template_GPRs_not_blindly_copied": true,
+    "new_internal_reactions_require_balance_and_supported_complete_GPR": true,
+    "new_boundary_uptake_closed": true,
+    "mass_unbalanced_or_unparseable_reactions_rejected": true,
+    "manual_lipid_core_never_overridden": true
+  },
+  "inputs": {
+    "base_model": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_candidate/iHX308_GEM_v0_1_stage1_candidate.xml",
+      "sha256": "4c6eed03ce85377c15994aae4dcc42bf0dc791d8a5810740823e02ff126bf1d4"
+    },
+    "iCS1079": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/reference_models/models/iCS1079.xml",
+      "sha256": "c1106ebb65991945e4a9c52221f1e0b170edd5e91fec8cbf539a323f4572c8d5"
+    },
+    "iCY1170_DHA_L3": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/reference_models/models/iCY1170_DHA_biorxiv_L3.xml",
+      "sha256": "9da54045714e3153a4b8d7e6a070584a47d64211e112875a98c480deaa467be1"
+    },
+    "clusters": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/multimodel/reaction_crosswalk_clusters.tsv",
+      "sha256": "458ca309185b04b01ea086ab31c75114679334e93bec3438622421eeb411042d"
+    },
+    "templates": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/multimodel/reaction_template_ledger.tsv",
+      "sha256": "f573bc00e19c92ef55cc0256bb82289713e60727773914792a49c1153ff2ba11"
+    },
+    "candidates": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/multimodel/reaction_gpr_candidate_ledger.tsv",
+      "sha256": "fc64c8566cbdf77b09f30e65b2f2b9039a8271cb9f4f033086d57b63521ad892"
+    },
+    "comprehensive_scaffold_gprs": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/config/comprehensive_scaffold_gpr_decisions.tsv",
+      "sha256": "4ccb5086c576563de26937446a5fa13553ba207877b033bfb48b790268e81f95"
+    },
+    "manual_lipid_overrides": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/config/hx308_stage1_lipid_overrides.tsv",
+      "sha256": "df9649fb4040e3e1c6d9a2ae753646a5017cb73f9040996b5ebc1d628bb53bb0"
+    },
+    "external_patch_model": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/external_chemistry_patch/hx308_external_chemistry_patch.xml",
+      "sha256": "ad8287b86585bf55c2ec2d2cc4b4cfb6e11ce61a24d644b4699f3075cb808935"
+    },
+    "external_patch_reactions": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/external_chemistry_patch/reaction_patch.tsv",
+      "sha256": "99bc013b8038677cc75aaf8a83c0369e826b3d6f37094ab02c876bcd66de2fd1"
+    },
+    "external_patch_candidate_adjudication": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/external_chemistry_patch/candidate_adjudication.tsv",
+      "sha256": "54477b9aefd4cfe22b57ff5169becb7f23187e09f353a1617ec7dafd48f90cda"
+    },
+    "metabolic_candidate_universe": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/reports/hx308-gpr/interpro-rescue/metabolic_candidate_universe.tsv",
+      "sha256": "fac6b32e54e587450cdbd86e8a569bc93bb3e7ef8f0fb95d1fc5c72c2f4e35cd"
+    },
+    "full_ko_evidence": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/annotation/hx308_gene_ko_full_evidence.tsv",
+      "sha256": "6cb83d73a97c431f4476194a8e4cfd9ee02588147732164cd5c5799bca49c041"
+    },
+    "full_reaction_candidates": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/reaction_mapping/hx308_full_reaction_candidates.tsv",
+      "sha256": "27f1b997038862ba6dbd2680c84d06293040304eb2251426d1b5dd58a14f5237"
+    }
+  },
+  "output_model": {
+    "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_multireference_union_draft.xml",
+    "sha256": "8a805b323f71d2978ef9cc9136f0de5d8d79fd44c317177a85f71fac35d48d40"
+  },
+  "enzyme_catalog": {
+    "genes": 576,
+    "constraint_ready": 419,
+    "not_ready": 157,
+    "unknown_complex_stoichiometry": 42
+  },
+  "sbml_roundtrip": {
+    "status": "PASS",
+    "libsbml_error_count": 0,
+    "roundtrip_changed_gprs": 0,
+    "report": "/data/p232701007/projectsAgents/research/GSMM/reports/hx308-stage1-union/sbml_roundtrip.json"
+  },
+  "model_artifacts": {
+    "high_confidence_curated_subset": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_high_confidence_curated_subset.xml",
+      "sha256": "13a5b153a37796866b8526f0f94acd8de6a7498720588edd612a3eb5a01845ec",
+      "counts": {
+        "reactions": 2191,
+        "metabolites": 1750,
+        "genes": 576
+      },
+      "sbml_roundtrip": "PASS",
+      "memote_primary": false
+    },
+    "full_reconstruction": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_full_reconstruction_draft.xml",
+      "sha256": "06cb86e33e851fa5e08a5a8f8f3d325edb32a056bd46001f1f5a85f48d69e51e",
+      "summary": "/data/p232701007/projectsAgents/research/GSMM/reports/hx308-stage1-union/full_reconstruction_summary.json",
+      "sbml_roundtrip": "PASS",
+      "memote_primary": false
+    },
+    "simulation_ready": {
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_simulation_ready_draft.xml",
+      "sha256": "8f240c168da51c3a7e6c313b8544f57e4c6f6f3bb695835695db0c37d9564f6e",
+      "counts": {
+        "reactions": 4046,
+        "metabolites": 3634,
+        "genes": 1650,
+        "reactions_with_gpr": 2126,
+        "candidate_evidence_genes": 1944,
+        "total_formal_or_candidate_evidence_genes": 1944,
+        "simulation_active_reactions": 2988,
+        "disabled_repair_reactions": 1058,
+        "nonzero_default_bound_reactions": 2750,
+        "zero_bound_reactions": 1296,
+        "active_flag_zero_bound_reactions": 238
+      },
+      "active_reactions": 2988,
+      "zero_bound_repair_reactions": 1058,
+      "sbml_roundtrip": "PASS",
+      "configured_metabolic_task_gate": "PASS",
+      "release_task_gate": "INCOMPLETE",
+      "metabolic_task_summary": "/data/p232701007/projectsAgents/research/GSMM/reports/hx308-stage1-qa/comprehensive-simulation-ready/metabolic_tasks_summary.json",
+      "memote_primary": true
+    }
+  }
+}

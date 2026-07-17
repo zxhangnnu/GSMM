@@ -1,0 +1,69 @@
+{
+  "scope": "comprehensive non-lipid GPR adjudication on unchanged iVS1191 chemistry",
+  "expanded_reactions_carried_or_broadened": 357,
+  "comprehensive_accepted_reactions": 646,
+  "new_reactions_beyond_expanded": 289,
+  "comprehensive_unique_genes": 468,
+  "new_genes_beyond_expanded": 271,
+  "reference_scaffold_unresolved_genes_audited": 1250,
+  "reference_scaffold_genes_accepted_in_comprehensive": 271,
+  "reference_scaffold_genes_remaining_unresolved": 979,
+  "reference_scaffold_gene_status_counts": {
+    "accepted_in_comprehensive_scaffold": 271,
+    "unresolved_after_leaf_level_adjudication": 433,
+    "unresolved_no_iVS_leaf_resolved_mapping": 546
+  },
+  "decision_action_counts": {
+    "accepted_expanded_carry_forward": 281,
+    "accepted_expanded_plus_supported_isoenzyme_or_branch": 76,
+    "accepted_manual_InterPro_reaction_adjudication": 15,
+    "accepted_new_comprehensive_B": 274,
+    "excluded_frozen_lipid_adjudication": 266,
+    "unresolved_no_complete_supported_branch": 1183
+  },
+  "accepted_leaf_gene_pairs": 1757,
+  "accepted_leaf_unique_genes": 461,
+  "manual_interpro_proposals": 15,
+  "manual_interpro_accepted": 15,
+  "lipid_reactions_untouched": 266,
+  "lipid_accepted_overrides_untouched": 114,
+  "genes_enzyme_constraint_ready": 364,
+  "genes_gsmm_accepted_but_enzyme_constraint_not_ready": 104,
+  "build_validation": {
+    "status": "PASS_current_inputs",
+    "model_id": "iHX308_GEM_v0_1_comprehensive_scaffold_draft",
+    "model_sha256": "568edeae1e21aea2da57db45e4c8755d81c550bfc9be282e1959e32b701b459a",
+    "accepted_GPR_reactions_including_lipid": 760,
+    "structural_qa": "PASS",
+    "roundtrip": "PASS",
+    "decision_hash_current": "4ccb5086c576563de26937446a5fa13553ba207877b033bfb48b790268e81f95",
+    "decision_hash_at_build": "4ccb5086c576563de26937446a5fa13553ba207877b033bfb48b790268e81f95"
+  },
+  "policy": {
+    "function": "reaction-leaf KO plus at least one independent eggNOG, near-relative RBH, reviewed full-length homology, reaction-specific reviewed homology or reaction-specific InterPro dimension",
+    "paralogs": "multiple candidates become OR only when every gene independently passes the same leaf function and compartment gate",
+    "complexes": "original GPR is parsed to DNF; every AND leaf must pass before that branch is retained",
+    "gene_model_risk": "partial/fusion, giant or known risky parent genes may enter GSMM when catalytic function is intact, but enzyme_constraint_ready is false",
+    "hard_exclusions": "A6800, explicit genome-intake exclusions, explicit required catalytic-domain absence, compartment conflict and frozen lipid adjudications"
+  },
+  "input_hashes": {
+    "expanded": "a57661671bcd1947ba585f1817a43b292dd9b7435721958ace2e82d185917ed1",
+    "leaf_evidence": "d2fbd85942d4c3a9eec60bc90346153cf3b1001718e062b8e7dada414f7cd14c",
+    "reaction_audit": "2659412593e45b47e1a6085aaec253f358f66a7c1aae16a37b0f4360130823ba",
+    "interpro": "8d5f50644232ae5bcaa87c8a6c6b003bf39cc84c443d1b9580bcf2f9e9d336d4",
+    "swissprot": "1a37f195d308b486e719744a3b8b3b6475ab2c190a35a2b5a90656a94c4db4f3",
+    "localization": "7b6a096aa1d57f95dd61927784b9b0db4ef426b8725726a07b9f9cc1556f9321",
+    "normalized": "037c655262fa243fc1bc08b0f5b71a98f98cda6c567baba39a248f50ec097f43",
+    "gene_audit": "8377389bc512beb3629055cd718c62b407311dd4e3d62a36b1c2ea1c0199aa9f",
+    "lipid_overrides": "df9649fb4040e3e1c6d9a2ae753646a5017cb73f9040996b5ebc1d628bb53bb0",
+    "manual_interpro": "16d7794455da6f295491edc1b186c401f314afcff4f6bfad064e3124d3f6751e",
+    "candidate_universe": "fac6b32e54e587450cdbd86e8a569bc93bb3e7ef8f0fb95d1fc5c72c2f4e35cd"
+  },
+  "outputs": {
+    "comprehensive_decisions": "config/comprehensive_scaffold_gpr_decisions.tsv",
+    "leaf_evidence_audit": "reports/hx308-gpr/comprehensive-scaffold/leaf_evidence_audit.tsv",
+    "reaction_decision_audit": "reports/hx308-gpr/comprehensive-scaffold/reaction_decision_audit.tsv",
+    "gene_enzyme_constraint_readiness": "reports/hx308-gpr/comprehensive-scaffold/gene_enzyme_constraint_readiness.tsv",
+    "reference_scaffold_1250_gene_audit": "reports/hx308-gpr/comprehensive-scaffold/reference_scaffold_1250_gene_audit.tsv"
+  }
+}

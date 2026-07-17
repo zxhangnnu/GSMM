@@ -1,0 +1,84 @@
+{
+  "scope": "strict B-supported HX-308 GPR decisions on iVS1191 reaction IDs only",
+  "scaffold_reactions_audited": 2095,
+  "accepted_B_supported_reactions": 43,
+  "accepted_unique_HX_genes": 37,
+  "accepted_lipid_reactions": 0,
+  "manual_lipid_review_rows": 381,
+  "eggnog_disjoint_conflict_downgrades": 1,
+  "accepted_gene_eggnog_comparison_counts": {
+    "consensus_only_gene": 2,
+    "exact_concordance": 25,
+    "partial_concordance": 10
+  },
+  "first_failed_gate_counts": {
+    "HX_function_evidence_gate_failed": 31,
+    "accepted": 43,
+    "compartment_context_conflict": 37,
+    "crosswalk_lacks_exact_chemistry_anchor": 34,
+    "directionality_conflict": 46,
+    "eggnog_disjoint_KO_conflict": 1,
+    "iVS_scaffold_gpr_missing": 465,
+    "lipid_network_requires_manual_review": 36,
+    "localization_gate_failed": 23,
+    "noncytosolic_context_requires_manual_review": 15,
+    "strict_RBH_gate_failed": 33,
+    "three_model_boolean_shape_conflict": 83,
+    "three_model_crosswalk_not_unique": 1245,
+    "two_reference_gpr_missing": 3
+  },
+  "thresholds": {
+    "minimum_identity_pct": 40.0,
+    "minimum_Aurli1_coverage_pct": 70.0,
+    "minimum_HX_coverage_pct": 70.0,
+    "near_best_hx_count_required": 1,
+    "orthology_required": "unique reciprocal best hit",
+    "reference_consensus_required": "canonical iCS+iCY Boolean topology and Aurli1 leaf set identical",
+    "scaffold_template_conflict_policy": "iVS Boolean shape/leaf count must also match; every template conflict remains unresolved",
+    "crosswalk_required": "unique normalized metabolite-ID chemistry with >=1 exact annotated-chemistry pair anchor",
+    "functional_support_required": "same HX gene independently supported by an iVS1191 template-leaf KO candidate with KOfam or cross-source support",
+    "compartment_policy": "cytosolic-only in automated B-supported set; no SP, multipass, or strong WoLF conflict"
+  },
+  "curator_label": "Codex_stage1_evidence_review_pending_owner",
+  "review_requirement": "Every accepted row remains subject to project-owner decision and independent evidence review before release acceptance.",
+  "eggnog_policy": "Exact/partial concordance adds evidence but never expands acceptance. A disjoint KO conflict without independent reaction-specific resolution downgrades the entire proposed GPR to unresolved.",
+  "draft_build_validation": {
+    "status": "PASS_current_inputs",
+    "model_id": "iHX308_GEM_v0_1_strict_B_draft",
+    "model_sha256": "0fc854f781015129813439db9bb67ca62c3a2b3550579c7982b48fa87d193e74",
+    "accepted_gpr_reactions": 43,
+    "accepted_model_genes": 37,
+    "scaffold_reactions": 2095,
+    "structural_qa": "PASS",
+    "decision_hash_current": "837cbbf52380cd81df07b78454da95ea20602b4310d9c8c0511610add2ea7110",
+    "decision_hash_recorded_at_build": "837cbbf52380cd81df07b78454da95ea20602b4310d9c8c0511610add2ea7110",
+    "model_card": "data/processed/hx308/model/stage1_strict_b_supported/model_card.json",
+    "roundtrip_qa": "data/processed/hx308/model/stage1_strict_b_supported/sbml_roundtrip.json",
+    "independent_roundtrip_status": "PASS",
+    "independent_roundtrip_model_sha256": "0fc854f781015129813439db9bb67ca62c3a2b3550579c7982b48fa87d193e74",
+    "independent_roundtrip_matches_model_card": true,
+    "independent_roundtrip_qa": "reports/hx308-gpr/strict-b-supported/independent_sbml_roundtrip.json"
+  },
+  "safety_invariants": [
+    "one-way, ambiguous, partial-coverage, EC-only, single-model, and Boolean-conflict evidence never enters accepted GPRs",
+    "no lipid reaction is bulk accepted",
+    "PfaA/PfaB/PfaC product logic remains separate from A4585 PPTase activation dependency"
+  ],
+  "input_hashes": {
+    "iVS1191": "7dc70852cbdf9d2bf80ed214986c956e6e3cddb2ffd0f9e497b80ce28f9eb1be",
+    "iCS1079": "c1106ebb65991945e4a9c52221f1e0b170edd5e91fec8cbf539a323f4572c8d5",
+    "iCY1170_DHA": "0d88cd5399c8e9c82c105bcfed3b66a892e21a16d2e15d3ab31065fbe60d1491",
+    "orthology": "e10797d831f01dc8f205c35b0c0354c837d850935eaa47dd94de23983ccf2eb2",
+    "candidate_ledger": "fc64c8566cbdf77b09f30e65b2f2b9039a8271cb9f4f033086d57b63521ad892",
+    "localization": "7b6a096aa1d57f95dd61927784b9b0db4ef426b8725726a07b9f9cc1556f9321",
+    "eggnog_ko_comparison": "326b807d03ccfd281dc60bea612a8c6a05480d9f5553d426dd4ac75601ed22b2",
+    "lipid_priority": "378cf52c6c71b80a9fcb038df572db6e45bddec5a6057863c1a7f41a48c4d34d"
+  },
+  "outputs": {
+    "builder_input_decisions": "config/hx308_stage1_accepted_gpr_decisions.tsv",
+    "reaction_gate_audit": "reports/hx308-gpr/strict-b-supported/reaction_gate_audit.tsv",
+    "accepted_leaf_evidence": "reports/hx308-gpr/strict-b-supported/accepted_leaf_evidence.tsv",
+    "lipid_manual_review": "reports/hx308-gpr/strict-b-supported/lipid_manual_review.tsv",
+    "eggnog_conflict_downgrades": "reports/hx308-gpr/strict-b-supported/eggnog_conflict_downgrades.tsv"
+  }
+}

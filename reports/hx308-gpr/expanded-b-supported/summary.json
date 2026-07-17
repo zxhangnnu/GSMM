@@ -1,0 +1,81 @@
+{
+  "scope": "expanded B-supported HX-308 GPR decisions on the unchanged iVS1191 chemistry scaffold",
+  "strict_reactions_carried_forward": 43,
+  "expanded_incremental_reactions": 314,
+  "expanded_total_reactions": 357,
+  "expanded_unique_hx_genes": 197,
+  "accepted_lipid_reactions": 0,
+  "gate_counts": {
+    "accepted_incremental": 314,
+    "lipid_requires_manual_review": 355,
+    "no_complete_boolean_branch": 918,
+    "strict_carry_forward": 43,
+    "template_gpr_missing": 465
+  },
+  "selected_leaf_count": 507,
+  "selected_leaf_path_counts": {
+    "unique_T66_KO_plus_Aurli_RBH_convergence": 236,
+    "unique_T66_KO_plus_Kofam_eggnog_SwissProt_convergence": 271
+  },
+  "leaf_selection_outcome_counts": {
+    "multiple_RBH_convergent_paralogs": 45,
+    "multiple_multi_source_paralogs": 69,
+    "no_candidate_with_two_independent_evidence_paths": 1736,
+    "unique_T66_KO_plus_Aurli_RBH_convergence": 236,
+    "unique_T66_KO_plus_Kofam_eggnog_SwissProt_convergence": 271
+  },
+  "leaf_failure_reason_counts": {
+    "cell_boundary_positive_evidence_missing": 2,
+    "eggnog_disjoint_conflict": 314,
+    "extracellular_positive_evidence_missing": 25,
+    "giant_or_chunked_gene_model_risk": 17,
+    "mitochondrial_membrane_positive_evidence_missing": 182,
+    "mitochondrial_positive_evidence_missing_or_SP_conflict": 457,
+    "no_iVS_leaf_KO_candidate": 678,
+    "peroxisomal_membrane_positive_evidence_missing": 54,
+    "peroxisomal_positive_evidence_missing_or_SP_conflict": 232,
+    "priority_lipid_gene_manual_only": 41,
+    "secretory_or_multipass_conflict_with_cytosol": 88,
+    "swissprot_partial_fragment_or_fusion": 837,
+    "wolf=cytosol|mitochondrion_not_cytosol_compatible": 4,
+    "wolf=endoplasmic_reticulum_not_cytosol_compatible": 4,
+    "wolf=extracellular_not_cytosol_compatible": 46,
+    "wolf=mitochondrion_not_cytosol_compatible": 360,
+    "wolf=peroxisome_not_cytosol_compatible": 1,
+    "wolf=plasma_membrane_not_cytosol_compatible": 29
+  },
+  "unresolved_original_OR_branches": 1214,
+  "boolean_policy": "true AST to DNF; AND branch requires every leaf; complete original OR branches retained; incomplete OR branches remain unresolved; no inferred paralog OR",
+  "evidence_policy": "selected leaf requires T66 KO plus either unique Aurli RBH convergence through both iCS1079 and iCY1170_DHA or unique KOfam/eggNOG/full-SwissProt convergence",
+  "localization_policy": "cytosol rejects SP/multipass/strong WoLF conflict; non-cytosolic contexts require positive compartment evidence; unsupported contexts remain manual",
+  "risk_policy": "eggNOG disjoint, SwissProt partial/fusion, giant/chunked proteins, near-best ambiguity, known gene-model risks and all lipid classes are downgraded",
+  "interpro_policy": "future full InterPro can corroborate or trigger conflicts; it cannot independently add an accepted gene/reaction",
+  "build_validation": {
+    "status": "PASS_current_inputs",
+    "model_id": "iHX308_GEM_v0_1_expanded_B_draft",
+    "model_sha256": "54e2d7d895a902fadaed594882ac713717a699195af8b944d815b32bef8a23ba",
+    "accepted_gpr_reactions": 357,
+    "accepted_model_genes": 197,
+    "structural_qa": "PASS",
+    "decision_hash_current": "a57661671bcd1947ba585f1817a43b292dd9b7435721958ace2e82d185917ed1",
+    "decision_hash_at_build": "a57661671bcd1947ba585f1817a43b292dd9b7435721958ace2e82d185917ed1",
+    "independent_roundtrip": "PASS"
+  },
+  "input_hashes": {
+    "iVS1191": "7dc70852cbdf9d2bf80ed214986c956e6e3cddb2ffd0f9e497b80ce28f9eb1be",
+    "strict_decisions": "837cbbf52380cd81df07b78454da95ea20602b4310d9c8c0511610add2ea7110",
+    "candidate_ledger": "fc64c8566cbdf77b09f30e65b2f2b9039a8271cb9f4f033086d57b63521ad892",
+    "orthology": "e10797d831f01dc8f205c35b0c0354c837d850935eaa47dd94de23983ccf2eb2",
+    "eggnog_comparison": "326b807d03ccfd281dc60bea612a8c6a05480d9f5553d426dd4ac75601ed22b2",
+    "swissprot": "1a37f195d308b486e719744a3b8b3b6475ab2c190a35a2b5a90656a94c4db4f3",
+    "localization": "7b6a096aa1d57f95dd61927784b9b0db4ef426b8725726a07b9f9cc1556f9321",
+    "gene_audit": "8377389bc512beb3629055cd718c62b407311dd4e3d62a36b1c2ea1c0199aa9f"
+  },
+  "outputs": {
+    "expanded_builder_input": "config/hx308_stage1_expanded_gpr_decisions.tsv",
+    "incremental_decisions": "reports/hx308-gpr/expanded-b-supported/incremental_decisions.tsv",
+    "leaf_evidence": "reports/hx308-gpr/expanded-b-supported/leaf_evidence.tsv",
+    "boolean_branch_audit": "reports/hx308-gpr/expanded-b-supported/boolean_branch_audit.tsv",
+    "reaction_gate_audit": "reports/hx308-gpr/expanded-b-supported/reaction_gate_audit.tsv"
+  }
+}

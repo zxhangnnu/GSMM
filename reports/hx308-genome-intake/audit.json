@@ -1,0 +1,231 @@
+{
+  "audit_version": 1,
+  "strain": "Schizochytrium sp. HX-308",
+  "sequencing_generation": "second_generation_short_read",
+  "access_date": "2026-07-16",
+  "source": "project_owner_supplied",
+  "files": {
+    "genome": {
+      "path": "data/raw/hx308/intake/01_genome_assembly/HX.308.fasta",
+      "bytes": 39968307,
+      "sha256": "9f01c4116388b7e8c18db150779abaf755bd3b2e2d313b021d3cfeb2a4c38333"
+    },
+    "gff": {
+      "path": "data/raw/hx308/intake/02_genome_annotation/HX.308.gff",
+      "bytes": 1572910,
+      "sha256": "4ef2d96bf4410f98e6ca9517fd7e91fd42268ee148729dd0d36944b6a193f06a"
+    },
+    "cds": {
+      "path": "data/raw/hx308/intake/02_genome_annotation/HX.308.cds",
+      "bytes": 16681263,
+      "sha256": "d2baa54936b877b9e484c4fcaaa6b9117d263786c283822fc39f469c3302807f"
+    },
+    "protein": {
+      "path": "data/raw/hx308/intake/02_genome_annotation/HX.308.pep",
+      "bytes": 5847628,
+      "sha256": "e784a0c31d93e619097caaccc66a4a50d33b780f02b10aea57822ee360575bec"
+    },
+    "annotation_table": {
+      "path": "data/raw/hx308/intake/02_genome_annotation/HX.308.AnnoSummary.xls",
+      "bytes": 4422340,
+      "sha256": "fc8b9c40349a207b45ab64e21427fa6163e9ddc73b170fe581b233fe682bdc9b"
+    }
+  },
+  "assembly": {
+    "sequence_count": 21,
+    "total_bp": 39968085,
+    "minimum_bp": 580086,
+    "maximum_bp": 4111668,
+    "n50_bp": 2056684,
+    "l50": 6,
+    "n90_bp": 1092721,
+    "l90": 17,
+    "gc_percent": 56.7242,
+    "n_percent": 0.0,
+    "alphabet": {
+      "A": 8643750,
+      "C": 11320848,
+      "G": 11350720,
+      "T": 8652767
+    },
+    "duplicate_ids": []
+  },
+  "annotation_structure": {
+    "gff_version_declaration": null,
+    "feature_counts": {
+      "CDS": 18293,
+      "mRNA": 9326
+    },
+    "gff_sequence_count": 21,
+    "gff_sequence_ids_missing_from_genome": [],
+    "genome_sequences_without_features": [],
+    "transcript_count": 9326,
+    "cds_feature_parent_count": 9326,
+    "orphan_cds_parents": [],
+    "transcripts_without_cds": [],
+    "malformed_line_count": 0,
+    "out_of_bounds_count": 0,
+    "gene_feature_present": false,
+    "annotation_source_values": [
+      "AUGUSTUS"
+    ]
+  },
+  "sequence_sets": {
+    "cds_count": 9326,
+    "protein_count": 9326,
+    "cds_duplicate_ids": [],
+    "protein_duplicate_ids": [],
+    "transcript_minus_cds": [],
+    "cds_minus_transcript": [],
+    "transcript_minus_protein": [],
+    "protein_minus_transcript": [],
+    "cds_minus_protein": [],
+    "protein_minus_cds": [],
+    "cds_lengths_modulo_3": {
+      "0": 9325,
+      "1": 1
+    },
+    "protein_internal_stop_count": 0,
+    "protein_terminal_stop_count": 0,
+    "protein_nonstandard_residue_counts": {},
+    "cds_descriptions_with_locus": 9326,
+    "protein_descriptions_with_locus": 9326
+  },
+  "cross_file_consistency": {
+    "gff_reconstructed_cds_exact_match_count": 9326,
+    "gff_reconstructed_cds_mismatch_ids": [],
+    "translation_counts": {
+      "terminal_stop_equivalent": 9325,
+      "mismatch": 1
+    },
+    "translation_match_percent": 99.9893,
+    "translation_anomalies": [
+      {
+        "id": "A6800",
+        "sequence_id": "Contig5",
+        "start": 1,
+        "end": 1935,
+        "strand": "-",
+        "cds_length_nt": 1480,
+        "cds_modulo_3": 1,
+        "translated_length_aa": 493,
+        "provided_length_aa": 494,
+        "provided_terminal_residue": "X",
+        "internal_stop_in_translation": false
+      }
+    ]
+  },
+  "functional_annotation": {
+    "file_format": "tab_separated_text_with_xls_extension",
+    "column_count": 14,
+    "columns": [
+      "Gene_id",
+      "Locus",
+      "{nr}",
+      "{SwissProt}",
+      "{KEGG}",
+      "{KOG}",
+      "{TCDB}",
+      "{GO}",
+      "{PHI}",
+      "{DFVF}",
+      "{P450}",
+      "{Secretory_Protein}",
+      "{CAZy}",
+      "{Pfam}"
+    ],
+    "row_count": 9326,
+    "row_widths": {
+      "14": 9326
+    },
+    "duplicate_ids": [],
+    "table_minus_protein": [],
+    "protein_minus_table": [],
+    "coverage": {
+      "Gene_id": {
+        "count": 9326,
+        "percent": 100.0
+      },
+      "Locus": {
+        "count": 9326,
+        "percent": 100.0
+      },
+      "{nr}": {
+        "count": 2079,
+        "percent": 22.293
+      },
+      "{SwissProt}": {
+        "count": 1853,
+        "percent": 19.869
+      },
+      "{KEGG}": {
+        "count": 1975,
+        "percent": 21.177
+      },
+      "{KOG}": {
+        "count": 1633,
+        "percent": 17.51
+      },
+      "{TCDB}": {
+        "count": 297,
+        "percent": 3.185
+      },
+      "{GO}": {
+        "count": 6721,
+        "percent": 72.067
+      },
+      "{PHI}": {
+        "count": 464,
+        "percent": 4.975
+      },
+      "{DFVF}": {
+        "count": 165,
+        "percent": 1.769
+      },
+      "{P450}": {
+        "count": 8,
+        "percent": 0.086
+      },
+      "{Secretory_Protein}": {
+        "count": 247,
+        "percent": 2.649
+      },
+      "{CAZy}": {
+        "count": 79,
+        "percent": 0.847
+      },
+      "{Pfam}": {
+        "count": 6721,
+        "percent": 72.067
+      }
+    }
+  },
+  "known_metadata_gaps": [
+    "exact short-read sequencing platform",
+    "assembly software and parameters",
+    "read polishing procedure",
+    "raw-read paths and read-mapping QC",
+    "BUSCO or equivalent completeness report",
+    "contamination and haplotig/redundancy report",
+    "mitochondrial assembly status"
+  ],
+  "gate": {
+    "v0_1_draft_input": "PASS_WITH_ACTIONS",
+    "blockers": [],
+    "actions_before_draft": [
+      "Exclude A6800 from metabolic GPR candidates unless independent evidence restores a complete coding sequence",
+      "Use mRNA IDs as provisional gene IDs because the GFF contains no explicit gene features",
+      "Run dedicated metabolic reannotation because KEGG/Swiss-Prot/NR coverage is limited"
+    ],
+    "actions_before_final_annotation_freeze": [
+      "exact short-read sequencing platform",
+      "assembly software and parameters",
+      "read polishing procedure",
+      "raw-read paths and read-mapping QC",
+      "BUSCO or equivalent completeness report",
+      "contamination and haplotig/redundancy report",
+      "mitochondrial assembly status",
+      "reconcile the future long-read transcriptome with this short-read annotation"
+    ]
+  }
+}
