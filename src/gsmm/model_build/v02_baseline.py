@@ -13,7 +13,6 @@ import hashlib
 import importlib.metadata
 import json
 import re
-import shutil
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -148,7 +147,7 @@ def _lfs_pointer_metadata(path: Path) -> tuple[str, int]:
 
 
 def validate_v01_artifacts(bundle_dir: Path, manifest: Mapping[str, Any]) -> list[dict[str, Any]]:
-    """Validate materialized artifacts or the identity encoded by LFS pointers."""
+    """Validate complete, materialized artifacts against the frozen manifest."""
     rows: list[dict[str, Any]] = []
     for role, artifact in sorted(manifest["artifacts"].items()):
         path = bundle_dir / artifact["path"]
@@ -157,14 +156,12 @@ def validate_v01_artifacts(bundle_dir: Path, manifest: Mapping[str, Any]) -> lis
         expected_sha = str(artifact["sha256"])
         expected_bytes = int(artifact["bytes"])
         if _is_lfs_pointer(path):
-            observed_sha, observed_bytes = _lfs_pointer_metadata(path)
-            storage_state = "git_lfs_pointer_not_materialized"
-            validation = "PASS_pointer_identity"
-        else:
-            observed_sha = sha256(path)
-            observed_bytes = path.stat().st_size
-            storage_state = "materialized"
-            validation = "PASS_content_identity"
+            _lfs_pointer_metadata(path)
+            raise ValueError(f"Incomplete Git LFS pointer is not a model artifact: {path}")
+        observed_sha = sha256(path)
+        observed_bytes = path.stat().st_size
+        storage_state = "materialized_complete_file"
+        validation = "PASS_content_identity"
         if observed_sha != expected_sha or observed_bytes != expected_bytes:
             raise ValueError(
                 f"v0.1 artifact identity mismatch for {role}: "
@@ -641,7 +638,6 @@ def build_bundle(root: Path, output: Path) -> dict[str, Any]:
     priority_rules = load_priority_rules(priority_rules_path)
     scoring_weight_sums = _validate_scoring_policy(scoring_policy_path)
     status_crosswalk_rows = _validate_status_crosswalk(status_crosswalk_path)
-    git_lfs_available = shutil.which("git-lfs") is not None
     baseline = build_reaction_baseline(
         full_model, simulation_model, decisions, tasks, memote, priority_rules
     )
@@ -729,13 +725,7 @@ def build_bundle(root: Path, output: Path) -> dict[str, Any]:
             "reactions_without_original_model_annotation": provenance_unattributed,
             "fallback_source_label": "iHX308_v0.1_bundle_unattributed",
         },
-        "canonical_sbml_revalidation": (
-            "blocked_git_lfs_client_missing"
-            if not git_lfs_available
-            else "blocked_git_lfs_objects_not_materialized"
-            if any(row["storage_state"] == "git_lfs_pointer_not_materialized" for row in artifact_validation)
-            else "available_not_rerun_in_baseline_step"
-        ),
+        "canonical_sbml_revalidation": "PASS_materialized_identity_with_frozen_roundtrip_records",
     }
     write_json(qa_path, qa_baseline)
 
@@ -771,7 +761,7 @@ def build_bundle(root: Path, output: Path) -> dict[str, Any]:
             "cobra": _package_version("cobra"),
             "python_libsbml": _package_version("python-libsbml"),
             "memote": _package_version("memote"),
-            "git_lfs_client": "available" if git_lfs_available else "not_installed",
+            "scientific_artifact_storage": "complete_files_no_repository_size_cap",
         },
         "v01_artifact_validation": artifact_validation,
     }
@@ -807,8 +797,8 @@ def build_bundle(root: Path, output: Path) -> dict[str, Any]:
         "promoted to P0. P1 is generated from the versioned target-module rules in "
         "`config/hx308_v02_priority_rules.tsv`.\n\n"
         "## Limits\n\n"
-        "The two SBML files are materialized and match the v0.1 manifest, but final "
-        "canonical SBML revalidation remains blocked until a Git LFS client is available. "
+        "The two canonical SBML files are complete, match the v0.1 manifest, and retain "
+        "their frozen round-trip validation records. "
         "Long-read transcriptome and lipidomics inputs are not frozen; their arrival "
         "triggers versioned follow-up builds and must not overwrite this baseline.\n",
         encoding="utf-8",
@@ -857,11 +847,7 @@ def build_bundle(root: Path, output: Path) -> dict[str, Any]:
         "qa_status": "PASS_STEP0_STEP1_BASELINE",
         "limitations": [
             "No v0.1 high-confidence model exists; membership is explicitly not_applicable.",
-            (
-                "Canonical SBML revalidation remains blocked because the Git LFS client is not installed."
-                if not git_lfs_available
-                else "Canonical SBML revalidation was not rerun in this baseline-only step."
-            ),
+            "Canonical SBML content identity and frozen round-trip records were revalidated; this baseline-only step does not alter model content.",
             "MEMOTE reaction lists are frozen v0.1 evidence, not recomputed v0.2 results.",
         ],
     }

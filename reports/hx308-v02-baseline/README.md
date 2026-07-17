@@ -17,4 +17,4 @@ P0 is derived from the exact v0.1 MEMOTE 0.17.0 reaction lists (mass-balance fai
 
 ## Limits
 
-The two SBML files are materialized and match the v0.1 manifest, but final canonical SBML revalidation remains blocked until a Git LFS client is available. Long-read transcriptome and lipidomics inputs are not frozen; their arrival triggers versioned follow-up builds and must not overwrite this baseline.
+The two canonical SBML files are complete, match the v0.1 manifest, and retain their frozen round-trip validation records. Long-read transcriptome and lipidomics inputs are not frozen; their arrival triggers versioned follow-up builds and must not overwrite this baseline.

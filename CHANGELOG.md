@@ -6,7 +6,8 @@
 
 ### Added
 
-- 构建 iHX308 v0.2 原子化证据、评分、深挖队列与三轴状态冻结包：对 11,187 个无歧义 gene–reaction pairs 和全部 4,046 条 v0.1 Full 反应分别计算基因支持与反应存在证据，另保留 3,715 条无法唯一落到区室化反应的 cluster-level 基因记录；将 512 条 modeling constructs 从生物学评分中隔离并对失败门禁零封。91,516 条原子索引无损分层连接精确来源记录与反应特异 adjudication，明确 expected target、比较规则、parent atom 和 conflict-only penalty；没有因文件体积删除、抽样或降精度，普通 Git 文件仅通过无损规范化控制体积，必要的大模型继续使用 Git LFS。完成但无命中为 `completed + no_hit`，未运行为 `not_run_out_of_scope + not_applicable`，二者均不进入覆盖率或形成阴性分数。反应评分不重复使用参考 crosswalk 作为系统发育/通路证据，既有 GPR 仅逐字保留而不推断布尔逻辑，带历史 GPR 的自发反应另列移除复核；方向、区室、运输和网络安全未完成前硬门禁保持 `pending`，校准也排除既有接纳标签。当前结果明确为非激活的 `PASS_WITH_DECLARED_EVIDENCE_GAPS`，并通过 schema、外键、枚举、manifest、存储策略和干净目录逐字节重建门禁。
+- 移除仓库自定义的 10 MiB 单文件拒绝门禁与 SBML 强制 Git LFS 规则；模型、证据和序列按科学所需分辨率保存，文件大小不得驱动反应、注释或证据删减。大型载荷是否入库继续由来源许可、敏感性、可重建性和托管平台实际硬限制决定，完整 canonical SBML 仍须以哈希和 round-trip 验证。
+- 构建 iHX308 v0.2 原子化证据、评分、深挖队列与三轴状态冻结包：对 11,187 个无歧义 gene–reaction pairs 和全部 4,046 条 v0.1 Full 反应分别计算基因支持与反应存在证据，另保留 3,715 条无法唯一落到区室化反应的 cluster-level 基因记录；将 512 条 modeling constructs 从生物学评分中隔离并对失败门禁零封。91,516 条原子索引无损分层连接精确来源记录与反应特异 adjudication，明确 expected target、比较规则、parent atom 和 conflict-only penalty；没有因文件体积删除、抽样或降精度，完整工件以字节数和 SHA-256 校验。完成但无命中为 `completed + no_hit`，未运行为 `not_run_out_of_scope + not_applicable`，二者均不进入覆盖率或形成阴性分数。反应评分不重复使用参考 crosswalk 作为系统发育/通路证据，既有 GPR 仅逐字保留而不推断布尔逻辑，带历史 GPR 的自发反应另列移除复核；方向、区室、运输和网络安全未完成前硬门禁保持 `pending`，校准也排除既有接纳标签。当前结果明确为非激活的 `PASS_WITH_DECLARED_EVIDENCE_GAPS`，并通过 schema、外键、枚举、manifest、存储策略和干净目录逐字节重建门禁。
 - 冻结 iHX308 v0.2 脂质/萜类蓝图与参考化学 crosswalk：区分 n-3/n-6 DPA、C16/C18 Δ9 去饱和、显式/泛化脂类和完整肉碱入口；对 13 个质检合格参考模型逐实体执行结构优先、区室安全映射，将位置异构、generic pool、区室未决和重复候选分别记账并禁止进入 exact reaction signature，所有表均由 schema、主键、枚举、逐来源对账和 manifest 哈希约束。
 - 建立 iHX308 v0.2 全蛋白定位运行账本与保守共识：以 9,326 条冻结蛋白为主键，完整保留 WoLF PSORT/TMbed 已运行标签、分数和拓扑；为 DeepLoc 2.1、TargetP 2.0 和 SignalP 6.0/6.0i 生成各 9,326 行 `not_run_unlicensed + not_applicable` raw-schema 记录，不伪造预测或把未运行当阴性。冻结 333 条定位/拓扑冲突和 3,111 个强制复核蛋白，并明确当前单来源区室与拓扑证据不足以单独解除 localization-sensitive 激活门禁。
 - 冻结 iHX308 v0.2 分层参考模型库：登记并物化 15 个精确版本模型，额外锁定 5 个代码/数据/支持资源的 release、commit、DOI、许可证、SHA-256 和适用/禁迁移范围；下载与 ZIP 解压实施字节上限、路径和重复成员防护。逐模型执行 SBML/COBRA JSON 导入、质量/电荷、GPR、区室、标识符、目标模块和光合排除质检；对 3 个光合来源按文本命中与冻结的叶绿体/类囊体区室并集生成 2,634 条实体级排除。13 个模型可进入逐实体筛选，`iRhto1120C/N` 按同一相关 source family 记录，AlphaGEM 已取得可审计工件但仅作 candidate-only，旧式 `iCY1170_DHA` 因结构错误无法无损导入而保持格式阻塞。
@@ -14,7 +15,7 @@
 - 增加 v0.2 gene/reaction 证据评分权重、运行/观察状态 crosswalk 和脂质/PUFA/甾醇/萜类/β-氧化优先级配置，所有权重、去相关和枚举规则均进入版本控制而非脚本暗藏。
 - 增加 iHX308 v0.2 证据进化与网络补全正式执行协议，冻结 v0.1 工程基线、最新稳定参考模型策略、蛋白/脂质输入触发器、证据可用性与相关性、GPR 聚合、化学/模拟双轴状态、三模型集合不变量，以及相对 v0.1 的逐任务改进门禁。
 - 将提交门禁改为 `routine`/`major` 风险分级：只有严格白名单内、规模受限、普通文件且非 Git LFS 的非实质小修通过自动检查后可直接提交；模型、数据、代码、科学结论、协议、治理、发布和其他重大变更继续执行独立子智能体 tree/message 绑定审查；政策生效后的提交强制声明 scope，所有分支仍保留合并前独立累计验收。
-- 增加与 `main` 分支保护同名的 GitHub Actions 检查，验证 PR/push 提交的 Conventional Commit 字段、独立审查 tree/message 绑定、diff hygiene、敏感路径、大文件和 Git LFS pointer，避免缺失状态检查永久阻塞受审查 PR。
+- 增加与 `main` 分支保护同名的 GitHub Actions 检查，验证 PR/push 提交的 Conventional Commit 字段、独立审查 tree/message 绑定、diff hygiene、敏感路径和可选 Git LFS pointer 完整性，避免缺失状态检查永久阻塞受审查 PR。
 - 将 Stage 1.1 的 full GENRE 与 simulation-ready GEM 及 JSON、逐反应/代谢物/基因完整参数、1,058 行反应裁决、MNXref/任务/MEMOTE 表格、QA 摘要和可复现步骤统一冻结到 `models/hx308/stage1/v0.1/`，并生成逐文件 SHA-256 manifest；旧 Stage 1.0 根目录模型保留为历史快照。
 - 初始化 GSMM 研究与代码项目目录。
 - 增加分支、提交、自动审查、最终合并决策、私有发布和公开发布门禁。
@@ -50,5 +51,5 @@
 - 完成 297 个 TCDB candidate 与 incomplete-complex 的可执行分诊：107 个已在活跃正式 GPR，保留 47 个本地 TranSyT 优先候选、47 个复合体/可溶 ATPase 复核候选和 13 条 incomplete-complex records，不从 family-level 命中自动虚构底物反应或复合体布尔逻辑。
 - 将常用 `HX308_seed_v2` 种子培养基设为当前 DHA/EPA 可达性默认条件；全面 simulation-ready 草图的 17 项任务为 10 PASS/0 FAIL/7 NOT_CONFIGURED，并完成绑定模型 SHA-256 `8f240c16…64f6` 的 MEMOTE 0.17.0 全量运行（总分 0.708706、80 passed/126 failed/12 skipped）；总门禁因逐项失败和 biomass、TAG/DPA、代表性脂肪酸及两区室 β-氧化等未配置任务保持 INCOMPLETE。
 - 增加可复现的 Stage 1 草图发布脚本，将 simulation-ready、full reconstruction、high-confidence subset 和 JSON 互操作格式冻结到 `models/hx308/stage1/`，并以 manifest 明确标记为未发布验收草图。
-- 两个超过 10 MiB 的全面 SBML 发布文件使用 Git LFS 保存；manifest 的哈希与字节数仍绑定检出的完整 SBML，而不是 LFS pointer。
+- 两个全面 SBML 发布文件以完整文件保存；manifest 的哈希与字节数绑定确切 SBML 载荷。
 - 增加 Stage 1.1 反应化学修复流程：冻结 Rhea 141 同步 ChEBI 与 MNXref 4.5，逐条裁决全部 1,058 个零封反应，首批确定性修复 5 条并识别 1 条标准化重复；独立 MNXref 精确标识符审计另确认 25 条无方向方程吻合、66 条方程冲突，并对全部反应保留可追溯状态。full GENRE 保留全部证据，simulation-ready 独立为 2,988 条已接纳反应，未通过方向/GPR/能量门禁的候选不再作为正式 MEMOTE 输入。新 simulation-ready SBML 的 round-trip 和 10 项已配置任务通过，MEMOTE 0.17.0 从 0.708706 提升至 0.895874，stoichiometric-consistency 与 charge-balance 转为通过。

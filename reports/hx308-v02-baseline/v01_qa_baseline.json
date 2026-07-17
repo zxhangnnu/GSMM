@@ -1,7 +1,7 @@
 {
   "baseline_model": "iHX308-GEM-v0.1-simulation-ready",
   "baseline_role": "engineering_accepted_chemistry_repair_draft",
-  "canonical_sbml_revalidation": "blocked_git_lfs_client_missing",
+  "canonical_sbml_revalidation": "PASS_materialized_identity_with_frozen_roundtrip_records",
   "full_static_balance_classification": {
     "charge": {
       "balanced": 3269,

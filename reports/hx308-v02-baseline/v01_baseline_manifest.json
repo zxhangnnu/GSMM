@@ -1,9 +1,9 @@
 {
   "artifacts": {
     "input_freeze": {
-      "bytes": 9220,
+      "bytes": 9579,
       "path": "reports/hx308-v02-baseline/v02_input_freeze.json",
-      "sha256": "b3395f0f2fd854fbbd7c7de80b38aca352df2e44be9581e02fc7aeed2177d706"
+      "sha256": "385225cb15fe1908b50c4b8abe41614f341c433c2096bed3d5f1e9eaaf869a7d"
     },
     "priority_backlog": {
       "bytes": 1083000,
@@ -12,9 +12,9 @@
       "sha256": "402fba061af272a0792764619b291fe6bc614f69e48338e374e76b964710a4a4"
     },
     "qa_baseline": {
-      "bytes": 1742,
+      "bytes": 1768,
       "path": "reports/hx308-v02-baseline/v01_qa_baseline.json",
-      "sha256": "aa50696c332c13f8e767eb976d5506a00ac790bfaa529fad8d74116c5bfdafad"
+      "sha256": "d860886022c3be4b85eefbd97810574eda7552d02d5adb6f5391446090d293a7"
     },
     "reaction_baseline": {
       "bytes": 2500586,
@@ -23,9 +23,9 @@
       "sha256": "0fb034fddea8adbd7163e3654a9637b4e76a49313c24be81d20376c242f13e40"
     },
     "readme": {
-      "bytes": 1755,
+      "bytes": 1722,
       "path": "reports/hx308-v02-baseline/README.md",
-      "sha256": "7a2c3077e2d578dcf1f3c86e1ebe3f17fac70b1f2f2c9c14fd5b763d3fae57db"
+      "sha256": "7e76b2df0b6575bc1afccac010db47d043d1a21f96bab642e075fa6441969b09"
     },
     "schema": {
       "bytes": 2822,
@@ -101,11 +101,11 @@
   "generated_date": "2026-07-17",
   "limitations": [
     "No v0.1 high-confidence model exists; membership is explicitly not_applicable.",
-    "Canonical SBML revalidation remains blocked because the Git LFS client is not installed.",
+    "Canonical SBML content identity and frozen round-trip records were revalidated; this baseline-only step does not alter model content.",
     "MEMOTE reaction lists are frozen v0.1 evidence, not recomputed v0.2 results."
   ],
   "qa_status": "PASS_STEP0_STEP1_BASELINE",
-  "source_commit_at_build": "84a53762ccccf2c9a9d37536a8a4c84e16e6b20c",
+  "source_commit_at_build": "75c60a03e07568edc672d743ae526df2cdc2a195",
   "source_state": "working_tree_based_on_source_commit; builder and generated artifacts are committed together after validation",
   "v01_baseline_commit": "b47fa90",
   "v01_baseline_tag": "ihx308-v0.1-stage1.1-baseline"

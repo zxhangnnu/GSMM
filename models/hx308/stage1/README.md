@@ -4,6 +4,6 @@
 
 The legacy Stage 1.0 snapshot contains three files for distinct delivery roles but only two biological content states. `iHX308-GEM-v0.1.xml` was the primary comprehensive model. `iHX308-GENRE-v0.1-full-reconstruction.xml` was its high-recall alias and had identical formal biological content. `iHX308-GEM-v0.1-high-confidence-subset.xml` is the distinct conservative curated content state.
 
-The two comprehensive XML artifacts exceed 10 MiB and are stored through Git LFS. Install Git LFS before cloning or checking out this bundle. Hashes and byte counts in `manifest.json` describe the materialized SBML files, not their small Git LFS pointer blobs.
+The comprehensive XML artifacts are stored as complete files. The repository does not impose a 10 MiB scientific-artifact limit; hashes and byte counts in `manifest.json` describe the exact committed SBML payloads.
 
 This is not a release-accepted biological model: HX-specific biomass composition, several net lipid/degradation tasks, mitochondrial-genome recovery, and remaining reaction/GPR repair rows still require Stage 1 curation. See `manifest.json` and `reports/hx308-stage1-union/` for exact hashes, counts, evidence and limitations.

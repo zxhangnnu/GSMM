@@ -170,7 +170,7 @@ def main() -> None:
         "`iHX308-GEM-v0.1.xml` is the primary comprehensive simulation-ready model. "
         "`iHX308-GENRE-v0.1-full-reconstruction.xml` is its high-recall knowledgebase alias; at this freeze it has identical stoichiometry, bounds, GPRs and annotations and differs only in model ID/name. Candidate-only knowledge is retained in the external ledgers rather than as unsafe formal SBML GPRs. "
         "`iHX308-GEM-v0.1-high-confidence-subset.xml` is the distinct conservative curated content state.\n\n"
-        "The two comprehensive XML artifacts exceed 10 MiB and are stored through Git LFS. Install Git LFS before cloning or checking out this bundle. Hashes and byte counts in `manifest.json` describe the materialized SBML files, not their small Git LFS pointer blobs.\n\n"
+        "The comprehensive XML artifacts are stored as complete files. The repository does not impose a 10 MiB scientific-artifact limit; hashes and byte counts in `manifest.json` describe the exact committed SBML payloads.\n\n"
         "This is not a release-accepted biological model: HX-specific biomass composition, "
         "several net lipid/degradation tasks, mitochondrial-genome recovery, and remaining "
         "reaction/GPR repair rows still require Stage 1 curation. See `manifest.json` and "

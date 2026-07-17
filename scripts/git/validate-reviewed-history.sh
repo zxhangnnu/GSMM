@@ -103,7 +103,6 @@ while IFS= read -r commit; do
 
   git diff --check "$parent" "$commit"
 
-  max_bytes=$((10 * 1024 * 1024))
   while IFS= read -r -d '' path; do
     if [[ "$path" =~ (^|/)(\.env($|\.)|credentials\.json$)|\.(pem|key)$ ]]; then
       echo "ERROR: $commit adds or modifies likely credential path '$path'." >&2
@@ -112,11 +111,6 @@ while IFS= read -r commit; do
 
     if ! git cat-file -e "${commit}:$path" 2>/dev/null; then
       continue
-    fi
-    size="$(git cat-file -s "${commit}:$path")"
-    if (( size > max_bytes )); then
-      echo "ERROR: $commit stores '$path' larger than 10 MiB; use Git LFS." >&2
-      exit 1
     fi
     filter="$(git check-attr --source="$commit" filter -- "$path" | sed 's/.*: //')"
     if [[ "$filter" == "lfs" ]]; then

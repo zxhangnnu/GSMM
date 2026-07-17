@@ -68,16 +68,16 @@ class Stage1PublishTests(unittest.TestCase):
         self.assertEqual(sum(reaction.bounds != (0.0, 0.0) for reaction in simulation.reactions), counts["nonzero_default_bound_reactions"])
         self.assertEqual(sum(reaction.bounds == (0.0, 0.0) for reaction in simulation.reactions), counts["zero_bound_reactions"])
 
-    def test_large_comprehensive_sbml_artifacts_are_declared_for_git_lfs(self) -> None:
+    def test_large_comprehensive_sbml_artifacts_are_not_size_limited(self) -> None:
         attributes = (ROOT / ".gitattributes").read_text(encoding="utf-8")
         readme = (self.directory / "README.md").read_text(encoding="utf-8")
         for name in ("iHX308-GEM-v0.1.xml", "iHX308-GENRE-v0.1-full-reconstruction.xml"):
-            self.assertIn(
+            self.assertNotIn(
                 f"models/hx308/stage1/{name} filter=lfs diff=lfs merge=lfs -text",
                 attributes,
             )
-        self.assertIn("stored through Git LFS", readme)
-        self.assertIn("materialized SBML files", readme)
+        self.assertIn("stored as complete files", readme)
+        self.assertIn("does not impose a 10 MiB", readme)
 
 
 if __name__ == "__main__":

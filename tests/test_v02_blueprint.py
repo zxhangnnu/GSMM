@@ -225,4 +225,3 @@ def test_schema_drives_headers_keys_enums_counts_links_and_artifact_hashes() -> 
         path = OUT / filename
         assert path.stat().st_size == record["bytes"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"]
-        assert record["bytes"] <= 10 * 1024 * 1024

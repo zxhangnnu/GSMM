@@ -8,6 +8,7 @@ from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 COMMIT_MSG_HOOK = REPOSITORY_ROOT / ".githooks" / "commit-msg"
+PRE_COMMIT_HOOK = REPOSITORY_ROOT / ".githooks" / "pre-commit"
 ROUTINE_VALIDATOR = (
     REPOSITORY_ROOT / "scripts" / "git" / "validate-routine-change.sh"
 )
@@ -148,6 +149,11 @@ class CommitReviewPolicyTests(unittest.TestCase):
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Staged tree changed after subagent review", result.stderr)
+
+    def test_pre_commit_has_no_repository_specific_file_size_cap(self):
+        text = PRE_COMMIT_HOOK.read_text(encoding="utf-8")
+        self.assertNotIn("max_bytes", text)
+        self.assertNotIn("larger than 10 MiB", text)
 
 
 if __name__ == "__main__":

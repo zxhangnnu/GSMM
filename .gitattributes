@@ -12,11 +12,6 @@
 reports/**/memote.html whitespace=-blank-at-eol
 reports/**/memote_stdout.txt whitespace=-blank-at-eol
 
-# Published comprehensive SBML artifacts exceed the normal 10 MiB Git limit.
-models/hx308/stage1/iHX308-GEM-v0.1.xml filter=lfs diff=lfs merge=lfs -text
-models/hx308/stage1/iHX308-GENRE-v0.1-full-reconstruction.xml filter=lfs diff=lfs merge=lfs -text
-models/hx308/stage1/v0.1/models/*.xml filter=lfs diff=lfs merge=lfs -text
-
 # Common compressed or binary research artifacts
 *.gz binary
 *.bz2 binary

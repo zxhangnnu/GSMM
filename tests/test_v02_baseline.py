@@ -184,7 +184,7 @@ def test_lipid_priority_rule_does_not_capture_aminoacyl_trna() -> None:
     assert not pufa_rule["compiled_pattern"].search("isopropenylmethyloxepan")
 
 
-def test_lfs_pointer_identity_can_validate_without_lfs_client(tmp_path: Path) -> None:
+def test_lfs_pointer_is_rejected_as_an_incomplete_artifact(tmp_path: Path) -> None:
     root = tmp_path / "repo"
     bundle = root / "models/hx308/stage1/v0.1"
     artifact = bundle / "models/model.xml"
@@ -207,6 +207,5 @@ def test_lfs_pointer_identity_can_validate_without_lfs_client(tmp_path: Path) ->
         }
     }
 
-    result = validate_v01_artifacts(bundle, manifest)
-    assert result[0]["validation"] == "PASS_pointer_identity"
-    assert result[0]["storage_state"] == "git_lfs_pointer_not_materialized"
+    with pytest.raises(ValueError, match="Incomplete Git LFS pointer"):
+        validate_v01_artifacts(bundle, manifest)

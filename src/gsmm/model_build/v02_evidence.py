@@ -1761,10 +1761,10 @@ copied byte-for-byte; candidate inventories never invent Boolean logic.
 `atomic_evidence_source_records.tsv` preserves raw source rows and metrics,
 while `atomic_evidence_adjudications.tsv` records reaction-specific expected
 targets, comparison rules, parent atoms, and support/conflict outcomes.
-This normalization is lossless: the repository's plain-Git file-size policy is
-a storage rule, never a reason to delete evidence, sample rows, simplify model
-chemistry, or reduce numerical precision. Artifacts that genuinely require a
-larger representation must use Git LFS or a deterministic rebuild path.
+This normalization is lossless. File size is never a reason to delete evidence,
+sample rows, simplify model chemistry, or reduce numerical precision. The
+repository has no custom scientific-artifact size ceiling; every committed
+artifact is verified by its complete byte count and SHA-256.
 Rebuild with:
 
 ```bash
