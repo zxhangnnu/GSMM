@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run model-bound Stage 1 negative controls and metabolic tasks."""
+"""Run model-bound negative controls and schema-v2 metabolic tasks."""
 
 from __future__ import annotations
 
