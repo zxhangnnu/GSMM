@@ -1,0 +1,4 @@
+reference_id	excluded_compartment_ids	expected_compartment_names	interpreted_biological_roles	expected_excluded_reaction_count	reason
+iNS934	h;u	H;U	chloroplast;thylakoid_lumen	963	The published model uses opaque H and U labels; reaction names and topology identify them as chloroplast and thylakoid compartments, both outside heterotrophic HX308 scope.
+iSO1949	h;u	chloroplast;thylakoid	chloroplast;thylakoid	980	The source explicitly labels h and u as chloroplast and thylakoid; every reaction touching either compartment is excluded from HX308 transfer.
+iLB1027_lipid	h;u	Chloroplast;Thylakoid lumen	chloroplast;thylakoid_lumen	691	The source explicitly labels h and u as chloroplast and thylakoid lumen; every reaction touching either compartment is excluded from HX308 transfer.

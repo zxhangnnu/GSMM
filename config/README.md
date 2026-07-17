@@ -9,3 +9,8 @@
 - `hx308_v02_priority_rules.tsv`：v0.2 反应优先级的版本化 P1 模块规则；P0 由冻结的 v0.1 QA 事实覆盖。
 - `hx308_v02_evidence_scoring_policy.tsv`：gene/reaction 两套证据组、权重、去相关规则、覆盖率和冲突惩罚上限。
 - `hx308_v02_status_crosswalk.tsv`：原始运行状态到 canonical `source_run_status`/`observation_status` 的唯一映射。
+- `hx308_v02_reference_sources.tsv`：v0.2 分层参考模型的精确版本、来源、许可、哈希和迁移边界。
+- `hx308_v02_reference_qa_policy.tsv`：每个参考模型允许到达的模型级 QA disposition。
+- `hx308_v02_reference_compartment_exclusions.tsv`：光合参考模型中禁止迁移到异养 HX308 的模型局部区室 ID、源名称、解释角色和冻结排除计数。
+- `hx308_v02_reference_module_patterns.tsv`：参考模型目标模块与光合反应文字筛选规则。
+- `hx308_v02_reference_supporting_resources.tsv`：论文关联代码、数据、模型仓库和补充材料的冻结登记。

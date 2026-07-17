@@ -1,0 +1,8 @@
+module_id	pattern_fields	pattern	description
+PUFA_DHA	reaction_id;name;subsystem	(?i)(DHA|EPA|DPA|docosahex|eicosapent|docosapent|polyunsatur|PUFA|desatur|elongase|fatty acid synth|polyketide synth|\bPfa[A-D]?\b)	DHA/EPA/DPA, elongation, desaturation, FAS and PUFA-synthase mechanisms
+TAG_GLYCEROLIPID	reaction_id;name;subsystem	(?i)(triacyl|diacylglycer|monoacyl|\bTAG\b|glycerolipid|phosphatid|lysophosph|cardiolipin|sphingolipid|ceramide|acyl[- ]?CoA)	TAG, glycerolipid, phospholipid and related acyl chemistry
+BETA_OXIDATION	reaction_id;name;subsystem	(?i)(beta[- ]?oxid|acyl[- ]?CoA dehydrogenase|enoyl[- ]?CoA hydratase|hydroxyacyl[- ]?CoA|ketoacyl[- ]?CoA|thiolase|carnitine)	Fatty-acid degradation and carnitine-linked shuttles
+MVA_STEROL_CAROTENOID	reaction_id;name;subsystem	(?i)(mevalon|isopren|prenyl|squalene|sterol|ergosterol|carotenoid|geranylgeranyl|farnesyl)	Mevalonate, sterol and carotenoid mechanisms
+CORE_RED_OX_ENERGY	reaction_id;name;subsystem	(?i)(glycoly|pentose phosphate|tricarbox|citric acid cycle|oxidative phosphorylation|electron transport|NADPH)	Core carbon, redox and energy metabolism
+TRANSPORT_COMPARTMENT	reaction_id;name;subsystem	(?i)(transport|transloc|shuttle|peroxis|mitochond|endoplasmic|extracellular)	Transport and compartment-coupling mechanisms
+PHOTOTROPHIC_EXCLUSION	reaction_id;name;subsystem	(?i)(photon|light reaction|light[- ]dependent|photosystem|photophosph|chlorophyll(?! metabolism)|Calvin cycle|RuBisCO|thylakoid)	Phototrophic reactions that are excluded by default from heterotrophic HX308; generic subsystem label Porphyrin and chlorophyll metabolism is not sufficient by itself

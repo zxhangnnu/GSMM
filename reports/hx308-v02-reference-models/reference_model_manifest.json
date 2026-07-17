@@ -1,0 +1,193 @@
+{
+  "artifacts": {
+    "entity_exclusions": {
+      "bytes": 467315,
+      "path": "reports/hx308-v02-reference-models/reference_entity_exclusions.tsv",
+      "sha256": "eac64349658e3bdbf68c67ebd1bd0e9a957e7e2773a56fbb33ca0b9b8477de89"
+    },
+    "qc": {
+      "bytes": 27367,
+      "path": "reports/hx308-v02-reference-models/reference_model_qc.tsv",
+      "sha256": "016fb7fe8359237314d690ace28570c6c163972ee70285d652dc014bbae20b4d"
+    },
+    "readme": {
+      "bytes": 3833,
+      "path": "reports/hx308-v02-reference-models/README.md",
+      "sha256": "0b32e0b15ad994735b724123013dab936ca1cf0e67fcf670bd26e9707b3563ef"
+    },
+    "registry": {
+      "bytes": 15514,
+      "path": "reports/hx308-v02-reference-models/reference_model_registry.tsv",
+      "sha256": "dc22b089a38ad6f209b8305ee93f648d4bae12c88173c4278b7fecb737a6712a"
+    },
+    "schema": {
+      "bytes": 4257,
+      "path": "reports/hx308-v02-reference-models/reference_model_schema.json",
+      "sha256": "65d6b8e820f06128a22c5eed38dc7fe53e56b5d06399edc31dd62a34dfccf498"
+    },
+    "supporting_resources": {
+      "bytes": 2111,
+      "path": "reports/hx308-v02-reference-models/reference_supporting_resources.tsv",
+      "sha256": "ceda6da2eef4dcfbdf5e37002e9690b91036bb8bb578627d809f323ec70d187d"
+    }
+  },
+  "counts": {
+    "declared_model_level_blocks": 1,
+    "entity_filter_required_models": 14,
+    "entity_screening_eligible_models": 13,
+    "materialized_models": 15,
+    "metadata_without_model": 0,
+    "phototrophic_excluded_reactions": 2634,
+    "phototrophic_scope_filtered_models": 3,
+    "policy_candidate_only_models": 1,
+    "qa_policy_mismatches": 0,
+    "registered_sources": 15
+  },
+  "created": "2026-07-17",
+  "freeze_date": "2026-07-17",
+  "qa_evaluation": {
+    "mismatches": [],
+    "status": "PASS_WITH_DECLARED_LIMITATIONS"
+  },
+  "qa_status": "PASS_WITH_DECLARED_LIMITATIONS",
+  "raw_artifacts": [
+    {
+      "availability_status": "available",
+      "bytes": 3186883,
+      "path": "data/external/hx308/reference_models/models/iCY1170_DHA.xml",
+      "reference_id": "iCY1170_DHA",
+      "sha256": "0d88cd5399c8e9c82c105bcfed3b66a892e21a16d2e15d3ab31065fbe60d1491"
+    },
+    {
+      "availability_status": "available_restricted_derivatives",
+      "bytes": 7922560,
+      "path": "data/external/hx308/reference_models/models/iVS1191.xml",
+      "reference_id": "iVS1191",
+      "sha256": "7dc70852cbdf9d2bf80ed214986c956e6e3cddb2ffd0f9e497b80ce28f9eb1be"
+    },
+    {
+      "availability_status": "available_restricted_derivatives",
+      "bytes": 3987442,
+      "path": "data/external/hx308/reference_models/models/iCS1079.xml",
+      "reference_id": "iCS1079",
+      "sha256": "c1106ebb65991945e4a9c52221f1e0b170edd5e91fec8cbf539a323f4572c8d5"
+    },
+    {
+      "availability_status": "available",
+      "bytes": 3721334,
+      "path": "data/external/hx308/reference_models/v02/models/iYali4-4.1.2.xml",
+      "reference_id": "iYali4",
+      "sha256": "c0b54165301bfba7edc7083efee1106309f049494f3a3f35fb436306d4fc86ae"
+    },
+    {
+      "availability_status": "available",
+      "bytes": 2075828,
+      "path": "data/external/hx308/reference_models/v02/models/iYali5-v1.0.1.xml",
+      "reference_id": "iYali5",
+      "sha256": "b73e99d88d2de954a0abe49bd326e8c1acf11c2c579c5a4c5629c78cbf5f0019"
+    },
+    {
+      "availability_status": "available_mechanism_only",
+      "bytes": 3769358,
+      "path": "data/external/hx308/reference_models/v02/models/eciYali5-v1.0.1.xml",
+      "reference_id": "eciYali5",
+      "sha256": "628df440675f654c2e5fa1b1f0bd147c76ddf347b4989b4fe230c4dc079a7a4e"
+    },
+    {
+      "availability_status": "available",
+      "bytes": 7035645,
+      "path": "data/external/hx308/reference_models/v02/models/iRhto1108C-release2.xml",
+      "reference_id": "iRhto1108C",
+      "sha256": "5befe9e0035dd3c4273467f9e26f830b9c6390c8f9a0f7ca9abdba73faee2ac4"
+    },
+    {
+      "availability_status": "available",
+      "bytes": 7711717,
+      "path": "data/external/hx308/reference_models/v02/models/rhto-GEM-v1.3.0.xml",
+      "reference_id": "rhtoGEM",
+      "sha256": "ac203924e1c0a486ebc5bde04aac0abb0faf9ab0a2cbadaadf7fc13a47bf7a70"
+    },
+    {
+      "availability_status": "available",
+      "bytes": 1777773,
+      "path": "data/external/hx308/reference_models/v02/models/iRhto1120C.json",
+      "reference_id": "iRhto1120C",
+      "sha256": "27fb123633fdb66f22239a66042804a3c343f16c0fe20eb9dd37db490e11f559"
+    },
+    {
+      "availability_status": "available",
+      "bytes": 1777787,
+      "path": "data/external/hx308/reference_models/v02/models/iRhto1120N.json",
+      "reference_id": "iRhto1120N",
+      "sha256": "7839275c19580a6cee36316360e380d9050f2e794fe2c5f2f4c8beae80b36197"
+    },
+    {
+      "availability_status": "available_with_phototrophic_exclusions",
+      "bytes": 4155974,
+      "path": "data/external/hx308/reference_models/v02/models/iNS934.xml",
+      "reference_id": "iNS934",
+      "sha256": "c31e2736aec34ec513cdea182edbb0bb43c73945036c5f2691317d22be08f8da"
+    },
+    {
+      "availability_status": "available_with_phototrophic_exclusions",
+      "bytes": 11202241,
+      "path": "data/external/hx308/reference_models/v02/models/iSO1949-v0.0.1.sbml",
+      "reference_id": "iSO1949",
+      "sha256": "14844be61562d2cc67c3a32cffe3ca748eca75fb62961c6858547a2bc62d1b4a"
+    },
+    {
+      "availability_status": "available_with_phototrophic_exclusions",
+      "bytes": 4528490,
+      "path": "data/external/hx308/reference_models/v02/models/iLB1027_lipid.xml",
+      "reference_id": "iLB1027_lipid",
+      "sha256": "155cc3eaf6eb7fe6105855961f4db75bfc66cf72e1b3ac04e205b9dda9121587"
+    },
+    {
+      "availability_status": "available",
+      "bytes": 11562488,
+      "path": "data/external/hx308/reference_models/v02/models/Yeast-GEM-v9.1.0.xml",
+      "reference_id": "Yeast9",
+      "sha256": "05d33f3e82c2e2d072e229e7588f06d33b7df9daa806288db548c140149fc8bb"
+    },
+    {
+      "availability_status": "available_candidate_only",
+      "bytes": 10722946,
+      "path": "data/external/hx308/reference_models/v02/models/AlphaGEM-Rtoruloides-c85832f.xml",
+      "reference_id": "AlphaGEM_Rtoruloides",
+      "sha256": "01f4a8f8103c0497729ffd31b542568e2387fe70f66ac883ffed5dba3d609992"
+    }
+  ],
+  "schema_version": "ihx308-v0.2-reference-library-manifest-1",
+  "source_configs": {
+    "compartment_exclusions": {
+      "bytes": 784,
+      "path": "config/hx308_v02_reference_compartment_exclusions.tsv",
+      "sha256": "4f2bb1a50c8f2c3f9a0ea44dadf593d592fc786318541c5abc0c660003450663"
+    },
+    "module_patterns": {
+      "bytes": 1637,
+      "path": "config/hx308_v02_reference_module_patterns.tsv",
+      "sha256": "fdbd41eb5c4e840b69bf99dc15fca965ab8f79caab4bbc798fb8ec5086e8b600"
+    },
+    "qa_policy": {
+      "bytes": 1743,
+      "path": "config/hx308_v02_reference_qa_policy.tsv",
+      "sha256": "76737df858c242a204e8a8d87e8736754cfc0c88c920c589f25f53c8c493c584"
+    },
+    "reference_sources": {
+      "bytes": 15245,
+      "path": "config/hx308_v02_reference_sources.tsv",
+      "sha256": "4a06af7c3bc783bb630a5a51f65a5f912b62a6278fe73296d65b48c48dde030a"
+    },
+    "supporting_resources": {
+      "bytes": 2111,
+      "path": "config/hx308_v02_reference_supporting_resources.tsv",
+      "sha256": "ceda6da2eef4dcfbdf5e37002e9690b91036bb8bb578627d809f323ec70d187d"
+    }
+  },
+  "tool_versions": {
+    "cobra": "0.31.1",
+    "python": "3.12.13",
+    "python-libsbml": "5.21.1"
+  }
+}

@@ -1,0 +1,16 @@
+reference_id	expected_disposition	rationale
+iCY1170_DHA	format_blocked	Published Level-2 SBML has six missing required identifiers and cannot be imported losslessly by COBRApy.
+iVS1191	entity_screen	Locally usable under the recorded non-derivative research scope; every entity still requires chemistry and identifier filtering.
+iCS1079	entity_screen	Locally usable under the recorded non-derivative research scope; every entity still requires chemistry and identifier filtering.
+iYali4	entity_screen	Stable released artifact is eligible for per-entity mechanism screening.
+iYali5	entity_screen	Stable released base model is eligible for per-entity mechanism screening.
+eciYali5	entity_screen	Mechanism-only entity screening; kcat and protein-pool values are forbidden from transfer.
+iRhto1108C	entity_screen	Stable released conventional model is eligible for per-entity screening.
+rhtoGEM	entity_screen	Stable released independent reconstruction is eligible for per-entity screening.
+iRhto1120C	entity_screen	Paper-linked MIT-licensed cytosolic JSON artifact is eligible for per-entity screening.
+iRhto1120N	entity_screen	Paper-linked MIT-licensed nuclear JSON artifact is eligible for correlated per-entity screening.
+iNS934	entity_screen	Only non-phototrophic entities may pass the downstream screen.
+iSO1949	entity_screen	Only non-phototrophic entities may pass the downstream screen.
+iLB1027_lipid	entity_screen	Only non-phototrophic entities may pass the downstream screen.
+Yeast9	entity_screen	Latest stable release is eligible for general eukaryotic mechanism screening.
+AlphaGEM_Rtoruloides	candidate_only	Licensed artifact is audited, but one generative source family cannot enter the accepted-entity crosswalk or activate reactions.
