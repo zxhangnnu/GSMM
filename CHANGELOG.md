@@ -6,6 +6,7 @@
 
 ### Added
 
+- 增加与 `main` 分支保护同名的 GitHub Actions 检查，验证 PR/push 提交的 Conventional Commit 字段、独立审查 tree/message 绑定、diff hygiene、敏感路径、大文件和 Git LFS pointer，避免缺失状态检查永久阻塞受审查 PR。
 - 将 Stage 1.1 的 full GENRE 与 simulation-ready GEM 及 JSON、逐反应/代谢物/基因完整参数、1,058 行反应裁决、MNXref/任务/MEMOTE 表格、QA 摘要和可复现步骤统一冻结到 `models/hx308/stage1/v0.1/`，并生成逐文件 SHA-256 manifest；旧 Stage 1.0 根目录模型保留为历史快照。
 - 初始化 GSMM 研究与代码项目目录。
 - 增加分支、提交、自动审查、最终合并决策、私有发布和公开发布门禁。
