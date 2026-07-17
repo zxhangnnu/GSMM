@@ -6,6 +6,7 @@
 
 ### Added
 
+- 将提交门禁改为 `routine`/`major` 风险分级：只有严格白名单内、规模受限、普通文件且非 Git LFS 的非实质小修通过自动检查后可直接提交；模型、数据、代码、科学结论、协议、治理、发布和其他重大变更继续执行独立子智能体 tree/message 绑定审查；政策生效后的提交强制声明 scope，所有分支仍保留合并前独立累计验收。
 - 增加与 `main` 分支保护同名的 GitHub Actions 检查，验证 PR/push 提交的 Conventional Commit 字段、独立审查 tree/message 绑定、diff hygiene、敏感路径、大文件和 Git LFS pointer，避免缺失状态检查永久阻塞受审查 PR。
 - 将 Stage 1.1 的 full GENRE 与 simulation-ready GEM 及 JSON、逐反应/代谢物/基因完整参数、1,058 行反应裁决、MNXref/任务/MEMOTE 表格、QA 摘要和可复现步骤统一冻结到 `models/hx308/stage1/v0.1/`，并生成逐文件 SHA-256 manifest；旧 Stage 1.0 根目录模型保留为历史快照。
 - 初始化 GSMM 研究与代码项目目录。

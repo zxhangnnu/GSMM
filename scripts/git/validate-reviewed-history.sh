@@ -10,6 +10,7 @@ base="$1"
 head="${2:-HEAD}"
 zero="0000000000000000000000000000000000000000"
 empty_tree="$(git hash-object -t tree /dev/null)"
+script_dir="$(cd "$(dirname "$0")" && pwd)"
 
 git rev-parse --verify "${head}^{commit}" >/dev/null
 if [[ "$base" == "$zero" ]]; then
@@ -37,38 +38,69 @@ while IFS= read -r commit; do
     echo "ERROR: $commit has an invalid Conventional Commit subject: $subject" >&2
     exit 1
   fi
-  for field in Changes Method Validation Review-Agent Review-Verdict Reviewed-Tree Reviewed-Message; do
+  for field in Changes Method Validation; do
     if ! grep -Eq "^${field}: .+" <<<"$body"; then
       echo "ERROR: $commit is missing '${field}: ...'." >&2
       exit 1
     fi
   done
-  if ! grep -Eq '^Review-Verdict: PASS$' <<<"$body"; then
-    echo "ERROR: $commit does not have Review-Verdict: PASS." >&2
-    exit 1
-  fi
-  reviewed_tree="$(sed -n 's/^Reviewed-Tree: //p' <<<"$body" | tail -n 1)"
-  commit_tree="$(git show -s --format=%T "$commit")"
-  if [[ "$reviewed_tree" != "$commit_tree" ]]; then
-    echo "ERROR: $commit Reviewed-Tree does not match its commit tree." >&2
-    exit 1
-  fi
-  changes_line="$(grep -m1 '^Changes: ' <<<"$body")"
-  method_line="$(grep -m1 '^Method: ' <<<"$body")"
-  validation_line="$(grep -m1 '^Validation: ' <<<"$body")"
-  expected_message="$({
-    printf '%s\n' "$subject" "$changes_line" "$method_line" "$validation_line"
-  } | sha256sum | awk '{print $1}')"
-  reviewed_message="$(sed -n 's/^Reviewed-Message: //p' <<<"$body" | tail -n 1)"
-  if [[ "$reviewed_message" != "$expected_message" ]]; then
-    echo "ERROR: $commit Reviewed-Message does not match its description." >&2
-    exit 1
-  fi
 
   parent="$empty_tree"
   if git rev-parse --verify "${commit}^1" >/dev/null 2>&1; then
     parent="$(git rev-parse "${commit}^1")"
   fi
+
+  review_scope="$(sed -n 's/^Review-Scope: //p' <<<"$body" | tail -n 1)"
+  if [[ -z "$review_scope" ]]; then
+    policy_marker_commit="$(
+      git rev-list -n 1 "$commit" -- scripts/git/validate-routine-change.sh
+    )"
+    if [[ -n "$policy_marker_commit" ]]; then
+      echo "ERROR: $commit is missing 'Review-Scope: routine|major' after the review-scope policy became active." >&2
+      exit 1
+    fi
+    review_scope="legacy-major"
+  fi
+
+  if [[ "$review_scope" == "routine" ]]; then
+    if ! grep -Eq '^Review-Reason: .+' <<<"$body"; then
+      echo "ERROR: Routine commit $commit is missing 'Review-Reason: ...'." >&2
+      exit 1
+    fi
+    "$script_dir/validate-routine-change.sh" "$parent" "$commit"
+  elif [[ "$review_scope" == "major" || "$review_scope" == "legacy-major" ]]; then
+    for field in Review-Agent Review-Verdict Reviewed-Tree Reviewed-Message; do
+      if ! grep -Eq "^${field}: .+" <<<"$body"; then
+        echo "ERROR: Major commit $commit is missing '${field}: ...'." >&2
+        exit 1
+      fi
+    done
+    if ! grep -Eq '^Review-Verdict: PASS$' <<<"$body"; then
+      echo "ERROR: Major commit $commit does not have Review-Verdict: PASS." >&2
+      exit 1
+    fi
+    reviewed_tree="$(sed -n 's/^Reviewed-Tree: //p' <<<"$body" | tail -n 1)"
+    commit_tree="$(git show -s --format=%T "$commit")"
+    if [[ "$reviewed_tree" != "$commit_tree" ]]; then
+      echo "ERROR: $commit Reviewed-Tree does not match its commit tree." >&2
+      exit 1
+    fi
+    changes_line="$(grep -m1 '^Changes: ' <<<"$body")"
+    method_line="$(grep -m1 '^Method: ' <<<"$body")"
+    validation_line="$(grep -m1 '^Validation: ' <<<"$body")"
+    expected_message="$({
+      printf '%s\n' "$subject" "$changes_line" "$method_line" "$validation_line"
+    } | sha256sum | awk '{print $1}')"
+    reviewed_message="$(sed -n 's/^Reviewed-Message: //p' <<<"$body" | tail -n 1)"
+    if [[ "$reviewed_message" != "$expected_message" ]]; then
+      echo "ERROR: $commit Reviewed-Message does not match its description." >&2
+      exit 1
+    fi
+  else
+    echo "ERROR: $commit has invalid Review-Scope '$review_scope'." >&2
+    exit 1
+  fi
+
   git diff --check "$parent" "$commit"
 
   max_bytes=$((10 * 1024 * 1024))
@@ -99,4 +131,4 @@ while IFS= read -r commit; do
   done < <(git diff --name-only --diff-filter=ACMR -z "$parent" "$commit")
 done <<<"$commits"
 
-echo "Reviewed history and repository hygiene PASS: ${range_label}"
+echo "Review-scope history and repository hygiene PASS: ${range_label}"

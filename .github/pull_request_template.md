@@ -23,7 +23,8 @@
 ## 自动化与子智能体门禁
 
 - [ ] `docs/reviews/` 中存在本变更的验收记录
-- [ ] 每个提交都包含子智能体 `PASS`、审查者标识以及匹配的 `Reviewed-Tree` 和 `Reviewed-Message`
+- [ ] 每个提交均含合法 `Review-Scope`，所有 `major` 提交包含子智能体 `PASS`、审查者标识以及匹配的 `Reviewed-Tree` 和 `Reviewed-Message`
+- [ ] 所有 `routine` 提交均通过自动范围检查且不改变行为、模型、数据、科学结论、协议、治理或发布状态
 - [ ] 分支级检查已通过并记录实际命令和结果
 - [ ] 提交备注与对应修改一致
 

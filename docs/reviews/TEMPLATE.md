@@ -19,7 +19,9 @@
 
 - 状态：待检查
 - 提交数：
-- 含有效 `Review-Agent` / `Review-Verdict` / `Reviewed-Tree` / `Reviewed-Message` 的提交数：
+- `routine` 提交数及自动范围检查结果：
+- `major` 提交数：
+- 含有效 `Review-Agent` / `Review-Verdict` / `Reviewed-Tree` / `Reviewed-Message` 的 `major` 提交数：
 - 异常：
 
 ## 分支级检查
@@ -40,7 +42,8 @@
 
 ## 合并门禁
 
-- [ ] 所有提交均通过独立子智能体审查
+- [ ] 所有提交分类有效，所有 `major` 提交均通过独立子智能体审查
+- [ ] 所有 `routine` 提交均通过自动范围检查且未包含实质变更
 - [ ] 分支级检查和 CI 通过
 - [ ] 检查后无实质修改
 - [ ] 项目所有者明确允许合并

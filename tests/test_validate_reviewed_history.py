@@ -44,7 +44,7 @@ class ReviewedHistoryValidatorTests(unittest.TestCase):
             check=check,
         )
 
-    def reviewed_commit(self, subject):
+    def reviewed_commit(self, subject, explicit_scope=False):
         changes = "Record the validator regression-test fixture."
         method = "Create a deterministic temporary Git commit."
         validation = "The fixture is evaluated by the reviewed-history validator."
@@ -60,16 +60,38 @@ class ReviewedHistoryValidatorTests(unittest.TestCase):
             )
         )
         reviewed_message = hashlib.sha256(description.encode()).hexdigest()
+        paragraphs = [
+            subject,
+            f"Changes: {changes}",
+            f"Method: {method}",
+            f"Validation: {validation}",
+        ]
+        if explicit_scope:
+            paragraphs.append("Review-Scope: major")
+        paragraphs.extend(
+            (
+                "Review-Agent: /test/independent-reviewer",
+                "Review-Verdict: PASS",
+                f"Reviewed-Tree: {tree}",
+                f"Reviewed-Message: {reviewed_message}",
+            )
+        )
+        message = "\n\n".join(paragraphs)
+        self.run_command("git", "commit", "-q", "-F", "-", input_text=message)
+
+    def routine_commit(self, subject, reason="Documentation-only correction."):
+        changes = "Record the routine-scope regression-test fixture."
+        method = "Create a deterministic documentation-only commit."
+        validation = "The fixture is evaluated by the review-scope validator."
+        self.run_command("git", "add", "-A")
         message = "\n\n".join(
             (
                 subject,
                 f"Changes: {changes}",
                 f"Method: {method}",
                 f"Validation: {validation}",
-                "Review-Agent: /test/independent-reviewer",
-                "Review-Verdict: PASS",
-                f"Reviewed-Tree: {tree}",
-                f"Reviewed-Message: {reviewed_message}",
+                "Review-Scope: routine",
+                f"Review-Reason: {reason}",
             )
         )
         self.run_command("git", "commit", "-q", "-F", "-", input_text=message)
@@ -88,6 +110,113 @@ class ReviewedHistoryValidatorTests(unittest.TestCase):
         self.reviewed_commit("test(history): add safe fixture")
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_safe_explicit_major_commit_passes(self):
+        (self.repository / "safe.txt").write_text("safe\n")
+        self.reviewed_commit("test(history): add explicit major fixture", True)
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_safe_routine_documentation_commit_passes(self):
+        path = self.repository / "README.md"
+        path.write_text("corrected wording\n")
+        self.routine_commit("docs(readme): correct routine fixture")
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_routine_executable_path_fails(self):
+        path = self.repository / "src" / "gsmm" / "behavior.py"
+        path.parent.mkdir(parents=True)
+        path.write_text("VALUE = 1\n")
+        self.routine_commit("fix(core): misclassify executable fixture")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("requires Review-Scope: major", result.stderr)
+
+    def test_routine_missing_reason_fails(self):
+        path = self.repository / "README.md"
+        path.write_text("corrected wording\n")
+        self.run_command("git", "add", "-A")
+        message = "\n\n".join(
+            (
+                "docs(notes): omit routine reason",
+                "Changes: Record a malformed routine fixture.",
+                "Method: Create a deterministic documentation commit.",
+                "Validation: The history validator checks the fixture.",
+                "Review-Scope: routine",
+            )
+        )
+        self.run_command("git", "commit", "-q", "-F", "-", input_text=message)
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing 'Review-Reason", result.stderr)
+
+    def test_routine_size_limit_fails(self):
+        path = self.repository / "README.md"
+        path.write_text("line\n" * 121)
+        self.routine_commit("docs(readme): exceed routine size")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("limit is 120", result.stderr)
+
+    def test_post_policy_commit_missing_scope_fails(self):
+        marker = self.repository / "scripts" / "git" / "validate-routine-change.sh"
+        marker.parent.mkdir(parents=True)
+        marker.write_text("#!/usr/bin/env bash\n")
+        self.reviewed_commit("chore(governance): omit active policy scope")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("after the review-scope policy became active", result.stderr)
+
+    def test_deleted_policy_marker_does_not_restore_legacy_mode(self):
+        marker = self.repository / "scripts" / "git" / "validate-routine-change.sh"
+        marker.parent.mkdir(parents=True)
+        marker.write_text("#!/usr/bin/env bash\n")
+        self.reviewed_commit("chore(governance): activate scope fixture", True)
+        marker.unlink()
+        (self.repository / "after-policy.txt").write_text("missing scope\n")
+        self.reviewed_commit("test(history): omit scope after marker deletion")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("after the review-scope policy became active", result.stderr)
+
+    def test_routine_scientific_document_path_fails(self):
+        path = self.repository / "docs" / "data" / "scientific.md"
+        path.parent.mkdir(parents=True)
+        path.write_text("scientific interpretation\n")
+        self.routine_commit("docs(data): misclassify scientific fixture")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("requires Review-Scope: major", result.stderr)
+
+    def test_routine_qa_report_path_fails(self):
+        path = self.repository / "reports" / "hx308-stage1-qa" / "README.md"
+        path.parent.mkdir(parents=True)
+        path.write_text("QA status changed\n")
+        self.routine_commit("docs(qa): misclassify QA fixture")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("requires Review-Scope: major", result.stderr)
+
+    def test_routine_symbolic_link_fails(self):
+        path = self.repository / "README.md"
+        path.symlink_to("baseline.txt")
+        self.routine_commit("docs(readme): add symbolic-link fixture")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("mode 100644", result.stderr)
+
+    def test_routine_lfs_pointer_fails(self):
+        path = self.repository / "README.md"
+        path.write_text(
+            "version https://git-lfs.github.com/spec/v1\n"
+            f"oid sha256:{'0' * 64}\n"
+            "size 123\n"
+        )
+        self.routine_commit("docs(readme): add LFS-pointer fixture")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Git LFS pointer", result.stderr)
 
     def test_transient_sensitive_path_fails(self):
         path = self.repository / ".env"

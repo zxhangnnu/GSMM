@@ -6,6 +6,10 @@ Method: <how it was changed>
 
 Validation: <checks run and results>
 
+Review-Scope: <routine|major>
+
+Review-Reason: <required for routine; omit for major>
+
 Review-Agent: <independent subagent id>
 
 Review-Verdict: PASS

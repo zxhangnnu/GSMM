@@ -20,6 +20,7 @@ message="$({ printf '%s\n' "$subject" "Changes: $changes" "Method: $method" "Val
 
 printf 'Reviewed-Tree: %s\n' "$tree"
 printf 'Reviewed-Message: %s\n' "$message"
+printf 'Review-Scope: major\n'
 printf 'Subject: %s\n' "$subject"
 printf 'Changes: %s\n' "$changes"
 printf 'Method: %s\n' "$method"
