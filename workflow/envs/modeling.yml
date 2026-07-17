@@ -1,0 +1,13 @@
+name: hx308-modeling
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - cobra==0.31.1
+      - python-libsbml==5.21.1
+      - memote==0.17.0
+      - equilibrator-api==0.7.0
+      - openpyxl==3.1.5

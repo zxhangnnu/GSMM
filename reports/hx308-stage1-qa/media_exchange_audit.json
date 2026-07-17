@@ -1,0 +1,21 @@
+{
+  "ivs_exchange_count": 224,
+  "draft_exchange_count": 224,
+  "exchange_id_sets_identical": true,
+  "ivs_single_metabolite_exchange_count": 224,
+  "mapped_medium_exchange_count": 42,
+  "mapped_exchanges_missing_from_ivs": [],
+  "mapped_exchanges_missing_from_draft": [],
+  "seed_unresolved_components": [
+    "MnCl2: hydrate unspecified and no manganese exchange",
+    "CoCl2: hydrate unspecified and no cobalt exchange",
+    "NiSO4: hydrate unspecified and no nickel exchange",
+    "Na2MoO4?: exact written identity unresolved; EX_Mo_e exists but is intentionally not enabled",
+    "concentrated H2SO4: not a nutrient exchange"
+  ],
+  "interpretation": "Bounds are finite connectivity-smoke assumptions in mmol/gDW/h. Recipe concentrations remain separate and were not converted to uptake fluxes.",
+  "ivs_model": "data/external/hx308/reference_models/models/iVS1191.xml",
+  "ivs_model_sha256": "7dc70852cbdf9d2bf80ed214986c956e6e3cddb2ffd0f9e497b80ce28f9eb1be",
+  "draft_model": "data/processed/hx308/model/stage1_strict_b_supported/iHX308_GEM_v0_1_strict_B_draft.xml",
+  "draft_model_sha256": "0fc854f781015129813439db9bb67ca62c3a2b3550579c7982b48fa87d193e74"
+}

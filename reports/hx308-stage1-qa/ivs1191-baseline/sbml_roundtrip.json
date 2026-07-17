@@ -1,0 +1,115 @@
+{
+  "model_path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/reference_models/models/iVS1191.xml",
+  "model_sha256": "7dc70852cbdf9d2bf80ed214986c956e6e3cddb2ffd0f9e497b80ce28f9eb1be",
+  "baseline_only": true,
+  "tool_versions": {
+    "cobra": "0.31.1",
+    "libsbml": "5.21.1"
+  },
+  "sbml_level": 3,
+  "sbml_version": 1,
+  "fbc_enabled": true,
+  "counts": {
+    "reactions": 2095,
+    "metabolites": 1657,
+    "genes": 1191
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "check_id": "libsbml_model_present",
+      "status": "PASS",
+      "details": "libSBML parsed an SBML model"
+    },
+    {
+      "check_id": "sbml_level_3",
+      "status": "PASS",
+      "details": "observed level=3, version=1"
+    },
+    {
+      "check_id": "fbc_package_enabled",
+      "status": "PASS",
+      "details": "SBML FBC package is enabled"
+    },
+    {
+      "check_id": "libsbml_no_error_or_fatal",
+      "status": "PASS",
+      "details": "error_or_fatal_count=0"
+    },
+    {
+      "check_id": "component_ids_nonempty_unique",
+      "status": "PASS",
+      "details": "reaction/metabolite/gene IDs are non-empty and unique"
+    },
+    {
+      "check_id": "gpr_genes_declared",
+      "status": "PASS",
+      "details": "reactions_with_missing_gene_ids=0"
+    },
+    {
+      "check_id": "roundtrip_fbc_enabled",
+      "status": "PASS",
+      "details": "COBRApy output retains FBC"
+    },
+    {
+      "check_id": "roundtrip_component_ids_stable",
+      "status": "PASS",
+      "details": "changed_groups=[]"
+    },
+    {
+      "check_id": "roundtrip_gpr_stable",
+      "status": "PASS",
+      "details": "changed_rule_count=0"
+    }
+  ],
+  "missing_gpr_gene_ids": {},
+  "roundtrip_changed_ids": {},
+  "roundtrip_changed_gprs": [],
+  "libsbml_error_count": 0,
+  "libsbml_warning_count": 4999,
+  "libsbml_errors": [],
+  "libsbml_warnings": [
+    {
+      "severity": "Warning",
+      "category": "Modeling practice",
+      "error_id": 80601,
+      "count": 1657,
+      "sample_message": "As a principle of best modeling practice, the <species> should set an initial value (amount or concentration) rather than be left undefined. Doing so improves the portability of models between different simulation and analysis systems, and helps make it easier to detect potential errors in models.\n The <species> with the id 'M_atp__91__c__93__' does not have an 'initialConcentration' or 'initialAmount' attribute, nor is its initial value set by an <initialAssignment> or <assignmentRule>."
+    },
+    {
+      "severity": "Warning",
+      "category": "Modeling practice",
+      "error_id": 80701,
+      "count": 6,
+      "sample_message": "As a principle of best modeling practice, the units of a <parameter> should be declared rather than be left undefined. Doing so improves the ability of software to check the consistency of units and helps make it easier to detect potential errors in models.\n The <parameter> with the id 'FB1N1000' does not have a 'units' attribute."
+    },
+    {
+      "severity": "Warning",
+      "category": "SBML unit consistency",
+      "error_id": 20518,
+      "count": 5,
+      "sample_message": "If neither the attribute 'units' nor the attribute 'spatialDimensions' on a Compartment object is set, the unit associated with that compartment's size is undefined.\nReference: L3V1 Section 4.5\n The <compartment> 'c' has no discernable units."
+    },
+    {
+      "severity": "Warning",
+      "category": "SBML unit consistency",
+      "error_id": 20616,
+      "count": 1657,
+      "sample_message": "If the attribute 'substanceUnits' in a Species object has not been set, then the unit of measurement associated with the species' quantity is determined by the value of the enclosing Model object's 'substanceUnits' attribute. If neither the Species object's 'substanceUnits' attribute nor the enclosing Model object's 'substanceUnits' attribute are set, then the unit of that species' quantity is undefined.\nReference: L3V1 Section 4.6.5\n The <species> with id 'M_atp__91__c__93__' does not have a substanceUnits attribute, nor does its enclosing <model>."
+    },
+    {
+      "severity": "Warning",
+      "category": "SBML unit consistency",
+      "error_id": 20702,
+      "count": 6,
+      "sample_message": "If the attribute 'units' on a given Parameter object has not been set, then the unit of measurement associated with that parameter's value is undefined.\nReference: L3V1 Section 4.7.3\n The <parameter> with id 'FB1N1000' does not have a 'units' attribute."
+    },
+    {
+      "severity": "Warning",
+      "category": "SBML unit consistency",
+      "error_id": 99508,
+      "count": 1668,
+      "sample_message": "In situations where a mathematical expression refers to a compartment, species or parameter, it is necessary to know the units of the object to establish unit consistency. In models where the units of an object have not been declared, libSBML does not yet have the functionality to accurately verify the consistency of the units in mathematical expressions referring to that object. \n The units of the <compartment> 'c' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate."
+    }
+  ]
+}

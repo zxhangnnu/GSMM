@@ -1,0 +1,29 @@
+{
+  "classifications": {
+    "A1592": "confirmed_complete",
+    "A1593": "likely_truncated_gene_model",
+    "A1117": "likely_truncated_gene_model",
+    "A5946": "likely_false_fusion",
+    "A3492": "confirmed_complete"
+  },
+  "candidate_lengths_aa": {
+    "A1593_reannotated_candidate": 2535,
+    "A1117_reannotated_candidate_minus_G_at_132498": 1758,
+    "A5946_delta5DES_split_candidate": 439
+  },
+  "assembly_correction_pending": {
+    "A1117": "delete G at Contig13:132498"
+  },
+  "authoritative_annotation_modified": false,
+  "miniprot_public_derivative": {
+    "policy": "coordinate_features_only; private ##STA and ##PAF/cs comments removed",
+    "reference": {
+      "kept_lines": 17,
+      "removed_private_comment_lines": 8
+    },
+    "current": {
+      "kept_lines": 26,
+      "removed_private_comment_lines": 10
+    }
+  }
+}

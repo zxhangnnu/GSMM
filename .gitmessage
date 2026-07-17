@@ -1,0 +1,17 @@
+<type>(<scope>): <summary>
+
+Changes: <what changed>
+
+Method: <how it was changed>
+
+Validation: <checks run and results>
+
+Review-Agent: <independent subagent id>
+
+Review-Verdict: PASS
+
+Reviewed-Tree: <git write-tree SHA-1>
+
+Reviewed-Message: <SHA-256 of subject/Changes/Method/Validation>
+
+References: <issue, decision, dataset, or literature reference if applicable>

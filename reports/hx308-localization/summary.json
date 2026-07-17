@@ -1,0 +1,38 @@
+{
+  "protein_count": 9326,
+  "wolf_primary_compartments": {
+    "cytoskeleton": 293,
+    "cytosol": 2242,
+    "cytosol|mitochondrion": 33,
+    "cytosol|nucleus": 382,
+    "cytosol|peroxisome": 6,
+    "endoplasmic_reticulum": 22,
+    "extracellular": 548,
+    "golgi": 6,
+    "mitochondrion": 1773,
+    "mitochondrion|nucleus": 10,
+    "nucleus": 2663,
+    "peroxisome": 38,
+    "plasma_membrane": 1310
+  },
+  "tmbed_signal_peptides": 471,
+  "tmbed_any_tm": 1855,
+  "tmbed_multipass": 1430,
+  "tmbed_alpha_tm_segments": 10406,
+  "tmbed_beta_tm_segments": 129,
+  "tmbed_chunked_proteins": 33,
+  "tmbed_orientation_unreliable_proteins": 33,
+  "wolf_fallback_chunked_proteins": 2,
+  "proteins_with_unknown_residue": 1,
+  "sanitized_protein_sha256": "4140cc022e21ca55f5db20e6ad3a91196c3e7a317038f47c6936607dc4cf7af8",
+  "wolf_output_sha256": "82640e81717eeea40ea55b9f0d1f3883c93111194f8b41e52a1babf4fe29cb0f",
+  "wolf_fallback_output_sha256": "9e3d6b574096a59d11c4949f85bf1e9f96533b677fe4fd28dfc62296a90f6143",
+  "tmbed_output_sha256": "c18ecbcb2720ff356c1dd7500d1b821e7e7d47b80e5ce118389138cae6339967",
+  "integrated_output_path": "data/processed/hx308/localization/hx308_localization_topology.tsv",
+  "lipid_candidate_count": 380,
+  "pufa_synthase_gene_ids": [
+    "A1592",
+    "A1593",
+    "A1117"
+  ]
+}

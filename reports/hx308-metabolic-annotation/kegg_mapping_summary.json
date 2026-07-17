@@ -1,0 +1,11 @@
+{
+  "gene_ko_pairs": 4945,
+  "genes_with_ko": 4511,
+  "unique_ko_ids": 3085,
+  "genes_with_reaction_link": 1051,
+  "unique_reaction_ids": 1491,
+  "unique_ec_numbers_from_ko": 966,
+  "modules_touched_not_completeness": 251,
+  "reference_pathways_touched": 425,
+  "interpretation": "KO links generate reaction candidates only; reaction direction, substrate specificity, compartment, complex subunits, and GPR logic require independent curation."
+}

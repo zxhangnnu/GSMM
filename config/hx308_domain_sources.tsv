@@ -1,0 +1,4 @@
+source_id	purpose	release	official_url	accessed	license_or_usage	local_root	status
+PFAM	protein domain architecture	Pfam 38.2	https://ftp.ebi.ac.uk/pub/databases/Pfam/releases/Pfam38.2/	2026-07-16	Pfam data used locally for academic research; retain upstream attribution	data/external/hx308/pfam/Pfam38.2	downloaded_verified_targeted_scan_complete
+HMMER	profile-HMM search	HMMER 3.4	https://www.ebi.ac.uk/Tools/hmmer/	2026-07-16	BSD-3-Clause; executable provided by conda-forge/bioconda	.venv/kofam	available_verified
+INTERPROSCAN	protein family/domain integration	5.78-109.0; InterPro 109.0	https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.78-109.0/	2026-07-16	Apache-2.0 core; bundled member databases retain their own terms	data/external/hx308/interproscan/5.78-109.0	download_md5_verified_extracted_lipid_priority_51_reannotated_candidates_and_full_9326_selected_member_database_scans_complete

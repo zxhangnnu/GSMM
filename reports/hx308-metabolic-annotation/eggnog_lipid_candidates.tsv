@@ -1,0 +1,225 @@
+gene_id	protein_length_aa	eggNOG_seed_ortholog	eggNOG_max_annot_lvl	eggNOG_description	eggNOG_preferred_name	eggNOG_ko_ids	eggNOG_ec	eggNOG_pfam	matched_lipid_terms
+A0015	521	227086.JGI_V11_46656	2759|Eukaryota	unsaturated fatty acid biosynthetic process	SLD	K13076;K21734;K21737	1.14.19.18,1.14.19.29,1.14.19.38,1.14.19.47	Cyt-b5,FA_desaturase	desaturase;fatty acid
+A0045	319	42099.EPrPV00000016545	121069|Pythiales	2-oxoacid dehydrogenases acyltransferase. Source PGD	-		-	2-oxoacid_dh,PH,START	acyltransferase
+A0073	402	112098.XP_008604018.1	2759|Eukaryota	glutaryl-CoA dehydrogenase activity	-	K00252	1.3.8.6	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A0130	206	72019.SARC_12725T0	2759|Eukaryota	lysophospholipid acyltransferase activity	-	K07466	-	DUF2838	acyltransferase;phospholipid
+A0146	318	32507.XP_006802748.1	33208|Metazoa	Peroxisomal trans-2-enoyl-CoA	PECR	K07753	1.3.1.38	adh_short,adh_short_C2	peroxisom
+A0187	371	5850.PKH_126200	422676|Aconoidasida	Phosphate acyltransferases	-		-	Acyltransferase	acyltransferase
+A0193	1180	157072.XP_008863260.1	2759|Eukaryota	glycerone-phosphate O-acyltransferase activity	FAR1	K00649;K01897;K13356	1.2.1.84,2.3.1.42,6.2.1.3	Acyltransferase,NAD_binding_4,Sterile	acyltransferase
+A0293	195	555217.Zmob_0196	204457|Sphingomonadales	Oligoketide cyclase lipid transport protein	-	K18588	-	Polyketide_cyc	polyketide
+A0317	1306	1168065.DOK_02916	1236|Gammaproteobacteria	COG0657 Esterase lipase	aes		-	Abhydrolase_3,Peptidase_S9	lipase
+A0372	452	2903.EOD33602	2759|Eukaryota	very-long-chain-acyl-CoA dehydrogenase activity	-	K00249;K00695;K11729	1.3.8.7,2.4.1.13	APH,Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A0373	452	2903.EOD33602	2759|Eukaryota	very-long-chain-acyl-CoA dehydrogenase activity	-	K00249;K00695;K11729	1.3.8.7,2.4.1.13	APH,Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A0533	334	9601.ENSPPYP00000005324	33208|Metazoa	Enoyl-(Acyl carrier protein) reductase	HSD17B6	K00019;K00061;K11154;K13369	1.1.1.105,1.1.1.239,1.1.1.30,1.1.1.315,1.1.1.62	adh_short	acyl carrier
+A0560	526	67593.Physo142378	4776|Peronosporales	C-5 sterol desaturase activity	-	K00972	2.7.7.23,2.7.7.83	UDPGP	desaturase
+A0611	300	4113.PGSC0003DMT400030212	35493|Streptophyta	Belongs to the peroxisomal membrane protein PXMP2 4 family	-	K13348	-	Mpv17_PMP22	peroxisom
+A0650	230	4155.Migut.A00086.1.p	35493|Streptophyta	Peroxisome biogenesis factor 10	-	K13346	-	Pex2_Pex12,zf-C3HC4_3,zf-RING_2	peroxisom
+A0658	507	36080.S2JD24	4751|Fungi	Acyl-CoA dehydrogenase, N-terminal domain	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N,Cyt-b5	acyl-coa
+A0680	942	42099.EPrPV00000016888	121069|Pythiales	Patatin-like phospholipase. Source PGD	-		-	DUF3336,Patatin	lipase
+A0689	396	5286.M7WPM7	4751|Fungi	Sphingolipid Delta4-desaturase (DES)	DES1	K04712	1.14.18.5,1.14.19.17	FA_desaturase,Lipid_DES	desaturase
+A0736	535	2903.EOD21253	2759|Eukaryota	Phosphate acyltransferases	-	K13507	2.3.1.15,2.3.1.42	Acyltransferase	acyltransferase
+A0740	695	8083.ENSXMAP00000009366	33208|Metazoa	Phospholipase C, delta	PLCD1	K05857	3.1.4.11	C2,EF-hand_10,EF-hand_like,PH,PH_12,PI-PLC-X,PI-PLC-Y	lipase
+A0782	382	13037.EHJ69975	33208|Metazoa	Fatty acid hydroxylase superfamily	-	K00227	1.14.19.20	FA_hydroxylase	fatty acid
+A0872	490	112098.XP_008612534.1	2759|Eukaryota	1-alkylglycerophosphocholine O-acetyltransferase activity	LPCAT2	K13510;K13512	2.3.1.23,2.3.1.67	Acyltransferase,EF-hand_1,EF-hand_5,EF-hand_6,EF-hand_7,EF-hand_8	acyltransferase
+A0880	793	36080.S2JGR9	4751|Fungi	MBOAT, membrane-bound O-acyltransferase family	GUP1		-	MBOAT	acyltransferase
+A0899	2068	223192.XP_007915426.1	4751|Fungi	Peroxisomal membrane anchor protein	PEX14	K13343	-	Pex14_N	peroxisom
+A1001	341	237727.NAP1_02255	204457|Sphingomonadales	Fatty acid hydroxylase superfamily	-		-	FA_hydroxylase	fatty acid
+A1006	1577	4792.ETI56013	4776|Peronosporales	Lipase (class 3)	-		-	FYVE,Lipase_3	lipase
+A1011	1540	192875.XP_004348875.1	33154|Opisthokonta	protein-cysteine S-acyltransferase activity	ZDHHC13	K20032	2.3.1.225	Ank_2,Ank_3,Ank_4,Ank_5,DHHC	acyltransferase
+A1033	797	192875.XP_004364430.1	33154|Opisthokonta	very-long-chain-acyl-CoA dehydrogenase activity	ACAD11	K00249;K11730;K15501	1.3.8.7	APH,Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A1039	1456	192875.XP_004366005.1	33154|Opisthokonta	Intracellular phospholipase B that catalyzes the double deacylation of phosphatidylcholine (PC) to glycerophosphocholine (GroPCho). Plays an important role in membrane lipid homeostasis	PNPLA6	K14676;K18550	3.1.1.5,3.1.3.99	Patatin,cNMP_binding	lipase
+A1064	290	35725.K2RK28	4751|Fungi	Lipase (class 3)	-		-	Lipase3_N,Lipase_3	lipase
+A1130	236	72019.SARC_01623T0	33154|Opisthokonta	regulation of fatty acid beta-oxidation using acyl-CoA dehydrogenase	-		-	Methyltransf_16,PrmA	acyl-coa;beta-oxidation;fatty acid
+A1190	336	946362.XP_004988888.1	2759|Eukaryota	Belongs to the sterol desaturase family	-	K00227	1.14.19.20	FA_hydroxylase	desaturase
+A1240	323	42099.EPrPV00000023419	121069|Pythiales	Elongation of very long chain fatty acids protein. Source PGD	-		-	ELO	fatty acid
+A1294	144	44056.XP_009035511.1	2759|Eukaryota	protein transport	-	K00649;K12403	2.3.1.42	Acyltransferase,Clat_adaptor_s	acyltransferase
+A1299	1387	2880.D8LGJ4	2759|Eukaryota	phospholipid-translocating ATPase activity	DNF3	K01509;K01530;K14802	3.6.1.3,3.6.3.1	Cation_ATPase,E1-E2_ATPase,Guanylate_cyc,Hydrolase,PhoLip_ATPase_C,PhoLip_ATPase_N	phospholipid
+A1353	411	6087.XP_004210331.1	33208|Metazoa	lipid metabolic process	-		-	Lipase_3	lipase
+A1354	409	6326.BUX.s00961.62	33208|Metazoa	Lipase (class 3)	-		-	Lipase_3	lipase
+A1355	424	109871.XP_006680680.1	4751|Fungi	Lipase (class 3)	-		-	Lipase3_N,Lipase_3	lipase
+A1356	415	5911.EAS02303	2759|Eukaryota	Lipase family	-		-	Lipase_3	lipase
+A1544	365	1112217.PPL19_03015	1236|Gammaproteobacteria	Acyl-CoA thioesterase	tesB	K10805	-	4HBT_3,Acyl_CoA_thio	acyl-coa
+A1635	319	10228.TriadP24095	33208|Metazoa	phospholipid scrambling	PLSCR3		-	Scramblase	phospholipid
+A1697	935	112098.XP_008606548.1	2759|Eukaryota	peroxisome organization	PEX6	K13339	-	AAA	peroxisom
+A1708	241	208960.XP_007265198.1	4751|Fungi	Peroxisomal biogenesis factor 11 (PEX11)	-		-	PEX11	peroxisom
+A1724	728	529818.AMSG_02419T0	2759|Eukaryota	acyl-CoA oxidase activity	ACOX2	K00232;K10214	1.17.99.3,1.3.3.6	ACOX,Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_ox_N	acyl-coa
+A1760	347	242159.ABO98818	3041|Chlorophyta	Diacylglycerol kinase catalytic domain (presumed). Diacylglycerol (DAG) is a second messenger that acts as a protein kinase C activator. The catalytic domain is assumed from the finding of bacterial homologues	-	K04718	2.7.1.91	DAGK_cat	diacylglycerol
+A1798	281	691883.XP_009496741.1	2759|Eukaryota	Phosphate acyltransferases	-		-	Acyltransferase	acyltransferase
+A1814	600	1333998.M2A_0895	28211|Alphaproteobacteria	COG0318 Acyl-CoA synthetases (AMP-forming) AMP-acid ligases II	-	K01897	6.2.1.3	AMP-binding,AMP-binding_C	acyl-coa
+A1820	205	227086.JGI_V11_89001	2759|Eukaryota	CDP-diacylglycerol-inositol 3-phosphatidyltransferase activity	PIS1	K00999;K15893	2.7.8.11	CDP-OH_P_transf	diacylglycerol
+A1870	606	227086.JGI_V11_85281	2759|Eukaryota	acylglycerol lipase activity	EHT1	K07019;K13696;K16803	-	Abhydrolase_1	lipase
+A1889	277	554065.XP_005846514.1	3041|Chlorophyta	Enoyl-(Acyl carrier protein) reductase	-	K11147	-	adh_short_C2	acyl carrier
+A1919	422	112098.XP_008615047.1	2759|Eukaryota	isovaleryl-CoA dehydrogenase activity	IVD	K00253	1.3.8.4	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A1931	385	112098.XP_008604907.1	2759|Eukaryota	acylglycerol lipase activity	EHT1	K07019;K13696;K16803	-	Abhydrolase_1	lipase
+A1938	591	2880.D7FZ96	2759|Eukaryota	fatty acid amide hydrolase activity	FAAH	K01426;K08332;K15528;K19176	3.5.1.4,3.5.1.99	Amidase	fatty acid
+A2008	672	109871.XP_006682476.1	4751|Fungi	Peroxisomal targeting signal 2 receptor	PEX7	K13341	-	WD40	peroxisom
+A2010	1097	2850.Phatr43856	2836|Bacillariophyta	Lipase (class 3)	-	K17900	3.1.1.3	-	lipase
+A2024	273	3075.A0A087SSN5	2759|Eukaryota	ubiquinone binding	COQ10A	K03115;K17686;K18588	3.6.3.54	Polyketide_cyc	polyketide
+A2118	749	77586.LPERR07G14490.1	35493|Streptophyta	Acyltransferase	-	K13506	2.3.1.15	Acyltransferase	acyltransferase
+A2153	2352	112098.XP_008606944.1	2759|Eukaryota	fatty-acyl-CoA binding	-		-	Ank_2,Ank_4,Ank_5,IQ,MT,SAM_1	acyl-coa
+A2196	526	109760.SPPG_06525T0	2759|Eukaryota	acyl-CoA dehydrogenase	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N,Cyt-b5	acyl-coa
+A2271	327	554065.XP_005848566.1	3041|Chlorophyta	Enoyl-(Acyl carrier protein) reductase	-	K04708	1.1.1.102	adh_short	acyl carrier
+A2309	2203	157072.XP_008876093.1	2759|Eukaryota	fatty-acyl-CoA binding	-	K10357;K16774;K21441	-	Aida_C2,Ank,Ank_2,Ank_3,Ank_4,Ank_5,DUF3447,HET,IQ,Myosin_N,Myosin_head,PH	acyl-coa
+A2328	716	72019.SARC_09404T0	2759|Eukaryota	retrograde trans-synaptic signaling by lipid	-	K13806	-	Lipase_3	lipase
+A2331	248	4006.Lus10012098	35493|Streptophyta	Belongs to the peroxisomal membrane protein PXMP2 4 family	-	K13347;K13348	-	Mpv17_PMP22	peroxisom
+A2363	295	2850.Phatr10852	2836|Bacillariophyta	Fatty acid hydroxylase superfamily	-		-	FA_hydroxylase	fatty acid
+A2366	414	29760.VIT_09s0002g00810.t01	35493|Streptophyta	peroxisomal (S)-2-hydroxy-acid oxidase	-	K11517	1.1.3.15	FMN_dh	peroxisom
+A2371	840	42099.EPrPV00000016086	121069|Pythiales	Source PGD	-		-	Lipase_3	lipase
+A2415	517	115417.EPrPW00000024312	121069|Pythiales	Diacylglycerol kinase. Source PGD	-		-	C1_1,DAGK_acc,DAGK_cat	diacylglycerol
+A2434	1724	36331.EPrPI00000018963	121069|Pythiales	Lipase (class 3)	-		-	Lipase_3	lipase
+A2456	358	4787.PITG_15705T0	4776|Peronosporales	2-oxoacid dehydrogenases acyltransferase (catalytic domain)	-	K00658	2.3.1.61	2-oxoacid_dh,Biotin_lipoyl	acyltransferase
+A2462	630	4577.GRMZM2G014981_P01	35493|Streptophyta	Acyltransferase C-terminus	-	K13513	2.3.1.51	Acyltransf_C,Acyltransferase	acyltransferase
+A2487	613	5888.CAK74407	5878|Ciliophora	Phosphate acyltransferases	-	K13507	2.3.1.15,2.3.1.42	Acyltransferase	acyltransferase
+A2583	193	36331.EPrPI00000022050	121069|Pythiales	Peroxisomal membrane protein	-		-	Tim17	peroxisom
+A2617	656	36331.EPrPI00000019388	121069|Pythiales	Transmembrane protein. Source PGD	-		-	Lipase_3	lipase
+A2740	317	70448.A0A090M895	3041|Chlorophyta	Enoyl-(Acyl carrier protein) reductase	-		-	adh_short	acyl carrier
+A2745	564	4555.Si003981m	35493|Streptophyta	Fatty acid desaturase	-	K21737	1.14.19.38,1.14.19.47	Cyt-b5,FA_desaturase	desaturase;fatty acid
+A2750	1105	44689.DDB0231200	554915|Amoebozoa	Partial alpha/beta-hydrolase lipase region	-		-	Abhydro_lipase	lipase
+A2752	493	72019.SARC_10975T0	2759|Eukaryota	retrograde trans-synaptic signaling by lipid	-		-	Lipase_3	lipase
+A2753	915	7918.ENSLOCP00000007165	33208|Metazoa	Phospholipase C epsilon 1	PLCE1	K05860	3.1.4.11	C2,EF-hand_like,PI-PLC-X,PI-PLC-Y,RA,RasGEF	lipase
+A2772	417	746697.Aeqsu_2837	976|Bacteroidetes	Catalyzes the synthesis of acetoacetyl coenzyme A from two molecules of acetyl coenzyme A. It can also act as a thiolase, catalyzing the reverse reaction and generating two-carbon units from the four-carbon product of fatty acid oxidation	phbA	K00626	2.3.1.9	Thiolase_C,Thiolase_N	fatty acid
+A2807	331	10029.XP_007633526.1	33208|Metazoa	lipid catabolic process	IAH1		-	Lipase_GDSL_2	lipase
+A2832	701	44056.XP_009039265.1	2759|Eukaryota	polyketide biosynthetic process	-	K06942;K21867	-	FSH1,MMR_HSR1,MMR_HSR1_C	polyketide
+A2845	817	4792.ETI55086	4776|Peronosporales	peroxisome transport along microtubule	-		-	PUB,Pex14_N	peroxisom
+A2854	223	2850.Phatr44630	2836|Bacillariophyta	Enoyl-(Acyl carrier protein) reductase	-		-	adh_short	acyl carrier
+A2908	281	1112217.PPL19_18957	2|Bacteria	lipolytic protein G-D-S-L family	-	K00612	-	Lipase_GDSL_2	lipase
+A2916	691	2880.D7G8A6	2759|Eukaryota	phospholipase A2 activator activity	PLAA	K01090;K01955;K11412;K14018	3.1.3.16,6.3.5.5	PFU,PUL,WD40	lipase
+A2961	975	2850.Phatr43856	2836|Bacillariophyta	Lipase (class 3)	-	K17900	3.1.1.3	-	lipase
+A2995	2221	36080.S2J6T6	4751|Fungi	Choline/Carnitine o-acyltransferase	YAT1	K00624	2.3.1.7	Carn_acyltransf	acyltransferase
+A3243	611	7739.XP_002596671.1	33208|Metazoa	Acyl-CoA dehydrogenase, C-terminal domain	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M	acyl-coa
+A3267	829	81824.XP_001747327.1	33154|Opisthokonta	Acyl-CoA synthetase long-chain family member	FAA2	K01897	6.2.1.3	AMP-binding	acyl-coa
+A3299	539	159749.K0RET0	2836|Bacillariophyta	Lipase (class 3)	-		-	Lipase_3	lipase
+A3373	424	5911.EAS05973	5878|Ciliophora	Diacylglycerol kinase accessory domain (presumed)	-	K00901	2.7.1.107	DAGK_acc,DAGK_cat	diacylglycerol
+A3374	573	5911.EAR94189	5878|Ciliophora	Diacylglycerol kinase catalytic domain (presumed)	-	K00901	2.7.1.107	DAGK_acc,DAGK_cat	diacylglycerol
+A3384	404	164328.Phyra48487	4776|Peronosporales	2-oxoacid dehydrogenases acyltransferase (catalytic domain)	-	K00658	2.3.1.61	2-oxoacid_dh,Biotin_lipoyl	acyltransferase
+A3456	612	112098.XP_008621551.1	2759|Eukaryota	autophagy of peroxisome	-	K08333	2.7.11.1	HEAT,Pkinase,WD40	peroxisom
+A3492	4075	65071.PYU1_T003447	121069|Pythiales	Fatty acid synthase subunit alpha. Source PGD	-		-	ACPS,Acyl_transf_1,DUF1729,Ketoacyl-synt_C,MaoC_dehydratas,SAT,adh_short,ketoacyl-synt	fatty acid
+A3520	341	248742.XP_005650626.1	33090|Viridiplantae	Alpha beta-Hydrolases superfamily protein	-		-	Lipase_3	lipase
+A3527	426	227086.JGI_V11_87764	2759|Eukaryota	oxidoreductase activity, acting on the CH-CH group of donors, with a flavin as acceptor	-	K11731	-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N,Cyt-b5	acyl-coa
+A3538	708	3218.PP1S475_12V6.1	35493|Streptophyta	Long chain acyl-CoA synthetase	LACS9	K01897	6.2.1.3	AMP-binding	acyl-coa
+A3727	317	2903.EOD39615	2759|Eukaryota	fatty acid elongation, saturated fatty acid	-	K10249	2.3.1.199	ELO	fatty acid
+A3859	316	157072.XP_008864050.1	2759|Eukaryota	3-hydroxyacyl-CoA dehydrogenase activity	HADH	K00022	1.1.1.35	3HCDH,3HCDH_N	acyl-coa
+A3882	647	1333998.M2A_1989	28211|Alphaproteobacteria	COG0318 Acyl-CoA synthetases (AMP-forming) AMP-acid ligases II	-	K00666	-	AMP-binding,AMP-binding_C	acyl-coa
+A3887	653	2850.Phatr43463	2836|Bacillariophyta	Lipase (class 3)	-		-	Lipase_3	lipase
+A3929	389	5691.AAZ11027	5653|Kinetoplastida	Monoglyceride lipase	-	K01054	3.1.1.23	Hydrolase_4	lipase
+A3948	442	414684.RC1_1569	204441|Rhodospirillales	Catalyzes the condensation reaction of fatty acid synthesis by the addition to an acyl acceptor of two carbons from malonyl-ACP	fabF	K09458	2.3.1.179	Ketoacyl-synt_C,ketoacyl-synt	fatty acid
+A3962	307	72019.SARC_10696T0	2759|Eukaryota	acylglycerol lipase activity	-	K07019;K13696	-	Abhydrolase_1,Hydrolase_4	lipase
+A3978	292	42099.EPrPV00000024029	121069|Pythiales	Peroxisomal protein PEX19 family protein. Source PGD	-		-	Pex19	peroxisom
+A3981	299	57918.XP_004289216.1	35493|Streptophyta	Lipase (class 3)	-		-	Lipase_3	lipase
+A4159	1116	115417.EPrPW00000013190	121069|Pythiales	phospholipase. Source PGD	-		-	DDHD,PX	lipase
+A4261	852	72019.SARC_05768T0	2759|Eukaryota	alpha-methylacyl-CoA racemase activity	-		-	CoA_transf_3	acyl-coa
+A4307	272	112098.XP_008619546.1	2759|Eukaryota	C-5 sterol desaturase activity	SC5D	K00227	1.14.19.20	FA_hydroxylase	desaturase
+A4323	457	41875.XP_007508335.1	2759|Eukaryota	unsaturated fatty acid biosynthetic process	-	K10226	1.14.19.3	Cyt-b5,FA_desaturase	desaturase;fatty acid
+A4382	430	2880.D7G3H4	2759|Eukaryota	long-chain-3-hydroxyacyl-CoA dehydrogenase activity	HADHB	K07509	2.3.1.16	Thiolase_C,Thiolase_N	acyl-coa
+A4601	655	937777.Deipe_1202	1297|Deinococcus-Thermus	Acyl-coa dehydrogenase	-	K00248	1.3.8.1	Acyl-CoA_dh_1,Acyl-CoA_dh_C,Acyl-CoA_dh_M,Acyl-CoA_dh_N,AcylCoA_DH_N	acyl-coa
+A4656	470	7739.XP_002612328.1	33208|Metazoa	1-alkylglycerophosphocholine O-acetyltransferase activity	LPCAT2	K13510	2.3.1.23,2.3.1.67	Acyltransferase,EF-hand_1,EF-hand_5,EF-hand_7,EF-hand_8	acyltransferase
+A4661	521	35128.Thapsdraft1216	2836|Bacillariophyta	Cytochrome b5-like Heme/Steroid binding domain	-		-	Cyt-b5,FA_desaturase	desaturase
+A4693	656	35128.Thaps8051	2836|Bacillariophyta	Lecithin:cholesterol acyltransferase	-		-	LCAT	acyltransferase
+A4712	258	1282876.BAOK01000002_gene55	28211|Alphaproteobacteria	Enoyl-(Acyl carrier protein) reductase	MA20_07325		-	adh_short	acyl carrier
+A4791	271	38654.XP_006019790.1	33208|Metazoa	fatty acid binding	FABP2	K08751	-	Lipocalin	fatty acid
+A4899	581	28377.ENSACAP00000002328	33208|Metazoa	fatty acid alpha-oxidation	HACL1	K12261	-	TPP_enzyme_C,TPP_enzyme_M,TPP_enzyme_N	fatty acid
+A4907	1014	42345.XP_008798217.1	35493|Streptophyta	Enoyl-(Acyl carrier protein) reductase	-	K13237	1.3.1.34	adh_short_C2	acyl carrier
+A4908	189	130081.XP_005704433.1	2759|Eukaryota	protein import into peroxisome matrix	PEX12	K03327;K06653;K13345	-	Pex2_Pex12	peroxisom
+A4968	488	157072.XP_008861345.1	2759|Eukaryota	glycerone-phosphate O-acyltransferase activity	-		-	Acyltransferase	acyltransferase
+A4975	393	9365.XP_007535947.1	33208|Metazoa	Alpha-methylacyl-CoA racemase	AMACR	K01796	5.1.99.4	CoA_transf_3	acyl-coa
+A4994	251	115417.EPrPW00000015680	121069|Pythiales	3-hydroxyacyl-CoA dehydrogenase. Source PGD	-		-	adh_short	acyl-coa
+A4995	357	192875.XP_004363281.1	33154|Opisthokonta	positive regulation of phospholipid translocation	NRC2	K08286	-	Pkinase	phospholipid
+A5104	312	72019.SARC_10696T0	2759|Eukaryota	acylglycerol lipase activity	-	K07019;K13696	-	Abhydrolase_1,Hydrolase_4	lipase
+A5150	354	5786.XP_003294801.1	554915|Amoebozoa	Diacylglycerol kinase catalytic domain	-		-	DAGK_cat	diacylglycerol
+A5156	829	3988.XP_002531019.1	35493|Streptophyta	Sn1-specific diacylglycerol lipase	-	K13806	-	Lipase_3	diacylglycerol;lipase
+A5165	342	67593.Physo143523	4776|Peronosporales	Phosphate acyltransferases	-		-	-	acyltransferase
+A5204	299	36331.EPrPI00000017825	121069|Pythiales	Peroxisomal hydratase-dehydrogenase-epimerase. Source PGD	-		-	MaoC_dehydrat_N,MaoC_dehydratas	peroxisom
+A5399	320	5850.PKH_126200	422676|Aconoidasida	Phosphate acyltransferases	-		-	Acyltransferase	acyltransferase
+A5425	668	42099.EPrPV00000021010	121069|Pythiales	Peroxisomal targeting signal 1 receptor. Source PGD	-		-	TPR_1	peroxisom
+A5517	409	1254432.SCE1572_26715	28221|Deltaproteobacteria	fatty acid desaturase	-		-	FA_desaturase	desaturase;fatty acid
+A5565	283	192875.XP_004345637.1	33154|Opisthokonta	fatty acid beta-oxidation	ECH1	K12663	-	ECH_1	beta-oxidation;fatty acid
+A5648	583	529818.AMSG_08511T0	2759|Eukaryota	very-long-chain 3-ketoacyl-CoA synthase activity	-	K10203	2.3.1.199	ELO,Ion_trans,cNMP_binding	acyl-coa
+A5715	742	112098.XP_008614320.1	2759|Eukaryota	retrograde trans-synaptic signaling by lipid	DAGLB	K13806	-	Lipase_3	lipase
+A5790	389	448385.sce5369	28221|Deltaproteobacteria	Enoyl-(Acyl carrier protein) reductase	-		-	adh_short	acyl carrier
+A5798	432	471852.Tcur_2480	201174|Actinobacteria	Acyl-CoA dehydrogenase, C-terminal domain	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A5802	1554	65071.PYU1_T011073	121069|Pythiales	Sphingosine diacylglycerol kinase-like enzyme. Source PGD	-		-	-	diacylglycerol
+A5860	321	1110502.TMO_1372	204441|Rhodospirillales	COG1960 Acyl-CoA dehydrogenases	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A5914	423	227086.JGI_V11_56040	227086.JGI_V11_56040|-	Fatty acid desaturase	-		-	-	desaturase;fatty acid
+A5925	252	1110697.NCAST_32_07200	201174|Actinobacteria	hydrolases or acyltransferases (alpha beta hydrolase superfamily)	-	K21159	-	EHN	acyltransferase
+A5945	627	65071.PYU1_T013898	121069|Pythiales	Choline/Carnitine o-acyltransferase	-		-	Carn_acyltransf	acyltransferase
+A5946	1923	81824.XP_001743517.1	33154|Opisthokonta	fatty acid desaturase	FADS2	K10224;K10225;K10226	1.14.19.3,1.14.19.44	Cyt-b5,FA_desaturase	desaturase;fatty acid
+A5957	425	661367.LLO_2382	118969|Legionellales	Fatty acid desaturase	-	K00496	1.14.15.3	FA_desaturase	desaturase;fatty acid
+A6007	329	3659.XP_004145936.1	35493|Streptophyta	acyl-CoA-binding domain-containing protein	-		-	ACBP,Ank_2,Ank_4,Ank_5	acyl-coa
+A6042	240	525904.Tter_1453	2|Bacteria	Enoyl-(Acyl carrier protein) reductase	-		-	adh_short_C2	acyl carrier
+A6150	342	1280952.HJA_06807	28211|Alphaproteobacteria	hydrolases or acyltransferases (alpha beta hydrolase superfamily)	-		-	Abhydrolase_6	acyltransferase
+A6159	249	72019.SARC_07479T0	33154|Opisthokonta	Lipase (class 3)	-		-	Lipase_3	lipase
+A6201	1381	227086.JGI_V11_91594	2759|Eukaryota	aminophospholipid transmembrane transporter activity	TMEM30B	K01509;K01530;K08817;K14802	2.7.11.22,3.6.1.3,3.6.3.1	CDC50,Cation_ATPase,E1-E2_ATPase,Hydrolase,PhoLip_ATPase_C,PhoLip_ATPase_N	phospholipid
+A6239	277	28583.AMAG_05546T0	4751|Fungi	Very-long-chain 3-oxoacyl-CoA synthase	-		-	ELO	acyl-coa
+A6261	421	55529.EKX36538	2759|Eukaryota	Fatty acid desaturase	-		-	FA_desaturase	desaturase;fatty acid
+A6268	858	65071.PYU1_T003812	121069|Pythiales	Choline Carnitine O-acyltransferase. Source PGD	-		-	Carn_acyltransf	acyltransferase
+A6269	257	2903.EOD07354	2759|Eukaryota	fatty acid elongation, saturated fatty acid	-	K10249;K10250	2.3.1.199	ELO	fatty acid
+A6275	406	36331.EPrPI00000016696	121069|Pythiales	Elongation of very long chain fatty acids protein. Source PGD	-		-	ELO	fatty acid
+A6277	629	112098.XP_008615776.1	2759|Eukaryota	glycerone-phosphate O-acyltransferase activity	GAT	K13507	2.3.1.15,2.3.1.42	Acyltransferase	acyltransferase
+A6347	418	109760.SPPG_03348T0	2759|Eukaryota	propanoyl-CoA C-acyltransferase activity	-		-	Thiolase_N	acyltransferase
+A6380	1118	4098.XP_009602808.1	35493|Streptophyta	Hydrolyzes glycerol-phospholipids at the terminal phosphodiesteric bond	-	K01115	3.1.4.4	C2,PLD_C,PLDc	phospholipid
+A6382	268	1246995.AFR_17900	201174|Actinobacteria	Phosphate acyltransferases	-	K00655	2.3.1.51	Acyltransferase	acyltransferase
+A6412	683	157072.XP_008861374.1	2759|Eukaryota	1-alkylglycerophosphocholine O-acetyltransferase activity	LPCAT2	K13510;K13512	2.3.1.23,2.3.1.67	Acyltransferase,EF-hand_1,EF-hand_5,EF-hand_6,EF-hand_7,EF-hand_8	acyltransferase
+A6439	681	400682.PAC_15728464	33208|Metazoa	phospholipase	-	K05857;K15370	3.1.4.11	C2,EF-hand_like,PI-PLC-X,PI-PLC-Y	lipase
+A6504	485	9361.ENSDNOP00000025110	33208|Metazoa	sphingosine hydroxylase activity	DEGS2	K04712	1.14.18.5,1.14.19.17	FA_desaturase,Lipid_DES	desaturase
+A6712	567	5911.EAR87264	5878|Ciliophora	Catalyzes the exchange of an acyl for a long-chain alkyl group and the formation of the ether bond in the biosynthesis of ether phospholipids	-	K00803	2.5.1.26	FAD-oxidase_C,FAD_binding_4	phospholipid
+A6731	1006	588596.U9SW57	4751|Fungi	acyl-CoA dehydrogenase	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N,Cyt-b5	acyl-coa
+A6751	107	192875.XP_004364627.1	33154|Opisthokonta	propanoyl-CoA C-acyltransferase activity	SCP2	K08764	2.3.1.176	SCP2,Thiolase_C,Thiolase_N	acyltransferase
+A6759	549	6669.EFX72758	33208|Metazoa	It is involved in the biological process described with lipid metabolic process	DAGLA	K13806	-	Lipase_3	lipase
+A6769	642	1333998.M2A_1989	28211|Alphaproteobacteria	COG0318 Acyl-CoA synthetases (AMP-forming) AMP-acid ligases II	-	K00666	-	AMP-binding,AMP-binding_C	acyl-coa
+A6843	834	157072.XP_008876093.1	2759|Eukaryota	fatty-acyl-CoA binding	-	K10357;K16774;K21441	-	Aida_C2,Ank,Ank_2,Ank_3,Ank_4,Ank_5,DUF3447,HET,IQ,Myosin_N,Myosin_head,PH	acyl-coa
+A6871	548	246197.MXAN_1127	1224|Proteobacteria	Acyltransferase, ws dgat mgat	-	K00635	2.3.1.20	DUF1298,WES_acyltransf	acyltransferase
+A6917	496	109760.SPPG_06525T0	2759|Eukaryota	acyl-CoA dehydrogenase	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N,Cyt-b5	acyl-coa
+A6918	511	109760.SPPG_06525T0	2759|Eukaryota	acyl-CoA dehydrogenase	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N,Cyt-b5	acyl-coa
+A6955	421	1122179.KB890414_gene1724	976|Bacteroidetes	Catalyzes the synthesis of acetoacetyl coenzyme A from two molecules of acetyl coenzyme A. It can also act as a thiolase, catalyzing the reverse reaction and generating two-carbon units from the four-carbon product of fatty acid oxidation	atoB	K00626	2.3.1.9	Thiolase_C,Thiolase_N	fatty acid
+A7019	518	685778.AORL01000021_gene561	204457|Sphingomonadales	malonyl CoA-acyl carrier protein transacylase	fabD	K00645	2.3.1.39	Acyl_transf_1	acyl carrier
+A7198	405	227086.JGI_V11_35751	2759|Eukaryota	medium-chain-acyl-CoA dehydrogenase activity	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N,Cyt-b5	acyl-coa
+A7227	217	48698.ENSPFOP00000013693	33208|Metazoa	Catalyzes the formation of phosphatidylethanolamine (PtdEtn) from phosphatidylserine (PtdSer). Plays a central role in phospholipid metabolism and in the interorganelle trafficking of phosphatidylserine	PISD	K01613	4.1.1.65	PS_Dcarbxylase	phospholipid
+A7310	471	44056.XP_009034261.1	2759|Eukaryota	acyl-CoA oxidase activity	-	K00232	1.3.3.6	ACOX	acyl-coa
+A7325	299	144197.XP_008287203.1	33208|Metazoa	acyl-CoA thioesterase 7	ACOT7	K17360	3.1.2.2	4HBT	acyl-coa
+A7406	379	81824.XP_001748915.1	33154|Opisthokonta	medium-chain-acyl-CoA dehydrogenase activity	ACADM	K00249	1.3.8.7	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A7464	723	1177154.Y5S_03536	135619|Oceanospirillales	hydrolases or acyltransferases (alpha beta hydrolase superfamily)	-		-	Abhydrolase_1	acyltransferase
+A7491	373	192875.XP_004345784.1	33154|Opisthokonta	sphingosine N-acyltransferase activity	CERS2	K04709;K04710	2.3.1.24	Homeobox,TRAM1,TRAM_LAG1_CLN8	acyltransferase
+A7516	1807	55529.EKX52205	2759|Eukaryota	phospholipid-translocating ATPase activity	DNF3	K01509;K01530;K14802	3.6.1.3,3.6.3.1	Cation_ATPase,E1-E2_ATPase,Hydrolase,PhoLip_ATPase_C,PhoLip_ATPase_N	phospholipid
+A7529	234	5888.CAK91184	5878|Ciliophora	Peroxisomal biogenesis factor 11 (PEX11)	-	K13352	-	PEX11	peroxisom
+A7615	577	72019.SARC_06967T0	33154|Opisthokonta	Acetyl-CoA dehydrogenase C-terminal like	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_C,Acyl-CoA_dh_M,Acyl-CoA_dh_N,AcylCoA_DH_N	acyl-coa
+A7697	209	946362.XP_004994284.1	33154|Opisthokonta	phospholipid-hydroperoxide glutathione peroxidase activity	-	K00432	1.11.1.9	GSHPx	phospholipid
+A7698	485	1198452.Jab_1c21830	28216|Betaproteobacteria	Phospholipase D. Active site motifs.	cls	K06131	-	PLDc_2,PLDc_N	lipase
+A7737	1085	391615.ABSJ01000030_gene816	1236|Gammaproteobacteria	COG2230 Cyclopropane fatty acid synthase and related methyltransferases	cfa	K00574	2.1.1.79	CMAS	fatty acid
+A7740	447	2850.Phatr25769	2836|Bacillariophyta	Fatty acid desaturase	-		-	FA_desaturase	desaturase;fatty acid
+A7748	317	248742.XP_005649364.1	3041|Chlorophyta	Enoyl-(Acyl carrier protein) reductase	-		-	adh_short	acyl carrier
+A7773	1000	192875.XP_004365440.1	33154|Opisthokonta	Belongs to the type-B carboxylesterase lipase family	-	K01049;K01050	3.1.1.7,3.1.1.8	COesterase	lipase
+A7791	911	115417.EPrPW00000020304	121069|Pythiales	Phosphatidate-sterol O-acyltransferase phosphatidylcholine-sterol O-acyltransferase phosphatidylethanolamine-sterol O-acyltransferase. Source PGD	-		-	LCAT	acyltransferase
+A7795	872	946362.XP_004990608.1	33154|Opisthokonta	Diacylglycerol acyltransferase	-		-	DAGAT	acyltransferase;diacylglycerol
+A7917	707	7739.XP_002612328.1	33208|Metazoa	1-alkylglycerophosphocholine O-acetyltransferase activity	LPCAT2	K13510	2.3.1.23,2.3.1.67	Acyltransferase,EF-hand_1,EF-hand_5,EF-hand_7,EF-hand_8	acyltransferase
+A7927	748	35128.Thaps8051	2836|Bacillariophyta	Lecithin:cholesterol acyltransferase	-		-	LCAT	acyltransferase
+A7939	1272	4787.PITG_06660T0	4776|Peronosporales	Peroxisome biogenesis factor 1, N-terminal	-	K13338	-	AAA,PEX-1N	peroxisom
+A7946	420	164328.Phyra83043	4776|Peronosporales	Catalyzes the formation of phosphatidylethanolamine (PtdEtn) from phosphatidylserine (PtdSer). Plays a central role in phospholipid metabolism and in the interorganelle trafficking of phosphatidylserine	-	K01613	4.1.1.65	PS_Dcarbxylase	phospholipid
+A8032	209	215803.DB30_3181	28221|Deltaproteobacteria	Enoyl-(Acyl carrier protein) reductase	-		-	adh_short	acyl carrier
+A8033	753	227086.JGI_V11_54419	2759|Eukaryota	lysophospholipid acyltransferase activity	-	K07466	-	DUF2838	acyltransferase;phospholipid
+A8110	969	109760.SPPG_06765T0	4751|Fungi	patatin-like phospholipase domain-containing protein	-		-	DUF3336,Patatin	lipase
+A8170	451	1236902.ANAS01000035_gene3201	201174|Actinobacteria	Acyl-CoA dehydrogenase, C-terminal domain	-	K00249	1.3.8.7	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A8188	754	72019.SARC_09404T0	2759|Eukaryota	retrograde trans-synaptic signaling by lipid	-	K13806	-	Lipase_3	lipase
+A8234	351	883078.HMPREF9695_03202	28211|Alphaproteobacteria	acyl-CoA dehydrogenase	MA20_04510	K00249	1.3.8.7	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A8238	246	1333998.M2A_0571	28211|Alphaproteobacteria	Enoyl-(Acyl carrier protein) reductase	-		-	adh_short_C2	acyl carrier
+A8451	430	946362.XP_004991277.1	33154|Opisthokonta	medium-chain fatty acid catabolic process	EHT1	K07019;K13696;K13697	-	Abhydrolase_1	fatty acid
+A8501	300	6669.EFX86485	33208|Metazoa	Belongs to the AB hydrolase superfamily. Lipase family	LIPA	K01052;K14452;K19406;K19771	3.1.1.13,3.1.1.3	Abhydro_lipase,Abhydrolase_1	lipase
+A8502	585	3218.PP1S369_18V6.1	35493|Streptophyta	peroxisome organization	-		-	TMEM135_C_rich	peroxisom
+A8518	672	305700.B447_12062	206389|Rhodocyclales	COG0318 Acyl-CoA synthetases (AMP-forming) AMP-acid ligases II	-	K00666	-	AMP-binding,AMP-binding_C	acyl-coa
+A8553	1459	55529.EKX52205	2759|Eukaryota	phospholipid-translocating ATPase activity	DNF3	K01509;K01530;K14802	3.6.1.3,3.6.3.1	Cation_ATPase,E1-E2_ATPase,Hydrolase,PhoLip_ATPase_C,PhoLip_ATPase_N	phospholipid
+A8589	512	55529.EKX50047	2759|Eukaryota	acylglycerol lipase activity	EHT1	K07019;K13696;K16803	-	Abhydrolase_1	lipase
+A8596	857	157072.XP_008877001.1	2759|Eukaryota	2-acylglycerol O-acyltransferase activity	-	K14457	2.3.1.22	DAGAT	acyltransferase
+A8616	506	109760.SPPG_01328T0	4751|Fungi	diacylglycerol	DGA1	K14457;K14458	2.3.1.22	DAGAT	diacylglycerol
+A8648	700	233412.HD_1630	135625|Pasteurellales	Involved in lipid A export and possibly also in glycerophospholipid export and for biogenesis of the outer membrane. Transmembrane domains (TMD) form a pore in the inner membrane and the ATP-binding domain (NBD) is responsible for energy generation	msbA	K11085	-	ABC_membrane,ABC_tran	phospholipid
+A8671	272	44689.DDB0252810	2759|Eukaryota	fatty acid elongation, saturated fatty acid	-	K10246	2.3.1.199	ELO	fatty acid
+A8740	1155	4006.Lus10020672	35493|Streptophyta	phospholipase D	-	K01115	3.1.4.4	PH,PLDc,PLDc_2	lipase
+A8878	223	1133849.O3I_007155	201174|Actinobacteria	Acyl-CoA synthetase	-	K00666	-	AMP-binding,AMP-binding_C	acyl-coa
+A8889	440	7739.XP_002612328.1	33208|Metazoa	1-alkylglycerophosphocholine O-acetyltransferase activity	LPCAT2	K13510	2.3.1.23,2.3.1.67	Acyltransferase,EF-hand_1,EF-hand_5,EF-hand_7,EF-hand_8	acyltransferase
+A8896	199	112098.XP_008604022.1	2759|Eukaryota	carnitine O-acyltransferase activity	-	K08766	2.3.1.21	Carn_acyltransf	acyltransferase
+A8897	404	325452.fgenesh_scip_prom.46568.3848	4776|Peronosporales	Choline/Carnitine o-acyltransferase	-	K08766	2.3.1.21	Carn_acyltransf	acyltransferase
+A8902	391	8049.ENSGMOP00000004338	33208|Metazoa	Lysophosphatidylcholine acyltransferase 2	LPCAT2	K13510	2.3.1.23,2.3.1.67	Acyltransferase,EF-hand_1,EF-hand_5,EF-hand_6,EF-hand_7,EF-hand_8	acyltransferase
+A8934	246	102125.Xen7305DRAFT_00013880	1117|Cyanobacteria	Enoyl-(Acyl carrier protein) reductase	-		-	adh_short	acyl carrier
+A8976	416	78898.MVEG_06489T0	4751|Fungi	Acyl-CoA dehydrogenase, N-terminal domain	-		-	Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_dh_N	acyl-coa
+A9012	363	164328.Phyra76428	4776|Peronosporales	Peroxisomal membrane protein (Pex16)	-	K13335	-	Pex16	peroxisom
+A9230	715	8469.XP_007072609.1	33208|Metazoa	acyl-CoA oxidase	ACOX1	K00232;K10214	1.17.99.3,1.3.3.6	ACOX,Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_ox_N	acyl-coa
+A9277	210	109760.SPPG_03948T0	4751|Fungi	Belongs to the peroxisomal membrane protein PXMP2 4 family	SYM1	K13348;K13349	-	Mpv17_PMP22	peroxisom
+A9299	719	529818.AMSG_02419T0	2759|Eukaryota	acyl-CoA oxidase activity	ACOX2	K00232;K10214	1.17.99.3,1.3.3.6	ACOX,Acyl-CoA_dh_1,Acyl-CoA_dh_M,Acyl-CoA_ox_N	acyl-coa

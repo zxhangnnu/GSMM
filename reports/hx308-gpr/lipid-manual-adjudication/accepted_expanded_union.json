@@ -1,0 +1,20 @@
+{
+  "status": "merge_preview_only_no_model_build",
+  "accepted_rows": 471,
+  "record_type_counts": {
+    "lipid_override": 114,
+    "non_lipid_decision": 357
+  },
+  "unique_reactions": 471,
+  "collision_count": 0,
+  "accepted_dependency_count": 1,
+  "unresolved_dependency_count": 0,
+  "pfa_pathway_complex_provenance_dependency_count": 0,
+  "pfa_pathway_complex_terminal_reactions": [],
+  "pfa_pathway_complex_genes": [],
+  "pfa_processive_system_gate_reaction_count": 78,
+  "pfa_processive_system_gate_gpr": "A1592 and A1593 and A1117",
+  "pptase_separate_reaction": "AUR1141:A4585",
+  "model_build": "ready_for_explicit_builder_input; this file is an audit preview, not a builder input",
+  "output": "reports/hx308-gpr/lipid-manual-adjudication/accepted_expanded_union.tsv"
+}

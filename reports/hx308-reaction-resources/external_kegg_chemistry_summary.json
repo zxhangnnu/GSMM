@@ -1,0 +1,18 @@
+{
+  "external_kegg_reactions": 981,
+  "external_candidate_genes": 759,
+  "chemistry_state_counts": {
+    "A_balanced_database_chemistry_candidate": 482,
+    "B_Rhea_curated_requires_compound_crosswalk": 236,
+    "C_chemistry_unresolved": 263
+  },
+  "reason_counts": {
+    "balanced_unique_or_stoichiometrically_identical_ModelSEED_chemistry": 482,
+    "multiple_equally_ranked_nonidentical_chemistries": 51,
+    "no_ModelSEED_cross_reference": 158,
+    "selected_for_audit_but_not_model_ready": 247,
+    "selected_noncurrent_ModelSEED_record_not_model_ready": 43
+  },
+  "model_ready_balanced_candidates": 482,
+  "interpretation": "Balanced database chemistry is necessary but not sufficient. Gene specificity, GPR logic, compartment, direction and network integration are separate acceptance gates."
+}

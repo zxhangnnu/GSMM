@@ -1,0 +1,1186 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "HX-308 酶约束基因组规模代谢模型：三报告研究集",
+    "description": "面向初学者与技术实施的路线、组学证据、创新边界和完整建模方案。",
+    "generatedAt": "2026-07-16T09:43:41.905Z",
+    "charts": [
+      {
+        "id": "supplement_priority",
+        "title": "数据接入与补测行动优先级",
+        "subtitle": "P0/P1/P2 是建模优先级；分值 1–5 是项目决策量表，不是实验效应量。",
+        "headerMarkdown": "优先级综合考虑对 **GPR/生物量冻结、ecGEM 可识别性、边界条件和独立验证** 的边际价值；同分项目可并行。已有数据的接入和新增实验在同一图中明确标注。",
+        "intent": "comparison",
+        "question": "现有、即将到位和待补数据应按什么顺序进入 HX-308 模型？",
+        "rationale": "横向排序更便于比较各类数据的边际价值。",
+        "type": "horizontalBar",
+        "dataset": "supplement_priority",
+        "sourceId": "report_3",
+        "source": {
+          "id": "supplement_priority_sql",
+          "label": "数据行动优先级决策量表生成查询",
+          "query": {
+            "engine": "manual-sql",
+            "sql": "SELECT data, priority, tier, reason FROM report_planning_rubric ORDER BY priority DESC",
+            "description": "报告三的项目规划量表；不是实验测量。"
+          }
+        },
+        "encodings": {
+          "x": {
+            "field": "data",
+            "type": "ordinal",
+            "label": "数据"
+          },
+          "y": {
+            "field": "priority",
+            "type": "quantitative",
+            "label": "优先级",
+            "format": "number"
+          },
+          "color": {
+            "field": "tier",
+            "type": "nominal",
+            "label": "层级"
+          },
+          "tooltip": [
+            {
+              "field": "data",
+              "type": "text",
+              "label": "数据"
+            },
+            {
+              "field": "priority",
+              "type": "quantitative",
+              "label": "优先级"
+            },
+            {
+              "field": "reason",
+              "type": "text",
+              "label": "主要用途"
+            }
+          ]
+        },
+        "xAxisTitle": "优先级（5 = 最高）",
+        "valueFormat": "number",
+        "layout": "full",
+        "maxRows": 10,
+        "surface": {
+          "viewMode": "both",
+          "showControls": true
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "literature_table",
+        "title": "可追溯核心文献清单",
+        "subtitle": "共 39 条；检索日期 2026-07-16。",
+        "dataset": "literature",
+        "density": "dense",
+        "sourceId": "literature_inventory",
+        "source": {
+          "id": "literature_inventory_sql",
+          "label": "文献库存 TSV 投影查询",
+          "path": "references/hx308_ecgsmm_sources.tsv",
+          "query": {
+            "engine": "tsv-sql",
+            "sql": "SELECT source_id, year, title, system, evidence_type, relevance, doi_or_url FROM hx308_ecgsmm_sources ORDER BY year DESC",
+            "description": "对版本控制 TSV 文献库存进行列投影。"
+          }
+        },
+        "columns": [
+          {
+            "field": "source_id",
+            "label": "ID",
+            "type": "text"
+          },
+          {
+            "field": "year",
+            "label": "年份",
+            "type": "number"
+          },
+          {
+            "field": "title",
+            "label": "题名",
+            "type": "text"
+          },
+          {
+            "field": "system",
+            "label": "体系",
+            "type": "text"
+          },
+          {
+            "field": "evidence_type",
+            "label": "证据类型",
+            "type": "text"
+          },
+          {
+            "field": "relevance",
+            "label": "对本项目用途",
+            "type": "text"
+          },
+          {
+            "field": "doi_or_url",
+            "label": "DOI / URL",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "report_1_table_1",
+        "title": "报告1结构化表 1",
+        "subtitle": "数据 · 首要用途 · 是否直接约束通量 · 最低交付内容",
+        "dataset": "report_1_table_1",
+        "density": "dense",
+        "sourceId": "report_1",
+        "source": {
+          "id": "report_1_table_1_sql",
+          "label": "报告1表 1 投影查询",
+          "path": "reports/hx308-ecgsmm/report-1-beginner-roadmap.md",
+          "query": {
+            "engine": "markdown-table",
+            "sql": "SELECT * FROM report_1_table_1",
+            "description": "从版本控制的 Markdown 表解析为语义表。"
+          }
+        },
+        "columns": [
+          {
+            "field": "c0",
+            "label": "数据",
+            "type": "text"
+          },
+          {
+            "field": "c1",
+            "label": "首要用途",
+            "type": "text"
+          },
+          {
+            "field": "c2",
+            "label": "是否直接约束通量",
+            "type": "text"
+          },
+          {
+            "field": "c3",
+            "label": "最低交付内容",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "report_1_table_2",
+        "title": "报告1结构化表 2",
+        "subtitle": "版本 · 交付 · 结论用途",
+        "dataset": "report_1_table_2",
+        "density": "dense",
+        "sourceId": "report_1",
+        "source": {
+          "id": "report_1_table_2_sql",
+          "label": "报告1表 2 投影查询",
+          "path": "reports/hx308-ecgsmm/report-1-beginner-roadmap.md",
+          "query": {
+            "engine": "markdown-table",
+            "sql": "SELECT * FROM report_1_table_2",
+            "description": "从版本控制的 Markdown 表解析为语义表。"
+          }
+        },
+        "columns": [
+          {
+            "field": "c0",
+            "label": "版本",
+            "type": "text"
+          },
+          {
+            "field": "c1",
+            "label": "交付",
+            "type": "text"
+          },
+          {
+            "field": "c2",
+            "label": "结论用途",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "report_2_table_1",
+        "title": "报告2结构化表 1",
+        "subtitle": "模型 · 体系/年份 · 规模与特点 · 对 HX-308 的意义 · 限制",
+        "dataset": "report_2_table_1",
+        "density": "dense",
+        "sourceId": "report_2",
+        "source": {
+          "id": "report_2_table_1_sql",
+          "label": "报告2表 1 投影查询",
+          "path": "reports/hx308-ecgsmm/report-2-omics-and-innovation.md",
+          "query": {
+            "engine": "markdown-table",
+            "sql": "SELECT * FROM report_2_table_1",
+            "description": "从版本控制的 Markdown 表解析为语义表。"
+          }
+        },
+        "columns": [
+          {
+            "field": "c0",
+            "label": "模型",
+            "type": "text"
+          },
+          {
+            "field": "c1",
+            "label": "体系/年份",
+            "type": "text"
+          },
+          {
+            "field": "c2",
+            "label": "规模与特点",
+            "type": "text"
+          },
+          {
+            "field": "c3",
+            "label": "对 HX-308 的意义",
+            "type": "text"
+          },
+          {
+            "field": "c4",
+            "label": "限制",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "report_2_table_2",
+        "title": "报告2结构化表 2",
+        "subtitle": "方案 · 新颖性 · 可行性 · 风险 · 建议",
+        "dataset": "report_2_table_2",
+        "density": "dense",
+        "sourceId": "report_2",
+        "source": {
+          "id": "report_2_table_2_sql",
+          "label": "报告2表 2 投影查询",
+          "path": "reports/hx308-ecgsmm/report-2-omics-and-innovation.md",
+          "query": {
+            "engine": "markdown-table",
+            "sql": "SELECT * FROM report_2_table_2",
+            "description": "从版本控制的 Markdown 表解析为语义表。"
+          }
+        },
+        "columns": [
+          {
+            "field": "c0",
+            "label": "方案",
+            "type": "text"
+          },
+          {
+            "field": "c1",
+            "label": "新颖性",
+            "type": "text"
+          },
+          {
+            "field": "c2",
+            "label": "可行性",
+            "type": "text"
+          },
+          {
+            "field": "c3",
+            "label": "风险",
+            "type": "text"
+          },
+          {
+            "field": "c4",
+            "label": "建议",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "report_3_table_1",
+        "title": "报告3结构化表 1",
+        "subtitle": "阶段 · 交付物 · 硬门禁",
+        "dataset": "report_3_table_1",
+        "density": "dense",
+        "sourceId": "report_3",
+        "source": {
+          "id": "report_3_table_1_sql",
+          "label": "报告3表 1 投影查询",
+          "path": "reports/hx308-ecgsmm/report-3-technical-workflow.md",
+          "query": {
+            "engine": "markdown-table",
+            "sql": "SELECT * FROM report_3_table_1",
+            "description": "从版本控制的 Markdown 表解析为语义表。"
+          }
+        },
+        "columns": [
+          {
+            "field": "c0",
+            "label": "阶段",
+            "type": "text"
+          },
+          {
+            "field": "c1",
+            "label": "交付物",
+            "type": "text"
+          },
+          {
+            "field": "c2",
+            "label": "硬门禁",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "report_1",
+        "label": "报告1源文件",
+        "path": "reports/hx308-ecgsmm/report-1-beginner-roadmap.md"
+      },
+      {
+        "id": "report_2",
+        "label": "报告2源文件",
+        "path": "reports/hx308-ecgsmm/report-2-omics-and-innovation.md"
+      },
+      {
+        "id": "report_3",
+        "label": "报告3源文件",
+        "path": "reports/hx308-ecgsmm/report-3-technical-workflow.md"
+      },
+      {
+        "id": "literature_inventory",
+        "label": "HX-308 ecGEM 文献证据清单",
+        "path": "references/hx308_ecgsmm_sources.tsv"
+      },
+      {
+        "id": "search_log",
+        "label": "文献检索记录与限制",
+        "path": "references/hx308_ecgsmm_search_log.md"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "cover",
+        "type": "markdown",
+        "body": "# HX-308 酶约束基因组规模代谢模型：三报告研究集\n\n**技术摘要。** HX-308 已具备启动株系特异基础 GEM 的数据基础；已有 `13C` 应在 ecGEM 前完成反应组映射和实验级 calibration/benchmark/independent-validation 角色登记。条件特异 ecGEM 最值得新增的是同条件定量蛋白组、胞外交换速率、菌体组成和总蛋白；只有现有 tracer/条件辨识度不足时才补做新 `13C`。2025 年已有裂殖壶菌 ecGEM，2022 年已有 ATAC-GEM 先例，因此推荐创新主线是：HX-308 全长校正基因结构 + 阶段脂质生物量 + 不确定性感知酶约束 + CAGE/ATAC 调控先验 + 动态发酵和独立实验验证。\n\n报告集包含三份可单独阅读的报告；结论对应检索日期 **2026-07-16**，投稿前应更新检索。"
+      },
+      {
+        "id": "priority_context",
+        "type": "markdown",
+        "body": "## 最重要的数据行动\n\n下图是项目规划量表，不代表数据质量或已观察效应。先接入已有 `13C`、即将到位的全长转录组和脂质组；再优先补同条件定量蛋白组、胞外交换率、菌体组成和总蛋白。`13C` 只有来自独立 MID/tracer/条件/实验时才能作为独立验证。",
+        "sourceId": "report_3"
+      },
+      {
+        "id": "priority_chart",
+        "type": "chart",
+        "chartId": "supplement_priority",
+        "layout": "full",
+        "sourceId": "report_3"
+      },
+      {
+        "id": "report_1_text_1",
+        "type": "markdown",
+        "body": "# 报告一：从零开始构建 HX-308 酶约束基因组规模代谢模型\n\n## 结论先行\n\n路线应分四层：先建立 HX-308 的基础知识模型 `iHX308-GEM`，再加入酶容量得到 `eciHX308`，随后建立生长、产脂和脂质周转的阶段模型，最后用动态 FBA 描述补料发酵。你已有的基因组、转录组、代谢组、ATAC、CAGE 和 `13C` 代谢流足以启动；现有 `13C` 必须在酶约束前完成反应组映射和实验级角色登记。真正提高酶约束可信度的最高价值新增数据是同条件定量蛋白组、胞外摄取/分泌速率、阶段菌体组成和总蛋白。\n\n你负责提供数据与实验背景、判断优先科学问题、核对生物学常识；Codex 负责文件审计、脚本、建模、参数、质量检查、文档和版本管理。关键假设会显式列出，不由软件静默猜测。\n\n## 1. 新手需要理解的四个词\n\n**GEM/GSMM** 是把代谢基因、酶、反应、代谢物和细胞区室连接成的可计算地图。每条反应有化学计量、方向和边界。\n\n**FBA** 在细胞内代谢物近似稳态的假设下，求满足质量守恒的一组反应通量。它给的是“允许的代谢状态”，不是单个代谢物浓度，也不能仅凭 RNA 表达推断真实流量。\n\n**ecGEM** 额外加入 `v ≤ kcat × E` 一类酶容量约束，需要正确的蛋白序列、酶—反应关系、分子量、`kcat` 和蛋白池。定量蛋白组是条件特异单酶上限最直接的组学。[GECKO 3 protocol](https://doi.org/10.1038/s41596-023-00931-7)\n\n**条件模型**是在同一个知识底模上施加某阶段的培养基、摄取、表达、蛋白和生物量组成，不是把低表达反应永久删除。HX-308 已有 18、34、72 和 180 小时四阶段转录证据，适合“一个底模 + 多阶段模型”。[HX-308 四阶段转录组](https://doi.org/10.1038/s41598-017-03382-9)\n\n## 2. 项目的公开起点\n\nHX-308 对应 Schizochytrium sp. CCTCC M209059。公开基因组论文给出约 39 Mb 草图和 WGS `JTFK00000000`；本项目应以用户自测组装的固定版本为主，公开数据只用于交叉检查。[公开基因组](https://doi.org/10.1128/genomeA.00819-15)\n\n已有近缘模型包括 2015 年 SR21 的 `iCY1170_DHA`、2020 年用于动态 FBA 的 `iCS1079`、2021 年质量较高的 T66 模型 `iVS1191`。2025 年已经发表裂殖壶菌酶约束模型 `eciCY1170_DHA`，因此本项目不能再以“首个裂殖壶菌 ecGEM”为创新；创新应放在 HX-308 菌株特异、阶段脂质组成、多组学调控、不确定性和独立验证。[iCY1170_DHA](https://doi.org/10.1186/s12864-015-2042-y)；[iVS1191](https://doi.org/10.1002/bit.27726)；[eciCY1170_DHA](https://doi.org/10.1016/j.procbio.2025.01.010)\n\n## 3. 每类数据怎样进入模型",
+        "sourceId": "report_1"
+      },
+      {
+        "id": "report_1_table_1_block",
+        "type": "table",
+        "tableId": "report_1_table_1",
+        "sourceId": "report_1"
+      },
+      {
+        "id": "report_1_text_2",
+        "type": "markdown",
+        "body": "TPM、ATAC peak 和非靶向峰面积分别反映转录、可及性和检测信号，不等于酶量或通量，不能按比例直接写入反应上限。\n\n## 4. 十三步实施路线\n\n1. **冻结问题和成功标准。** 明确主要目标是 DHA、EPA/DHA 共生产、总脂、氧限制还是氮耗竭切换；为每个目标规定可测指标。\n2. **数据接收和版本审计。** 原始文件只读，计算 SHA-256；建立 dataset、sample、condition 主表，核对坐标、gene ID、单位、时间点和重复。\n3. **确定参考基因组和基因集。** 检查完整性、污染、冗余和线粒体；用短读长 junction 与全长 isoform 修正基因结构，生成稳定的 gene/transcript/protein 对照。\n4. **多来源代谢注释。** 组合序列同源、结构域、EC、KEGG/MetaCyc、转运与亚细胞定位；保留版本、日期、覆盖度和置信度。\n5. **多模板初始重建。** 以 `iVS1191` 为主要结构参考，`iCY1170_DHA`、`iCS1079`、`eciCY1170_DHA` 为补充；反应转移必须有 HX-308 证据，不能给参考模型换名。\n6. **区室、转运和脂质精修。** 至少包含胞质、线粒体、过氧化物酶体、内质网和胞外；重点审查 PKS/FAS、乙酰辅酶 A/NADPH、β-氧化、TAG/磷脂与 DHA/DPA/EPA。\n7. **构建阶段生物量。** 分别建立生长期和产脂期的蛋白、RNA、DNA、糖、离子和脂质组成；用脂质组把抽象 `lipid` 拆成可测类别与脂肪酸实体。[SLIMEr](https://doi.org/10.1186/s12918-018-0673-8)\n8. **基础 QA。** 检查元素/电荷、方向、死端、阻塞、能量循环、质量凭空生成、GPR、代谢任务和 SBML/FBC 读写；MEMOTE 是工程门禁但不能代替生物学验证。[MEMOTE](https://doi.org/10.1038/s41587-020-0446-y)\n9. **生理验证。** 检查培养基生长/不生长、碳氮源、增长率、葡萄糖/氧摄取、总脂和 DHA/EPA；校准集与验证集分开。\n10. **接入已有 `13C`。** 复核 tracer、MID、碳映射、拟合网络和置信区间，将可辨识通量映射为 GEM 反应组。以实验/独立 MID/tracer/条件为单位登记 calibration、benchmark 或 independent-validation；同一次拟合的 flux 不能拆成独立留出。\n11. **加入酶约束。** 建立酶映射、分子量、分层 `kcat` 与蛋白池。优先 HX-308 实测→近缘同源同底物→数据库→多模型机器学习→保守默认，并传播不确定性。\n12. **构建组学阶段模型。** RNA 为软权重；蛋白为容量；胞外代谢物为交换；胞内绝对浓度为热力学；脂质组更新组成；ATAC/CAGE 为调控先验。比较算法和阈值。\n13. **动态发酵和实验闭环。** 建立 `eciHX308-S1...S4`，再用 dFBA 连接底物、细胞、氧和产品时间曲线；候选靶点须跨参数与阶段稳健，并用编辑/培养实验和真正独立的数据验证。[近缘 dFBA 先例](https://doi.org/10.1002/bit.27463)\n\n## 5. 版本里程碑",
+        "sourceId": "report_1"
+      },
+      {
+        "id": "report_1_table_2_block",
+        "type": "table",
+        "tableId": "report_1_table_2",
+        "sourceId": "report_1"
+      },
+      {
+        "id": "report_1_text_final",
+        "type": "markdown",
+        "body": "## 6. 现在应交付什么\n\n第一批：基因组 FASTA、全部 GFF/GTF、CDS/蛋白、组装/污染/BUSCO；RNA counts 与样本设计；培养基/补料/通气/搅拌/DO/采样记录；DCW、底物、氮、总脂、DHA/EPA 和胞外产物时间序列；代谢组峰表、注释、内标、单位和 QC；已有 `13C` 的 tracer、raw/corrected MID、拟合工程/网络、通量和置信区间（缺原始文件时先给最终表）。\n\n第二批：脂质组、全长转录组、ATAC 和 CAGE 的原始及处理结果。若能新增实验，优先做配对定量蛋白组、胞外交换速率、菌体大类组成和总蛋白；仅在审计显示现有 tracer/条件辨识度不足时再设计新的 `13C`。第一批到位即可启动 `iHX308-GEM v0.1`，无需等待所有后续组学。",
+        "sourceId": "report_1"
+      },
+      {
+        "id": "report_2_text_1",
+        "type": "markdown",
+        "body": "# 报告二：多组学整合先例、可用方式与创新边界\n\n## 核心判断\n\n“把多组学整合到代谢模型”本身已经是成熟方向，不能作为宽泛创新点。真正可发表的创新要回答：组学是否以正确物理机制进入模型、是否改变可检验预测、是否由独立数据或实验验证。对 HX-308 最有潜力的组合是：全长转录组修正基因结构，ATAC+CAGE 建立调控先验，RNA 建立阶段上下文，定量蛋白组形成酶容量，代谢组提供交换/热力学信息，脂质组重建阶段生物量与产物，再用发酵时间序列验证。已有 `13C` 流先按完整实验用于中心碳校准/benchmark；只有未参与拟合的 MID、不同 tracer/条件或另一独立实验才可称为 `13C` 独立验证。\n\n截至 2026-07-16 的本次定向检索，没有发现已发表的 HX-308 菌株特异 GEM，也没有发现破囊壶菌中把 ATAC、CAGE、转录、蛋白、代谢、脂质同时接入动态 ecGEM 的论文。但这是“本次检索未发现”，不是永久的首次声明；投稿前必须更新检索并检查预印本。\n\n## 1. 相关模型的直接启示",
+        "sourceId": "report_2"
+      },
+      {
+        "id": "report_2_table_1_block",
+        "type": "table",
+        "tableId": "report_2_table_1",
+        "sourceId": "report_2"
+      },
+      {
+        "id": "report_2_text_2",
+        "type": "markdown",
+        "body": "来源：[iCY1170_DHA](https://doi.org/10.1186/s12864-015-2042-y)、[iCS1079](https://doi.org/10.1002/bit.27463)、[iVS1191](https://doi.org/10.1002/bit.27726)、[eciCY1170_DHA](https://doi.org/10.1016/j.procbio.2025.01.010)。基础 GEM 是必要底座但创新较弱；普通 ecGEM 已有直接先例；最有区分度的是菌株特异重建、可测脂质组成、阶段动态、调控层与外部验证的组合。\n\n## 2. 各组学整合的先例与正确位置\n\n### 2.1 基因组和全长转录组：修正模型骨架\n\n基因组到 GEM 是标准路线，高质量重建已有成熟协议、RAVEN/COBRA 工具和 MEMOTE 框架。[重建协议](https://doi.org/10.1038/nprot.2009.203)；[RAVEN 2.0](https://doi.org/10.1371/journal.pcbi.1006541)；[MEMOTE](https://doi.org/10.1038/s41587-020-0446-y)\n\n长读长的价值不是“多一层组学”，而是修正真核基因边界、剪接、完整 ORF 和蛋白序列，连锁改变 GPR、定位、蛋白分子量和机器学习 `kcat` 输入。若发现影响 PKS/FAS 或关键转运的功能异构体并得到验证，才可能上升为独立机制创新。\n\n### 2.2 转录组：先例最多，也最容易过度解释\n\nGIMME、iMAT、INIT/tINIT、RIPTiDe、MADE 和 PROM 已广泛用于条件模型。系统评估显示算法与阈值显著改变网络与准确性，因此不能按 TPM 硬删除反应。[条件模型系统评估](https://pmc.ncbi.nlm.nih.gov/articles/PMC5526624/)；[PROM](https://pmc.ncbi.nlm.nih.gov/articles/PMC2955152/)\n\nHX-308 已有四阶段和供氧响应研究，适合做 GPR 证据、反应软权重和调控响应，但 RNA 不能替代蛋白丰度。[四阶段研究](https://doi.org/10.1038/s41598-017-03382-9)；[供氧研究](https://doi.org/10.1186/s13068-018-1250-5)\n\n### 2.3 蛋白组：ecGEM 的核心桥梁\n\nGECKO 把蛋白丰度和酶容量连接起来，并显著缩小可行通量空间。[原始 GECKO](https://doi.org/10.15252/msb.20167411)；[GECKO 2](https://doi.org/10.1038/s41467-022-31421-1)；[GECKO 3](https://doi.org/10.1038/s41596-023-00931-7)\n\n没有蛋白组仍可用总蛋白池，但单酶上限多为推断，条件特异性较弱。多条件生理与蛋白组联合校准可改善有效周转数和预测，说明定量蛋白组的边际价值很高。[多条件 `kcat` 校准](https://doi.org/10.1038/s41467-023-37151-2)\n\n### 2.4 代谢组：三种用途不能混用\n\n培养液绝对时间序列可换算摄取/分泌率；胞内绝对浓度或区间可与生成自由能进入 TFA/pyTFA；相对峰面积只能作差异证据或验证。[pyTFA](https://doi.org/10.1093/bioinformatics/bty499)\n\nREMI 展示了相对转录与相对代谢物的热力学一致整合；XomicsToModel 给出文献、转录、蛋白和代谢到情境模型的综合协议。[REMI](https://doi.org/10.1371/journal.pcbi.1007036)；[XomicsToModel](https://doi.org/10.1038/s41596-025-01288-9)\n\n### 2.5 脂质组：应成为模型组成数据\n\nYarrowia 研究已把 GEM、RNA-seq、代谢物、脂质组和培养摄取结合，解释氮限制下碳流转向脂质，说明总体思路已有先例。[Yarrowia 多组学脂质研究](https://doi.org/10.1038/npjsba.2016.5)\n\nHX-308 的机会是把脂质类别、分子种与脂肪酸链转换成可审计的阶段 biomass 和目标反应，而不只是富集分析。SLIMEr 提供把复杂脂质拆成可测实体的原则。[SLIMEr](https://doi.org/10.1186/s12918-018-0673-8)\n\n### 2.6 ATAC：已有直接 GEM 先例\n\n2022 年 mSystems 研究把酵母 ATAC-seq 和 RNA-seq 经 GPR/GIMME 映射到 Yeast8，并与实测通量比较；这说明 ATAC→条件代谢网络并非首次空白。[ATAC-GEM 先例](https://doi.org/10.1128/msystems.01347-21)\n\n对 HX-308，ATAC 更稳健的角色是识别代谢基因附近开放区域，联合 CAGE 定位启动子、推断 motif/footprint，把 TF—靶基因概率作为 PROM/调控先验。peak 高度没有直接变成通量的物理依据。\n\n### 2.7 CAGE：调控和注释层，直接代谢约束证据薄弱\n\nCAGE 定位 TSS 和启动子使用，可改善全长转录本 5' 端、替代启动子和调控网络。本次检索未找到 CAGE 作为 GEM 数值通量约束的明确主流先例，因此潜在新颖性高、风险也高。应让 CAGE+ATAC 先生成可验证调控网络，再通过 PROM/调控 FBA 影响 GPR，并由 RNA、蛋白或扰动实验验证。\n\n## 3. 机器学习补 `kcat` 的先例与边界\n\nDLKcat 用蛋白序列和底物预测 `kcat`；TurNuP 结合反应指纹和蛋白语言模型；UniKP 统一预测动力学参数；CatPred 预测 `kcat/Km/Ki` 并提供查询不确定性。[DLKcat](https://doi.org/10.1038/s41929-022-00798-z)；[TurNuP](https://doi.org/10.1038/s41467-023-39840-4)；[UniKP](https://doi.org/10.1038/s41467-023-44113-1)；[CatPred](https://doi.org/10.1038/s41467-025-57215-9)\n\n“用深度学习补 `kcat`”本身不新。更可信的创新是：使用全长校正蛋白和真实底物；多模型集成和查询级不确定性；审计同工酶、复合物、温度/pH 与底物映射；把参数分布传播到靶点排名；用多条件蛋白/生理反校准；实测少数高敏感、高不确定酶形成主动学习闭环。机器学习值不能覆盖同蛋白同底物实验值。\n\n## 4. 创新方案分级",
+        "sourceId": "report_2"
+      },
+      {
+        "id": "report_2_table_2_block",
+        "type": "table",
+        "tableId": "report_2_table_2",
+        "sourceId": "report_2"
+      },
+      {
+        "id": "report_2_text_final",
+        "type": "markdown",
+        "body": "## 5. 推荐的论文级组合\n\n**主线 A：菌株特异动态脂质 ecGEM。** 全长转录组修正 `iHX308-GEM`，阶段脂质组构建生长/产脂/周转 biomass，定量蛋白组和分层 `kcat` 构建 `eciHX308`，时间序列表型连接动态模型。\n\n**主线 B：调控—酶容量桥接。** CAGE 定位 TSS/启动子，ATAC 定开放与 motif，RNA 确认转录响应，蛋白组确认是否传到酶量；只把跨层一致且有扰动支持的 TF—靶基因边进入模型。\n\n**主线 C：不确定性感知动力学补全。** 数据库、近缘同源和多个 ML 模型形成 `kcat` 分布；用蒙特卡洛/全局敏感性评估靶点稳定性；实测最影响结论的少数酶后更新模型。\n\n必须设计消融：GEM、+RNA、+protein、+metabolite/TFA、+lipid、+regulation 逐层比较，并在完全留出条件评估。“多一层组学是否提高预测”比“数据种类很多”更有说服力。\n\n## 6. 创新声明的安全措辞\n\n建议写：“据截至 2026-07-16 的定向检索，我们未发现针对 HX-308 的菌株特异动态多组学 ecGEM，也未发现破囊壶菌中将 ATAC/CAGE 调控证据与阶段蛋白容量和脂质组成联合并经独立通量验证的研究。”\n\n不应写“世界首个裂殖壶菌 ecGEM”或“首次把 ATAC 整合到代谢模型”：前者已被 2025 年工作否定，后者已有 2022 年酵母先例。投稿前需更新检索式、数据库、日期和预印本。",
+        "sourceId": "report_2"
+      },
+      {
+        "id": "report_3_text_1",
+        "type": "markdown",
+        "body": "# 报告三：HX-308 全流程技术方案与推荐创新路径\n\n## 执行摘要\n\n推荐四层架构：`iHX308-GEM`（株系知识底模）→ `eciHX308`（酶约束）→ `eciHX308-S1...S4`（阶段模型）→ `d-eciHX308`（发酵动态）。基础重建和酶约束必须解耦：先证明反应网络、区室、生物量和表型可信，再接入已有 `13C` 的反应组与实验级数据角色，之后才加入 `kcat` 和蛋白池。ATAC/CAGE 是后续调控层，不阻塞首版；定量蛋白组和发酵交换速率是最高优先新增数据。\n\n技术栈采用 SBML Level 3 FBC、RAVEN 2.0、COBRApy、MEMOTE、GECKO 3/geckopy、pyTFA 和 SLIMEr 风格脂质表示。首次运行时审计可用环境与许可证并锁定精确版本，不能只写“最新版”。\n\n## 1. 四个模型产品\n\n1. **`iHX308-GEM`**：保留 HX-308 在不同条件下可能使用的代谢知识，不因单一阶段低表达而删反应。\n2. **`eciHX308`**：加入酶—反应映射、分子量、`kcat` 和总酶池。\n3. **`eciHX308-S1...S4`**：生长、早期产脂、快速产脂和脂质周转模型，使用阶段培养边界、biomass、RNA/蛋白和脂质组成。\n4. **`d-eciHX308`**：用时间步进/ODE 更新细胞量、碳氮源、氧和产品。\n\n文献 18、34、72 和 180 小时可作阶段设计起点，实际切换应由用户实验的氮、脂质和生理转折决定。[HX-308 阶段研究](https://doi.org/10.1038/s41598-017-03382-9)\n\n首版不直接模拟染色质、mRNA 和翻译全过程，也不把 TPM、峰面积或 ATAC/CAGE 信号当反应上限。ETFL 可作为长期扩展，而非首版依赖。[ETFL](https://doi.org/10.1038/s41467-019-13818-7)\n\n## 2. 工作包 A：数据治理和坐标统一\n\n- 每个文件登记 ID、路径、SHA-256、来源、日期、使用限制、参考版本、软件、单位、条件、时间点和重复；原始数据只读。\n- 建立唯一 `condition_id` 和 `sample_id`，记录菌株/基因型、培养基、pH、温度、通气、DO、补料、阶段和重复。\n- 建立 `gene ↔ transcript ↔ isoform ↔ protein ↔ public accession` 对照；保留弃用 ID。\n- 检查 FASTA/GFF/CDS/protein 坐标一致、线粒体与污染状态、组学样本可追溯、单位可换算；无法确认项进入问题清单。\n\n全长转录组更新后要版本化重算 GPR、亚细胞定位、蛋白分子量和所有序列驱动 `kcat`，不能只更新注释图。\n\n## 3. 工作包 B：菌株特异基础 GEM\n\n### B1. 基因和功能注释\n\n用 BUSCO/污染审计评估组装；用短读长 splice junction 与全长 isoform 修正基因结构。对 PKS/FAS、乙酰辅酶 A/NADPH、延长/去饱和、β-氧化和转运基因人工检查。\n\n组合 EC、KO、MetaCyc、InterPro/Pfam、直系同源、亚细胞定位和转运预测。每条证据保存 identity、coverage、e-value、数据库版本、日期和 decision。GPR 区分复合物 `AND` 与同工酶 `OR`。\n\n### B2. 多模板重建\n\n以 `iVS1191` 为主要结构参考，以 `iCY1170_DHA`、`iCS1079`、`eciCY1170_DHA` 补充 DHA/PKS、动态和酶映射。RAVEN 2.0 负责多模板重建思路，COBRApy 负责分析和测试。[RAVEN 2.0](https://doi.org/10.1371/journal.pcbi.1006541)；[COBRA 方法](https://doi.org/10.1038/s41596-018-0098-2)\n\n每个转移反应记录来源、参考 ID、同源证据和 HX-308 GPR。无基因反应、gap filling、方向修订单列 ledger，说明原因、成本和替代方案。\n\n### B3. 区室、转运和标准化\n\n最低区室为胞外 `[e]`、胞质 `[c]`、线粒体 `[m]`、过氧化物酶体 `[p]`、内质网 `[r]`；脂滴/液泡只在有证据时加入。统一 ChEBI/MetaNetX/KEGG/BiGG/MetaCyc 映射、化学式、电荷、质子化和方向，审查 NADH/NADPH、CoA/ACP 与跨膜转运。\n\n### B4. 脂质和生物量\n\n脂质网络保留反应层和测量层：类别、链长、不饱和度、DHA/EPA/DPA。测量不能区分 sn 位点或异构体时，模型也不制造虚假分辨率。SLIMEr 风格把 backbone 和 acyl-chain pool 分开，使脂质组与质量守恒连接。[SLIMEr](https://doi.org/10.1186/s12918-018-0673-8)\n\n至少建立生长期与产脂期两套 biomass，包含蛋白、RNA、DNA、糖、离子/灰分、辅因子和脂质，统一为 mmol/gDW 并质量归一。缺测项使用近缘范围并标注，对各组成做敏感性。\n\n### B5. 培养基、维护能和 QA\n\n培养基/补料映射为 exchange，优先用实测摄取而非任意大边界。GAM/NGAM 用生理数据校准并报告可识别性。\n\nQA 包括 SBML/FBC 往返读取、元素/电荷、dead-end/blocked/orphan、能量生成循环、质量凭空产生、biomass precursor、ATP/DHA/EPA/TAG 任务、阳性/阴性培养基和 GPR 逻辑。MEMOTE 是持续工程门禁，但不能替代生物学验证。[MEMOTE](https://doi.org/10.1038/s41587-020-0446-y)\n\n## 4. 工作包 C：生理校准与留出验证\n\n从培养体积、DCW、底物/产物和补料计算 mmol·gDW⁻¹·h⁻¹ 的比摄取/分泌率并传播误差；补料过程修正体积/稀释。氧边界优先结合 off-gas、OUR/CER 或 kLa，不能只依赖 DO 百分比。\n\n校准集用于 biomass、GAM/NGAM、蛋白池和必要边界；验证集保留完整条件或阶段，评价生长、底物、氧、总脂、DHA/EPA 得率和副产物。每个结论报告 FVA 范围，必要时比较 pFBA、采样和热力学结果；多解时如实报告不可识别。\n\n## 5. 工作包 D：已有 `13C` 的映射与数据角色\n\n- 审计 tracer、raw/corrected MID、碳映射、拟合网络、交换速率、拟合优度和置信区间；\n- 把 MFA 可辨识通量映射到 GEM 反应组，不强拆同工酶、方向或区室；\n- 以完整实验、未参与拟合的 MID、不同 tracer/条件或另一独立实验为单位登记 `calibration`、`benchmark` 或 `independent_validation`；\n- 同一次 MFA 拟合产生的相关 flux 共同继承实验角色，不能拆分成独立留出；只有最终 flux 表时，整表默认作 calibration/benchmark；\n- 没有独立 `13C` 数据时明确报告，并使用留出表型、交换、蛋白/酶活或新实验验证。\n\n该工作包通过后形成 `v0.3.1-13c`，再进入酶约束。\n\n## 6. 工作包 E：酶约束\n\n### E1. 实现和酶映射\n\nGECKO 3 是权威对照；生产管线优先评估 geckopy 以衔接 COBRApy、SBML 和 pyTFA。[GECKO 3](https://doi.org/10.1038/s41596-023-00931-7)；[geckopy/酶+热力学](https://doi.org/10.1128/spectrum.01705-23)\n\nGPR 展开为同工酶和复合物：同工酶分担通量，复合物由各亚基共同限制；多功能/共享酶避免重复计算。分子量来自最终蛋白序列。\n\n### E2. `kcat` 层级\n\n1. HX-308 同蛋白、同底物、同方向实测；\n2. 近缘破囊壶菌高相似直系同源、同底物；\n3. BRENDA/SABIO-RK 等同 EC/底物值，经单位、温度、pH 和方向审计；\n4. DLKcat、TurNuP、UniKP、CatPred 集成预测；\n5. 仅低敏感反应使用保守类酶默认值。\n\n每条记录保存序列版本、反应、底物、方向、物种、EC、原始值/单位、温度、pH、来源、匹配层级和置信度。\n\n### E3. 不确定性和主动实测\n\n不以一个 ML 点估计填满全网。结合模型分歧、近邻距离和查询不确定性生成 `kcat` 分布；参数抽样后重复 FBA/FVA、产率与靶点排名，输出推荐概率/稳定性。选择最敏感且最不确定的 5–20 个酶优先实测，更新模型形成主动学习闭环。[CatPred](https://doi.org/10.1038/s41467-025-57215-9)\n\n无蛋白组时先用总蛋白、代谢酶比例和饱和因子形成 global pool，并扩大不确定性；有定量蛋白后映射单酶上限，缺失蛋白保留 shared pool/区间，不设为零。\n\necGEM 验收要求：蛋白/基因版本一致；覆盖率按实测/同源/数据库/ML/默认分层；酶质量守恒；能解释最大生长—产脂—氧限制折中；在留出条件上优于基础 GEM；对低置信参数和蛋白池稳健。\n\n## 7. 工作包 F：多组学条件模型\n\n**RNA：** 经 GPR 转成反应软证据，比较至少两类方法并做阈值敏感性；底模不删反应。[方法系统评估](https://pmc.ncbi.nlm.nih.gov/articles/PMC5526624/)\n\n**代谢组：** 胞外绝对数据→交换速率；胞内绝对/区间→pyTFA；相对数据→REMI、方向证据或验证。歧义代谢物做集合映射。[pyTFA](https://doi.org/10.1093/bioinformatics/bty499)；[REMI](https://doi.org/10.1371/journal.pcbi.1007036)\n\n**脂质组：** 每阶段重算 lipid biomass、TAG/膜脂与 DHA/EPA/DPA acyl pool；相对数据需结合总脂换算；保留部分分子种/时间点作验证。\n\n**ATAC+CAGE：** CAGE 定 CTSS/TSS/启动子；ATAC peak 连接 TSS 并做 motif/footprint；与 RNA 时序过滤 TF—靶基因边；由蛋白组验证是否传到酶量；以概率调控网络通过 PROM/调控约束影响 GPR。与纯 RNA、纯 ATAC 和联合模型做消融。酵母已有 ATAC-GEM 先例，创新不能表述为首次使用 ATAC。[直接先例](https://doi.org/10.1128/msystems.01347-21)\n\n固定留出条件，依次比较 GEM、+RNA、+protein、+metabolite/TFA、+lipid、+ATAC/CAGE；加入打乱标签负对照。只有提高预测且机制可解释的组学层进入最终模型。\n\n## 8. 工作包 G：动态发酵与实验闭环\n\n时间步内由阶段 ecGEM 计算比生长、摄取和产品通量；ODE 更新 `X`、碳源、氮、氧、产品和补料体积。先用分段阶段模型，再评估连续插值，避免过拟合。\n\n输出包括 DCW/底物/总脂/DHA/EPA 时间曲线，阶段切换，氮/氧/补料策略，基因敲除/过表达/启动子调节，以及产量、得率、生产强度的帕累托前沿。候选必须跨参数、算法和阶段稳健。CCTCC M209059 已有转录+脂质组指导 EPA/DHA 共生产的实验基础。[Communications Biology 2022](https://doi.org/10.1038/s42003-022-04334-4)\n\n验证层级：留出表型时间序列→基因/培养扰动→定量代谢/脂质→蛋白/酶活→独立 MID/tracer/条件/实验的 `13C`-MFA→5 L 级产量、得率和生产强度。单一最终 flux 表只作 calibration/benchmark。\n\n## 9. 里程碑和门禁",
+        "sourceId": "report_3"
+      },
+      {
+        "id": "report_3_table_1_block",
+        "type": "table",
+        "tableId": "report_3_table_1",
+        "sourceId": "report_3"
+      },
+      {
+        "id": "report_3_text_final",
+        "type": "markdown",
+        "body": "## 10. 最终推荐创新命题\n\n**构建 HX-308 菌株特异、阶段组成可变、参数不确定性感知的动态 ecGEM；用 CAGE/ATAC→RNA→蛋白→酶容量的调控链解释氮耗竭后的 DHA/EPA 分配；用留出发酵验证，并在存在独立 MID/tracer/条件/实验时增加 `13C` 验证。**\n\n成果可递进拆分：高质量 `iHX308-GEM` 与脂质 biomass；`eciHX308` 与 `kcat` 不确定性/蛋白组；S1–S4 动态多组学和调控机制；工程靶点/发酵实验。若资源有限，优先保证基础模型、蛋白约束和独立实验，再把 ATAC/CAGE 作为扩展；不要为“组学齐全”牺牲可验证性。",
+        "sourceId": "report_3"
+      },
+      {
+        "id": "evidence_note",
+        "type": "markdown",
+        "body": "## 文献证据与使用说明\n\n下表优先收录 HX-308/同保藏株、近缘破囊壶菌模型、权威方法和原始多组学研究。它不是引用计量学意义上的完整系统综述；检索式和限制见来源面板。数据行动优先级是决策量表，不是实验数值或文献效应量。",
+        "sourceId": "search_log"
+      },
+      {
+        "id": "literature_block",
+        "type": "table",
+        "tableId": "literature_table",
+        "sourceId": "literature_inventory"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-16T09:43:41.905Z",
+    "status": "ready",
+    "datasets": {
+      "literature": [
+        {
+          "source_id": "PRECIAT2026",
+          "year": "2026",
+          "title": "XomicsToModel: omics data integration and generation of thermodynamically consistent metabolic models.",
+          "doi_or_url": "https://doi.org/10.1038/s41596-025-01288-9",
+          "system": "general",
+          "evidence_type": "multi-omics protocol",
+          "relevance": "Current comprehensive context modeling workflow",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "BOORLA2025",
+          "year": "2025",
+          "title": "CatPred: a comprehensive framework for deep learning in vitro enzyme kinetic parameters",
+          "doi_or_url": "https://doi.org/10.1038/s41467-025-57215-9",
+          "system": "general",
+          "evidence_type": "enzyme parameter ML",
+          "relevance": "Candidate kcat model and out-of-distribution benchmark",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "HU2025",
+          "year": "2025",
+          "title": "Improving eicosapentaenoic acid yield by constructing an enzyme-constrained model of Schizochytrium",
+          "doi_or_url": "https://doi.org/10.1016/j.procbio.2025.01.010",
+          "system": "Schizochytrium reference model",
+          "evidence_type": "ecGEM",
+          "relevance": "First reported Schizochytrium enzyme-constrained model",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "HU2025_SUPP1",
+          "year": "2025",
+          "title": "Supplementary Table S1: top 20 protein-requirement genes",
+          "doi_or_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1359511325000108-mmc1.docx",
+          "system": "Schizochytrium",
+          "evidence_type": "supplementary data",
+          "relevance": "Candidate annotations reactions rationales directions and reported rates",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "HU2025_SUPP2",
+          "year": "2025",
+          "title": "Supplementary protein-requirement comparison table",
+          "doi_or_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1359511325000108-mmc2.xlsx",
+          "system": "Schizochytrium",
+          "evidence_type": "supplementary data",
+          "relevance": "Biomass-versus-EPA protein demand values for 108 proteins",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "CHEN2024",
+          "year": "2024",
+          "title": "Reconstruction simulation and analysis of enzyme-constrained metabolic models using GECKO Toolbox 3.0",
+          "doi_or_url": "https://doi.org/10.1038/s41596-023-00931-7",
+          "system": "general",
+          "evidence_type": "ecGEM method",
+          "relevance": "Authoritative GECKO 3 construction protocol",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "HU2024_PREPRINT",
+          "year": "2024",
+          "title": "Improving EPA Yield by Constructing an Enzyme-constrained Model of Schizochytrium",
+          "doi_or_url": "https://doi.org/10.22541/au.172589642.27229496/v1",
+          "system": "Schizochytrium",
+          "evidence_type": "preprint",
+          "relevance": "Author preprint corresponding to eciCY1170_DHA study",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "CARRASCO2023",
+          "year": "2023",
+          "title": "Simultaneous application of enzyme and thermodynamic constraints to metabolic models using an updated Python implementation of GECKO",
+          "doi_or_url": "https://doi.org/10.1128/spectrum.01705-23",
+          "system": "general",
+          "evidence_type": "ecGEM and TFA method",
+          "relevance": "Python ecModel and thermodynamic integration",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "HECKMANN2023",
+          "year": "2023",
+          "title": "Data integration across conditions improves turnover number estimates and metabolic predictions",
+          "doi_or_url": "https://doi.org/10.1038/s41467-023-37151-2",
+          "system": "general",
+          "evidence_type": "kcat calibration",
+          "relevance": "Multi-condition physiology/proteomics improves turnover estimates",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "KVASNICOVA2023",
+          "year": "2023",
+          "title": "Turnover number predictions for kinetically uncharacterized enzymes using machine and deep learning",
+          "doi_or_url": "https://doi.org/10.1038/s41467-023-39840-4",
+          "system": "general",
+          "evidence_type": "enzyme parameter ML",
+          "relevance": "TurNuP language/reaction model and generalization",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "YU2023",
+          "year": "2023",
+          "title": "UniKP: a unified framework for the prediction of enzyme kinetic parameters",
+          "doi_or_url": "https://doi.org/10.1038/s41467-023-44113-1",
+          "system": "general",
+          "evidence_type": "enzyme parameter ML",
+          "relevance": "Candidate kcat prediction model",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "DOMENZAIN2022",
+          "year": "2022",
+          "title": "Reconstruction of a catalogue of genome-scale metabolic models with enzymatic constraints using GECKO 2.0",
+          "doi_or_url": "https://doi.org/10.1038/s41467-022-31421-1",
+          "system": "general",
+          "evidence_type": "ecGEM method",
+          "relevance": "Scalable ecModel reconstruction",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "HU2022",
+          "year": "2022",
+          "title": "Efficient co-production of EPA and DHA by Schizochytrium sp. via regulation of the polyketide synthase pathway",
+          "doi_or_url": "https://doi.org/10.1038/s42003-022-04334-4",
+          "system": "CCTCC M209059",
+          "evidence_type": "transcriptomics and lipidomics",
+          "relevance": "Direct multi-omics mechanism and EPA/DHA validation precedent",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "HUANG2022",
+          "year": "2022",
+          "title": "Engineering the xylose metabolism in Schizochytrium sp. to improve the utilization of lignocellulose",
+          "doi_or_url": "https://doi.org/10.1186/s13068-022-02215-w",
+          "system": "HX-308",
+          "evidence_type": "gene function and phenotype",
+          "relevance": "Functional gene evidence and substrate-use phenotype",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "LI2022",
+          "year": "2022",
+          "title": "Deep learning-based kcat prediction enables improved enzyme-constrained model reconstruction",
+          "doi_or_url": "https://doi.org/10.1038/s41929-022-00798-z",
+          "system": "general",
+          "evidence_type": "enzyme parameter ML",
+          "relevance": "DLKcat sequence/substrate prediction precedent",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "ROBAINA2022",
+          "year": "2022",
+          "title": "Genome-Wide Analysis of Yeast Metabolic Cycle through Metabolic Network Models Reveals Superiority of Integrated ATAC-seq Data over RNA-seq Data",
+          "doi_or_url": "https://doi.org/10.1128/msystems.01347-21",
+          "system": "Saccharomyces cerevisiae",
+          "evidence_type": "ATAC and GSMM",
+          "relevance": "Direct ATAC-derived context-specific model precedent",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "TANG2022",
+          "year": "2022",
+          "title": "Identification of carotenoids biosynthesis pathway in Schizochytrium sp. and utilization in astaxanthin biosynthesis",
+          "doi_or_url": "https://doi.org/10.1016/j.enzmictec.2022.110018",
+          "system": "HX-308",
+          "evidence_type": "gene function",
+          "relevance": "HX-308 genome-derived carotenoid pathway evidence",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "OPDAM2021",
+          "year": "2021",
+          "title": "Guided extraction of genome-scale metabolic models for the integration and analysis of omics data",
+          "doi_or_url": "https://doi.org/10.1016/j.csbj.2021.06.009",
+          "system": "general",
+          "evidence_type": "transcriptomics integration",
+          "relevance": "Algorithm and threshold sensitivity evidence",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "SIMENSEN2021",
+          "year": "2021",
+          "title": "High-quality genome-scale metabolic model of Aurantiochytrium sp. T66",
+          "doi_or_url": "https://doi.org/10.1002/bit.27726",
+          "system": "Aurantiochytrium sp. T66",
+          "evidence_type": "GSMM",
+          "relevance": "Primary high-quality reference iVS1191",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "ZHANG2021",
+          "year": "2021",
+          "title": "Development of an Efficient Gene Editing Tool in Schizochytrium sp. and Improving Its Lipid and Terpenoid Biosynthesis",
+          "doi_or_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8712325/",
+          "system": "HX-308",
+          "evidence_type": "genome editing",
+          "relevance": "Experimental intervention and target validation context",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "LIEVEN2020",
+          "year": "2020",
+          "title": "MEMOTE for standardized genome-scale metabolic model testing",
+          "doi_or_url": "https://doi.org/10.1038/s41587-020-0446-y",
+          "system": "general",
+          "evidence_type": "GSMM QA",
+          "relevance": "Standardized quality testing and continuous integration",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "MASID2020",
+          "year": "2020",
+          "title": "The ETFL formulation allows multi-omics integration in thermodynamics-compliant metabolism and expression models",
+          "doi_or_url": "https://doi.org/10.1038/s41467-019-13818-7",
+          "system": "general",
+          "evidence_type": "expression and metabolism",
+          "relevance": "Evidence for explicit transcript/protein/metabolism integration",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "SHENE2020",
+          "year": "2020",
+          "title": "Dynamic flux balance analysis of biomass and lipid production by Antarctic thraustochytrid Oblongichytrium sp. RT2316-13",
+          "doi_or_url": "https://doi.org/10.1002/bit.27463",
+          "system": "Oblongichytrium sp.",
+          "evidence_type": "dynamic GSMM",
+          "relevance": "Reference iCS1079 and dynamic modeling precedent",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "PAN2019",
+          "year": "2019",
+          "title": "Enhanced flux prediction by integrating relative expression and relative metabolite abundance into thermodynamically consistent metabolic models",
+          "doi_or_url": "https://doi.org/10.1371/journal.pcbi.1007036",
+          "system": "general",
+          "evidence_type": "multi-omics integration",
+          "relevance": "Relative expression/metabolomics integration via REMI",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "SALVY2019",
+          "year": "2019",
+          "title": "pyTFA and matTFA: a Python package and a Matlab toolbox for Thermodynamics-based Flux Analysis",
+          "doi_or_url": "https://doi.org/10.1093/bioinformatics/bty499",
+          "system": "general",
+          "evidence_type": "metabolomics integration",
+          "relevance": "Quantitative metabolite constraints and thermodynamics",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "SANCHEZ2019",
+          "year": "2019",
+          "title": "SLIMEr: probing flexibility of lipid metabolism in yeast with an improved constraint-based modeling framework",
+          "doi_or_url": "https://doi.org/10.1186/s12918-018-0673-8",
+          "system": "Saccharomyces cerevisiae",
+          "evidence_type": "lipid modeling",
+          "relevance": "Measurable lipid entities and biomass formulation",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "BI2018",
+          "year": "2018",
+          "title": "Transcriptome and gene expression analysis of docosahexaenoic acid producer Schizochytrium sp. under different oxygen supply conditions",
+          "doi_or_url": "https://doi.org/10.1186/s13068-018-1250-5",
+          "system": "HX-308",
+          "evidence_type": "transcriptomics and phenotype",
+          "relevance": "Oxygen-response expression and fermentation validation",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "WANG2018",
+          "year": "2018",
+          "title": "RAVEN 2.0: A versatile toolbox for metabolic network reconstruction and a case study on Streptomyces coelicolor",
+          "doi_or_url": "https://doi.org/10.1371/journal.pcbi.1006541",
+          "system": "general",
+          "evidence_type": "GSMM software",
+          "relevance": "Multi-template and eukaryotic reconstruction tooling",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "OPDAM2017",
+          "year": "2017",
+          "title": "A Systematic Evaluation of Methods for Tailoring Genome-Scale Metabolic Models",
+          "doi_or_url": "https://doi.org/10.1016/j.cels.2017.01.010",
+          "system": "general",
+          "evidence_type": "transcriptomics integration",
+          "relevance": "Algorithm and threshold dependence benchmark",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "REN2017",
+          "year": "2017",
+          "title": "Transcriptomic Analysis of the Regulation of Lipid Fraction Migration and Fatty Acid Biosynthesis in Schizochytrium sp.",
+          "doi_or_url": "https://doi.org/10.1038/s41598-017-03382-9",
+          "system": "HX-308",
+          "evidence_type": "transcriptomics",
+          "relevance": "Four fermentation stages and lipid-transition evidence",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "SANCHEZ2017",
+          "year": "2017",
+          "title": "Improving the phenotype predictions of a yeast genome-scale metabolic model by incorporating enzymatic constraints",
+          "doi_or_url": "https://doi.org/10.15252/msb.20167411",
+          "system": "Saccharomyces cerevisiae",
+          "evidence_type": "ecGEM method",
+          "relevance": "Original GECKO formulation",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "WULFMEYER2016",
+          "year": "2016",
+          "title": "Regulation of amino-acid metabolism controls flux to lipid accumulation in Yarrowia lipolytica",
+          "doi_or_url": "https://doi.org/10.1038/npjsba.2016.5",
+          "system": "Yarrowia lipolytica",
+          "evidence_type": "multi-omics lipid modeling",
+          "relevance": "GEM, RNA, metabolite and lipidomics integration",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "JI2015",
+          "year": "2015",
+          "title": "Genome Sequence of Schizochytrium sp. CCTCC M209059 an Effective Producer of Docosahexaenoic Acid-Rich Lipids",
+          "doi_or_url": "https://doi.org/10.1128/genomeA.00819-15",
+          "system": "HX-308",
+          "evidence_type": "genome assembly",
+          "relevance": "Public HX-308 draft assembly report",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "NCBI_GCA000818945",
+          "year": "2015",
+          "title": "NCBI assembly GCA_000818945.1 ASM81894v1",
+          "doi_or_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000818945.1/",
+          "system": "HX-308",
+          "evidence_type": "genome database",
+          "relevance": "Assembly WGS BioProject and scaffold metadata",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "NCBIJTFK",
+          "year": "2015",
+          "title": "Schizochytrium sp. CCTCC M209059 WGS record JTFK01",
+          "doi_or_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/?val=JTFK01",
+          "system": "HX-308",
+          "evidence_type": "primary database",
+          "relevance": "Current public WGS record for comparison with user assembly",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "YE2015",
+          "year": "2015",
+          "title": "Reconstruction and analysis of the genome-scale metabolic model of schizochytrium limacinum SR21 for docosahexaenoic acid production",
+          "doi_or_url": "https://doi.org/10.1186/s12864-015-2042-y",
+          "system": "S. limacinum SR21",
+          "evidence_type": "GSMM",
+          "relevance": "Reference iCY1170_DHA and DHA pathway",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "CHANDRA2010",
+          "year": "2010",
+          "title": "Probabilistic integrative modeling of genome-scale metabolic and regulatory networks in Escherichia coli and Mycobacterium tuberculosis",
+          "doi_or_url": "https://doi.org/10.1073/pnas.1005139107",
+          "system": "general",
+          "evidence_type": "regulatory integration",
+          "relevance": "PROM probabilistic regulatory constraints",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "THIELE2010",
+          "year": "2010",
+          "title": "A protocol for generating a high-quality genome-scale metabolic reconstruction",
+          "doi_or_url": "https://doi.org/10.1038/nprot.2009.203",
+          "system": "general",
+          "evidence_type": "GSMM method",
+          "relevance": "Canonical reconstruction and validation protocol",
+          "accessed": "2026-07-16"
+        },
+        {
+          "source_id": "REN2009",
+          "year": "2009",
+          "title": "Enhanced docosahexaenoic acid production by reinforcing acetyl-CoA and NADPH supply in Schizochytrium sp. HX-308",
+          "doi_or_url": "https://doi.org/10.1007/s00449-009-0310-4",
+          "system": "HX-308",
+          "evidence_type": "metabolic intervention",
+          "relevance": "Experimental malate/NADPH and DHA phenotype evidence",
+          "accessed": "2026-07-16"
+        }
+      ],
+      "report_1_table_1": [
+        {
+          "c0": "基因组",
+          "c1": "代谢基因、蛋白、GPR、区室和株系通路",
+          "c2": "间接",
+          "c3": "FASTA、GFF/GTF、CDS、蛋白、组装/注释 QC"
+        },
+        {
+          "c0": "短读长 RNA",
+          "c1": "支持 GPR、比较阶段、生成软权重",
+          "c2": "通常不能直接",
+          "c3": "raw counts、设计、重复、比对/定量 QC、FASTQ 路径"
+        },
+        {
+          "c0": "全长转录组",
+          "c1": "修正外显子、剪接、ORF、蛋白与定位",
+          "c2": "间接但关键",
+          "c3": "HiFi/FLNC、isoforms、GFF/GTF、ORF、QC"
+        },
+        {
+          "c0": "代谢组",
+          "c1": "胞外交换、胞内热力学、独立验证",
+          "c2": "仅可信速率/浓度区间可直接",
+          "c3": "峰表、ID/置信度、内标、单位、绝对/相对、胞内/外、QC"
+        },
+        {
+          "c0": "脂质组",
+          "c1": "TAG/膜脂/脂肪酸链、阶段 biomass 和产物",
+          "c2": "可进入组成约束",
+          "c3": "类别、分子种、脂肪酸链、内标、绝对/相对量"
+        },
+        {
+          "c0": "ATAC",
+          "c1": "开放染色质与调控先验",
+          "c2": "不能直接",
+          "c3": "peaks/counts、bigWig、差异、样本、QC"
+        },
+        {
+          "c0": "CAGE",
+          "c1": "TSS、启动子使用和转录起始活性",
+          "c2": "不能直接",
+          "c3": "CTSS/TSS clusters、表达、样本、参考版本、QC"
+        },
+        {
+          "c0": "定量蛋白组（建议）",
+          "c1": "条件特异酶容量",
+          "c2": "可以",
+          "c3": "校准 iBAQ/绝对丰度、蛋白 ID、重复、总蛋白"
+        },
+        {
+          "c0": "表型与已有 `13C` 流",
+          "c1": "边界、中心碳反应组、校准/benchmark；仅独立 MID/tracer/条件/实验可作独立验证",
+          "c2": "可以",
+          "c3": "生长、摄取/分泌、气体、总脂、DHA/EPA、tracer、MID、拟合工程、示踪流和误差"
+        }
+      ],
+      "report_1_table_2": [
+        {
+          "c0": "`v0.1-draft`",
+          "c1": "自动注释和参考映射草稿",
+          "c2": "仅发现缺口"
+        },
+        {
+          "c0": "`v0.2-curated`",
+          "c1": "GPR、区室、方向、平衡与任务已审校",
+          "c2": "方法性中间结果"
+        },
+        {
+          "c0": "`v0.3-phenotype`",
+          "c1": "HX-308 培养基、生物量和留出表型",
+          "c2": "基础 GEM 主结果"
+        },
+        {
+          "c0": "`v0.3.1-13c`",
+          "c1": "已有 `13C` 的碳映射、反应组和实验级数据角色",
+          "c2": "中心碳校准/benchmark；有独立数据时验证"
+        },
+        {
+          "c0": "`v0.4-ec`",
+          "c1": "分层 `kcat`、蛋白池、覆盖率和敏感性",
+          "c2": "ecGEM 主结果"
+        },
+        {
+          "c0": "`v0.5-omics`",
+          "c1": "RNA/蛋白/代谢/脂质阶段模型",
+          "c2": "多组学主结果"
+        },
+        {
+          "c0": "`v1.0`",
+          "c1": "动态预测、实验闭环和复现包",
+          "c2": "论文级交付"
+        }
+      ],
+      "report_2_table_1": [
+        {
+          "c0": "`iCY1170_DHA`",
+          "c1": "S. limacinum SR21，2015",
+          "c2": "1,170 基因、1,769 反应、1,659 代谢物",
+          "c3": "提供 DHA/PKS 和近缘反应起点",
+          "c4": "早期模型，人工审校与区室质量有限"
+        },
+        {
+          "c0": "`iCS1079`",
+          "c1": "Oblongichytrium sp.，2020",
+          "c2": "1,079 基因、1,610 反应、1,454 代谢物；dFBA",
+          "c3": "证明破囊壶菌脂质动态模拟可行",
+          "c4": "非 HX-308，培养体系不同"
+        },
+        {
+          "c0": "`iVS1191`",
+          "c1": "Aurantiochytrium sp. T66，2021",
+          "c2": "1,191 基因、2,095 反应、1,657 代谢物；5 区室",
+          "c3": "最适合作为结构与人工审校参考",
+          "c4": "生物量/脂质仍是菌株和条件特异"
+        },
+        {
+          "c0": "`eciCY1170_DHA`",
+          "c1": "Schizochytrium，2025",
+          "c2": "1,083 基因、5,236 反应、2,989 代谢物；GECKO 与 EPA 实验",
+          "c3": "证明裂殖壶菌 ecGEM 可行并给出基准",
+          "c4": "基于旧底模，不是 HX-308 深度多组学模型"
+        }
+      ],
+      "report_2_table_2": [
+        {
+          "c0": "仅建 HX-308 GEM",
+          "c1": "低—中",
+          "c2": "高",
+          "c3": "易被视为菌株移植",
+          "c4": "必须做，但作为基础设施"
+        },
+        {
+          "c0": "HX-308 ecGEM",
+          "c1": "中",
+          "c2": "中—高",
+          "c3": "已有裂殖壶菌 ecGEM",
+          "c4": "加入株系组成、蛋白与不确定性"
+        },
+        {
+          "c0": "RNA/代谢组覆盖模型图",
+          "c1": "低",
+          "c2": "高",
+          "c3": "描述性、难证明增益",
+          "c4": "不作主创新"
+        },
+        {
+          "c0": "阶段脂质组成 + ecGEM",
+          "c1": "中—高",
+          "c2": "高",
+          "c3": "需绝对/可换算脂质",
+          "c4": "推荐主线"
+        },
+        {
+          "c0": "ATAC+CAGE 调控 + ecGEM",
+          "c1": "高",
+          "c2": "中",
+          "c3": "映射范式不成熟",
+          "c4": "有验证时作第二主线"
+        },
+        {
+          "c0": "动态多阶段 ecGEM",
+          "c1": "高",
+          "c2": "中",
+          "c3": "参数量大",
+          "c4": "强烈推荐，需密集表型"
+        },
+        {
+          "c0": "`kcat` 不确定性 + 主动实测",
+          "c1": "高",
+          "c2": "中",
+          "c3": "外分布与底物错误",
+          "c4": "强烈推荐方法创新"
+        },
+        {
+          "c0": "所有组学一次性硬约束",
+          "c1": "表面高、实际低",
+          "c2": "低",
+          "c3": "不对齐、不可解释",
+          "c4": "不采用"
+        }
+      ],
+      "report_3_table_1": [
+        {
+          "c0": "M0",
+          "c1": "manifest、样本/ID 对照、问题清单",
+          "c2": "坐标、条件、单位可追溯"
+        },
+        {
+          "c0": "M1 `v0.1`",
+          "c1": "多模板草稿和证据 ledger",
+          "c2": "可读写，无污染式反应转移"
+        },
+        {
+          "c0": "M2 `v0.2`",
+          "c1": "GPR/区室/脂质/平衡审校",
+          "c2": "任务、循环和平衡测试通过"
+        },
+        {
+          "c0": "M3 `v0.3`",
+          "c1": "HX-308 biomass/media 和表型报告",
+          "c2": "留出表型达到预设标准"
+        },
+        {
+          "c0": "M3.1 `v0.3.1-13c`",
+          "c1": "`13C` 碳映射、GEM 反应组和实验级角色",
+          "c2": "同一拟合不拆成独立验证；无独立数据时明示"
+        },
+        {
+          "c0": "M4 `v0.4`",
+          "c1": "酶映射、`kcat` 库、蛋白池、敏感性",
+          "c2": "来源透明且预测优于 GEM"
+        },
+        {
+          "c0": "M5 `v0.5`",
+          "c1": "S1–S4 模型和消融",
+          "c2": "每个保留组学层有增益"
+        },
+        {
+          "c0": "M6 `v0.6`",
+          "c1": "dFBA、发酵预测、候选",
+          "c2": "留出时间序列和不确定性合格"
+        },
+        {
+          "c0": "M7 `v1.0`",
+          "c1": "实验闭环、SBML、代码、复现包",
+          "c2": "独立验证与发布审计通过"
+        }
+      ],
+      "supplement_priority": [
+        {
+          "data": "审计已有 13C 全套资料",
+          "priority": 5,
+          "tier": "P0",
+          "reason": "ecGEM 前完成反应组与实验级角色"
+        },
+        {
+          "data": "接入即将到位全长转录组",
+          "priority": 5,
+          "tier": "P0",
+          "reason": "冻结 ORF、GPR、分子量与 kcat 输入"
+        },
+        {
+          "data": "接入即将到位脂质组",
+          "priority": 5,
+          "tier": "P0",
+          "reason": "冻结阶段脂质 biomass 与产物"
+        },
+        {
+          "data": "同条件定量蛋白组",
+          "priority": 4,
+          "tier": "P1",
+          "reason": "单酶容量与条件特异 ecGEM"
+        },
+        {
+          "data": "胞外摄取/分泌速率",
+          "priority": 4,
+          "tier": "P1",
+          "reason": "交换边界与发酵校准"
+        },
+        {
+          "data": "阶段菌体大类组成与总蛋白",
+          "priority": 4,
+          "tier": "P1",
+          "reason": "biomass 与总酶池"
+        },
+        {
+          "data": "off-gas / OUR / CER / kLa",
+          "priority": 3,
+          "tier": "P1",
+          "reason": "氧边界与动态模型"
+        },
+        {
+          "data": "关键酶 kcat/酶活",
+          "priority": 2,
+          "tier": "P2",
+          "reason": "高敏感参数校准与独立验证"
+        },
+        {
+          "data": "更多 ATAC/CAGE 条件",
+          "priority": 1,
+          "tier": "P2",
+          "reason": "调控层扩展；不阻塞 ecGEM"
+        },
+        {
+          "data": "新增 13C tracer/条件（条件性）",
+          "priority": 1,
+          "tier": "P2",
+          "reason": "仅现有数据辨识度不足时补做"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "report_1",
+      "label": "报告1源文件",
+      "path": "reports/hx308-ecgsmm/report-1-beginner-roadmap.md"
+    },
+    {
+      "id": "report_2",
+      "label": "报告2源文件",
+      "path": "reports/hx308-ecgsmm/report-2-omics-and-innovation.md"
+    },
+    {
+      "id": "report_3",
+      "label": "报告3源文件",
+      "path": "reports/hx308-ecgsmm/report-3-technical-workflow.md"
+    },
+    {
+      "id": "literature_inventory",
+      "label": "HX-308 ecGEM 文献证据清单",
+      "path": "references/hx308_ecgsmm_sources.tsv"
+    },
+    {
+      "id": "search_log",
+      "label": "文献检索记录与限制",
+      "path": "references/hx308_ecgsmm_search_log.md"
+    }
+  ]
+}

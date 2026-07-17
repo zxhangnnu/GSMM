@@ -1,0 +1,14 @@
+medium_id	component	recorded_final_amount	uncertainty	candidate_exchange_ids	mapping_policy
+HX308_seed_v2	sodium sulfate	Na2SO4	actual hydrate form not rechecked	EX_na_e;EX_slf_e	presence-only ion mapping; no molar conversion
+HX308_seed_v2	monosodium glutamate	20 g/L	hydrate/product purity unknown	EX_glu_e;EX_na_e	bounded presence mapping; no molar conversion
+HX308_seed_v2	vitamin B1	1 mg/L	salt/form unknown	EX_thm_e	thiamin-family proxy
+HX308_seed_v2	vitamin B6	1 mg/L	vitamer/form unknown	EX_vb6_e	pyridoxine proxy
+HX308_seed_v2	vitamin B12	1 mg/L	cobalamin form unknown	EX_cyancob_e	cyanocobalamin proxy
+HX308_seed_v2	manganese chloride	0.008 g/L	hydrate unknown; no iVS manganese exchange		not mapped
+HX308_seed_v2	zinc sulfate	0.008 g/L	hydrate unknown	EX_zn_e	presence-only ion mapping; no molar conversion
+HX308_seed_v2	cobalt chloride	0.0001 g/L	hydrate unknown; no iVS cobalt exchange		not mapped
+HX308_seed_v2	sodium molybdate candidate	0.0001 g/L	written identity and hydrate unresolved	EX_Mo_e	exchange exists but intentionally not enabled
+HX308_seed_v2	copper sulfate	0.006 g/L	hydrate unknown	EX_cu_e	presence-only ion mapping; no molar conversion
+HX308_seed_v2	nickel sulfate	0.006 g/L	hydrate unknown; no iVS nickel exchange		not mapped
+HX308_seed_v2	iron(II) sulfate	0.02 g/L	hydrate unknown	EX_fe2_e	presence-only ion mapping; no molar conversion
+HX308_seed_v2	concentrated sulfuric acid	0.01 mL/L	actual concentration/reagent grade unknown		not a nutrient exchange

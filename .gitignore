@@ -1,0 +1,67 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+.cache/
+
+# Raw, external, intermediate, and generated data payloads
+data/raw/**
+data/external/**
+data/interim/**
+data/processed/**
+!data/raw/README.md
+!data/external/README.md
+!data/interim/README.md
+!data/processed/README.md
+!data/**/manifest.tsv
+
+# Generated reports; source definitions remain tracked
+reports/figures/**
+reports/tables/**
+!reports/figures/README.md
+!reports/tables/README.md
+
+# Local literature payloads are retained for research use but are not versioned.
+references/fulltext/gsmm-building/**/*.pdf
+references/fulltext/gsmm-building/**/*.xls
+references/fulltext/gsmm-building/**/*.xlsx
+references/fulltext/gsmm-building/**/*.zip
+
+# HX-308 project sequence payloads are retained locally but not redistributed.
+reports/hx308-gpr/transport-complex-completion/transyt_priority_candidates.faa
+reports/hx308-lipid-gene-model-audit/candidate_proteins.faa
+reports/hx308-lipid-gene-model-audit/evidence/current_target_proteins.faa
+reports/hx308-lipid-gene-model-audit/evidence/*.miniprot.raw.gff3

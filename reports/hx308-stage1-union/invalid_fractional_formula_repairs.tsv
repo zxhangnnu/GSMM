@@ -1,0 +1,17 @@
+metabolite_id	legacy_formula
+icy_dagly[c]	C40.05H75.05O5
+icy_pe[c]	C42.05H84.05NO8P
+icy_agl3p[c]	C21.53H42.53O7P
+icy_pa[c]	C40.05H77.05O8P
+icy_tagly[c]	C57.81H109.95O6
+icy_magly[c]	C22.62H45.31O4
+icy_at3p2[c]	C21.30H37.31O7P
+icy_lpe[c]	C23.64H49.56NO7P
+icy_pc[c]	C45.05H89.05NO8P
+icy_lpc[c]	C26.26H60.30NO7P
+icy_magly[e]	C22.62H45.31O4
+icy_lpc[e]	C26.26H60.30NO7P
+icy_pa[e]	C40.05H77.05O8P
+icy_pc[e]	C45.05H89.05NO8P
+icy_pe[e]	C42.05H84.05NO8P
+icy_ps[e]	C43.05H83.05NO10P

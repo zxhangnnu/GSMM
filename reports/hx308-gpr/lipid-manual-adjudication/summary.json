@@ -1,0 +1,38 @@
+{
+  "scope": "per-reaction manual lipid GPR adjudication on iVS1191 scaffold reactions",
+  "reactions_reviewed": 266,
+  "accepted_overrides": 114,
+  "accepted_by_type": {
+    "PUFA_processive_complex_system_level_gate": 78,
+    "independent_holo_ACP_activation": 1,
+    "single_chain_type_I_FAS_domain_step": 35
+  },
+  "unresolved_reactions": 152,
+  "mass_charge_balanced_accepted_reactions": 114,
+  "pufa_processive_mechanism_reactions_system_gated": 78,
+  "delta5_reactions_unresolved": 2,
+  "accepted_dependency_count": 1,
+  "pfa_representation_decision": "Treat all 78 detailed iVS PUFA reactions as a computational decomposition of one processive synthase and apply A1592 and A1593 and A1117 as a system-level knockout gate to each step. This does not assign individual domains to elementary reactions. A4585 is excluded from all 78 GPRs and accepted only on AUR1141 holo-ACP activation. No lumped parallel bypass is added.",
+  "fas_representation_decision": "Assign A3492 alone to every balanced decomposed reaction carried by the same iVS multifunctional FAS leaf T66004311.1; do not invent alpha/beta subunits.",
+  "delta5_representation_decision": "AUR1177/AUR1178 remain unresolved. Only parent A5946 may later be used as an SBML leaf; the split candidate remains a traceable metadata alias.",
+  "owner_review_requirement": "Accepted overrides are draft-builder eligible but remain pending project-owner and independent review.",
+  "union_build_status": "not_run_waiting_for_expanded_non_lipid_decision_ledger",
+  "input_hashes": {
+    "iVS1191": "7dc70852cbdf9d2bf80ed214986c956e6e3cddb2ffd0f9e497b80ce28f9eb1be",
+    "candidate_ledger": "fc64c8566cbdf77b09f30e65b2f2b9039a8271cb9f4f033086d57b63521ad892",
+    "Aurli1_orthology": "e10797d831f01dc8f205c35b0c0354c837d850935eaa47dd94de23983ccf2eb2",
+    "KO_consensus": "735740f0ebbe9544970bb88de9e0afa5241a12f51c780268bb0102fe93e0adb4",
+    "eggNOG_KO_comparison": "326b807d03ccfd281dc60bea612a8c6a05480d9f5553d426dd4ac75601ed22b2",
+    "SwissProt": "1a37f195d308b486e719744a3b8b3b6475ab2c190a35a2b5a90656a94c4db4f3",
+    "Pfam": "93670b6b5d2b8cdda5a945da35104d8d8602c642d840b100eb51d5cc2e19415f",
+    "InterProScan": "ac6736a9dc0c3a96073064b542e32ee0f621186c5c03f3a4fb0bf66bc9f2ebf2",
+    "localization": "7b6a096aa1d57f95dd61927784b9b0db4ef426b8725726a07b9f9cc1556f9321",
+    "gene_model_audit": "8377389bc512beb3629055cd718c62b407311dd4e3d62a36b1c2ea1c0199aa9f"
+  },
+  "outputs": {
+    "lipid_overrides": "config/hx308_stage1_lipid_overrides.tsv",
+    "enzyme_dependencies": "config/hx308_stage1_enzyme_dependencies.tsv",
+    "per_reaction_evidence": "reports/hx308-gpr/lipid-manual-adjudication/per_reaction_evidence.tsv",
+    "unresolved": "reports/hx308-gpr/lipid-manual-adjudication/unresolved_lipid_gprs.tsv"
+  }
+}

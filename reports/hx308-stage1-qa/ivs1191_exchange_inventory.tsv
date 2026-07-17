@@ -1,0 +1,225 @@
+exchange_reaction_id	exchange_name	ivs_boundary_metabolite_id	ivs_boundary_metabolite_name	ivs_formula	ivs_charge	ivs_stoichiometric_coefficient	ivs_lower_bound	ivs_upper_bound	draft_exchange_present	draft_boundary_metabolite_id	draft_metabolite_id_matches	draft_stoichiometric_coefficient	draft_lower_bound	draft_upper_bound
+EX_14bxyn_e	EX_1,4-beta-D-Xylan[e]	14bxyn[e]	1,4-beta-D-Xylan	C5H8O4	0	-1.0	0.0	0.0	true	14bxyn[e]	true	-1.0	0.0	0.0
+EX_1dgali_e	Exchange of 1-alpha-D-Galactosyl-myo-inositol	1dgali[e]	1-alpha-D-Galactosyl-myo-inositol	C12H22O11	0	-1.0	0.0	0.0	true	1dgali[e]	true	-1.0	0.0	0.0
+EX_2dan_e	Exchange of 2'-deoxyadenosine	2dan[e]	2'-deoxyadenosine	C10H13N5O3	0	-1.0	0.0	0.0	true	2dan[e]	true	-1.0	0.0	0.0
+EX_2pg_e	EX_2-Phospho-D-glycerate[e]	2pg[e]	2-Phospho-D-glycerate	C3H4O7P	-3	-1.0	0.0	0.0	true	2pg[e]	true	-1.0	0.0	0.0
+EX_3pg_e	EX_3-phospho-D-glycerate[e]	3pg[e]	3-phospho-D-glycerate	C3H4O7P	-3	-1.0	0.0	0.0	true	3pg[e]	true	-1.0	0.0	0.0
+EX_3pser_e	EX_3-phospho-serine[e]	3pser[e]	3-phospho-serine	C3H6NO6P	-2	-1.0	0.0	0.0	true	3pser[e]	true	-1.0	0.0	0.0
+EX_3sulala_e	EX_3-sulfino-l-alanine[e]	3sulala[e]	3-sulfino-l-alanine	C3H6NO4S	-1	-1.0	0.0	0.0	true	3sulala[e]	true	-1.0	0.0	0.0
+EX_5opro_e	EX_5-oxo-l-proline[e]	5opro[e]	5-oxo-l-proline	C5H6NO3	-1	-1.0	0.0	0.0	true	5opro[e]	true	-1.0	0.0	0.0
+EX_Mo_e	EX_Molybdate[e]	Mo[e]	Molybdate	MoO4	-2	-1.0	0.0	0.0	true	Mo[e]	true	-1.0	0.0	0.0
+EX_ac_e	EX_acetate[e]	ac[e]	acetate	C2H3O2	-1	-1.0	0.0	0.0	true	ac[e]	true	-1.0	0.0	0.0
+EX_acact_e	EX_acetoacetate[e]	acact[e]	acetoacetate	C4H5O3	-1	-1.0	0.0	0.0	true	acact[e]	true	-1.0	0.0	0.0
+EX_ad_e	EX_adenine[e]	ad[e]	adenine	C5H5N5	0	-1.0	0.0	0.0	true	ad[e]	true	-1.0	0.0	0.0
+EX_adn_e	Exchange of adenosine	adn[e]	adenosine	C10H13N5O4	0	-1.0	0.0	0.0	true	adn[e]	true	-1.0	0.0	0.0
+EX_akg_e	Exchange of 2-oxoglutarate	akg[e]	2-oxoglutarate	C5H4O5	-2	-1.0	0.0	0.0	true	akg[e]	true	-1.0	0.0	0.0
+EX_ala_L_Thr__L_e	EX_L-alanyl-L-threonine[e]	ala_L_Thr__L[e]	L-alanyl-L-threonine	C7H14N2O4	0	-1.0	0.0	0.0	true	ala_L_Thr__L[e]	true	-1.0	0.0	0.0
+EX_ala_L_asp__L_e	EX_L-alanyl-L-aspartate[e]	ala_L_asp__L[e]	L-alanyl-L-aspartate	C7H11N2O5	-1	-1.0	0.0	0.0	true	ala_L_asp__L[e]	true	-1.0	0.0	0.0
+EX_ala_L_gln__L_e	EX_L-alanyl-L-glutamine[e]	ala_L_gln__L[e]	L-alanyl-L-glutamine	C8H15N3O4	0	-1.0	0.0	0.0	true	ala_L_gln__L[e]	true	-1.0	0.0	0.0
+EX_ala_L_glu__L_e	EX_L-alanyl-L-glutamate[e]	ala_L_glu__L[e]	L-alanyl-L-glutamate	C8H13N2O5	-1	-1.0	0.0	0.0	true	ala_L_glu__L[e]	true	-1.0	0.0	0.0
+EX_ala_L_his__L_e	EX_L-alanyl-L-histidine[e]	ala_L_his__L[e]	L-alanyl-L-histidine	C9H14N4O3	0	-1.0	0.0	0.0	true	ala_L_his__L[e]	true	-1.0	0.0	0.0
+EX_ala_L_leu__L_e	EX_L-alanyl-L-leucine[e]	ala_L_leu__L[e]	L-alanyl-L-leucine	C9H18N2O3	0	-1.0	0.0	0.0	true	ala_L_leu__L[e]	true	-1.0	0.0	0.0
+EX_ala_e	Exchange of L-alanine	ala[e]	L-alanine	C3H7NO2	0	-1.0	0.0	0.0	true	ala[e]	true	-1.0	0.0	0.0
+EX_alagly_e	EX_L-Alanyl-Glycine[e]	alagly[e]	L-Alanyl-Glycine	C5H10N2O3	0	-1.0	0.0	0.0	true	alagly[e]	true	-1.0	0.0	0.0
+EX_amp_e	Exchange of adenosine 5'-monophosphate	amp[e]	adenosine 5'-monophosphate	C10H12N5O7P	-2	-1.0	0.0	0.0	true	amp[e]	true	-1.0	0.0	0.0
+EX_arg_e	Exchange of l-arginine	arg[e]	l-arginine	C6H15N4O2	1	-1.0	0.0	0.0	true	arg[e]	true	-1.0	0.0	0.0
+EX_argp_e	EX_L-Arginine phosphate[e]	argp[e]	L-Arginine phosphate	C6H14N4O5P	-1	-1.0	0.0	0.0	true	argp[e]	true	-1.0	0.0	0.0
+EX_asn_e	Exchange of l-asparagine	asn[e]	l-asparagine	C4H8N2O3	0	-1.0	0.0	0.0	true	asn[e]	true	-1.0	0.0	0.0
+EX_asp_e	Exchange of l-aspartate	asp[e]	l-aspartate	C4H6NO4	-1	-1.0	0.0	0.0	true	asp[e]	true	-1.0	0.0	0.0
+EX_b_e	Exchange of boron	b[e]	boron	B	0	-1.0	0.0	0.0	true	b[e]	true	-1.0	0.0	0.0
+EX_betan_e	EX_Betaine[e]	betan[e]	Betaine	C5H11NO2	0	-1.0	0.0	0.0	true	betan[e]	true	-1.0	0.0	0.0
+EX_bt_e	Exchange of biotin	bt[e]	Biotin	C10H15N2O3S	-1	-1.0	0.0	0.0	true	bt[e]	true	-1.0	0.0	0.0
+EX_but_e	EX_Butyrate[e]	but[e]	Butyrate	C4H7O2	-1	-1.0	0.0	0.0	true	but[e]	true	-1.0	0.0	0.0
+EX_c140_e	Exchange of myristate	c140[e]	myristate	C14H27O2	-1	-1.0	0.0	0.0	true	c140[e]	true	-1.0	0.0	0.0
+EX_c160_e	Exchange of Palmitic acid	c160[e]	Palmitic acid	C16H31O2	-1	-1.0	0.0	0.0	true	c160[e]	true	-1.0	0.0	0.0
+EX_c161_e	Exchange of hexadecenoate	c161[e]	hexadecenoate	C16H29O2	-1	-1.0	0.0	0.0	true	c161[e]	true	-1.0	0.0	0.0
+EX_c180_e	Exchange of octadecanoate	c180[e]	octadecanoate	C18H35O2	-1	-1.0	0.0	0.0	true	c180[e]	true	-1.0	0.0	0.0
+EX_c181_e	Exchange of octadecenoate	c181[e]	octadecenoate	C18H33O2	-1	-1.0	0.0	0.0	true	c181[e]	true	-1.0	0.0	0.0
+EX_c2053_e	Exchange of Eicosapentaenoic acid	c205(3)[e]	Eicosapentaenoic acid	C20H29O2	-1	-1.0	0.0	0.0	true	c205(3)[e]	true	-1.0	0.0	0.0
+EX_c2256_e	Exchange of c225(6)	c225(6)[e]	c225(6)	C22H33O2	-1	-1.0	0.0	0.0	true	c225(6)[e]	true	-1.0	0.0	0.0
+EX_c2263_e	Exchange of Docosahexaenoic acid(DHA)	c226(3)[e]	Docosahexaenoic acid(DHA)	C22H31O2	-1	-1.0	0.0	0.0	true	c226(3)[e]	true	-1.0	0.0	0.0
+EX_ca_e	Exchange of calcium	ca[e]	calcium	Ca	2	-1.0	0.0	0.0	true	ca[e]	true	-1.0	0.0	0.0
+EX_cap_e	EX_carbamoyl phosphate[e]	cap[e]	carbamoyl phosphate	CH2NO5P	-2	-1.0	0.0	0.0	true	cap[e]	true	-1.0	0.0	0.0
+EX_car_e	Exchange of carnitine	car[e]	carnitine	C7H15NO3	0	-1.0	0.0	0.0	true	car[e]	true	-1.0	0.0	0.0
+EX_cd_e	EX_cadmium[e]	cd[e]	cadmium	Cd	2	-1.0	0.0	0.0	true	cd[e]	true	-1.0	0.0	0.0
+EX_cellob_e	Exchange of cellobiose	cellob[e]	cellobiose	C12H22O11	0	-1.0	0.0	0.0	true	cellob[e]	true	-1.0	0.0	0.0
+EX_cer_e	Exchange of ceramides	cer[e]	ceramides	C19H36NO3R	0	-1.0	0.0	0.0	true	cer[e]	true	-1.0	0.0	0.0
+EX_cgly_e	EX_cys-gly[e]	cgly[e]	cys-gly	C5H10N2O3S	0	-1.0	0.0	0.0	true	cgly[e]	true	-1.0	0.0	0.0
+EX_chit_e	EX_chitin[e]	chit[e]	chitin	C8H13NO5	0	-1.0	0.0	0.0	true	chit[e]	true	-1.0	0.0	0.0
+EX_cit_e	Exchange of citrate	cit[e]	citrate	C6H5O7	-3	-1.0	0.0	0.0	true	cit[e]	true	-1.0	0.0	0.0
+EX_citr_e	EX_l-citrulline[e]	citr[e]	l-citrulline	C6H13N3O3	0	-1.0	0.0	0.0	true	citr[e]	true	-1.0	0.0	0.0
+EX_cl_e	EX_Chloride[e]	cl[e]	Chloride	Cl	-1	-1.0	0.0	0.0	true	cl[e]	true	-1.0	0.0	0.0
+EX_cln_e	EX_choline[e]	cln[e]	choline	C5H14NO	1	-1.0	0.0	0.0	true	cln[e]	true	-1.0	0.0	0.0
+EX_cmp_e	Exchange of cytidine-5'-monophosphate	cmp[e]	cytidine-5'-monophosphate	C9H12N3O8P	-2	-1.0	0.0	0.0	true	cmp[e]	true	-1.0	0.0	0.0
+EX_co2_e	Exchange of carbon dioxide	co2[e]	carbon dioxide	CO2	0	-1.0	0.0	1000.0	true	co2[e]	true	-1.0	0.0	1000.0
+EX_co_e	EX_carbon monoxide[e]	co[e]	carbon monoxide	CO	0	-1.0	0.0	0.0	true	co[e]	true	-1.0	0.0	0.0
+EX_csn_e	EX_Cytosine[e]	csn[e]	Cytosine	C4H5N3O	0	-1.0	0.0	0.0	true	csn[e]	true	-1.0	0.0	0.0
+EX_cu_e	Exchange of copper	cu[e]	copper	Cu	0	-1.0	0.0	0.0	true	cu[e]	true	-1.0	0.0	0.0
+EX_cyan_e	EX_cyanide[e]	cyan[e]	cyanide	CN	-1	-1.0	0.0	0.0	true	cyan[e]	true	-1.0	0.0	0.0
+EX_cyancob_e	EX_Cyanocob(III)alamin[e]	cyancob[e]	Cyanocob(III)alamin	C63H88N14O14PCo	0	-1.0	0.0	0.0	true	cyancob[e]	true	-1.0	0.0	0.0
+EX_cys_e	Exchange of l-cysteine	cys[e]	l-cysteine	C3H7NO2S	0	-1.0	0.0	0.0	true	cys[e]	true	-1.0	0.0	0.0
+EX_cyse_e	EX_l-cysteate[e]	cyse[e]	l-cysteate	C3H6NO5S	-1	-1.0	0.0	0.0	true	cyse[e]	true	-1.0	0.0	0.0
+EX_cytd_e	Exchange of cytidine	cytd[e]	cytidine	C9H13N3O5	0	-1.0	0.0	0.0	true	cytd[e]	true	-1.0	0.0	0.0
+EX_d6pgc_e	EX_6-phospho-d-gluconate[e]	d6pgc[e]	6-phospho-d-gluconate	C6H10O10P	-3	-1.0	0.0	0.0	true	d6pgc[e]	true	-1.0	0.0	0.0
+EX_damp_e	Exchange of 2'-deoxyadenosine 5'-phosphate	damp[e]	2'-deoxyadenosine 5'-phosphate	C10H12N5O6P	-2	-1.0	0.0	0.0	true	damp[e]	true	-1.0	0.0	0.0
+EX_dasp_e	EX_D-Aspartate[e]	dasp[e]	D-Aspartate	C4H6NO4	-1	-1.0	0.0	0.0	true	dasp[e]	true	-1.0	0.0	0.0
+EX_dc_e	Exchange of deoxycytidine	dc[e]	deoxycytidine	C9H13N3O4	0	-1.0	0.0	0.0	true	dc[e]	true	-1.0	0.0	0.0
+EX_dca_e	EX_decanoate[e]	dca[e]	decanoate	C10H19O2	-1	-1.0	0.0	0.0	true	dca[e]	true	-1.0	0.0	0.0
+EX_dcmp_e	Exchange of 2'-deoxycytidine 5'-monophosphate	dcmp[e]	2'-deoxycytidine 5'-monophosphate	C9H12N3O7P	-2	-1.0	0.0	0.0	true	dcmp[e]	true	-1.0	0.0	0.0
+EX_dfru_e	Exchange of d-fructose	dfru[e]	d-fructose	C6H12O6	0	-1.0	0.0	0.0	true	dfru[e]	true	-1.0	0.0	0.0
+EX_dg6p_e	EX_alpha-d-glucose 6-phosphate[e]	dg6p[e]	alpha-d-glucose 6-phosphate	C6H11O9P	-2	-1.0	0.0	0.0	true	dg6p[e]	true	-1.0	0.0	0.0
+EX_dg_e	Exchange of deoxyguanosine	dg[e]	deoxyguanosine	C10H13N5O4	0	-1.0	0.0	0.0	true	dg[e]	true	-1.0	0.0	0.0
+EX_dgacer_e	Exchange of Digalactosylceramide	dgacer[e]	Digalactosylceramide	C31H56NO13R	0	-1.0	0.0	0.0	true	dgacer[e]	true	-1.0	0.0	0.0
+EX_dglc_e	Exchange of d-glucose	dglc[e]	d-glucose	C6H12O6	0	-1.0	-1.44	1000.0	true	dglc[e]	true	-1.0	0.0	1000.0
+EX_dgmp_e	Exchange of 2'-deoxyguanosine 5'-phosphate	dgmp[e]	2'-deoxyguanosine 5'-phosphate	C10H12N5O7P	-2	-1.0	0.0	0.0	true	dgmp[e]	true	-1.0	0.0	0.0
+EX_dgtp_e	Exchange of 2'-deoxyguanosine 5'-triphosphate	dgtp[e]	2'-deoxyguanosine 5'-triphosphate	C10H13N5O13P3	-3	-1.0	0.0	0.0	true	dgtp[e]	true	-1.0	0.0	0.0
+EX_dimp_e	Exchange of 2'-deoxy-5'-inosinic acid	dimp[e]	2'-deoxy-5'-inosinic acid	C10H11N4O7P	-2	-1.0	0.0	0.0	true	dimp[e]	true	-1.0	0.0	0.0
+EX_ditp_e	Exchange of 2'-deoxyinosine 5'-triphosphate	ditp[e]	2'-deoxyinosine 5'-triphosphate	C10H12N4O13P3	-3	-1.0	0.0	0.0	true	ditp[e]	true	-1.0	0.0	0.0
+EX_dser_e	EX_D-Serine[e]	dser[e]	D-Serine	C3H7NO3	0	-1.0	0.0	0.0	true	dser[e]	true	-1.0	0.0	0.0
+EX_dt_e	Exchange of thymidine	dt[e]	thymidine	C10H14N2O5	0	-1.0	0.0	0.0	true	dt[e]	true	-1.0	0.0	0.0
+EX_dtmp_e	Exchange of deoxythymidine 5'-phosphate	dtmp[e]	deoxythymidine 5'-phosphate	C10H13N2O8P	-2	-1.0	0.0	0.0	true	dtmp[e]	true	-1.0	0.0	0.0
+EX_du_e	Exchange of deoxyuridine	du[e]	deoxyuridine	C9H12N2O5	0	-1.0	0.0	0.0	true	du[e]	true	-1.0	0.0	0.0
+EX_dump_e	Exchange of deoxyuridine 5'-phosphate	dump[e]	deoxyuridine 5'-phosphate	C9H11N2O8P	-2	-1.0	0.0	0.0	true	dump[e]	true	-1.0	0.0	0.0
+EX_dutp_e	Exchange of 2'-deoxyuridine 5'-triphosphate	dutp[e]	2'-deoxyuridine 5'-triphosphate	C9H12N2O14P3	-3	-1.0	0.0	0.0	true	dutp[e]	true	-1.0	0.0	0.0
+EX_epm_e	Exchange of Epimelibiose	epm[e]	Epimelibiose	C12H22O11	0	-1.0	0.0	0.0	true	epm[e]	true	-1.0	0.0	0.0
+EX_f6p_e	EX_beta-d-fructose 6-phosphate[e]	f6p[e]	beta-d-fructose 6-phosphate	C6H11O9P	-2	-1.0	0.0	0.0	true	f6p[e]	true	-1.0	0.0	0.0
+EX_fe2_e	Exchange of iron(2+)	fe2[e]	iron(2+)	Fe	2	-1.0	0.0	0.0	true	fe2[e]	true	-1.0	0.0	0.0
+EX_fe3_e	EX_Iron (Fe3+)[e]	fe3[e]	Iron (Fe3+)	Fe	3	-1.0	0.0	0.0	true	fe3[e]	true	-1.0	0.0	0.0
+EX_fmn_e	Exchange of riboflavin-5-phosphate	fmn[e]	riboflavin-5-phosphate	C17H19N4O9P	-2	-1.0	0.0	0.0	true	fmn[e]	true	-1.0	0.0	0.0
+EX_for_e	EX_formate[e]	for[e]	formate	CHO2	-1	-1.0	0.0	0.0	true	for[e]	true	-1.0	0.0	0.0
+EX_fot_e	Exchange of folate	fot[e]	folate	C19H17N7O6	-2	-1.0	0.0	0.0	true	fot[e]	true	-1.0	0.0	0.0
+EX_fum_e	Exchange of fumarate	fum[e]	fumarate	C4H2O4	-2	-1.0	0.0	0.0	true	fum[e]	true	-1.0	0.0	0.0
+EX_g1p_e	EX_alpha-d-glucose 1-phosphate[e]	g1p[e]	alpha-d-glucose 1-phosphate	C6H11O9P	-2	-1.0	0.0	0.0	true	g1p[e]	true	-1.0	0.0	0.0
+EX_gaba_e	Exchange of 4-aminobutanoate	gaba[e]	4-aminobutanoate	C4H9NO2	0	-1.0	0.0	0.0	true	gaba[e]	true	-1.0	0.0	0.0
+EX_gal_e	Exchange of d-galactose	gal[e]	d-galactose	C6H12O6	0	-1.0	0.0	0.0	true	gal[e]	true	-1.0	0.0	0.0
+EX_gam6p_e	EX_d-glucosamine 6-phosphate[e]	gam6p[e]	d-glucosamine 6-phosphate	C6H13NO8P	-1	-1.0	0.0	0.0	true	gam6p[e]	true	-1.0	0.0	0.0
+EX_gam_e	EX_d-glucosamine[e]	gam[e]	d-glucosamine	C6H14NO5	1	-1.0	0.0	0.0	true	gam[e]	true	-1.0	0.0	0.0
+EX_ggl_e	Exchange of Galactosylglycerol	ggl[e]	Galactosylglycerol	C9H18O8	0	-1.0	0.0	0.0	true	ggl[e]	true	-1.0	0.0	0.0
+EX_gl3p_e	EX_glycerol 3-phosphate[e]	gl3p[e]	glycerol 3-phosphate	C3H7O6P	-2	-1.0	0.0	0.0	true	gl3p[e]	true	-1.0	0.0	0.0
+EX_gl_e	Exchange of glycerol	gl[e]	glycerol	C3H8O3	0	-1.0	0.0	0.0	true	gl[e]	true	-1.0	0.0	0.0
+EX_glacer_e	Exchange of Galactosylceramide	glacer[e]	Galactosylceramide	C25H46NO8R	0	-1.0	0.0	0.0	true	glacer[e]	true	-1.0	0.0	0.0
+EX_gln_e	Exchange of l-glutamine	gln[e]	l-glutamine	C5H10N2O3	0	-1.0	0.0	0.0	true	gln[e]	true	-1.0	0.0	0.0
+EX_glu_e	Exchange of l-glutamate	glu[e]	l-glutamate	C5H8NO4	-1	-1.0	0.0	0.0	true	glu[e]	true	-1.0	0.0	0.0
+EX_glx_e	EX_glyoxylate[e]	glx[e]	glyoxylate	C2HO3	-1	-1.0	0.0	0.0	true	glx[e]	true	-1.0	0.0	0.0
+EX_gly_asn__L_e	EX_Glycyl-L-asparagine[e]	gly_asn__L[e]	Glycyl-L-asparagine	C6H11N3O4	0	-1.0	0.0	0.0	true	gly_asn__L[e]	true	-1.0	0.0	0.0
+EX_gly_asp__L_e	EX_Glycyl-L-Aspartic Acid[e]	gly_asp__L[e]	Glycyl-L-Aspartic Acid	C6H9N2O5	-1	-1.0	0.0	0.0	true	gly_asp__L[e]	true	-1.0	0.0	0.0
+EX_gly_e	Exchange of glycine	gly[e]	glycine	C2H5NO2	0	-1.0	0.0	0.0	true	gly[e]	true	-1.0	0.0	0.0
+EX_gly_gln__L_e	EX_Glycyl-L-glutamine[e]	gly_gln__L[e]	Glycyl-L-glutamine	C7H13N3O4	0	-1.0	0.0	0.0	true	gly_gln__L[e]	true	-1.0	0.0	0.0
+EX_gly_glu__L_e	EX_Glycyl-L-Glutamic Acid[e]	gly_glu__L[e]	Glycyl-L-Glutamic Acid	C7H11N2O5	-1	-1.0	0.0	0.0	true	gly_glu__L[e]	true	-1.0	0.0	0.0
+EX_gly_met__L_e	EX_Glycyl-L-methionine[e]	gly_met__L[e]	Glycyl-L-methionine	C7H14N2O3S	0	-1.0	0.0	0.0	true	gly_met__L[e]	true	-1.0	0.0	0.0
+EX_gly_pro__L_e	EX_Glycyl-L-Proline[e]	gly_pro__L[e]	Glycyl-L-Proline	C7H12N2O3	0	-1.0	0.0	0.0	true	gly_pro__L[e]	true	-1.0	0.0	0.0
+EX_glya_e	EX_glycolate[e]	glya[e]	glycolate	C2H3O3	-1	-1.0	0.0	0.0	true	glya[e]	true	-1.0	0.0	0.0
+EX_glyn_e	EX_glycerone[e]	glyn[e]	glycerone	C3H6O3	0	-1.0	0.0	0.0	true	glyn[e]	true	-1.0	0.0	0.0
+EX_gmp_e	Exchange of guanosine 5'-phosphate	gmp[e]	guanosine 5'-phosphate	C10H12N5O8P	-2	-1.0	0.0	0.0	true	gmp[e]	true	-1.0	0.0	0.0
+EX_gn_e	Exchange of guanine	gn[e]	guanine	C5H5N5O	0	-1.0	0.0	0.0	true	gn[e]	true	-1.0	0.0	0.0
+EX_gsh_e	Exchange of glutathione	gsh[e]	glutathione	C10H16N3O6S	-1	-1.0	0.0	0.0	true	gsh[e]	true	-1.0	0.0	0.0
+EX_gsn_e	Exchange of guanosine	gsn[e]	guanosine	C10H13N5O5	0	-1.0	0.0	0.0	true	gsn[e]	true	-1.0	0.0	0.0
+EX_gtp_e	Exchange of gtp	gtp[e]	gtp	C10H13N5O14P3	-3	-1.0	0.0	0.0	true	gtp[e]	true	-1.0	0.0	0.0
+EX_h2o_e	Exchange of water	h2o[e]	water	H2O	0	-1.0	-1000.0	1000.0	true	h2o[e]	true	-1.0	0.0	1000.0
+EX_h_e	Exchange of H+	h[e]	H+	H	1	-1.0	-1000.0	1000.0	true	h[e]	true	-1.0	0.0	1000.0
+EX_his_e	Exchange of l-histidine	his[e]	l-histidine	C6H9N3O2	0	-1.0	0.0	0.0	true	his[e]	true	-1.0	0.0	0.0
+EX_hno2_e	Exchange of nitrite	hno2[e]	nitrite	NO2	-1	-1.0	0.0	0.0	true	hno2[e]	true	-1.0	0.0	0.0
+EX_hno3_e	Exchange of nitrate	hno3[e]	nitrate	NO3	-1	-1.0	0.0	0.0	true	hno3[e]	true	-1.0	0.0	0.0
+EX_hser_e	EX_l-homoserine[e]	hser[e]	l-homoserine	C4H9NO3	0	-1.0	0.0	0.0	true	hser[e]	true	-1.0	0.0	0.0
+EX_hxa_e	EX_hexanoate[e]	hxa[e]	hexanoate	C6H11O2	-1	-1.0	0.0	0.0	true	hxa[e]	true	-1.0	0.0	0.0
+EX_i5p_e	EX_Inositol 1,3,4,5,6-pentakisphosphate[e]	i5p[e]	Inositol 1,3,4,5,6-pentakisphosphate	C6H7O21P5	-10	-1.0	0.0	0.0	true	i5p[e]	true	-1.0	0.0	0.0
+EX_ile_e	Exchange of l-isoleucine	ile[e]	l-isoleucine	C6H13NO2	0	-1.0	0.0	0.0	true	ile[e]	true	-1.0	0.0	0.0
+EX_imp_e	Exchange of imp	imp[e]	imp	C10H11N4O8P	-2	-1.0	0.0	0.0	true	imp[e]	true	-1.0	0.0	0.0
+EX_inos_e	Exchange of inosine	inos[e]	inosine	C10H12N4O5	0	-1.0	0.0	0.0	true	inos[e]	true	-1.0	0.0	0.0
+EX_ins_e	Exchange of myo-inositol	ins[e]	myo-inositol	C6H12O6	0	-1.0	0.0	0.0	true	ins[e]	true	-1.0	0.0	0.0
+EX_itp_e	Exchange of inosine triphosphate	itp[e]	inosine triphosphate	C10H12N4O14P3	-3	-1.0	0.0	0.0	true	itp[e]	true	-1.0	0.0	0.0
+EX_k_e	Exchange of potassium	k[e]	potassium	K	1	-1.0	0.0	0.0	true	k[e]	true	-1.0	0.0	0.0
+EX_lac_e	EX_(r)-lactate[e]	lac[e]	(r)-lactate	C3H5O3	-1	-1.0	0.0	0.0	true	lac[e]	true	-1.0	0.0	0.0
+EX_lact_e	Exchange of lactose	lact[e]	lactose	C12H22O11	0	-1.0	0.0	0.0	true	lact[e]	true	-1.0	0.0	0.0
+EX_leu_e	Exchange of l-leucine	leu[e]	l-leucine	C6H13NO2	0	-1.0	0.0	0.0	true	leu[e]	true	-1.0	0.0	0.0
+EX_llac_e	EX_(s)-lactate[e]	llac[e]	(s)-lactate	C3H5O3	-1	-1.0	0.0	0.0	true	llac[e]	true	-1.0	0.0	0.0
+EX_llct_e	EX_l-cystathionine[e]	llct[e]	l-cystathionine	C7H14N2O4S	0	-1.0	0.0	0.0	true	llct[e]	true	-1.0	0.0	0.0
+EX_lpc_e	Exchange of 1-acylglycerophosphocholine	lpc[e]	1-acylglycerophosphocholine	C9H19NO7PR	0	-1.0	0.0	0.0	true	lpc[e]	true	-1.0	0.0	0.0
+EX_lys_e	Exchange of l-lysine	lys[e]	l-lysine	C6H15N2O2	1	-1.0	0.0	0.0	true	lys[e]	true	-1.0	0.0	0.0
+EX_magly_e	Exchange of 1-monoglycerides	magly[e]	1-monoglycerides	C4H7O4R	0	-1.0	0.0	0.0	true	magly[e]	true	-1.0	0.0	0.0
+EX_mal_e	Exchange of (s)-malate	mal[e]	(s)-malate	C4H4O5	-2	-1.0	0.0	0.0	true	mal[e]	true	-1.0	0.0	0.0
+EX_man1p_e	EX_d-mannose 1-phosphate[e]	man1p[e]	d-mannose 1-phosphate	C6H11O9P	-2	-1.0	0.0	0.0	true	man1p[e]	true	-1.0	0.0	0.0
+EX_man6p_e	EX_d-mannose 6-phosphate[e]	man6p[e]	d-mannose 6-phosphate	C6H11O9P	-2	-1.0	0.0	0.0	true	man6p[e]	true	-1.0	0.0	0.0
+EX_man_e	Exchange of d-mannose	man[e]	d-mannose	C6H12O6	0	-1.0	0.0	0.0	true	man[e]	true	-1.0	0.0	0.0
+EX_manriose_e	Exchange of Manninotriose	manriose[e]	Manninotriose	C18H32O16	0	-1.0	0.0	0.0	true	manriose[e]	true	-1.0	0.0	0.0
+EX_meli_e	Exchange of melibiose	meli[e]	melibiose	C12H22O11	0	-1.0	0.0	0.0	true	meli[e]	true	-1.0	0.0	0.0
+EX_melt_e	Exchange of Melibiitol	melt[e]	Melibiitol	C12H24O11	0	-1.0	0.0	0.0	true	melt[e]	true	-1.0	0.0	0.0
+EX_met_L_ala__L_e	EX_Methionine-L-alanine[e]	met_L_ala__L[e]	Methionine-L-alanine	C8H16N2O3S	0	-1.0	0.0	0.0	true	met_L_ala__L[e]	true	-1.0	0.0	0.0
+EX_met_e	Exchange of l-methionine	met[e]	L-methionine	C5H11NO2S	0	-1.0	0.0	0.0	true	met[e]	true	-1.0	0.0	0.0
+EX_metthf_e	EX_5,10-methylenetetrahydrofolate[e]	metthf[e]	5,10-methylenetetrahydrofolate	C20H21N7O6	-2	-1.0	0.0	0.0	true	metthf[e]	true	-1.0	0.0	0.0
+EX_mg_e	Exchange of magnesium	mg[e]	magnesium	Mg	2	-1.0	0.0	0.0	true	mg[e]	true	-1.0	0.0	0.0
+EX_mlt_e	Exchange of maltose	mlt[e]	maltose	C12H22O11	0	-1.0	0.0	0.0	true	mlt[e]	true	-1.0	0.0	0.0
+EX_mthf_e	EX_5-methyltetrahydrofolate[e]	mthf[e]	5-methyltetrahydrofolate	C20H23N7O6	-2	-1.0	0.0	0.0	true	mthf[e]	true	-1.0	0.0	0.0
+EX_na_e	Exchange of sodium	na[e]	sodium	Na	1	-1.0	0.0	0.0	true	na[e]	true	-1.0	0.0	0.0
+EX_nag_e	EX_N-Acetyl-D-glucosamine[e]	nag[e]	N-Acetyl-D-glucosamine	C8H15NO6	0	-1.0	0.0	0.0	true	nag[e]	true	-1.0	0.0	0.0
+EX_naglu_e	EX_n-acetyl-l-glutamate[e]	naglu[e]	n-acetyl-l-glutamate	C7H9NO5	-2	-1.0	0.0	0.0	true	naglu[e]	true	-1.0	0.0	0.0
+EX_nar_e	Exchange of nicotinate d-ribonucleoside	nar[e]	nicotinate d-ribonucleoside	C11H13NO6	0	-1.0	0.0	0.0	true	nar[e]	true	-1.0	0.0	0.0
+EX_ncn_e	Exchange of nicotinate d-ribonucleotide	ncn[e]	nicotinate d-ribonucleotide	C11H12NO9P	-2	-1.0	0.0	0.0	true	ncn[e]	true	-1.0	0.0	0.0
+EX_nh3_e	Exchange of ammonia	nh3[e]	ammonia	H4N	1	-1.0	-10.0	1000.0	true	nh3[e]	true	-1.0	0.0	1000.0
+EX_nmn_e	Exchange of nicotinamide d-ribonucleotide	nmn[e]	nicotinamide d-ribonucleotide	C11H14N2O8P	-1	-1.0	0.0	0.0	true	nmn[e]	true	-1.0	0.0	0.0
+EX_nnr_e	Exchange of nicotinamide d-ribonucleoside;nicotinamide-beta-riboside	nnr[e]	nicotinamide d-ribonucleoside;nicotinamide-beta-riboside	C11H15N2O5	1	-1.0	0.0	0.0	true	nnr[e]	true	-1.0	0.0	0.0
+EX_no_e	EX_Nitric_oxide[e]	no[e]	Nitric_oxide	NO	0	-1.0	0.0	0.0	true	no[e]	true	-1.0	0.0	0.0
+EX_o2_e	Exchange of oxygen	o2[e]	oxygen	O2	0	-1.0	-1000.0	1000.0	true	o2[e]	true	-1.0	0.0	1000.0
+EX_oa_e	Exchange of oxaloacetate	oa[e]	oxaloacetate	C4H2O5	-2	-1.0	0.0	0.0	true	oa[e]	true	-1.0	0.0	0.0
+EX_obut_e	EX_2-oxobutanoate[e]	obut[e]	2-oxobutanoate	C4H5O3	-1	-1.0	0.0	0.0	true	obut[e]	true	-1.0	0.0	0.0
+EX_octa_e	EX_octanoate[e]	octa[e]	octanoate	C8H15O2	-1	-1.0	0.0	0.0	true	octa[e]	true	-1.0	0.0	0.0
+EX_orn_e	EX_l-ornithine[e]	orn[e]	l-ornithine	C5H13N2O2	1	-1.0	0.0	0.0	true	orn[e]	true	-1.0	0.0	0.0
+EX_pa_e	Exchange of phosphatidate	pa[e]	phosphatidate	C5H5O8PR2	-2	-1.0	0.0	0.0	true	pa[e]	true	-1.0	0.0	0.0
+EX_pant_e	Exchange of pantothenate	pant[e]	(r)-pantoate	C6H11O4	-1	-1.0	0.0	0.0	true	pant[e]	true	-1.0	0.0	0.0
+EX_pap_e	Exchange of adenosine 3',5'-bisphosphate	pap[e]	adenosine 3',5'-bisphosphate	C10H11N5O10P2	-4	-1.0	0.0	0.0	true	pap[e]	true	-1.0	0.0	0.0
+EX_pc_e	Exchange of phosphatidylcholine	pc[e]	phosphatidylcholine	C10H18NO8PR2	0	-1.0	0.0	0.0	true	pc[e]	true	-1.0	0.0	0.0
+EX_pcln_e	EX_choline phosphate[e]	pcln[e]	choline phosphate	C5H13NO4P	-1	-1.0	0.0	0.0	true	pcln[e]	true	-1.0	0.0	0.0
+EX_pe_e	Exchange of phosphatidylethanolamine	pe[e]	phosphatidylethanolamine	C7H12NO8PR2	0	-1.0	0.0	0.0	true	pe[e]	true	-1.0	0.0	0.0
+EX_pen_e	EX_phosphoryl-ethanolamine[e]	pen[e]	phosphoryl-ethanolamine	C2H7NO4P	-1	-1.0	0.0	0.0	true	pen[e]	true	-1.0	0.0	0.0
+EX_pep_e	EX_phosphoenolpyruvate[e]	pep[e]	phosphoenolpyruvate	C3H2O6P	-3	-1.0	0.0	0.0	true	pep[e]	true	-1.0	0.0	0.0
+EX_pg_e	Exchange of phosphatidylglycerol	pg[e]	phosphatidylglycerol	C8H12O10PR2	-1	-1.0	0.0	0.0	true	pg[e]	true	-1.0	0.0	0.0
+EX_phe_e	Exchange of l-phenylalanine	phe[e]	l-phenylalanine	C9H11NO2	0	-1.0	0.0	0.0	true	phe[e]	true	-1.0	0.0	0.0
+EX_pi_e	Exchange of orthophosphate	pi[e]	orthophosphate	HO4P	-2	-1.0	-1000.0	1000.0	true	pi[e]	true	-1.0	0.0	1000.0
+EX_ppa_e	EX_Propanoate[e]	ppa[e]	Propanoate	C3H5O2	-1	-1.0	0.0	0.0	true	ppa[e]	true	-1.0	0.0	0.0
+EX_ppi_e	Exchange of diphosphate	ppi[e]	diphosphate	HO7P2	-3	-1.0	0.0	0.0	true	ppi[e]	true	-1.0	0.0	0.0
+EX_pro_e	Exchange of l-proline	pro[e]	l-proline	C5H9NO2	0	-1.0	0.0	0.0	true	pro[e]	true	-1.0	0.0	0.0
+EX_ps_e	Exchange of phosphatidylserine	ps[e]	phosphatidylserine	C8H11NO10PR2	-1	-1.0	0.0	0.0	true	ps[e]	true	-1.0	0.0	0.0
+EX_pser__D_e	EX_O-Phospho-D-Serine[e]	pser__D[e]	O-Phospho-D-Serine	C3H6NO6P	-2	-1.0	0.0	0.0	true	pser__D[e]	true	-1.0	0.0	0.0
+EX_pta_e	EX_pentanoate[e]	pta[e]	pentanoate	C5H9O2	-1	-1.0	0.0	1000.0	true	pta[e]	true	-1.0	0.0	1000.0
+EX_ptrsc_e	EX_putrescine[e]	ptrsc[e]	putrescine	C4H14N2	2	-1.0	0.0	0.0	true	ptrsc[e]	true	-1.0	0.0	0.0
+EX_pyr_e	Exchange of pyruvate	pyr[e]	pyruvate	C3H3O3	-1	-1.0	0.0	0.0	true	pyr[e]	true	-1.0	0.0	0.0
+EX_raff_e	Exchange of raffinose	raff[e]	raffinose	C18H32O16	0	-1.0	0.0	0.0	true	raff[e]	true	-1.0	0.0	0.0
+EX_rib_e	Exchange of D-ribose	rib[e]	D-ribose	C5H10O5	0	-1.0	0.0	0.0	true	rib[e]	true	-1.0	0.0	0.0
+EX_ribol_e	EX_ribitol[e]	ribol[e]	ribitol	C5H12O5	0	-1.0	0.0	0.0	true	ribol[e]	true	-1.0	0.0	0.0
+EX_s_e	Exchange of sulfur	s[e]	sulfur	S	0	-1.0	0.0	0.0	true	s[e]	true	-1.0	0.0	0.0
+EX_ser_e	Exchange of l-serine	ser[e]	l-serine	C3H7NO3	0	-1.0	0.0	0.0	true	ser[e]	true	-1.0	0.0	0.0
+EX_si_e	Exchange of silicon	si[e]	silicon	S	0	-1.0	0.0	0.0	true	si[e]	true	-1.0	0.0	0.0
+EX_slf_e	Exchange of sulfate	slf[e]	sulfate	O4S	-2	-1.0	-1000.0	1000.0	true	slf[e]	true	-1.0	0.0	1000.0
+EX_slfde_e	Exchange of Sulfatide	slfde[e]	Sulfatide	C25H46NO11SR	0	-1.0	0.0	0.0	true	slfde[e]	true	-1.0	0.0	0.0
+EX_slfi_e	Exchange of sulfite	slfi[e]	sulfite	SO3	-2	-1.0	0.0	0.0	true	slfi[e]	true	-1.0	0.0	0.0
+EX_sot_e	Exchange of d-sorbitol	sot[e]	d-sorbitol	C6H14O6	0	-1.0	0.0	0.0	true	sot[e]	true	-1.0	0.0	0.0
+EX_sprm_e	EX_Spermine[e]	sprm[e]	Spermine	C10H30N4	4	-1.0	0.0	0.0	true	sprm[e]	true	-1.0	0.0	0.0
+EX_sprmd_e	EX_spermidine[e]	sprmd[e]	spermidine	C7H22N3	3	-1.0	0.0	0.0	true	sprmd[e]	true	-1.0	0.0	0.0
+EX_sql_e	Exchange of squalene	sql[e]	squalene	C30H50	0	-1.0	0.0	0.0	true	sql[e]	true	-1.0	0.0	0.0
+EX_stac_e	Exchange of stachyose	stac[e]	stachyose	C24H42O21	0	-1.0	0.0	0.0	true	stac[e]	true	-1.0	0.0	0.0
+EX_stgsterol_e	Exchange of stigmasterol	stgsterol[e]	stigmasterol	C29H48O	0	-1.0	0.0	0.0	true	stgsterol[e]	true	-1.0	0.0	0.0
+EX_suc_e	Exchange of sucrose	suc[e]	sucrose	C12H22O11	0	-1.0	0.0	0.0	true	suc[e]	true	-1.0	0.0	0.0
+EX_succ_e	Exchange of succinate	succ[e]	succinate	C4H4O4	-2	-1.0	0.0	0.0	true	succ[e]	true	-1.0	0.0	0.0
+EX_tcynt_e	EX_thiocyanate[e]	tcynt[e]	thiocyanate	CNS	-1	-1.0	0.0	1000.0	true	tcynt[e]	true	-1.0	0.0	1000.0
+EX_thm_e	Exchange of thiamin	thm[e]	thiamin	C12H17N4OS	1	-1.0	0.0	0.0	true	thm[e]	true	-1.0	0.0	0.0
+EX_thr_e	Exchange of l-threonine	thr[e]	l-threonine	C4H9NO3	0	-1.0	0.0	0.0	true	thr[e]	true	-1.0	0.0	0.0
+EX_tme_e	EX_Thymine[e]	tme[e]	Thymine	C5H6N2O2	0	-1.0	0.0	0.0	true	tme[e]	true	-1.0	0.0	0.0
+EX_trp_e	Exchange of l-tryptophan	trp[e]	l-tryptophan	C11H12N2O2	0	-1.0	0.0	0.0	true	trp[e]	true	-1.0	0.0	0.0
+EX_tsulf_e	EX_thiosulfate[e]	tsulf[e]	thiosulfate	HO3S2	-1	-1.0	0.0	0.0	true	tsulf[e]	true	-1.0	0.0	0.0
+EX_tyr_e	Exchange of l-tyrosine	tyr[e]	l-tyrosine	C9H11NO3	0	-1.0	0.0	0.0	true	tyr[e]	true	-1.0	0.0	0.0
+EX_ump_e	Exchange of uridine 5'-monophosphate	ump[e]	uridine 5'-monophosphate	C9H11N2O9P	-2	-1.0	0.0	0.0	true	ump[e]	true	-1.0	0.0	0.0
+EX_ura_e	EX_uracil[e]	ura[e]	uracil	C4H4N2O2	0	-1.0	0.0	0.0	true	ura[e]	true	-1.0	0.0	0.0
+EX_urea_e	Exchange of urea	urea[e]	urea	CH4N2O	0	-1.0	0.0	0.0	true	urea[e]	true	-1.0	0.0	0.0
+EX_uri_e	Exchange of uridine	uri[e]	uridine	C9H12N2O6	0	-1.0	0.0	0.0	true	uri[e]	true	-1.0	0.0	0.0
+EX_utp_e	Exchange of uridine 5'-triphosphate	utp[e]	uridine 5'-triphosphate	C9H12N2O15P3	-3	-1.0	0.0	0.0	true	utp[e]	true	-1.0	0.0	0.0
+EX_val_e	Exchange of l-valine	val[e]	l-valine	C5H11NO2	0	-1.0	0.0	0.0	true	val[e]	true	-1.0	0.0	0.0
+EX_vb2_e	Exchange of vitamin b2;riboflavin	vb2[e]	vitamin b2;riboflavin	C17H20N4O6	0	-1.0	0.0	0.0	true	vb2[e]	true	-1.0	0.0	0.0
+EX_vb6_e	Exchange of pyridoxine	vb6[e]	pyridoxine	C8H11NO3	0	-1.0	0.0	0.0	true	vb6[e]	true	-1.0	0.0	0.0
+EX_vc_e	EX_Ascorbic acid[e]	vc[e]	Ascorbic acid	C6H7O6	-1	-1.0	0.0	0.0	true	vc[e]	true	-1.0	0.0	0.0
+EX_xan_e	EX_xanthine[e]	xan[e]	xanthine	C5H4N4O2	0	-1.0	0.0	0.0	true	xan[e]	true	-1.0	0.0	0.0
+EX_xmp_e	Exchange of xanthosine 5'-phosphate	xmp[e]	xanthosine 5'-phosphate	C10H11N4O9P	-2	-1.0	0.0	0.0	true	xmp[e]	true	-1.0	0.0	0.0
+EX_xol_e	EX_xylitol[e]	xol[e]	xylitol	C5H12O5	0	-1.0	0.0	0.0	true	xol[e]	true	-1.0	0.0	0.0
+EX_xtp_e	Exchange of xanthosine 5'-triphosphate	xtp[e]	xanthosine 5'-triphosphate	C10H12N4O15P3	-3	-1.0	0.0	0.0	true	xtp[e]	true	-1.0	0.0	0.0
+EX_xtsine_e	Exchange of xanthosine	xtsine[e]	xanthosine	C10H12N4O6	0	-1.0	0.0	0.0	true	xtsine[e]	true	-1.0	0.0	0.0
+EX_xyl_e	Exchange of d-xylose	xyl[e]	D-xylose	C5H10O5	0	-1.0	0.0	0.0	true	xyl[e]	true	-1.0	0.0	0.0
+EX_zn_e	EX_zinc[e]	zn[e]	zinc	Zn	2	-1.0	0.0	0.0	true	zn[e]	true	-1.0	0.0	0.0
