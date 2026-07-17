@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1989,
+      "sha256": "a75d9d71262451b188f6d6a0079d8817b715d39e2846f6158f8ee2a5beeba241"
+    },
+    "blueprint_gate_adjudications.tsv": {
+      "bytes": 17258,
+      "sha256": "0666c0076731c5d83928284a20d323b5db9fd7ddef20b0b6b75e1aa65aee37b5"
+    },
+    "gene_reaction_corrections.tsv": {
+      "bytes": 5584,
+      "sha256": "fa7bb0ce0c8d09ff9d907ff162dfd65fd47010881a2554c87baa4c9acf5ae595"
+    },
+    "network_curation_schema.json": {
+      "bytes": 6316,
+      "sha256": "d6847037a368320314658d328be4e82bf00e2214696aa331861ff8962af668a2"
+    },
+    "network_gap_registry.tsv": {
+      "bytes": 2025,
+      "sha256": "e9542137e32f783be64b30fac705a7003caef04e09774c119a207dcb8d7a3886"
+    },
+    "peroxisomal_beta_oxidation_metabolites.tsv": {
+      "bytes": 3113,
+      "sha256": "7a80e85c297be5d0b3450ca15edb8f33f1e0daf6aea49f28b7abdce0ba2afe2c"
+    },
+    "peroxisomal_beta_oxidation_reactions.tsv": {
+      "bytes": 20165,
+      "sha256": "71296d99d5022982d0ac2b4bee5d86f2146efb93fb104b647ba26a06daf73623"
+    },
+    "public_reference_alignments.tsv": {
+      "bytes": 1788,
+      "sha256": "8e93e8c743a1db2c29f211c07ec6d7055f90bab980bf772fc7f59c55f2c17685"
+    },
+    "reaction_chemistry_adjudications.tsv": {
+      "bytes": 4422,
+      "sha256": "5989b488ac81b7500f9185c28c31ea931a77b728c79cf39d4d47b056fe8bad90"
+    }
+  },
+  "build_command": "python scripts/build_hx308_v02_network_curation.py",
+  "claims": {
+    "a6271_aur0732_gpr_gate_completed": false,
+    "a7740_aur1176_gpr_gate_completed": false,
+    "a7740_supports_c16_delta9": true,
+    "a7740_supports_c18_delta9": false,
+    "a8249_is_delta9_desaturase": false,
+    "c18_delta9_candidate_active": false,
+    "corrected_existing_reactions_active": false,
+    "hx308_sequence_strings_in_bundle": false,
+    "network_safety_completed": false,
+    "peroxisomal_chemistry_design_balanced": true,
+    "peroxisomal_gpr_gate_completed": false,
+    "peroxisomal_reactions_active": false,
+    "peroxisomal_transport_gene_fabricated": false
+  },
+  "counts": {
+    "blueprint_steps": 41,
+    "gap_statuses": {
+      "chain_specific_chemistry_design_ready": 1,
+      "chemistry_direction_candidate_gpr_ready": 1,
+      "chemistry_ready_gene_blocked": 1,
+      "unresolved_optional_gap": 1
+    },
+    "gene_reaction_corrections": 10,
+    "peroxisomal_balanced_reactions": 30,
+    "peroxisomal_metabolites": 29,
+    "peroxisomal_reactions": 30,
+    "public_reference_evidence": 2,
+    "reaction_adjudications": 5
+  },
+  "environment": {
+    "cobra": "0.31.1",
+    "cuda_required": false,
+    "libsbml": "5.21.1",
+    "python": "3.12.13"
+  },
+  "freeze_date": "2026-07-17",
+  "inputs": {
+    "config/hx308_v02_network_gap_decisions.tsv": "e9542137e32f783be64b30fac705a7003caef04e09774c119a207dcb8d7a3886",
+    "config/hx308_v02_network_gene_decisions.tsv": "faaf0f2d3992139ae31de8a104864be4e28e3683816e0632a5411c04271647bc",
+    "config/hx308_v02_network_reaction_decisions.tsv": "2e58b59d1f84b42c972d5342e6b8cce45884b06034b1ab228f4a0d700eb8a932",
+    "config/hx308_v02_peroxisomal_beta_oxidation.tsv": "dddffc859df239f5429053f22d47ee91f3fb55858299a1babffea7befda0d84d",
+    "config/hx308_v02_public_reference_evidence.tsv": "006641cddc0ffb652fbb5593939ccfabde0cc524efd1f304de4c623acb3f0040",
+    "data/processed/hx308/annotation/interpro109.0/hx308_all_proteins_gene_evidence.tsv": "8d5f50644232ae5bcaa87c8a6c6b003bf39cc84c443d1b9580bcf2f9e9d336d4",
+    "models/hx308/stage1/v0.1/models/iHX308-GENRE-v0.1-full.json": "7ad6384258ccbc30bf3c1b8c285d7e3d75177f4af6354067564ad1980430d094",
+    "reports/hx308-metabolic-annotation/eggnog_ko_comparison.tsv": "326b807d03ccfd281dc60bea612a8c6a05480d9f5553d426dd4ac75601ed22b2",
+    "reports/hx308-v02-blueprint-crosswalk/lipid_pathway_blueprint.tsv": "cf68507af462d0af9eb29c98b41c3a6c29dd2afe05c8e0e93143839ac573b8c4",
+    "reports/hx308-v02-blueprint-crosswalk/terpenoid_pathway_blueprint.tsv": "05f93508243883440c65a8849a85856661cbfdb91f89f8e0a7cb672505b263f9",
+    "reports/hx308-v02-localization/localization_consensus.tsv": "135b214fb46da2a24441cc05c1181d0c0aa6747750556ba33fed8388a3620081",
+    "reports/hx308-v02-localization/localization_manifest.json": "c2238bb07b66f135f90350995cd362b008b80c1e54703dfcf359c990a9e3d3a9"
+  },
+  "qa_status": "PASS_WITH_DECLARED_NETWORK_EVIDENCE_GAPS",
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,240 @@
+{
+  "enums": {
+    "peroxisomal_beta_oxidation_reactions.tsv.design_direction": [
+      "forward_irreversible"
+    ],
+    "peroxisomal_beta_oxidation_reactions.tsv.evidence_status": [
+      "Candidate"
+    ],
+    "peroxisomal_beta_oxidation_reactions.tsv.gpr_gate_status": [
+      "incomplete"
+    ],
+    "peroxisomal_beta_oxidation_reactions.tsv.network_safety_gate": [
+      "not_run_inactive_candidate"
+    ],
+    "peroxisomal_beta_oxidation_reactions.tsv.proposed_simulation_status": [
+      "inactive_retained"
+    ],
+    "public_reference_alignments.tsv.observation_status": [
+      "support",
+      "fragment_only"
+    ],
+    "reaction_chemistry_adjudications.tsv.gpr_gate_status": [
+      "incomplete"
+    ],
+    "reaction_chemistry_adjudications.tsv.network_safety_gate": [
+      "not_run_inactive_candidate"
+    ],
+    "reaction_chemistry_adjudications.tsv.proposed_simulation_status": [
+      "inactive_retained"
+    ]
+  },
+  "foreign_keys": [
+    {
+      "from": "gene_reaction_corrections.tsv.gene_id",
+      "to": "reports/hx308-v02-localization/localization_consensus.tsv.gene_id"
+    },
+    {
+      "from": "reaction_chemistry_adjudications.tsv.blueprint_id",
+      "to": "blueprint_gate_adjudications.tsv.blueprint_id"
+    },
+    {
+      "from": "network_gap_registry.tsv.blueprint_id",
+      "to": "blueprint_gate_adjudications.tsv.blueprint_id"
+    }
+  ],
+  "missing_values": "Empty GPR denotes an explicit unresolved/orphan decision, never an inferred gene; empty proposed reaction basis denotes a retained gap.",
+  "schema_version": "1.0.0",
+  "tables": {
+    "blueprint_gate_adjudications.tsv": {
+      "fields": [
+        "blueprint_id",
+        "domain",
+        "module",
+        "required_for_v02",
+        "candidate_reaction_count",
+        "active_candidate_count",
+        "active_balanced_count",
+        "completion_status_before",
+        "candidate_reaction_ids",
+        "adjudication_status",
+        "proposed_reaction_ids",
+        "proposed_simulation_action",
+        "remaining_blocker",
+        "prohibited_inference"
+      ],
+      "primary_key": [
+        "blueprint_id"
+      ],
+      "row_count": 41
+    },
+    "gene_reaction_corrections.tsv": {
+      "fields": [
+        "decision_id",
+        "reaction_id",
+        "gene_id",
+        "decision",
+        "proposed_role",
+        "supported_substrate_scope",
+        "evidence_status",
+        "evidence_sources",
+        "protein_length",
+        "sequence_sha256",
+        "eggnog_ko_ids",
+        "interpro_accessions",
+        "deeploc_prediction_label",
+        "deeploc_membrane_type",
+        "tmbed_alpha_tm_count",
+        "provisional_compartment",
+        "localization_evidence_status",
+        "validation_status",
+        "rationale"
+      ],
+      "primary_key": [
+        "decision_id"
+      ],
+      "row_count": 10
+    },
+    "network_gap_registry.tsv": {
+      "fields": [
+        "blueprint_id",
+        "gap_class",
+        "required_for_v02",
+        "adjudication_status",
+        "proposed_reaction_basis",
+        "proposed_simulation_action",
+        "evidence_sources",
+        "remaining_blocker",
+        "prohibited_inference"
+      ],
+      "primary_key": [
+        "blueprint_id"
+      ],
+      "row_count": 4
+    },
+    "peroxisomal_beta_oxidation_metabolites.tsv": {
+      "fields": [
+        "metabolite_id",
+        "name",
+        "formula",
+        "charge",
+        "compartment",
+        "model_presence_before",
+        "validation_status",
+        "source_chain_lengths"
+      ],
+      "primary_key": [
+        "metabolite_id"
+      ],
+      "row_count": 29
+    },
+    "peroxisomal_beta_oxidation_reactions.tsv": {
+      "fields": [
+        "reaction_id",
+        "name",
+        "chain_length",
+        "reaction_role",
+        "equation",
+        "design_direction",
+        "lower_bound",
+        "upper_bound",
+        "gpr",
+        "evidence_status",
+        "gene_score_status",
+        "gpr_gate_status",
+        "gpr_gate_detail",
+        "proposed_simulation_status",
+        "identity_gate",
+        "mass_gate",
+        "charge_gate",
+        "direction_gate",
+        "compartment_gate",
+        "transport_gate",
+        "complex_gate",
+        "network_safety_gate",
+        "mass_balance",
+        "chemistry_sha256",
+        "evidence_sources",
+        "decision_status",
+        "rationale"
+      ],
+      "primary_key": [
+        "reaction_id"
+      ],
+      "row_count": 30
+    },
+    "public_reference_alignments.tsv": {
+      "fields": [
+        "evidence_id",
+        "reference_entity",
+        "source_database",
+        "reference_accession",
+        "source_locator",
+        "source_url",
+        "accessed",
+        "license_status",
+        "evidence_kind",
+        "hx308_gene_id",
+        "hx308_sequence_sha256",
+        "reference_sequence_sha256",
+        "percent_identity",
+        "alignment_length",
+        "hx308_length",
+        "reference_length",
+        "hx308_coverage_pct",
+        "reference_coverage_pct",
+        "evalue",
+        "bitscore",
+        "observation_status",
+        "supported_claim",
+        "prohibited_inference",
+        "local_sequence_validation",
+        "reference_metric_validation"
+      ],
+      "primary_key": [
+        "evidence_id"
+      ],
+      "row_count": 2
+    },
+    "reaction_chemistry_adjudications.tsv": {
+      "fields": [
+        "decision_id",
+        "reaction_id",
+        "blueprint_id",
+        "action",
+        "equation_before",
+        "equation_after",
+        "bounds_before",
+        "bounds_after",
+        "gpr_before",
+        "gpr_after",
+        "evidence_status",
+        "gene_score_status",
+        "gpr_gate_status",
+        "gpr_gate_detail",
+        "gpr_not_applicable_reason",
+        "formal_score_decision_ids",
+        "formal_reaction_status_id",
+        "manual_reaction_decision_id",
+        "proposed_simulation_status",
+        "identity_gate",
+        "mass_gate",
+        "charge_gate",
+        "direction_gate",
+        "compartment_gate",
+        "transport_gate",
+        "complex_gate",
+        "network_safety_gate",
+        "mass_balance_after",
+        "chemistry_sha256",
+        "evidence_sources",
+        "decision_status",
+        "rationale"
+      ],
+      "primary_key": [
+        "decision_id"
+      ],
+      "row_count": 5
+    }
+  }
+}

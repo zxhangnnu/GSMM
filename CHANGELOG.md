@@ -6,6 +6,7 @@
 
 ### Added
 
+- 增加 iHX308 v0.2 重点网络裁决层：撤回把 1,122 aa、无跨膜螺旋的 E3 连接酶 listerin `A8249` 误作 Δ9 去饱和酶的旧 GPR，以近缘株功能验证 T66Des9 的 85.6% 全长同源和 ER 多跨膜拓扑支持 `A7740` 的 C16 Δ9 候选，同时禁止外推至 C18 Δ9/ω6；将 `AUR0732` 反向为 PSS2 合成并仅保留 ER 多跨膜 PSS 候选 `A6271`。两项纠正均因正式评分和定位冲突门禁未完成而保持零边界候选。另以近缘株、独立产油酵母和既有 HX308 PUFA 过氧化物酶体化学为来源，构建 30 条质量/电荷守恒的 C16→乙酰辅酶 A 完整 β-氧化化学设计；未解析的运输蛋白不虚构 GPR。非空候选 GPR 不自动通过门禁，整套新反应保持 `Candidate + inactive_retained + 0,0 bounds`，等待正式 gene/reaction score、底物范围、orphan 规则和网络安全裁决；C18 Δ9 同样保持零边界候选。
 - 移除仓库自定义的 10 MiB 单文件拒绝门禁与 SBML 强制 Git LFS 规则；模型、证据和序列按科学所需分辨率保存，文件大小不得驱动反应、注释或证据删减。大型载荷是否入库继续由来源许可、敏感性、可重建性和托管平台实际硬限制决定，完整 canonical SBML 仍须以哈希和 round-trip 验证。
 - 重建 iHX308 v0.2 原子化证据、评分、深挖队列与三轴状态冻结包：对 11,187 个无歧义 gene–reaction pairs 和全部 4,046 条 v0.1 Full 反应分别计算基因支持与反应存在证据，另保留 3,715 条无法唯一落到区室化反应的 cluster-level 基因记录；将 512 条 modeling constructs 从生物学评分中隔离并对失败门禁零封。上下文轴现使用完成的 DeepLoc/TargetP/SignalP 基线、DeepLoc Accurate/TargetP Long 复核与既有 WoLF PSORT/TMbed，多标签区室按集合与反应区室匹配，预测冲突形成可追溯 penalty 但不自动激活或拒绝反应。96,312 条原子索引无损分层连接精确来源记录与反应特异 adjudication，明确 expected target、比较规则、parent atom 和 conflict-only penalty；完整工件以字节数和 SHA-256 校验。完成但无命中为 `completed + no_hit`，未运行为 `not_run_out_of_scope + not_applicable`，二者均不进入覆盖率或形成阴性分数。方向、区室、运输和网络安全未完成前硬门禁保持 `pending`。当前结果明确为非激活的 `PASS_WITH_DECLARED_EVIDENCE_GAPS`，并通过 schema、外键、枚举、manifest 和干净目录逐字节重建门禁。
 - 冻结 iHX308 v0.2 脂质/萜类蓝图与参考化学 crosswalk：区分 n-3/n-6 DPA、C16/C18 Δ9 去饱和、显式/泛化脂类和完整肉碱入口；对 13 个质检合格参考模型逐实体执行结构优先、区室安全映射，将位置异构、generic pool、区室未决和重复候选分别记账并禁止进入 exact reaction signature，所有表均由 schema、主键、枚举、逐来源对账和 manifest 哈希约束。
