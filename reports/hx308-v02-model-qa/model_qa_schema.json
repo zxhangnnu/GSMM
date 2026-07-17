@@ -1,0 +1,232 @@
+{
+  "enums": {
+    "release_interpretation": [
+      "satisfied",
+      "release_blocker",
+      "declared_high_confidence_capability_loss"
+    ],
+    "task_status": [
+      "PASS",
+      "FAIL",
+      "NOT_CONFIGURED",
+      "ERROR"
+    ]
+  },
+  "missing_values": "Empty constraint fields mean that constraint type is not needed for the explicit v0.2 task binding; a non-ready mapping never implies a pass.",
+  "schema_version": "1.0.0",
+  "tables": {
+    "legacy_safe_carry_forward_ledger.tsv": {
+      "fields": [
+        "carry_id",
+        "reaction_id",
+        "v01_in_simulation_ready",
+        "v01_bounds",
+        "baseline_reaction_class",
+        "modeling_role",
+        "baseline_mass_status",
+        "baseline_charge_status",
+        "baseline_memote_mass_failure",
+        "baseline_energy_cycle_status",
+        "evidence_status",
+        "gpr_before",
+        "gpr_action",
+        "gpr_after",
+        "identity_gate",
+        "mass_gate",
+        "charge_gate",
+        "direction_gate",
+        "compartment_gate",
+        "transport_gate",
+        "complex_gate",
+        "network_safety_gate",
+        "simulation_decision",
+        "v02_bounds",
+        "explicit_decision_id",
+        "mass_waiver_category",
+        "decision_basis",
+        "evidence_sources",
+        "rationale"
+      ],
+      "primary_key": [
+        "carry_id"
+      ],
+      "row_count": 4046,
+      "unique": [
+        "reaction_id"
+      ]
+    },
+    "peroxisomal_exact_reuse_ledger.tsv": {
+      "fields": [
+        "candidate_reaction_id",
+        "existing_reaction_id",
+        "chemistry_sha256",
+        "resolution",
+        "evidence_sources",
+        "rationale"
+      ],
+      "primary_key": [
+        "candidate_reaction_id"
+      ],
+      "row_count": 3,
+      "unique": [
+        "existing_reaction_id"
+      ]
+    },
+    "peroxisomal_reaction_status_registry.tsv": {
+      "fields": [
+        "status_id",
+        "reaction_id",
+        "design_status_source",
+        "score_id",
+        "evidence_status",
+        "gene_score_status",
+        "gpr_gate_status",
+        "final_gpr",
+        "orphan_rule_status",
+        "activation_rule",
+        "simulation_status",
+        "final_bounds",
+        "hard_gate_status",
+        "hard_gate_vector",
+        "decision_id",
+        "reviewer",
+        "review_date",
+        "decision_authority",
+        "rationale"
+      ],
+      "primary_key": [
+        "status_id"
+      ],
+      "row_count": 27,
+      "unique": [
+        "reaction_id",
+        "score_id",
+        "decision_id"
+      ]
+    },
+    "peroxisomal_score_decision_ledger.tsv": {
+      "fields": [
+        "score_id",
+        "reaction_id",
+        "reaction_role",
+        "score_profile_id",
+        "A_species",
+        "R_species",
+        "A_phylogeny",
+        "R_phylogeny",
+        "A_pathway_context",
+        "R_pathway_context",
+        "A_reference_consensus",
+        "R_reference_consensus",
+        "A_mechanism",
+        "R_mechanism",
+        "C_reaction",
+        "S_reaction_observed",
+        "S_reaction_effective",
+        "P_reaction_conflict",
+        "S_reaction_final",
+        "score_grade",
+        "independent_source_group_count",
+        "score_policy_id",
+        "evidence_sources",
+        "reviewer",
+        "review_date",
+        "decision_id",
+        "decision_authority",
+        "rationale"
+      ],
+      "primary_key": [
+        "score_id"
+      ],
+      "row_count": 27,
+      "unique": [
+        "reaction_id"
+      ]
+    },
+    "v01_to_v02_delta_ledger.tsv": {
+      "fields": [
+        "delta_id",
+        "reaction_id",
+        "change_types",
+        "v01_full_membership",
+        "v02_full_membership",
+        "v01_simulation_membership",
+        "v02_simulation_membership",
+        "v01_bounds",
+        "v02_full_bounds",
+        "v01_equation",
+        "v02_equation",
+        "v01_gpr",
+        "v02_gpr",
+        "status_id",
+        "network_decision_id",
+        "evidence_status",
+        "hard_gate_status",
+        "release_effect",
+        "rationale"
+      ],
+      "primary_key": [
+        "delta_id"
+      ],
+      "row_count": 334,
+      "unique": [
+        "reaction_id"
+      ]
+    },
+    "v02_task_acceptance_matrix.tsv": {
+      "fields": [
+        "model_scope",
+        "model_sha256",
+        "task_id",
+        "area",
+        "test_type",
+        "condition_id",
+        "expected",
+        "required_for_release",
+        "status",
+        "objective_flux",
+        "threshold",
+        "target_type",
+        "target_ids",
+        "condition_bounds",
+        "required_reaction_ids",
+        "required_reverse_reaction_ids",
+        "forbidden_reaction_ids",
+        "forbidden_uptake_ids",
+        "net_product_ids",
+        "carbon_recovery_rule",
+        "solver_status",
+        "target_results_json",
+        "details",
+        "release_interpretation"
+      ],
+      "primary_key": [
+        "model_scope",
+        "task_id"
+      ],
+      "row_count": 51
+    },
+    "v02_task_binding_snapshot.tsv": {
+      "fields": [
+        "model_scope",
+        "task_id",
+        "target_type",
+        "target_ids",
+        "condition_bounds",
+        "mapping_status",
+        "required_reaction_ids",
+        "required_reverse_reaction_ids",
+        "forbidden_reaction_ids",
+        "forbidden_uptake_ids",
+        "net_product_ids",
+        "carbon_recovery_rule",
+        "notes"
+      ],
+      "primary_key": [
+        "model_scope",
+        "task_id"
+      ],
+      "row_count": 51
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "acceptance_gates": {
+    "all_17_simulation_ready_tasks_pass": true,
+    "all_active_pbox_have_formal_scores_and_no_unvalidated_gprs": true,
+    "all_sbml_roundtrips_pass": true,
+    "default_model_is_growth_capable": true,
+    "no_active_ordinary_balance_failures": true,
+    "no_release_blockers": true,
+    "operational_energy_cycle_screen_passes": true,
+    "required_task_gate_improves_from_incomplete_to_pass": true,
+    "simulation_ready_memote_strictly_exceeds_v01": true
+  },
+  "comparison_scope": "Frozen v0.1 engineering baseline versus the v0.2 simulation-ready release gates; topology PASS does not imply HX308 yield validation.",
+  "known_memote_tradeoffs": [
+    {
+      "interpretation": "MEMOTE exact floating-point equality flags closed aggregate reaction AUR2032 after SBML coefficient ordering; the weighted product charges sum to one conceptually, the reaction remains 0,0, and the active-ordinary balance gate has zero failures.",
+      "test": "test_reaction_charge_balance"
+    },
+    {
+      "interpretation": "The new balanced PBOX chemistry is retained even where external database/SBO annotations are incomplete; annotations are not fabricated to optimize MEMOTE.",
+      "test": "annotation denominator metrics"
+    }
+  ],
+  "memote_section_comparison": {
+    "annotation_gene": {
+      "delta": 0.0,
+      "interpretation": "Unchanged; no unsupported GPR was invented for PBOX reactions.",
+      "v01": 0.333333333333,
+      "v02": 0.333333333333
+    },
+    "annotation_met": {
+      "delta": -0.0036365416800000494,
+      "interpretation": "Small denominator dilution from newly added PBOX metabolites; no legacy metabolite annotation was deleted to raise the total score.",
+      "v01": 0.589919037156,
+      "v02": 0.586282495476
+    },
+    "annotation_rxn": {
+      "delta": -0.0006079042539999246,
+      "interpretation": "Small denominator dilution from 27 new PBOX reactions whose evidence and decision provenance are carried outside database xrefs.",
+      "v01": 0.762327086122,
+      "v02": 0.761719181868
+    },
+    "annotation_sbo": {
+      "delta": -0.003913253208999934,
+      "interpretation": "Small denominator dilution from new PBOX entities; this is retained rather than assigning speculative SBO/database annotations for score.",
+      "v01": 0.997525676613,
+      "v02": 0.993612423404
+    },
+    "consistency": {
+      "delta": 0.011226842283000082,
+      "interpretation": "Improved overall; the frozen MNXM21 energy-cycle test changes from FAIL to PASS and the default-condition unbounded-flux metric improves.",
+      "v01": 0.953460144299,
+      "v02": 0.964686986582
+    }
+  },
+  "release_status": "RELEASE_READY",
+  "schema_version": "1.0.0",
+  "strictly_better_for_v02_acceptance_scope": true,
+  "v01": {
+    "energy_cycle_failed_couples": [
+      "MNXM21"
+    ],
+    "memote_total_score": 0.8958743038684406,
+    "model": "iHX308-GEM-v0.1-simulation-ready",
+    "required_task_gate": "INCOMPLETE",
+    "task_status_counts": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_CONFIGURED": 7,
+      "PASS": 10
+    }
+  },
+  "v02": {
+    "default_biomass_interpretation": "Usability smoke test only; v0.1 and v0.2 default media differ, so objective magnitudes are not treated as a biological yield comparison.",
+    "default_biomass_objective": 0.5662252452469283,
+    "default_medium_condition": "HX308_seed_v2",
+    "default_medium_exchange_count": 42,
+    "memote_score_delta": 0.0024573024738100413,
+    "memote_total_score": 0.8983316063422506,
+    "model": "iHX308_GEM_v0_2_simulation_ready",
+    "model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+    "operational_energy_cycle_count": 0,
+    "required_task_gate": "PASS",
+    "task_status_counts": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_CONFIGURED": 0,
+      "PASS": 17
+    }
+  }
+}

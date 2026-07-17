@@ -1,0 +1,28 @@
+/data/p232701007/projectsAgents/research/GSMM/.venv/modeling/lib/python3.12/site-packages/pandera/_pandas_deprecated.py:155: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  warnings.warn(_future_warning, FutureWarning)
+The current solver interface glpk doesn't support setting the optimality tolerance.
+Storing result in '/data/p232701007/projectsAgents/research/GSMM/reports/hx308-v02-model-qa/memote/simulation_ready/memote.json.gz'.

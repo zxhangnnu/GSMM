@@ -77,11 +77,15 @@ def _build_beta_oxidation_toy():
     full_cycle = Reaction("BETA_FULL")
     full_cycle.bounds = (0, 1000)
     full_cycle.add_metabolites({palmitate_c: -1, acetyl_coa: 8})
+    reverse_cycle = Reaction("BETA_REVERSE")
+    reverse_cycle.bounds = (-1000, 1000)
+    reverse_cycle.add_metabolites({palmitate_c: 1, acetyl_coa: -8})
     shortcut = Reaction("BETA_SHORTCUT")
     shortcut.bounds = (0, 1000)
     shortcut.add_metabolites({palmitate_c: -1, acetyl_coa: 100})
     model.add_reactions([
-        exchange, acetyl_exchange, transport, acetyl_transport, full_cycle, shortcut
+        exchange, acetyl_exchange, transport, acetyl_transport, full_cycle,
+        reverse_cycle, shortcut,
     ])
     return model
 
@@ -189,7 +193,7 @@ class Stage1QATests(unittest.TestCase):
         self.assertEqual([row["target_id"] for row in multi_targets], ["glc_c", "biomass_c"])
         self.assertTrue(all(row["objective_flux"] == 10.0 for row in multi_targets))
         self.assertEqual(summary["required_task_gate"], "INCOMPLETE")
-        self.assertEqual(summary["task_schema_version"], "2.0.0")
+        self.assertEqual(summary["task_schema_version"], "2.1.0")
         self.assertEqual(summary["target_solve_mode"], "independent_isolated_model_context")
 
     def test_parse_exchange_bounds_rejects_ambiguous_format(self) -> None:
@@ -419,6 +423,54 @@ class Stage1QATests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "ERROR")
         self.assertIn("no uptake capacity", result["details"])
+
+    def test_task_runner_requires_reversible_reaction_in_negative_direction(self) -> None:
+        definition = {
+            "task_id": "REVERSE_BETA",
+            "area": "beta_oxidation",
+            "test_type": "metabolite_production",
+            "condition_id": "palmitate_only",
+            "expected": "positive_flux",
+            "threshold": "1e-6",
+            "required_for_release": "true",
+        }
+        binding = {
+            "target_type": "metabolite",
+            "target_ids": "accoa_c",
+            "condition_bounds": "EX_palmitate_e=-1,0",
+            "mapping_status": "ready",
+            "required_reaction_ids": "PALMITATEt",
+            "required_reverse_reaction_ids": "BETA_REVERSE",
+            "forbidden_reaction_ids": "BETA_FULL;BETA_SHORTCUT",
+            "forbidden_uptake_ids": "EX_accoa_e",
+            "net_product_ids": "accoa_c",
+            "carbon_recovery_rule": json.dumps({
+                "input_reaction_id": "EX_palmitate_e",
+                "input_carbon": 16,
+                "product_metabolite_carbons": {"accoa_c": 2},
+                "minimum_fraction": 1.0,
+                "maximum_fraction": 1.0,
+            }),
+            "notes": "",
+        }
+        result = run_task(
+            _build_beta_oxidation_toy(), definition, binding,
+            model_scope="toy", model_sha256="test",
+        )
+        self.assertEqual(result["status"], "PASS")
+        target = json.loads(result["target_results_json"])[0]
+        self.assertAlmostEqual(
+            target["required_reverse_reaction_fluxes"]["BETA_REVERSE"], -1.0
+        )
+
+        contradictory = dict(binding)
+        contradictory["required_reaction_ids"] = "PALMITATEt;BETA_REVERSE"
+        result = run_task(
+            _build_beta_oxidation_toy(), definition, contradictory,
+            model_scope="toy", model_sha256="test",
+        )
+        self.assertEqual(result["status"], "ERROR")
+        self.assertIn("both flux directions", result["details"])
 
     def test_no_substrate_task_does_not_treat_infeasible_as_zero_flux(self) -> None:
         from cobra import Metabolite, Model, Reaction

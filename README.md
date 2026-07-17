@@ -28,13 +28,13 @@
 
 ## 当前状态
 
-HX-308 二代基因组及 9,326 个蛋白的 KOfam、eggNOG、Swiss-Prot、InterPro、WoLF PSORT 和 TMbed 全量证据层已经完成。按照 Nature Protocol 的“基因组注释 → 生化数据库 → 高召回草图 → 人工审校”顺序，当前同步生成三个不混淆的 Stage 1 工件：全面重建草图、关闭高风险反应后的 simulation-ready 草图，以及高置信人工审校子集。
+`iHX308 v0.2` 的可执行 Stage 1 模型已经完成技术构建与发布门禁。Full GENRE 含 4,073 reactions/3,659 metabolites，其中 3,001 条反应具有非零边界；simulation-ready GEM 含 3,015 reactions/2,576 metabolites，同样有 3,001 条可运行反应；严格 high-confidence 子集保留 15 条反应，不用无证据 gap filling 掩盖能力缺口。过氧化物酶体 C16 β-氧化新增 27 条守恒反应，并复用 3 条已有的完全相同化学，不制造重复反应。27 条新反应均有逐反应 score/status 记录：覆盖率为 `0.65`、终分为 `0.475–0.5125`（C 级），未伪装成 `Supported` 或严格 orphan；所有未达到基因门禁的 transporter/enzyme GPR 均已清空并保持 `applicable/incomplete`，同时排除在 high-confidence 与 ecGEM 酶容量解释之外。
 
-Stage 1.1 已把全面 GENRE 与 simulation-ready GEM 真正分层。化学修复后的 full GENRE 含 4,046 reactions/3,646 metabolites，保留全部候选及逐反应决定；simulation-ready GEM 含 2,988 reactions/2,553 metabolites，只保留已接纳的正式网络。两者均有 1,650 HX genes/2,126 GPR reactions，simulation-ready 中 2,750 条反应有非零默认 bounds，238 条已接纳反应按条件保持关闭。原来的 1,058 条 repair-disabled 反应全部得到唯一裁决：首批确定性标准化 5 条，`ACALD` 识别为标准化后的活跃化学重复，剩余 1,052 条继续留在 full GENRE 修复队列，不再作为正式 simulation-ready/MEMOTE 输入。1,650-gene 正式酶目录中 1,021 个基因暂可进入下一阶段酶参数化，629 个因基因模型、分子量、复合体或定位冲突暂缓。OrthoFinder 和 DeepECtransformer 官方同源 fallback 已作为增量证据实际运行；未执行的工具不写成结果。
+授权的 DeepLoc 2.1、TargetP 2.0 Non-plant 和 SignalP 6.0i Fast/Eukarya 已在仓库外隔离环境中完成 9,326 条冻结蛋白的本地基线运行，DeepLoc Accurate 与 TargetP Long 复核也已进入定位共识和原子证据。SignalP slow_sequential 因未提供相应安装载荷，仅保留为明确的未运行复核分支；Fast 基线不是“未授权”。授权程序、许可证与持有人信息均未进入 Git，序列没有上传外部网站。
 
-两个 Stage 1.1 模型、JSON 互操作格式、完整模型参数、逐反应裁决、数据库交叉核对表、QA 摘要及重建命令统一发布在 [`models/hx308/stage1/v0.1/`](models/hx308/stage1/v0.1/README.md)。
+simulation-ready 模型内置经审查的 42-exchange `HX308_seed_v2` 默认培养基，可直接优化并得到正 biomass objective（约 `0.566225`）。Full 和 simulation-ready 的 17/17 项隔离代谢任务全部通过，包括两区室 β-氧化的强制逐步通量、禁止旁路、净乙酸输出与 95–100% 碳回收；无底物能量循环、SBML round-trip、三层集合/化学/GPR/bounds 不变量以及活跃普通反应平衡门禁均通过。当前 simulation-ready 的 MEMOTE 0.17.0 总分为 `0.898331606342`，严格高于冻结 v0.1 的 `0.895874303868`；正式对照不把不同默认培养基下的 biomass 数值误写成生物学产率提升。
 
-常用 `HX308_seed_v2` 种子培养基作为当前默认生理验证条件；17 项任务仍为 10 PASS、0 FAIL、7 NOT_CONFIGURED，种子培养基生长、DHA/EPA 可达性及无底物能量/还原力负对照均未回归。Stage 1.1 simulation-ready 草图在 MEMOTE 0.17.0 中得分 0.895874（模型 SHA-256 `45b1161c…e51b`；89 passed/118 failed/11 skipped），较旧 alias 模型的 0.708706 明显提高；stoichiometric-consistency 与 charge-balance 已通过，consistency section 为 0.953460，仍有 7 条活跃反应未通过 MEMOTE mass-balance。7 个未配置自定义任务、实测 biomass、TAG/DPA、代表性脂肪酸合成、两区室 β-氧化和净脂肪酸降解仍使总门禁保持 INCOMPLETE，因此当前模型仍是可审计草图，不是已验收发布版。脂质/PUFA 是强制专项审校模块，但不是模型范围边界。
+canonical SBML、派生 JSON/MAT、逐反应 membership/delta/carry-forward 账本、PBOX score/status 账本、任务结果、MEMOTE 结果和正式 v0.1/v0.2 对照统一位于 [`models/hx308/stage1/v0.2/`](models/hx308/stage1/v0.2/README.md) 与 [`reports/hx308-v02-model-qa/`](reports/hx308-v02-model-qa/README.md)。SBML 标注自身只声明 `hx308.version=0.2` 与技术构建完成，最终发布状态以哈希绑定的 manifest 为准。`RELEASE_READY` 表示 v0.2 的化学、拓扑和工程验收完成，不等同于已有 HX308 实测 biomass 组成、产率拟合或酶容量验证；这些仍属于后续版本。
 
 ## 协作原则
 

@@ -1,9 +1,11 @@
 """Model-specific metabolic-task and negative-control runner.
 
 Version 2 bindings may add required/forbidden reactions, forbidden uptake,
-net-product metabolites, and a strict JSON carbon-recovery rule. Every target
-is solved in an isolated model context; task-only demands and constraints are
-never written back to the canonical model.
+net-product metabolites, and a strict JSON carbon-recovery rule. Version 2.1
+also distinguishes forward and reverse required flux so reversible reactions
+cannot satisfy a pathway task in the biologically wrong direction. Every
+target is solved in an isolated model context; task-only demands and
+constraints are never written back to the canonical model.
 """
 
 from __future__ import annotations
@@ -21,17 +23,19 @@ RESULT_FIELDS = (
     "model_scope", "model_sha256", "task_id", "area", "test_type", "condition_id",
     "expected", "required_for_release", "status", "objective_flux", "threshold",
     "target_type", "target_ids", "condition_bounds", "required_reaction_ids",
+    "required_reverse_reaction_ids",
     "forbidden_reaction_ids", "forbidden_uptake_ids", "net_product_ids",
     "carbon_recovery_rule",
     "solver_status", "target_results_json", "details",
 )
 
 CONSTRAINT_FIELDS = (
-    "required_reaction_ids", "forbidden_reaction_ids", "forbidden_uptake_ids",
-    "net_product_ids", "carbon_recovery_rule",
+    "required_reaction_ids", "required_reverse_reaction_ids",
+    "forbidden_reaction_ids", "forbidden_uptake_ids", "net_product_ids",
+    "carbon_recovery_rule",
 )
 
-TASK_SCHEMA_VERSION = "2.0.0"
+TASK_SCHEMA_VERSION = "2.1.0"
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -222,16 +226,24 @@ def _configure_constraints(
     threshold: float,
     *,
     label: str,
-) -> tuple[list[str], list[str], list[str], list[str], dict[str, Any] | None]:
+) -> tuple[
+    list[str], list[str], list[str], list[str], list[str],
+    dict[str, Any] | None,
+]:
     required = _split_ids(_binding_text(binding, "required_reaction_ids"))
+    required_reverse = _split_ids(
+        _binding_text(binding, "required_reverse_reaction_ids")
+    )
     forbidden = _split_ids(_binding_text(binding, "forbidden_reaction_ids"))
     forbidden_uptake = _split_ids(_binding_text(binding, "forbidden_uptake_ids"))
     net_products = _split_ids(_binding_text(binding, "net_product_ids"))
-    if threshold <= 0 and (required or net_products):
+    if threshold <= 0 and (required or required_reverse or net_products):
         raise ValueError(
             "Tasks with required reactions or net products need a positive threshold"
         )
-    if set(required) & set(forbidden):
+    if set(required) & set(required_reverse):
+        raise ValueError("A reaction cannot be required in both flux directions")
+    if (set(required) | set(required_reverse)) & set(forbidden):
         raise ValueError("A reaction cannot be both required and forbidden")
     for reaction_id in forbidden:
         model.reactions.get_by_id(reaction_id).bounds = (0.0, 0.0)
@@ -242,6 +254,11 @@ def _configure_constraints(
         if reaction.upper_bound < threshold:
             raise ValueError(f"Required reaction cannot carry positive flux: {reaction_id}")
         reaction.lower_bound = max(reaction.lower_bound, threshold)
+    for reaction_id in required_reverse:
+        reaction = model.reactions.get_by_id(reaction_id)
+        if reaction.lower_bound > -threshold:
+            raise ValueError(f"Reverse-required reaction cannot carry negative flux: {reaction_id}")
+        reaction.upper_bound = min(reaction.upper_bound, -threshold)
     demands: dict[str, object] = {}
     for metabolite_id in net_products:
         demand = _ensure_demand(model, metabolite_id)
@@ -275,7 +292,7 @@ def _configure_constraints(
             name=f"QA_CARBON_MAX_{safe_label}",
         )
         model.add_cons_vars([minimum, maximum])
-    return required, forbidden, forbidden_uptake, net_products, rule
+    return required, required_reverse, forbidden, forbidden_uptake, net_products, rule
 
 
 def _optimize_reaction(model: object, reaction_id: str) -> tuple[float, str, object]:
@@ -295,6 +312,7 @@ def _target_diagnostics(
     solution: object,
     model: object,
     required: list[str],
+    required_reverse: list[str],
     forbidden: list[str],
     forbidden_uptake: list[str],
     net_products: list[str],
@@ -303,6 +321,7 @@ def _target_diagnostics(
     if solution.status != "optimal":
         return {
             "required_reaction_fluxes": {},
+            "required_reverse_reaction_fluxes": {},
             "forbidden_reaction_fluxes": {},
             "forbidden_uptake_fluxes": {},
             "net_product_fluxes": {},
@@ -310,6 +329,10 @@ def _target_diagnostics(
         }
     required_fluxes = {
         reaction_id: float(solution.fluxes[reaction_id]) for reaction_id in required
+    }
+    required_reverse_fluxes = {
+        reaction_id: float(solution.fluxes[reaction_id])
+        for reaction_id in required_reverse
     }
     forbidden_fluxes = {
         reaction_id: float(solution.fluxes[reaction_id]) for reaction_id in forbidden
@@ -340,6 +363,7 @@ def _target_diagnostics(
         recovery = output_carbon / input_carbon if input_carbon > 0 else None
     return {
         "required_reaction_fluxes": required_fluxes,
+        "required_reverse_reaction_fluxes": required_reverse_fluxes,
         "forbidden_reaction_fluxes": forbidden_fluxes,
         "forbidden_uptake_fluxes": forbidden_uptake_fluxes,
         "net_product_fluxes": product_fluxes,
@@ -405,6 +429,7 @@ def run_task(
                 with task_model as target_model:
                     (
                         required,
+                        required_reverse,
                         forbidden,
                         forbidden_uptake,
                         net_products,
@@ -425,6 +450,7 @@ def run_task(
                         solution,
                         target_model,
                         required,
+                        required_reverse,
                         forbidden,
                         forbidden_uptake,
                         net_products,

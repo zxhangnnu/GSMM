@@ -1,0 +1,99 @@
+{
+  "delta_ledger_expected_rows": 334,
+  "enums": {
+    "in_full": [
+      "true"
+    ],
+    "in_high_confidence": [
+      "true",
+      "false"
+    ],
+    "in_simulation_ready": [
+      "true",
+      "false"
+    ],
+    "simulation_status": [
+      "active",
+      "inactive_retained"
+    ]
+  },
+  "foreign_keys": [
+    {
+      "condition": "canonical_source=v01_canonical_plus_formal_v02_status",
+      "from": "model_membership_registry.tsv.status_source_key",
+      "to": "reports/hx308-v02-evidence/reaction_status_registry.tsv.status_id"
+    },
+    {
+      "condition": "canonical_source=v02_peroxisomal_formal_candidate_status",
+      "from": "model_membership_registry.tsv.status_source_key",
+      "to": "reports/hx308-v02-model-qa/peroxisomal_reaction_status_registry.tsv.status_id"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "tables": {
+    "model_group_registry.tsv": {
+      "fields": [
+        "group_id",
+        "group_name",
+        "group_kind",
+        "member_type",
+        "member_id",
+        "in_full",
+        "in_simulation_ready",
+        "in_high_confidence"
+      ],
+      "missing_values": {
+        "group_name": "Empty only when the legacy group has no name"
+      },
+      "primary_key": [
+        "group_id",
+        "member_type",
+        "member_id"
+      ],
+      "row_count": 2095
+    },
+    "model_membership_registry.tsv": {
+      "fields": [
+        "reaction_id",
+        "reaction_name",
+        "canonical_source",
+        "status_id",
+        "status_source",
+        "status_source_key",
+        "evidence_status",
+        "gene_score_status",
+        "gpr_gate_status",
+        "simulation_status",
+        "hard_gate_status",
+        "in_full",
+        "in_simulation_ready",
+        "in_high_confidence",
+        "full_bounds",
+        "simulation_ready_bounds",
+        "high_confidence_bounds",
+        "chemistry_sha256",
+        "gpr_ast_sha256",
+        "gpr_canonical",
+        "network_decision_id",
+        "model_decision_id",
+        "simulation_decision_id",
+        "simulation_decision_source",
+        "simulation_decision_basis",
+        "mass_waiver_category",
+        "v01_in_simulation_ready",
+        "v01_bounds",
+        "membership_reason"
+      ],
+      "missing_values": {
+        "layer_bounds": "Empty only when the reaction is absent from that layer",
+        "model_decision_id": "Empty when no explicit exception decision was required",
+        "network_decision_id": "Empty when no targeted network decision changed the reaction",
+        "v01_bounds": "Empty only for a new v0.2 reaction"
+      },
+      "primary_key": [
+        "reaction_id"
+      ],
+      "row_count": 4073
+    }
+  }
+}

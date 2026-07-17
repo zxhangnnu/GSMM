@@ -1,0 +1,26 @@
+{
+  "task_schema_version": "2.1.0",
+  "target_solve_mode": "independent_isolated_model_context",
+  "constraint_capabilities": [
+    "required_reaction_ids",
+    "required_reverse_reaction_ids",
+    "forbidden_reaction_ids",
+    "forbidden_uptake_ids",
+    "net_product_ids",
+    "carbon_recovery_rule"
+  ],
+  "model_scope": "iHX308-GEM-v0.2-simulation-ready",
+  "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
+  "model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+  "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
+  "binding_sha256": "8d5170d735119a29cc31fc460e5c22cec603e2ba31270970170b78c10ee5c514",
+  "task_count": 17,
+  "status_counts": {
+    "PASS": 17,
+    "FAIL": 0,
+    "NOT_CONFIGURED": 0,
+    "ERROR": 0
+  },
+  "required_task_gate": "PASS",
+  "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes"
+}

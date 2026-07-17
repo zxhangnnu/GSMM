@@ -1,0 +1,3218 @@
+{
+  "active_nonordinary_mass_waivers": {
+    "full": [
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0058"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0059"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0081"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0082"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0098"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0109"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0110"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0111"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0112"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0113"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0114"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0115"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0116"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0150"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0151"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0152"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0176"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0177"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0178"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0183"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0208"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0238"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0241"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0242"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0248"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0249"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0250"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0255"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0280"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0292"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0309"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0324"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0325"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0333"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0335"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0337"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0350"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0404"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0405"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0406"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0429"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0446"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0447"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0448"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0467"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0474"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0477"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0483"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0484"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0525"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0526"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0527"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0544"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0555"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0556"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0558"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0567"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0575"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0589"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0590"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0591"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0592"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0593"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0594"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0595"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0596"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0597"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0598"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0599"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0600"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0601"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0602"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0603"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0604"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0605"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0606"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0607"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0608"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0609"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0610"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0611"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0612"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0613"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0614"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0615"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0616"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0617"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0619"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0620"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0621"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0622"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0623"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0625"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0626"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0627"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0628"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0629"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0682"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0686"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0692"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0695"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0698"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0699"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0705"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0706"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0707"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0708"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0709"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0710"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0711"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0712"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0713"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0717"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0721"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0722"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0723"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0724"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0725"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0726"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0727"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0728"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0729"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0730"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0731"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0733"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0734"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0735"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0736"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0737"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0738"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0747"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0752"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0753"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0754"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0755"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0756"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0757"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0758"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0759"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0760"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0761"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0762"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0763"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0764"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0769"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0770"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0771"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0772"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0807"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0808"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0809"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0810"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0811"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0812"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0876"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1047"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1049"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1050"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1087"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1088"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1124"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1125"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1126"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1127"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1141"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1142"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1143"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1144"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1173"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1174"
+      },
+      {
+        "mass_waiver_category": "generic_redox_carrier_stoichiometric_balance",
+        "reaction_id": "AUR1176"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1177"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1178"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1179"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1180"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1207"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1208"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1209"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1210"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1211"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1213"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1214"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1228"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1279"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1299"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1307"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1308"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1309"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1310"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1311"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1312"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1313"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1314"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1315"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1316"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1317"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1318"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1319"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1320"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1321"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1323"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1324"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1325"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1326"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1327"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1328"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1439"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1444"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1445"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1446"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1447"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1448"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1449"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1450"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1451"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1452"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1453"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1454"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1455"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1456"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1457"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1458"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1459"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1460"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1461"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1462"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1463"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1464"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1465"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1466"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1467"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1468"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1470"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1471"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1472"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1478"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1479"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1480"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1481"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1482"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1483"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1484"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1485"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1486"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1487"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1488"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1489"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1490"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1491"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1492"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1493"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1494"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1495"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1496"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1497"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1498"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1499"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1500"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1501"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1502"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1503"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1504"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1505"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1506"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1507"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1508"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1509"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1510"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1511"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1512"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1513"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1514"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1515"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1516"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1517"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1519"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1520"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1556"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1664"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1665"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1666"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1667"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1668"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1669"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1670"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1671"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1672"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1673"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1674"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1675"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1676"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1677"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1678"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1679"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1680"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1681"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1682"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1683"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1684"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1685"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1686"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1687"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1688"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1689"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1690"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1691"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1692"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1693"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1694"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1695"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1696"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1697"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1759"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1760"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1936"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1938"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1939"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1940"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1942"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1943"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1989"
+      },
+      {
+        "mass_waiver_category": "nonordinary_composition_aggregate",
+        "reaction_id": "AUR2031"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2038"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2039"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2048"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2049"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2050"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2051"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2052"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2057"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2058"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2063"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2064"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2065"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2066"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2067"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2093"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2094"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_DNA_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_RNA_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_carb_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_cofactor_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_ffa_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_pl_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_pro_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_um_c"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "C140CAR_tm"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "C160CAR_tm"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_output",
+        "reaction_id": "DM_biomass_total"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "GLYDHD"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "R1RNR12"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI0568"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI0579"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI0887"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI0951"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI1397"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "biomass"
+      }
+    ],
+    "high_confidence": [
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_DNA_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_RNA_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_carb_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_ffa_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_pl_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_pro_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_um_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "biomass"
+      }
+    ],
+    "simulation_ready": [
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0058"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0059"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0081"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0082"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0098"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0109"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0110"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0111"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0112"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0113"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0114"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0115"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0116"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0150"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0151"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0152"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0176"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0177"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0178"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0183"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0208"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0238"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0241"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0242"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0248"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0249"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0250"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0255"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0280"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0292"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0309"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0324"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0325"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0333"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0335"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0337"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0350"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0404"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0405"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0406"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0429"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0446"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0447"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0448"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0467"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0474"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0477"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0483"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0484"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0525"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0526"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0527"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0544"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0555"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0556"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0558"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0567"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0575"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0589"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0590"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0591"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0592"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0593"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0594"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0595"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0596"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0597"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0598"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0599"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0600"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0601"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0602"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0603"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0604"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0605"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0606"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0607"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0608"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0609"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0610"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0611"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0612"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0613"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0614"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0615"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0616"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0617"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0619"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0620"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0621"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0622"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0623"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0625"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0626"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0627"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0628"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0629"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0682"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0686"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0692"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0695"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0698"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0699"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0705"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0706"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0707"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0708"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0709"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0710"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0711"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0712"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0713"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0717"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0721"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0722"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0723"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0724"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0725"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0726"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0727"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0728"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0729"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0730"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0731"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0733"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0734"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0735"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0736"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0737"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0738"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0747"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0752"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0753"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0754"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0755"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0756"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0757"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0758"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0759"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0760"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0761"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0762"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0763"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0764"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0769"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0770"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0771"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0772"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0807"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0808"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0809"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0810"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0811"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0812"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR0876"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1047"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1049"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1050"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1087"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1088"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1124"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1125"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1126"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1127"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1141"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1142"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1143"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1144"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1173"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1174"
+      },
+      {
+        "mass_waiver_category": "generic_redox_carrier_stoichiometric_balance",
+        "reaction_id": "AUR1176"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1177"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1178"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1179"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1180"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1207"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1208"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1209"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1210"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1211"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1213"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1214"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1228"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1279"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1299"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1307"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1308"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1309"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1310"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1311"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1312"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1313"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1314"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1315"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1316"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1317"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1318"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1319"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1320"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1321"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1323"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1324"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1325"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1326"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1327"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1328"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1439"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1444"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1445"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1446"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1447"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1448"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1449"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1450"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1451"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1452"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1453"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1454"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1455"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1456"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1457"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1458"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1459"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1460"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1461"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1462"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1463"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1464"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1465"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1466"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1467"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1468"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1470"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1471"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1472"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1478"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1479"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1480"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1481"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1482"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1483"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1484"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1485"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1486"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1487"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1488"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1489"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1490"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1491"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1492"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1493"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1494"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1495"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1496"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1497"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1498"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1499"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1500"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1501"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1502"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1503"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1504"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1505"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1506"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1507"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1508"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1509"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1510"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1511"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1512"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1513"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1514"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1515"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1516"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1517"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1519"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1520"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1556"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1664"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1665"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1666"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1667"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1668"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1669"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1670"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1671"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1672"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1673"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1674"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1675"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1676"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1677"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1678"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1679"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1680"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1681"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1682"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1683"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1684"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1685"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1686"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1687"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1688"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1689"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1690"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1691"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1692"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1693"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1694"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1695"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1696"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1697"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1759"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1760"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1936"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1938"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1939"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1940"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1942"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1943"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR1989"
+      },
+      {
+        "mass_waiver_category": "nonordinary_composition_aggregate",
+        "reaction_id": "AUR2031"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2038"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2039"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2048"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2049"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2050"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2051"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2052"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2057"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2058"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2063"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2064"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2065"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2066"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2067"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2093"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "AUR2094"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_DNA_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_RNA_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_carb_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_cofactor_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_ffa_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_pl_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_pro_c"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "BIOMASS_um_c"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "C140CAR_tm"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "C160CAR_tm"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_output",
+        "reaction_id": "DM_biomass_total"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "GLYDHD"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "R1RNR12"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI0568"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI0579"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI0887"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI0951"
+      },
+      {
+        "mass_waiver_category": "legacy_generic_entity_memote_pass",
+        "reaction_id": "SLI1397"
+      },
+      {
+        "mass_waiver_category": "nonordinary_biomass_assembly",
+        "reaction_id": "biomass"
+      }
+    ]
+  },
+  "active_ordinary_unbalanced_reactions": {
+    "full": [],
+    "high_confidence": [],
+    "simulation_ready": []
+  },
+  "default_medium": {
+    "condition_id": "HX308_seed_v2",
+    "exchange_count": 42,
+    "source": "config/hx308_v02_task_bindings.tsv:GROWTH_HX308_SEED_V2"
+  },
+  "energy_cycle_status": "PASS",
+  "flux_topology_counts": {
+    "full": {
+      "blocked_reaction_count": 2317,
+      "dead_end_metabolite_count": 2486,
+      "flux_consistent_reaction_count": 1756,
+      "no_consumption_metabolite_count": 2486,
+      "reaction_count": 4073,
+      "root_no_production_metabolite_count": 2486,
+      "solver_blocked_nonzero_bound_count": 1245,
+      "zero_bound_reaction_count": 1072
+    },
+    "high_confidence": {
+      "blocked_reaction_count": 15,
+      "dead_end_metabolite_count": 89,
+      "flux_consistent_reaction_count": 0,
+      "no_consumption_metabolite_count": 89,
+      "reaction_count": 15,
+      "root_no_production_metabolite_count": 89,
+      "solver_blocked_nonzero_bound_count": 15,
+      "zero_bound_reaction_count": 0
+    },
+    "simulation_ready": {
+      "blocked_reaction_count": 1259,
+      "dead_end_metabolite_count": 1403,
+      "flux_consistent_reaction_count": 1756,
+      "no_consumption_metabolite_count": 1403,
+      "reaction_count": 3015,
+      "root_no_production_metabolite_count": 1403,
+      "solver_blocked_nonzero_bound_count": 1245,
+      "zero_bound_reaction_count": 14
+    }
+  },
+  "flux_topology_status": "PASS_DIAGNOSTIC_COMPLETED",
+  "freeze_date": "2026-07-17",
+  "full_simulation_required_task_blocker_count": 0,
+  "layer_invariants": {
+    "bounds_mismatches": [],
+    "checks": {
+      "active_simulation_subset_active_full": true,
+      "common_bounds_identical_or_approved": true,
+      "common_chemistry_identical": true,
+      "common_gpr_ast_identical": true,
+      "high_confidence_subset_simulation_ready": true,
+      "rejected_disjoint_full": true,
+      "simulation_ready_subset_full": true
+    },
+    "chemistry_mismatches": [],
+    "counts": {
+      "full": {
+        "active_reactions": 3001,
+        "genes": 1648,
+        "metabolites": 3659,
+        "reactions": 4073
+      },
+      "high_confidence": {
+        "active_reactions": 15,
+        "genes": 0,
+        "metabolites": 89,
+        "reactions": 15
+      },
+      "simulation_ready": {
+        "active_reactions": 3001,
+        "genes": 1648,
+        "metabolites": 2576,
+        "reactions": 3015
+      }
+    },
+    "gpr_mismatches": [],
+    "rejected_in_full": [],
+    "schema_version": "1.0.0",
+    "status": "PASS"
+  },
+  "memote_baseline_comparison": {
+    "strictly_exceeds_v01": true,
+    "v01_frozen_total_score": 0.8958743038684406,
+    "v02_simulation_ready_total_score": 0.8983316063422506
+  },
+  "memote_runs": {
+    "full": {
+      "artifact_hashes_verified": true,
+      "exit_code": 0,
+      "expected_model_sha256": "32e6729c86025e467844abd10e5909efddb1994f9ad8a0596834cd35a48a4699",
+      "memote_total_score": 0.7117953790816595,
+      "metadata_path": "memote/full/run_metadata.json",
+      "observed_model_sha256": "32e6729c86025e467844abd10e5909efddb1994f9ad8a0596834cd35a48a4699",
+      "status": "completed_bound_to_current_model"
+    },
+    "high_confidence": {
+      "artifact_hashes_verified": true,
+      "exit_code": 0,
+      "expected_model_sha256": "306004bbb89c243d66afcce2af006480d36373bf6d7876e9be3b9276641e8d8e",
+      "memote_total_score": 0.4977984870202931,
+      "metadata_path": "memote/high_confidence/run_metadata.json",
+      "observed_model_sha256": "306004bbb89c243d66afcce2af006480d36373bf6d7876e9be3b9276641e8d8e",
+      "status": "completed_bound_to_current_model"
+    },
+    "simulation_ready": {
+      "artifact_hashes_verified": true,
+      "exit_code": 0,
+      "expected_model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+      "memote_total_score": 0.8983316063422506,
+      "metadata_path": "memote/simulation_ready/run_metadata.json",
+      "observed_model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+      "status": "completed_bound_to_current_model"
+    }
+  },
+  "memote_status": "completed_bound_to_current_models",
+  "peroxisomal_resolution": {
+    "activation_rule": "candidate_topology_completion",
+    "evidence_grade_policy": "Candidate grade retained independently of active simulation state",
+    "exact_existing_reaction_reuse_count": 3,
+    "formal_gate_status": "PASS",
+    "formal_score_row_count": 27,
+    "formal_status_row_count": 27,
+    "new_active_reaction_count": 27,
+    "reaction_coverage": [
+      0.65
+    ],
+    "reaction_score_range": [
+      0.475,
+      0.5125
+    ],
+    "strict_orphan_claimed": false,
+    "unvalidated_gpr_retained_count": 0
+  },
+  "prohibited_claims": [
+    "Candidate evidence grade is not equivalent to organism-specific phenotype validation.",
+    "Topology task status is not HX308 yield or composition validation."
+  ],
+  "release_blockers": [],
+  "release_comparison": {
+    "acceptance_gates": {
+      "all_17_simulation_ready_tasks_pass": true,
+      "all_active_pbox_have_formal_scores_and_no_unvalidated_gprs": true,
+      "all_sbml_roundtrips_pass": true,
+      "default_model_is_growth_capable": true,
+      "no_active_ordinary_balance_failures": true,
+      "no_release_blockers": true,
+      "operational_energy_cycle_screen_passes": true,
+      "required_task_gate_improves_from_incomplete_to_pass": true,
+      "simulation_ready_memote_strictly_exceeds_v01": true
+    },
+    "comparison_scope": "Frozen v0.1 engineering baseline versus the v0.2 simulation-ready release gates; topology PASS does not imply HX308 yield validation.",
+    "known_memote_tradeoffs": [
+      {
+        "interpretation": "MEMOTE exact floating-point equality flags closed aggregate reaction AUR2032 after SBML coefficient ordering; the weighted product charges sum to one conceptually, the reaction remains 0,0, and the active-ordinary balance gate has zero failures.",
+        "test": "test_reaction_charge_balance"
+      },
+      {
+        "interpretation": "The new balanced PBOX chemistry is retained even where external database/SBO annotations are incomplete; annotations are not fabricated to optimize MEMOTE.",
+        "test": "annotation denominator metrics"
+      }
+    ],
+    "memote_section_comparison": {
+      "annotation_gene": {
+        "delta": 0.0,
+        "interpretation": "Unchanged; no unsupported GPR was invented for PBOX reactions.",
+        "v01": 0.333333333333,
+        "v02": 0.333333333333
+      },
+      "annotation_met": {
+        "delta": -0.0036365416800000494,
+        "interpretation": "Small denominator dilution from newly added PBOX metabolites; no legacy metabolite annotation was deleted to raise the total score.",
+        "v01": 0.589919037156,
+        "v02": 0.586282495476
+      },
+      "annotation_rxn": {
+        "delta": -0.0006079042539999246,
+        "interpretation": "Small denominator dilution from 27 new PBOX reactions whose evidence and decision provenance are carried outside database xrefs.",
+        "v01": 0.762327086122,
+        "v02": 0.761719181868
+      },
+      "annotation_sbo": {
+        "delta": -0.003913253208999934,
+        "interpretation": "Small denominator dilution from new PBOX entities; this is retained rather than assigning speculative SBO/database annotations for score.",
+        "v01": 0.997525676613,
+        "v02": 0.993612423404
+      },
+      "consistency": {
+        "delta": 0.011226842283000082,
+        "interpretation": "Improved overall; the frozen MNXM21 energy-cycle test changes from FAIL to PASS and the default-condition unbounded-flux metric improves.",
+        "v01": 0.953460144299,
+        "v02": 0.964686986582
+      }
+    },
+    "release_status": "RELEASE_READY",
+    "schema_version": "1.0.0",
+    "strictly_better_for_v02_acceptance_scope": true,
+    "v01": {
+      "energy_cycle_failed_couples": [
+        "MNXM21"
+      ],
+      "memote_total_score": 0.8958743038684406,
+      "model": "iHX308-GEM-v0.1-simulation-ready",
+      "required_task_gate": "INCOMPLETE",
+      "task_status_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_CONFIGURED": 7,
+        "PASS": 10
+      }
+    },
+    "v02": {
+      "default_biomass_interpretation": "Usability smoke test only; v0.1 and v0.2 default media differ, so objective magnitudes are not treated as a biological yield comparison.",
+      "default_biomass_objective": 0.5662252452469283,
+      "default_medium_condition": "HX308_seed_v2",
+      "default_medium_exchange_count": 42,
+      "memote_score_delta": 0.0024573024738100413,
+      "memote_total_score": 0.8983316063422506,
+      "model": "iHX308_GEM_v0_2_simulation_ready",
+      "model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+      "operational_energy_cycle_count": 0,
+      "required_task_gate": "PASS",
+      "task_status_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_CONFIGURED": 0,
+        "PASS": 17
+      }
+    }
+  },
+  "release_status": "RELEASE_READY",
+  "sbml_statuses": {
+    "full": "PASS",
+    "high_confidence": "PASS",
+    "simulation_ready": "PASS"
+  },
+  "schema_version": "1.1.0",
+  "task_summaries": {
+    "full": {
+      "binding_sha256": "8d5170d735119a29cc31fc460e5c22cec603e2ba31270970170b78c10ee5c514",
+      "constraint_capabilities": [
+        "required_reaction_ids",
+        "required_reverse_reaction_ids",
+        "forbidden_reaction_ids",
+        "forbidden_uptake_ids",
+        "net_product_ids",
+        "carbon_recovery_rule"
+      ],
+      "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
+      "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
+      "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GENRE-v0.2-full.xml",
+      "model_scope": "iHX308-GENRE-v0.2-full",
+      "model_sha256": "32e6729c86025e467844abd10e5909efddb1994f9ad8a0596834cd35a48a4699",
+      "required_task_gate": "PASS",
+      "status_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_CONFIGURED": 0,
+        "PASS": 17
+      },
+      "target_solve_mode": "independent_isolated_model_context",
+      "task_count": 17,
+      "task_schema_version": "2.1.0"
+    },
+    "high_confidence": {
+      "binding_sha256": "8d5170d735119a29cc31fc460e5c22cec603e2ba31270970170b78c10ee5c514",
+      "constraint_capabilities": [
+        "required_reaction_ids",
+        "required_reverse_reaction_ids",
+        "forbidden_reaction_ids",
+        "forbidden_uptake_ids",
+        "net_product_ids",
+        "carbon_recovery_rule"
+      ],
+      "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
+      "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
+      "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GEM-v0.2-high-confidence.xml",
+      "model_scope": "iHX308-GEM-v0.2-high-confidence",
+      "model_sha256": "306004bbb89c243d66afcce2af006480d36373bf6d7876e9be3b9276641e8d8e",
+      "required_task_gate": "INCOMPLETE",
+      "status_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_CONFIGURED": 17,
+        "PASS": 0
+      },
+      "target_solve_mode": "independent_isolated_model_context",
+      "task_count": 17,
+      "task_schema_version": "2.1.0"
+    },
+    "simulation_ready": {
+      "binding_sha256": "8d5170d735119a29cc31fc460e5c22cec603e2ba31270970170b78c10ee5c514",
+      "constraint_capabilities": [
+        "required_reaction_ids",
+        "required_reverse_reaction_ids",
+        "forbidden_reaction_ids",
+        "forbidden_uptake_ids",
+        "net_product_ids",
+        "carbon_recovery_rule"
+      ],
+      "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
+      "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
+      "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
+      "model_scope": "iHX308-GEM-v0.2-simulation-ready",
+      "model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+      "required_task_gate": "PASS",
+      "status_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_CONFIGURED": 0,
+        "PASS": 17
+      },
+      "target_solve_mode": "independent_isolated_model_context",
+      "task_count": 17,
+      "task_schema_version": "2.1.0"
+    }
+  },
+  "technical_build_status": "PASS"
+}

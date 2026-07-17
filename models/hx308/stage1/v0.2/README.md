@@ -1,0 +1,35 @@
+# iHX308 v0.2 three-layer model bundle
+
+Current bound-QA status: **RELEASE_READY**. The bundle contains 27 newly
+added balanced PBOX reactions and reuses three exact existing reactions instead
+of duplicating chemistry. Evidence grade and simulation state remain independent:
+Candidate reactions may be active only after formal reaction scoring, explicit
+chemistry, direction, compartment, strict metabolic-task, and network-safety
+decisions. This topology-completion rule does not silently upgrade evidence or
+claim strict orphan support. Every unresolved PBOX enzyme/transporter GPR is
+empty and remains marked applicable/incomplete. The high-confidence layer remains
+intentionally strict and reports capability loss rather than gap filling.
+
+The canonical SBML files are the source for the JSON and deterministic-header
+MAT derivatives. `model_membership_registry.tsv` is the single membership
+registry. Legacy COBRA groups are preserved in deterministic
+`model_group_registry.tsv` instead of embedding unordered set iteration in the
+SBML Groups package. `model_layer_invariants.json` verifies set inclusion,
+chemistry, GPR AST, and bounds consistency. Full and simulation-ready models
+must pass all 17 release tasks; MEMOTE results are accepted only when bound to
+the exact current SBML hashes.
+
+The simulation-ready SBML is immediately executable with its reviewed 42-exchange
+`HX308_seed_v2` default medium:
+
+```python
+from cobra.io import read_sbml_model
+
+model = read_sbml_model("models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml")
+solution = model.optimize()
+assert solution.status == "optimal" and solution.objective_value > 1e-6
+print(solution.objective_value)
+```
+
+Rebuild with `python scripts/build_hx308_v02_models.py`; rerun bound MEMOTE with
+`python scripts/run_hx308_v02_memote.py` whenever any canonical SBML hash changes.
