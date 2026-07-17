@@ -1,0 +1,112 @@
+{
+  "artifacts": {
+    "input_freeze": {
+      "bytes": 9220,
+      "path": "reports/hx308-v02-baseline/v02_input_freeze.json",
+      "sha256": "b3395f0f2fd854fbbd7c7de80b38aca352df2e44be9581e02fc7aeed2177d706"
+    },
+    "priority_backlog": {
+      "bytes": 1083000,
+      "path": "reports/hx308-v02-baseline/v02_priority_backlog.tsv",
+      "rows": 4046,
+      "sha256": "402fba061af272a0792764619b291fe6bc614f69e48338e374e76b964710a4a4"
+    },
+    "qa_baseline": {
+      "bytes": 1742,
+      "path": "reports/hx308-v02-baseline/v01_qa_baseline.json",
+      "sha256": "aa50696c332c13f8e767eb976d5506a00ac790bfaa529fad8d74116c5bfdafad"
+    },
+    "reaction_baseline": {
+      "bytes": 2500586,
+      "path": "reports/hx308-v02-baseline/v01_reaction_baseline.tsv",
+      "rows": 4046,
+      "sha256": "0fb034fddea8adbd7163e3654a9637b4e76a49313c24be81d20376c242f13e40"
+    },
+    "readme": {
+      "bytes": 1755,
+      "path": "reports/hx308-v02-baseline/README.md",
+      "sha256": "7a2c3077e2d578dcf1f3c86e1ebe3f17fac70b1f2f2c9c14fd5b763d3fae57db"
+    },
+    "schema": {
+      "bytes": 2822,
+      "path": "reports/hx308-v02-baseline/baseline_schema.json",
+      "sha256": "66d7c6e7dd81726b3d759341f1903b954abef739ddbe8aefdfa925d68bfa0bf3"
+    },
+    "unresolved_registry": {
+      "bytes": 695223,
+      "path": "reports/hx308-v02-baseline/v01_unresolved_registry.tsv",
+      "rows": 1052,
+      "sha256": "f5e548966e14f88de98b7a405992e53e2660df53bee6747ac8047ccc22ca6a4a"
+    }
+  },
+  "build_command": "python scripts/build_hx308_v02_baseline.py",
+  "bundle_version": "iHX308-v0.2-step0-step1-baseline-v1",
+  "configuration": {
+    "priority_rules": {
+      "bytes": 1269,
+      "path": "config/hx308_v02_priority_rules.tsv",
+      "rows": 5,
+      "sha256": "8b2ebbaff6844a1090210ab89bfec717fa49888e8c226c044c1a20f3997f7aae"
+    },
+    "scoring_policy": {
+      "bytes": 2461,
+      "path": "config/hx308_v02_evidence_scoring_policy.tsv",
+      "rows": 10,
+      "sha256": "68b3a96a3e369353101c73ac7cf169735b4766b1a54438e34136c29e09ca31fc",
+      "weight_sums": {
+        "gene": 1.0,
+        "reaction": 1.0
+      }
+    },
+    "status_crosswalk": {
+      "bytes": 1520,
+      "path": "config/hx308_v02_status_crosswalk.tsv",
+      "rows": 14,
+      "sha256": "732b2e9bf254aafbf523562c009cf917e0dc3444ee73404d2526a5785906d503"
+    }
+  },
+  "counts": {
+    "full_reactions": 4046,
+    "full_static_charge_balance": {
+      "balanced": 3269,
+      "not_applicable_modeling_construct": 512,
+      "unbalanced": 265
+    },
+    "full_static_mass_balance": {
+      "balanced": 2785,
+      "incomplete_generic_formula": 486,
+      "incomplete_missing_formula": 103,
+      "not_applicable_modeling_construct": 512,
+      "unbalanced": 160
+    },
+    "priority": {
+      "P0": 497,
+      "P1": 893,
+      "P2": 467,
+      "P3": 289,
+      "P4": 1900
+    },
+    "simulation_ready_reactions": 2988,
+    "tasks": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_CONFIGURED": 7,
+      "PASS": 10
+    },
+    "unaccepted_reactions": 1058,
+    "unresolved_retained_disabled": 1052,
+    "v01_bundle_unattributed_source": 2095,
+    "v01_high_confidence": "not_applicable_no_artifact"
+  },
+  "generated_date": "2026-07-17",
+  "limitations": [
+    "No v0.1 high-confidence model exists; membership is explicitly not_applicable.",
+    "Canonical SBML revalidation remains blocked because the Git LFS client is not installed.",
+    "MEMOTE reaction lists are frozen v0.1 evidence, not recomputed v0.2 results."
+  ],
+  "qa_status": "PASS_STEP0_STEP1_BASELINE",
+  "source_commit_at_build": "84a53762ccccf2c9a9d37536a8a4c84e16e6b20c",
+  "source_state": "working_tree_based_on_source_commit; builder and generated artifacts are committed together after validation",
+  "v01_baseline_commit": "b47fa90",
+  "v01_baseline_tag": "ihx308-v0.1-stage1.1-baseline"
+}

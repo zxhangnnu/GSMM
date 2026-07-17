@@ -1,0 +1,55 @@
+{
+  "baseline_model": "iHX308-GEM-v0.1-simulation-ready",
+  "baseline_role": "engineering_accepted_chemistry_repair_draft",
+  "canonical_sbml_revalidation": "blocked_git_lfs_client_missing",
+  "full_static_balance_classification": {
+    "charge": {
+      "balanced": 3269,
+      "not_applicable_modeling_construct": 512,
+      "unbalanced": 265
+    },
+    "mass": {
+      "balanced": 2785,
+      "incomplete_generic_formula": 486,
+      "incomplete_missing_formula": 103,
+      "not_applicable_modeling_construct": 512,
+      "unbalanced": 160
+    },
+    "note": "Full includes inactive retained candidates; MEMOTE counts above describe simulation-ready only and use MEMOTE exclusions."
+  },
+  "memote": {
+    "blocked_reactions": 864,
+    "energy_cycle_failed_couples": [
+      "MNXM21"
+    ],
+    "energy_cycle_reactions": 146,
+    "mass_balance_failure_reactions": 7,
+    "scored_report_path": "reports/hx308-stage1-chemistry-repair/memote/memote.scored.json.gz",
+    "scored_report_sha256": "cce00323e80347105d4cad22a3fe9a844c17a20d8e2736fbd8f782b6f072b8d8",
+    "stoichiometric_cycle_reactions": 402,
+    "total_score": 0.8958743038684406,
+    "version": "0.17.0"
+  },
+  "metabolic_tasks": {
+    "not_configured_task_ids": [
+      "BETA_OXIDATION_MITOCHONDRION",
+      "BETA_OXIDATION_PEROXISOME",
+      "BIOMASS_PRECURSORS",
+      "DPA_SYNTHESIS",
+      "FATTY_ACID_DEGRADATION",
+      "FATTY_ACID_SYNTHESIS",
+      "TAG_SYNTHESIS"
+    ],
+    "required_task_gate": "INCOMPLETE",
+    "status_counts": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_CONFIGURED": 7,
+      "PASS": 10
+    }
+  },
+  "provenance": {
+    "fallback_source_label": "iHX308_v0.1_bundle_unattributed",
+    "reactions_without_original_model_annotation": 2095
+  }
+}

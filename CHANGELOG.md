@@ -6,6 +6,8 @@
 
 ### Added
 
+- 增加 iHX308 v0.2 Step 0/1 可重现基线构建器：逐项校验 v0.1 tag、manifest 工件、9,326 蛋白输入、Full/simulation-ready 集合差、1,058/1,052 裁决和 10/7 任务状态；将冻结 MEMOTE 的质量错误、blocked、计量循环和能量循环逐反应证据固化为 4,046 行反应基线及 P0–P4 队列，并显式记录 v0.1 high-confidence 为 `not_applicable`。
+- 增加 v0.2 gene/reaction 证据评分权重、运行/观察状态 crosswalk 和脂质/PUFA/甾醇/萜类/β-氧化优先级配置，所有权重、去相关和枚举规则均进入版本控制而非脚本暗藏。
 - 增加 iHX308 v0.2 证据进化与网络补全正式执行协议，冻结 v0.1 工程基线、最新稳定参考模型策略、蛋白/脂质输入触发器、证据可用性与相关性、GPR 聚合、化学/模拟双轴状态、三模型集合不变量，以及相对 v0.1 的逐任务改进门禁。
 - 将提交门禁改为 `routine`/`major` 风险分级：只有严格白名单内、规模受限、普通文件且非 Git LFS 的非实质小修通过自动检查后可直接提交；模型、数据、代码、科学结论、协议、治理、发布和其他重大变更继续执行独立子智能体 tree/message 绑定审查；政策生效后的提交强制声明 scope，所有分支仍保留合并前独立累计验收。
 - 增加与 `main` 分支保护同名的 GitHub Actions 检查，验证 PR/push 提交的 Conventional Commit 字段、独立审查 tree/message 绑定、diff hygiene、敏感路径、大文件和 Git LFS pointer，避免缺失状态检查永久阻塞受审查 PR。

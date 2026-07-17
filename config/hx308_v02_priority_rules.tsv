@@ -1,0 +1,6 @@
+rule_id	priority	module	pattern_fields	pattern	reason	order
+P1_LIPID	P1	lipid_metabolism	reaction_id;name;subsystem;equation	(?i)(lipid|phospholipid|fatty[ _-]?acid|(?<!methyl)malonyl|glycerolipid|glycerophospholipid|triacyl|diacyl|monoacyl|acyl[- ]?CoA|acyl[- ]?ACP|acyl[- ]?carrier|acylglycer|phosphatid|\bTAG\b|\bDAG\b|\bPA\b|\bLPA\b|cardiolipin|ceramide|sphingo)	Target v0.2 lipid network or its precursor/carrier chemistry	10
+P1_PUFA	P1	pufa	reaction_id;name;subsystem;equation	(?i)(\bPUFA\b|polyunsatur|docosa|eicosa|\bDHA\b|\bEPA\b|\bDPA\b|elongase|desaturase|\bpfa[abc]\b|polyketide synthase)	Target PUFA synthesis, identity or carrier route	20
+P1_STEROL	P1	sterol	reaction_id;name;subsystem;equation	(?i)(sterol|cholesterol|ergosterol|lanosterol|squalene)	Target sterol branch	30
+P1_TERPENOID	P1	terpenoid	reaction_id;name;subsystem;equation	(?i)(terpenoid backbone|sesquiterpenoid|triterpenoid|monoterpenoid|diterpenoid|isopren|mevalon|carot|farnesyl|geranyl|prenyl|\bIPP\b|\bDMAPP\b|\bFPP\b|\bGPP\b|\bGGPP\b)	Target terpenoid branch or precursor supply	40
+P1_BETA_OX	P1	beta_oxidation	reaction_id;name;subsystem;equation	(?i)(beta[ _-]?oxid|\bECOAH|\bACOX|carnitin|acyl.?coa oxid|peroxisom)	Target beta-oxidation, peroxisomal route or carnitine transport	50

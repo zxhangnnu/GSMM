@@ -1,0 +1,116 @@
+{
+  "missing_value_rule": "Empty string means not recorded; canonical NA states are explicit enumerations.",
+  "schema_version": "1.0.0",
+  "tables": {
+    "v01_reaction_baseline.tsv": {
+      "enums": {
+        "in_v01_high_confidence": [
+          "not_applicable"
+        ],
+        "observation_status": [
+          "hit",
+          "no_hit"
+        ],
+        "priority": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "source_run_status": [
+          "completed"
+        ]
+      },
+      "primary_key": [
+        "reaction_id"
+      ],
+      "required_columns": [
+        "reaction_id",
+        "name",
+        "subsystem",
+        "equation",
+        "lower_bound",
+        "upper_bound",
+        "direction",
+        "compartments",
+        "boundary",
+        "modeling_construct",
+        "gpr",
+        "candidate_gpr",
+        "gene_ids",
+        "gene_count",
+        "complex_status",
+        "in_v01_full",
+        "in_v01_simulation_ready",
+        "in_v01_high_confidence",
+        "simulation_status",
+        "chemistry_status",
+        "mass_balance_status",
+        "charge_balance_status",
+        "memote_mass_balance_failure",
+        "blocked_status",
+        "stoichiometric_cycle_status",
+        "energy_cycle_status",
+        "source_model",
+        "source_reaction_id",
+        "reaction_cluster_id",
+        "existing_decision_id",
+        "existing_chemistry_decision",
+        "existing_reactivation_decision",
+        "existing_reason_codes",
+        "task_ids",
+        "task_link_methods",
+        "not_configured_task_ids",
+        "target_modules",
+        "priority",
+        "priority_reason",
+        "source_run_status",
+        "observation_status",
+        "baseline_evidence_source"
+      ],
+      "row_expectation": 4046
+    },
+    "v01_unresolved_registry.tsv": {
+      "filter": "chemistry_decision == unresolved_retained_disabled",
+      "primary_key": [
+        "decision_id"
+      ],
+      "row_expectation": 1052
+    },
+    "v02_priority_backlog.tsv": {
+      "enums": {
+        "priority": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      },
+      "primary_key": [
+        "reaction_id"
+      ],
+      "required_columns": [
+        "reaction_id",
+        "priority",
+        "priority_reason",
+        "target_modules",
+        "simulation_status",
+        "mass_balance_status",
+        "charge_balance_status",
+        "blocked_status",
+        "stoichiometric_cycle_status",
+        "energy_cycle_status",
+        "task_ids",
+        "task_link_methods",
+        "not_configured_task_ids",
+        "existing_chemistry_decision",
+        "source_model",
+        "source_reaction_id",
+        "reaction_cluster_id"
+      ],
+      "row_expectation": 4046
+    }
+  }
+}
