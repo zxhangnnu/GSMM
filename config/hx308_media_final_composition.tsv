@@ -1,0 +1,30 @@
+medium_id	component_order	component_name	formula_or_product	final_concentration_value	final_concentration_unit	final_concentration_g_l	confidence	confirmation_status	model_mapping_status	notes
+HX308_seed_v2	1	sodium sulfate	Na2SO4	20	g/L	20	high	transcribed	chemical_identity_ready	按手写无水形式记录；实际试剂水合形式仍可核对。
+HX308_seed_v2	2	magnesium sulfate heptahydrate	MgSO4·7H2O	4.8	g/L	4.8	high	transcribed	chemical_identity_ready	无额外备注。
+HX308_seed_v2	3	ammonium sulfate	(NH4)2SO4	4.8	g/L	4.8	high	transcribed	chemical_identity_ready	无额外备注。
+HX308_seed_v2	4	sodium chloride	NaCl	1.25	g/L	1.25	high	confirmed_by_user	chemical_identity_ready	无额外备注。
+HX308_seed_v2	5	potassium chloride	KCl	1	g/L	1	high	transcribed	chemical_identity_ready	无额外备注。
+HX308_seed_v2	6	monosodium glutamate	monosodium glutamate	20	g/L	20	high	confirmed_by_user	needs_hydrate_or_product_for_molar_conversion	“味精”已确认为谷氨酸钠。
+HX308_seed_v2	7	glucose	glucose	50	g/L	50	high	transcribed	chemical_identity_ready	无额外备注。
+HX308_seed_v2	8	potassium dihydrogen phosphate	KH2PO4	4	g/L	4	high	transcribed	chemical_identity_ready	无额外备注。
+HX308_seed_v2	9	yeast extract	yeast extract	4	g/L	4	high	confirmed_by_user	complex_component	“酵母粉”已确认为酵母提取物。
+HX308_seed_v2	10	vitamin B1	vitamin B1 stock	1	mg/L	0.001	high	confirmed_by_user	vitamin_family_confirmed_exact_compound_unknown	最终浓度1 mg/L；盐型/具体化合物和母液信息尚缺。
+HX308_seed_v2	11	vitamin B6	vitamin B6 stock	1	mg/L	0.001	high	confirmed_by_user	vitamin_family_confirmed_exact_compound_unknown	最终浓度1 mg/L；具体维生素B6形式和母液信息尚缺。
+HX308_seed_v2	12	vitamin B12	vitamin B12 stock	1	mg/L	0.001	high	confirmed_by_user	vitamin_family_confirmed_exact_compound_unknown	最终浓度1 mg/L；具体维生素B12形式和母液信息尚缺。
+HX308_seed_v2	13	manganese chloride	MnCl2 (hydrate unspecified)	0.008	g/L	0.008	medium	derived_from_1ml_per_l_stock	needs_hydrate_confirmation	由8 g/L母液按1 mL/L加入换算。
+HX308_seed_v2	14	zinc sulfate	ZnSO4 (hydrate unspecified)	0.008	g/L	0.008	medium	derived_from_1ml_per_l_stock	needs_hydrate_confirmation	由8 g/L母液按1 mL/L加入换算。
+HX308_seed_v2	15	cobalt chloride	CoCl2 (hydrate unspecified)	0.0001	g/L	0.0001	medium	derived_from_1ml_per_l_stock	needs_hydrate_confirmation	由0.1 g/L母液按1 mL/L加入换算。
+HX308_seed_v2	16	sodium molybdate candidate	Na2MoO4? (exact formula unclear)	0.0001	g/L	0.0001	low	derived_from_1ml_per_l_stock	needs_identity_and_hydrate_confirmation	原图疑似钼酸钠；只换算质量稀释，不作摩尔换算。
+HX308_seed_v2	17	copper sulfate	CuSO4 (hydrate unspecified)	0.006	g/L	0.006	medium	derived_from_1ml_per_l_stock	needs_hydrate_confirmation	由6 g/L母液按1 mL/L加入换算。
+HX308_seed_v2	18	nickel sulfate	NiSO4 (hydrate unspecified)	0.006	g/L	0.006	medium	derived_from_1ml_per_l_stock	needs_hydrate_confirmation	由6 g/L母液按1 mL/L加入换算。
+HX308_seed_v2	19	iron(II) sulfate	FeSO4 (hydrate unspecified)	0.02	g/L	0.02	medium	derived_from_1ml_per_l_stock	needs_hydrate_confirmation	由20 g/L母液按1 mL/L加入换算。
+HX308_seed_v2	20	concentrated sulfuric acid	concentrated H2SO4	0.01	mL/L		high	derived_from_1ml_per_l_stock	not_a_nutrient_exchange	由母液10 mL/L按1 mL/L加入换算；实际浓度/等级未提供。
+HX308_GPYS_GLC50	1	glucose	glucose	50	g/L	50	high	confirmed_by_user	chemical_identity_ready	无额外备注。
+HX308_GPYS_GLC50	2	tryptone	tryptone	10	g/L	10	high	confirmed_by_user	complex_component	无额外备注。
+HX308_GPYS_GLC50	3	yeast extract	yeast extract	5	g/L	5	high	confirmed_by_user	complex_component	无额外备注。
+HX308_GPYS_GLC50	4	sea salt	sea salt	20	g/L	20	high	confirmed_by_user	complex_component_needs_product_definition	无额外备注。
+HX308_SD_GLC40	1	yeast nitrogen base	YNB	6.7	g/L	6.7	high	confirmed_by_user	needs_product_definition	需厂家、货号、是否含氨基酸/硫酸铵。
+HX308_SD_GLC40	2	glucose	glucose	40	g/L	40	high	confirmed_by_user	chemical_identity_ready	无额外备注。
+HX308_YPD_GLC20	1	yeast extract	yeast extract	10	g/L	10	high	confirmed_by_user	complex_component	无额外备注。
+HX308_YPD_GLC20	2	peptone	peptone	20	g/L	20	high	confirmed_by_user	complex_component	无额外备注。
+HX308_YPD_GLC20	3	glucose	glucose	20	g/L	20	high	confirmed_by_user	chemical_identity_ready	无额外备注。

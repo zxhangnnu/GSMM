@@ -1,0 +1,10 @@
+metabolic_category	A_reaction_resolved_multi_evidence	B_ec_or_transport_resolved_multi_evidence	C_family_level_multi_evidence	D_interpro_discovery_only	D_single_dimension_candidate	accepted_stage1_gpr_gene	candidate_genes	family_level_requires_reaction_chemistry_identification	reference_chemistry_candidate_without_template_leaf_mapping	reference_external_specific_chemistry_candidate	reference_scaffold_candidate_unaccepted
+amino_acid	625	474	137	177	37	110	1450	758	68	76	438
+carbohydrate	284	57	57	28	1	46	427	120	26	61	174
+cofactor_vitamin	678	109	118	67	15	106	987	234	61	82	504
+energy	58	47	11	7		11	123	19	9	1	83
+lipid	337	120	54	58	12	17	581	202	43	42	277
+nucleotide	311	95	36	93	12	57	547	201	25	66	198
+other_metabolic	128	595	251	647	136	7	1757	1497	12	57	184
+secondary_metabolism	582	4	14	6	1	104	607	12	56	48	387
+transport	173	606	147	170	88	25	1184	792	27	28	312

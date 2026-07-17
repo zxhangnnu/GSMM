@@ -1,0 +1,26 @@
+##gff-version 3
+Contig14	miniprot	mRNA	981959	990689	14325	-	.	ID=MP000001;Rank=1;Identity=1.0000;Positive=1.0000;Target=A1592 1 2876
+Contig14	miniprot	CDS	988568	990689	3680	-	0	Parent=MP000001;Rank=1;Identity=1.0000;Target=A1592 1 707
+Contig14	miniprot	CDS	987514	988511	1660	-	2	Parent=MP000001;Rank=1;Identity=1.0000;Target=A1592 708 1040
+Contig14	miniprot	CDS	981959	987469	8985	-	0	Parent=MP000001;Rank=1;Identity=1.0000;Target=A1592 1041 2876
+Contig14	miniprot	stop_codon	981959	981961	0	-	0	Parent=MP000001;Rank=1
+Contig14	miniprot	mRNA	994935	1001113	10593	+	.	ID=MP000002;Rank=1;Identity=1.0000;Positive=1.0000;Target=A1593 1 2045
+Contig14	miniprot	CDS	994935	1000454	9516	+	0	Parent=MP000002;Rank=1;Identity=1.0000;Target=A1593 1 1840
+Contig14	miniprot	CDS	1000496	1001113	1077	+	0	Parent=MP000002;Rank=1;Identity=1.0000;Target=A1593 1841 2045
+Contig14	miniprot	stop_codon	1001111	1001113	0	+	0	Parent=MP000002;Rank=1
+Contig13	miniprot	mRNA	133565	138073	7876	+	.	ID=MP000003;Rank=1;Identity=1.0000;Positive=1.0000;Target=A1117 1 1502
+Contig13	miniprot	CDS	133565	138073	7876	+	0	Parent=MP000003;Rank=1;Identity=1.0000;Target=A1117 1 1502
+Contig13	miniprot	stop_codon	138071	138073	0	+	0	Parent=MP000003;Rank=1
+Contig3	miniprot	mRNA	3482599	3490262	9965	-	.	ID=MP000004;Rank=1;Identity=1.0000;Positive=1.0000;Target=A5946 1 1923
+Contig3	miniprot	CDS	3490230	3490262	53	-	0	Parent=MP000004;Rank=1;Identity=1.0000;Target=A5946 1 11
+Contig3	miniprot	CDS	3489201	3489670	892	-	0	Parent=MP000004;Rank=1;Identity=1.0000;Target=A5946 12 167
+Contig3	miniprot	CDS	3488612	3489059	769	-	1	Parent=MP000004;Rank=1;Identity=1.0000;Target=A5946 168 317
+Contig3	miniprot	CDS	3484887	3488249	5638	-	0	Parent=MP000004;Rank=1;Identity=1.0000;Target=A5946 318 1438
+Contig3	miniprot	CDS	3484207	3484339	241	-	0	Parent=MP000004;Rank=1;Identity=1.0000;Target=A5946 1439 1482
+Contig3	miniprot	CDS	3482599	3483923	2372	-	2	Parent=MP000004;Rank=1;Identity=1.0000;Target=A5946 1483 1923
+Contig3	miniprot	stop_codon	3482599	3482601	0	-	0	Parent=MP000004;Rank=1
+Contig1	miniprot	mRNA	275835	288201	20820	-	.	ID=MP000005;Rank=1;Identity=0.9990;Positive=0.9993;Target=A3492 1 4075
+Contig1	miniprot	CDS	281294	288201	11723	-	0	Parent=MP000005;Rank=1;Identity=0.9983;Target=A3492 1 2302
+Contig1	miniprot	CDS	280954	281198	420	-	1	Parent=MP000005;Rank=1;Identity=1.0000;Target=A3492 2303 2384
+Contig1	miniprot	CDS	275835	280909	8677	-	2	Parent=MP000005;Rank=1;Identity=1.0000;Target=A3492 2385 4075
+Contig1	miniprot	stop_codon	275835	275837	0	-	0	Parent=MP000005;Rank=1

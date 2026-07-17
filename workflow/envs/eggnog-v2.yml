@@ -1,0 +1,7 @@
+name: hx308-eggnog-v2
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - eggnog-mapper=2.1.15
+  - openpyxl=3.1.5

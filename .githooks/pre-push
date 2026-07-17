@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+zero="0000000000000000000000000000000000000000"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [[ "$remote_ref" == "refs/heads/main" || "$remote_ref" == "refs/heads/master" ]]; then
+    if [[ "${GSMM_ALLOW_INITIAL_MAIN_PUSH:-0}" == "1" && "$remote_sha" == "$zero" ]]; then
+      echo "Allowing the one-time initial main push."
+      continue
+    fi
+    echo "ERROR: Direct pushes to the default branch are forbidden; use an approved PR." >&2
+    exit 1
+  fi
+done

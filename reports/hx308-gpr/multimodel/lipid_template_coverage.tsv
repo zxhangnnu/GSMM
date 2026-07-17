@@ -1,0 +1,9 @@
+lipid_category	template_reactions	models_and_reaction_counts	reactions_with_gpr	reactions_with_any_hx_candidate	reactions_with_any_rbh_candidate	orthology_leaf_classification_counts	boolean_profile_counts	reaction_clusters	clusters_with_boolean_profile_conflict	clusters_with_gpr_presence_conflict	interpretation
+PUFA_synthase	126	iCS1079:22;iCY1170_DHA:26;iVS1191:78	105	126	27	one_way:50;rbh:210	and_only:78;mixed:17;no_gpr:21;single:10	124	10	1	Preserve model rules, but adjudicate PfaA/PfaB/PfaC separately from PPTase activation dependency.
+FAS	58	iCS1079:11;iCY1170_DHA:12;iVS1191:35	58	58	23	rbh:53	and_only:21;or_only:21;single:16	34	11	1	A3492 is a single-chain multifunctional FAS candidate; acetyl-CoA carboxylase remains a separate enzyme.
+ELO	23	iCS1079:12;iCY1170_DHA:10;iVS1191:1	21	23	20	rbh:22	no_gpr:2;or_only:2;single:19	19	0	0	EC/family matches do not establish acyl-chain length or double-bond substrate specificity.
+DES	46	iCS1079:17;iCY1170_DHA:12;iVS1191:17	39	30	18	rbh:26;unmapped:4	no_gpr:7;or_only:9;single:30	35	4	3	Regioselectivity and substrate class require phylogeny, motifs, topology and gene-model review.
+TAG	7	iCY1170_DHA:4;iVS1191:3	7	7	4	rbh:8	or_only:3;single:4	6	0	0	DGAT/PDAT/lipase paralogs require reaction-class and compartment adjudication.
+PL	128	iCS1079:30;iCY1170_DHA:47;iVS1191:51	108	101	60	ambiguous:1;one_way:6;rbh:115;unmapped:8	no_gpr:20;or_only:64;single:44	90	9	2	Broad phospholipid enzyme families cannot be reduced to shared EC or KO alone.
+lipolysis	68	iCS1079:26;iCY1170_DHA:29;iVS1191:13	67	58	53	rbh:65;unmapped:1	no_gpr:1;or_only:8;single:59	52	0	0	Low direct mapping coverage reflects nonspecific lipase names and incomplete orthology, not pathway absence.
+beta_oxidation	162	iCS1079:60;iCY1170_DHA:39;iVS1191:63	141	162	78	ambiguous:42;rbh:572	mixed:18;no_gpr:21;or_only:97;single:26	104	15	14	High candidate coverage contains many paralogs; peroxisomal versus mitochondrial logic remains unresolved.

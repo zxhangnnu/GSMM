@@ -1,0 +1,52 @@
+{
+  "compound_xref_status_counts": {
+    "ambiguous_merge": 4,
+    "missing": 971,
+    "one_to_one": 3740
+  },
+  "counts": {
+    "balanced_mnxref_records": 73,
+    "disabled_model_reactions": 1058,
+    "exact_undirected_equation_matches": 25,
+    "output_rows": 1058,
+    "transport_mnxref_records": 0
+  },
+  "equation_match_counts": {
+    "false": 66,
+    "not_tested": 967,
+    "true": 25
+  },
+  "input_sha256": {
+    "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/chemistry-repair-resources/metanetx/4.5/chem_prop.tsv": "8463f8ee94a1eaec6d6820a05bf09455675a9eb41ac72230dd0d85c9d6c800d2",
+    "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/chemistry-repair-resources/metanetx/4.5/chem_xref.tsv": "ba2451ffd9ba3342f8a64a966f8540d08ca82d9f70a28ee84a03aeb0bf6ed135",
+    "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/chemistry-repair-resources/metanetx/4.5/reac_prop.tsv": "8582cc187d03ce127f8e914f8f298282ac9036f1448918117af044ac55b980db",
+    "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/chemistry-repair-resources/metanetx/4.5/reac_xref.tsv": "2610e2998f582043a4e9d1a8ce42b7a8f4e2480e54d03ded26a7e83fd401f229",
+    "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/gpr/multimodel/reaction_template_ledger.tsv": "f573bc00e19c92ef55cc0256bb82289713e60727773914792a49c1153ff2ba11",
+    "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/iHX308-GENRE-v0.1-full-reconstruction.xml": "06cb86e33e851fa5e08a5a8f8f3d325edb32a056bd46001f1f5a85f48d69e51e"
+  },
+  "mnxref_release": "4.5",
+  "policy": {
+    "direction_supported": false,
+    "exact_identifiers_only": true,
+    "mnxref_direction_used_for_bounds": false,
+    "mnxref_equations_undirected": true,
+    "model_mutated": false,
+    "name_join_used": false
+  },
+  "reaction_xref_status_counts": {
+    "ambiguous_merge": 8,
+    "missing": 946,
+    "one_to_one": 104
+  },
+  "state_counts": {
+    "compound_xref_unresolved_or_ambiguous": 8,
+    "equation_mismatch": 66,
+    "exact_undirected_chemistry_match": 25,
+    "reaction_xref_unresolved_or_ambiguous": 954,
+    "template_chemistry_signature_missing;model_metabolite_exact_xref_missing:ms_cpd00001[c]": 1,
+    "template_chemistry_signature_missing;model_metabolite_exact_xref_missing:ms_cpd00008[c]": 1,
+    "template_chemistry_signature_missing;model_metabolite_exact_xref_missing:ms_cpd00013[c]": 1,
+    "template_chemistry_signature_missing;model_metabolite_exact_xref_missing:ms_cpd00031[m]": 1,
+    "template_chemistry_signature_missing;model_metabolite_exact_xref_missing:ms_cpd00498[c]": 1
+  }
+}

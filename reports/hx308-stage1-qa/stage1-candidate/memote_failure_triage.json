@@ -1,0 +1,3803 @@
+{
+  "summary": {
+    "failed_rows": 135,
+    "unique_failed_tests": 41,
+    "inherited_failed_rows": 110,
+    "candidate_new_failed_rows": 25,
+    "counts_by_category": {
+      "biomass": 26,
+      "gene_annotations": 21,
+      "gpr_and_duplicates": 1,
+      "gpr_coverage": 1,
+      "identifier_convention": 2,
+      "matrix_conditioning": 1,
+      "medium_and_biomass": 18,
+      "medium_and_thermodynamics": 1,
+      "metabolite_annotations": 13,
+      "metabolite_chemistry": 1,
+      "network_topology": 5,
+      "reaction_annotations": 14,
+      "reaction_chemistry": 2,
+      "sbo_metadata_and_tool_assertion": 2,
+      "thermodynamic_consistency": 1,
+      "tool_assertion": 15,
+      "tool_runtime": 1,
+      "tool_runtime_and_medium": 9,
+      "transport_gpr": 1
+    },
+    "counts_by_priority": {
+      "P0": 30,
+      "P1": 34,
+      "P2": 37,
+      "P3": 34
+    },
+    "counts_by_stage1_safe_fix": {
+      "conditional": 57,
+      "no": 47,
+      "yes": 31
+    },
+    "counts_by_hx_experiment": {
+      "conditional": 8,
+      "no": 100,
+      "yes": 27
+    },
+    "counts_by_chemistry_curation": {
+      "conditional": 10,
+      "no": 60,
+      "yes": 65
+    },
+    "counts_by_tool_namespace": {
+      "no": 30,
+      "partial": 56,
+      "yes": 49
+    },
+    "tests": {
+      "test_absolute_extreme_coefficient_ratio": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "matrix_conditioning",
+        "root_cause": "Inherited template coefficients span 3.55e9; the smallest term must be traced before rescaling.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P2",
+        "recommended_action": "Trace the 1.023e-08 coefficient to its source and rescale only if units and mass basis remain unchanged."
+      },
+      "test_biomass_consistency": {
+        "failed_rows": 8,
+        "inherited_rows": 8,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "BIOMASS_DNA_c",
+          "BIOMASS_RNA_c",
+          "BIOMASS_carb_c",
+          "BIOMASS_cofactor_c",
+          "BIOMASS_pl_c",
+          "BIOMASS_pro_c",
+          "BIOMASS_um_c",
+          "biomass"
+        ],
+        "category": "biomass",
+        "root_cause": "The inherited hierarchical biomass pseudo-reactions include pooled species without formulae and several non-unit mass sums.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "yes"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial"
+        ],
+        "priority": "P1",
+        "recommended_action": "Replace the provisional iVS biomass with an HX composition-backed hierarchical biomass and document the normalization basis."
+      },
+      "test_biomass_default_production": {
+        "failed_rows": 9,
+        "inherited_rows": 1,
+        "candidate_new_rows": 8,
+        "parameters": [
+          "BIOMASS_DNA_c",
+          "BIOMASS_RNA_c",
+          "BIOMASS_carb_c",
+          "BIOMASS_cofactor_c",
+          "BIOMASS_ffa_c",
+          "BIOMASS_pl_c",
+          "BIOMASS_pro_c",
+          "BIOMASS_um_c",
+          "biomass"
+        ],
+        "category": "medium_and_biomass",
+        "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+        "stage1_safe_fix": [
+          "yes"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P0",
+        "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+      },
+      "test_biomass_precursors_default_production": {
+        "failed_rows": 9,
+        "inherited_rows": 2,
+        "candidate_new_rows": 7,
+        "parameters": [
+          "BIOMASS_DNA_c",
+          "BIOMASS_RNA_c",
+          "BIOMASS_carb_c",
+          "BIOMASS_cofactor_c",
+          "BIOMASS_ffa_c",
+          "BIOMASS_pl_c",
+          "BIOMASS_pro_c",
+          "BIOMASS_um_c",
+          "biomass"
+        ],
+        "category": "medium_and_biomass",
+        "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+        "stage1_safe_fix": [
+          "yes"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "conditional"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P0",
+        "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+      },
+      "test_biomass_precursors_open_production": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "BIOMASS_pro_c"
+        ],
+        "category": "biomass",
+        "root_cause": "The inherited protein pseudo-reaction consumes charged tRNAs that remain blocked even in complete medium.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "yes"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial"
+        ],
+        "priority": "P1",
+        "recommended_action": "Review the tRNA-charging network and protein biomass representation; do not add direct precursor drains."
+      },
+      "test_blocked_reactions": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "network_topology",
+        "root_cause": "The inherited scaffold contains 332 universally blocked reactions.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "conditional"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P1",
+        "recommended_action": "Classify each blocked reaction as medium-dependent, missing transport, missing chemistry, or unsupported template content before editing."
+      },
+      "test_demand_specific_sbo_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "tool_assertion",
+        "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_demand_specific_sbo_presence asserts missing_count == total_count.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+      },
+      "test_direct_metabolites_in_biomass": {
+        "failed_rows": 9,
+        "inherited_rows": 0,
+        "candidate_new_rows": 9,
+        "parameters": [
+          "BIOMASS_DNA_c",
+          "BIOMASS_RNA_c",
+          "BIOMASS_carb_c",
+          "BIOMASS_cofactor_c",
+          "BIOMASS_ffa_c",
+          "BIOMASS_pl_c",
+          "BIOMASS_pro_c",
+          "BIOMASS_um_c",
+          "biomass"
+        ],
+        "category": "tool_runtime_and_medium",
+        "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+        "stage1_safe_fix": [
+          "yes"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P0",
+        "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+      },
+      "test_essential_precursors_not_in_biomass": {
+        "failed_rows": 9,
+        "inherited_rows": 9,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "BIOMASS_DNA_c",
+          "BIOMASS_RNA_c",
+          "BIOMASS_carb_c",
+          "BIOMASS_cofactor_c",
+          "BIOMASS_ffa_c",
+          "BIOMASS_pl_c",
+          "BIOMASS_pro_c",
+          "BIOMASS_um_c",
+          "biomass"
+        ],
+        "category": "biomass",
+        "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "yes"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial"
+        ],
+        "priority": "P1",
+        "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+      },
+      "test_exchange_specific_sbo_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "tool_assertion",
+        "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_exchange_specific_sbo_presence asserts missing_count == total_count.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+      },
+      "test_fast_growth_default": {
+        "failed_rows": 9,
+        "inherited_rows": 9,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "BIOMASS_DNA_c",
+          "BIOMASS_RNA_c",
+          "BIOMASS_carb_c",
+          "BIOMASS_cofactor_c",
+          "BIOMASS_ffa_c",
+          "BIOMASS_pl_c",
+          "BIOMASS_pro_c",
+          "BIOMASS_um_c",
+          "biomass"
+        ],
+        "category": "tool_assertion",
+        "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+      },
+      "test_find_deadends": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "network_topology",
+        "root_cause": "The inherited scaffold contains 113 metabolites that are not consumed.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "conditional"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P2",
+        "recommended_action": "Trace dead ends pathway-by-pathway and prioritize biomass, lipid, redox, and transport-connected metabolites."
+      },
+      "test_find_medium_metabolites": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "tool_runtime",
+        "root_cause": "MEMOTE 0.17.0 divides an integer by a list returned by its own external-metabolite helper and raises TypeError.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Use the project medium audit as authoritative and record this MEMOTE/Cobra compatibility defect."
+      },
+      "test_find_metabolites_not_consumed_with_open_bounds": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "network_topology",
+        "root_cause": "Even complete medium leaves 484 metabolites unconsumable in the inherited network.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "conditional"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P2",
+        "recommended_action": "Audit reaction direction, compartment links, sinks, and unsupported metabolites; never add blanket drains."
+      },
+      "test_find_metabolites_not_produced_with_open_bounds": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "network_topology",
+        "root_cause": "Even complete medium leaves 458 metabolites unproducible in the inherited network.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "conditional"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P2",
+        "recommended_action": "Audit missing reactions, directionality, compartment links, and medium assumptions with pathway evidence."
+      },
+      "test_find_orphans": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "network_topology",
+        "root_cause": "The inherited scaffold contains 101 metabolites that are not produced.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "conditional"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P2",
+        "recommended_action": "Curate upstream chemistry/transport or remove unsupported isolated template reactions with provenance."
+      },
+      "test_find_reactions_unbounded_flux_default_condition": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "medium_and_thermodynamics",
+        "root_cause": "With all uptake closed the candidate objective is infeasible, and MEMOTE assigns metric 1.0; the iVS baseline also has 24.88% unbounded nonblocked reactions.",
+        "stage1_safe_fix": [
+          "yes"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial"
+        ],
+        "priority": "P0",
+        "recommended_action": "Apply a bounded HX default medium, rerun, then curate any remaining unbounded cycles and missing thermodynamic constraints."
+      },
+      "test_find_reactions_with_identical_genes": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "gpr_and_duplicates",
+        "root_cause": "Many reactions share identical GPRs; this can reflect multifunctional enzymes or duplicated chemistry rather than an error.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial"
+        ],
+        "priority": "P2",
+        "recommended_action": "Review groups for true duplicate chemistry while preserving legitimate promiscuity and pathway series."
+      },
+      "test_find_reactions_with_partially_identical_annotations": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "reaction_annotations",
+        "root_cause": "Overlapping external reaction annotations identify candidate duplicates but do not prove stoichiometric identity.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial"
+        ],
+        "priority": "P2",
+        "recommended_action": "Compare compartment, protonation, stoichiometry, direction, and evidence before merging any reactions."
+      },
+      "test_find_stoichiometrically_balanced_cycles": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "thermodynamic_consistency",
+        "root_cause": "The inherited scaffold has 168 reactions in stoichiometrically balanced cycles.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "conditional"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P1",
+        "recommended_action": "Resolve cycle directionality and transport energetics using Rhea/MetaCyc evidence before accepting flux predictions."
+      },
+      "test_find_unique_metabolites": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "identifier_convention",
+        "root_cause": "MEMOTE cannot collapse the inherited bracketed/custom metabolite IDs across compartments, so it labels all 1,657 as unique.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "conditional"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Use exact chemical cross-references for identity checks; do not rename stable model IDs solely to satisfy this heuristic."
+      },
+      "test_gam_in_biomass": {
+        "failed_rows": 8,
+        "inherited_rows": 8,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "BIOMASS_DNA_c",
+          "BIOMASS_RNA_c",
+          "BIOMASS_carb_c",
+          "BIOMASS_cofactor_c",
+          "BIOMASS_ffa_c",
+          "BIOMASS_pl_c",
+          "BIOMASS_um_c",
+          "biomass"
+        ],
+        "category": "biomass",
+        "root_cause": "Only one inherited protein/biomass-like reaction carries GAM; MEMOTE requires GAM in every reaction detected as biomass, including helper reactions.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "yes"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial"
+        ],
+        "priority": "P1",
+        "recommended_action": "Estimate HX GAM and place it once in the true biomass objective; do not duplicate GAM merely to satisfy helper-reaction tests."
+      },
+      "test_gene_product_annotation_overview": {
+        "failed_rows": 10,
+        "inherited_rows": 10,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "asap",
+          "ccds",
+          "ecogene",
+          "hprd",
+          "kegg.genes",
+          "ncbigene",
+          "ncbigi",
+          "ncbiprotein",
+          "refseq",
+          "uniprot"
+        ],
+        "category": "gene_annotations",
+        "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial",
+          "yes"
+        ],
+        "priority": "P2",
+        "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+      },
+      "test_gene_product_annotation_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 0,
+        "candidate_new_rows": 1,
+        "parameters": [
+          ""
+        ],
+        "category": "gene_annotations",
+        "root_cause": "All 202 accepted HX genes lack an SBML annotation mapping after template genes were removed.",
+        "stage1_safe_fix": [
+          "yes"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P0",
+        "recommended_action": "Add SBO:0000243 plus evidence-backed HX locus/KO/EC cross-references; never attach the accession of a homolog as if it were HX."
+      },
+      "test_gene_product_annotation_wrong_ids": {
+        "failed_rows": 10,
+        "inherited_rows": 10,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "asap",
+          "ccds",
+          "ecogene",
+          "hprd",
+          "kegg.genes",
+          "ncbigene",
+          "ncbigi",
+          "ncbiprotein",
+          "refseq",
+          "uniprot"
+        ],
+        "category": "gene_annotations",
+        "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial",
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+      },
+      "test_gene_protein_reaction_rule_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "gpr_coverage",
+        "root_cause": "Template GPRs were deliberately removed; 1,392 reactions remain without an accepted HX GPR instead of inheriting unsupported T66 genes.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "conditional"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P0",
+        "recommended_action": "Expand HX GPRs only through accepted orthology, KO/domain, localization, and manual lipid evidence."
+      },
+      "test_metabolic_reaction_specific_sbo_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "sbo_metadata_and_tool_assertion",
+        "root_cause": "One candidate metabolic reaction lacks the expected SBO term, but MEMOTE 0.17.0 also inverts the pass assertion for this test.",
+        "stage1_safe_fix": [
+          "yes"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P1",
+        "recommended_action": "Add the correct SBO term to the single missing reaction and verify coverage with an independent local check."
+      },
+      "test_metabolite_annotation_overview": {
+        "failed_rows": 11,
+        "inherited_rows": 11,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "bigg.metabolite",
+          "biocyc",
+          "chebi",
+          "hmdb",
+          "inchi",
+          "inchikey",
+          "kegg.compound",
+          "metanetx.chemical",
+          "pubchem.compound",
+          "reactome",
+          "seed.compound"
+        ],
+        "category": "metabolite_annotations",
+        "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial",
+          "yes"
+        ],
+        "priority": "P2",
+        "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+      },
+      "test_metabolite_annotation_wrong_ids": {
+        "failed_rows": 2,
+        "inherited_rows": 2,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "pubchem.compound",
+          "reactome"
+        ],
+        "category": "metabolite_annotations",
+        "root_cause": "The reported PubChem/Reactome conformity failures are caused by absent annotations, not malformed identifiers.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Distinguish missing optional namespaces from malformed present identifiers; populate only exact mappings."
+      },
+      "test_metabolite_id_namespace_consistency": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "identifier_convention",
+        "root_cause": "MEMOTE selects PubChem as a putative namespace although no PubChem annotations exist, then penalizes all custom internal IDs.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Keep stable internal IDs and enforce identity through annotations and a project namespace audit."
+      },
+      "test_metabolite_sbo_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "tool_assertion",
+        "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_metabolite_sbo_presence asserts missing_count == total_count.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+      },
+      "test_metabolite_specific_sbo_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "tool_assertion",
+        "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_metabolite_specific_sbo_presence asserts missing_count == total_count.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+      },
+      "test_metabolites_formula_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "metabolite_chemistry",
+        "root_cause": "Nine pooled biomass/pseudo-metabolites have no elemental formula.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "yes"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial"
+        ],
+        "priority": "P1",
+        "recommended_action": "Represent pooled biomass species explicitly as pseudo-metabolites and validate whether formulas are meaningful before assigning any."
+      },
+      "test_reaction_annotation_overview": {
+        "failed_rows": 9,
+        "inherited_rows": 9,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "bigg.reaction",
+          "biocyc",
+          "brenda",
+          "ec-code",
+          "kegg.reaction",
+          "metanetx.reaction",
+          "reactome",
+          "rhea",
+          "seed.reaction"
+        ],
+        "category": "reaction_annotations",
+        "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "partial",
+          "yes"
+        ],
+        "priority": "P2",
+        "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+      },
+      "test_reaction_annotation_wrong_ids": {
+        "failed_rows": 4,
+        "inherited_rows": 4,
+        "candidate_new_rows": 0,
+        "parameters": [
+          "brenda",
+          "reactome",
+          "rhea",
+          "seed.reaction"
+        ],
+        "category": "reaction_annotations",
+        "root_cause": "For absent Brenda/Reactome/Rhea/SEED namespaces MEMOTE reports conformity failure even though no malformed ID exists.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Populate exact Rhea/SEED mappings where verified and treat optional namespace absence separately from identifier validity."
+      },
+      "test_reaction_charge_balance": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "reaction_chemistry",
+        "root_cause": "One inherited reaction (AUR2032) is charge-unbalanced or contains an undefined charge.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P1",
+        "recommended_action": "Resolve metabolite charge/protonation and reaction equation from primary chemistry sources."
+      },
+      "test_reaction_mass_balance": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "reaction_chemistry",
+        "root_cause": "Six inherited reactions are mass-unbalanced or contain metabolites without formulae.",
+        "stage1_safe_fix": [
+          "conditional"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P1",
+        "recommended_action": "Curate each equation and pseudo-metabolite boundary explicitly; never balance by adding arbitrary H2O/H+."
+      },
+      "test_reaction_sbo_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "tool_assertion",
+        "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_reaction_sbo_presence asserts missing_count == total_count.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+      },
+      "test_sink_specific_sbo_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "tool_assertion",
+        "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_sink_specific_sbo_presence asserts missing_count == total_count.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P3",
+        "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+      },
+      "test_transport_reaction_gpr_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "transport_gpr",
+        "root_cause": "After rejecting template genes, 361 transport reactions lack an HX transporter GPR.",
+        "stage1_safe_fix": [
+          "no"
+        ],
+        "needs_hx_experiment": [
+          "conditional"
+        ],
+        "needs_chemistry_curation": [
+          "yes"
+        ],
+        "tool_namespace_not_applicable": [
+          "no"
+        ],
+        "priority": "P1",
+        "recommended_action": "Combine TCDB/sequence/topology/localization evidence and substrate class; do not assign broad transporters by name alone."
+      },
+      "test_transport_reaction_specific_sbo_presence": {
+        "failed_rows": 1,
+        "inherited_rows": 1,
+        "candidate_new_rows": 0,
+        "parameters": [
+          ""
+        ],
+        "category": "sbo_metadata_and_tool_assertion",
+        "root_cause": "Three candidate transport reactions lack a recognized transport SBO term, while MEMOTE 0.17.0 inverts the test assertion.",
+        "stage1_safe_fix": [
+          "yes"
+        ],
+        "needs_hx_experiment": [
+          "no"
+        ],
+        "needs_chemistry_curation": [
+          "no"
+        ],
+        "tool_namespace_not_applicable": [
+          "yes"
+        ],
+        "priority": "P1",
+        "recommended_action": "Classify and annotate the three reactions, then verify independently of the inverted MEMOTE assertion."
+      }
+    }
+  },
+  "failure_set_comparison": {
+    "baseline_failed_rows": 112,
+    "candidate_failed_rows": 135,
+    "net_failed_row_change": 23,
+    "candidate_new_failed_rows": 25,
+    "baseline_failed_rows_not_failed_in_candidate": 2,
+    "candidate_new_by_test": {
+      "test_biomass_default_production": 8,
+      "test_biomass_precursors_default_production": 7,
+      "test_direct_metabolites_in_biomass": 9,
+      "test_gene_product_annotation_presence": 1
+    },
+    "baseline_not_failed_in_candidate_by_test": {
+      "test_gene_sbo_presence": 1,
+      "test_gene_specific_sbo_presence": 1
+    },
+    "candidate_new": [
+      {
+        "test_id": "test_biomass_default_production",
+        "parameter": "BIOMASS_DNA_c"
+      },
+      {
+        "test_id": "test_biomass_default_production",
+        "parameter": "BIOMASS_RNA_c"
+      },
+      {
+        "test_id": "test_biomass_default_production",
+        "parameter": "BIOMASS_carb_c"
+      },
+      {
+        "test_id": "test_biomass_default_production",
+        "parameter": "BIOMASS_ffa_c"
+      },
+      {
+        "test_id": "test_biomass_default_production",
+        "parameter": "BIOMASS_pl_c"
+      },
+      {
+        "test_id": "test_biomass_default_production",
+        "parameter": "BIOMASS_pro_c"
+      },
+      {
+        "test_id": "test_biomass_default_production",
+        "parameter": "BIOMASS_um_c"
+      },
+      {
+        "test_id": "test_biomass_default_production",
+        "parameter": "biomass"
+      },
+      {
+        "test_id": "test_biomass_precursors_default_production",
+        "parameter": "BIOMASS_DNA_c"
+      },
+      {
+        "test_id": "test_biomass_precursors_default_production",
+        "parameter": "BIOMASS_RNA_c"
+      },
+      {
+        "test_id": "test_biomass_precursors_default_production",
+        "parameter": "BIOMASS_carb_c"
+      },
+      {
+        "test_id": "test_biomass_precursors_default_production",
+        "parameter": "BIOMASS_ffa_c"
+      },
+      {
+        "test_id": "test_biomass_precursors_default_production",
+        "parameter": "BIOMASS_pl_c"
+      },
+      {
+        "test_id": "test_biomass_precursors_default_production",
+        "parameter": "BIOMASS_um_c"
+      },
+      {
+        "test_id": "test_biomass_precursors_default_production",
+        "parameter": "biomass"
+      },
+      {
+        "test_id": "test_direct_metabolites_in_biomass",
+        "parameter": "BIOMASS_DNA_c"
+      },
+      {
+        "test_id": "test_direct_metabolites_in_biomass",
+        "parameter": "BIOMASS_RNA_c"
+      },
+      {
+        "test_id": "test_direct_metabolites_in_biomass",
+        "parameter": "BIOMASS_carb_c"
+      },
+      {
+        "test_id": "test_direct_metabolites_in_biomass",
+        "parameter": "BIOMASS_cofactor_c"
+      },
+      {
+        "test_id": "test_direct_metabolites_in_biomass",
+        "parameter": "BIOMASS_ffa_c"
+      },
+      {
+        "test_id": "test_direct_metabolites_in_biomass",
+        "parameter": "BIOMASS_pl_c"
+      },
+      {
+        "test_id": "test_direct_metabolites_in_biomass",
+        "parameter": "BIOMASS_pro_c"
+      },
+      {
+        "test_id": "test_direct_metabolites_in_biomass",
+        "parameter": "BIOMASS_um_c"
+      },
+      {
+        "test_id": "test_direct_metabolites_in_biomass",
+        "parameter": "biomass"
+      },
+      {
+        "test_id": "test_gene_product_annotation_presence",
+        "parameter": ""
+      }
+    ],
+    "baseline_not_failed_in_candidate": [
+      {
+        "test_id": "test_gene_sbo_presence",
+        "parameter": ""
+      },
+      {
+        "test_id": "test_gene_specific_sbo_presence",
+        "parameter": ""
+      }
+    ],
+    "interpretation": "The two baseline SBO failures that appear resolved are inverted-assertion false passes: the candidate lacks gene SBO, so MEMOTE reports pytest pass while its numeric metric correctly lowers the score."
+  },
+  "score_delta": {
+    "denominator": 54.0,
+    "baseline_numerator": 48.66714765076932,
+    "candidate_numerator": 41.41785230508887,
+    "baseline_total_score_recomputed": 0.9012434750142467,
+    "candidate_total_score_recomputed": 0.7669972649090532,
+    "total_score_delta": -0.13424621010519355,
+    "changed_components": [
+      {
+        "section": "consistency",
+        "test_id": "test_find_reactions_unbounded_flux_default_condition",
+        "section_weight": 3.0,
+        "test_weight": 1.0,
+        "baseline_test_score": 0.751188589540412,
+        "candidate_test_score": 0.0,
+        "total_score_delta": -0.04173269941891178
+      },
+      {
+        "section": "annotation_gene",
+        "test_id": "test_gene_product_annotation_presence",
+        "section_weight": 1.0,
+        "test_weight": 1.0,
+        "baseline_test_score": 1.0,
+        "candidate_test_score": 0.0,
+        "total_score_delta": -0.018518518518518517
+      },
+      {
+        "section": "annotation_sbo",
+        "test_id": "test_metabolic_reaction_specific_sbo_presence",
+        "section_weight": 2.0,
+        "test_weight": 1.0,
+        "baseline_test_score": 0.9972202918693537,
+        "candidate_test_score": 0.9993036211699164,
+        "total_score_delta": 7.716034446528755e-05
+      },
+      {
+        "section": "annotation_sbo",
+        "test_id": "test_transport_reaction_specific_sbo_presence",
+        "section_weight": 2.0,
+        "test_weight": 1.0,
+        "baseline_test_score": 0.9927710843373494,
+        "candidate_test_score": 0.992822966507177,
+        "total_score_delta": 1.9215618454687048e-06
+      },
+      {
+        "section": "annotation_sbo",
+        "test_id": "test_gene_sbo_presence",
+        "section_weight": 2.0,
+        "test_weight": 1.0,
+        "baseline_test_score": 1.0,
+        "candidate_test_score": 0.0,
+        "total_score_delta": -0.037037037037037035
+      },
+      {
+        "section": "annotation_sbo",
+        "test_id": "test_gene_specific_sbo_presence",
+        "section_weight": 2.0,
+        "test_weight": 1.0,
+        "baseline_test_score": 1.0,
+        "candidate_test_score": 0.0,
+        "total_score_delta": -0.037037037037037035
+      }
+    ]
+  },
+  "gpr_completeness_gap": {
+    "status": "high_confidence_scaffold_mapped_core_not_complete_stage1",
+    "interpretation": "The 202 genes and 471 GPR reactions are only the accepted high-confidence core on the iVS chemistry scaffold. They are not a completeness claim and must not be described as the finished Stage1 reconstruction.",
+    "accepted_core": {
+      "genes": 202,
+      "gpr_reactions": 471,
+      "nonboundary_reactions_with_gpr_fraction": 0.2528180354267311,
+      "nonboundary_reactions_without_gpr": 1392,
+      "transport_reactions_with_gpr": 57,
+      "transport_reactions_without_gpr": 361,
+      "transport_reactions_total": 418
+    },
+    "ivs1191_reference": {
+      "declared_genes": 1191,
+      "gpr_reactions": 1630,
+      "candidate_gene_fraction_of_ivs_declared": 0.16960537363560033,
+      "candidate_gpr_reaction_fraction_of_ivs_gpr_reactions": 0.2889570552147239,
+      "warning": "Lower coverage is expected after unsupported T66 template GPRs are cleared; it remains a gap, not a success criterion."
+    },
+    "three_model_candidate_space": {
+      "unique_hx_candidate_genes": 1452,
+      "candidate_ledger_rows": 22655,
+      "template_reaction_instances_with_any_hx_candidate": 4143,
+      "reaction_clusters": 3487,
+      "candidate_gene_fraction_accepted": 0.13911845730027547,
+      "warning": "Candidates are evidence leads, not accepted GPR leaves; reaction-instance counts span three models and are not a denominator for the iVS-only accepted core."
+    },
+    "hx_full_evidence_space": {
+      "proteins": 9326,
+      "genes_with_ko_union_consensus_plus_eggnog_new": 5473,
+      "genes_with_eggnog_annotation_record": 7524,
+      "proteins_with_any_selected_interpro_match": 8788,
+      "accepted_gene_fraction_of_full_proteome": 0.021659875616555864,
+      "accepted_gene_fraction_relative_to_ko_annotated_space": 0.03690845971131007,
+      "warning": "These ratios show remaining search scale only; not every protein or KO-annotated gene should enter a metabolic model."
+    },
+    "memote_limitation": "MEMOTE's official total score does not include the GPR coverage card. A score increase from SBO/namespace metadata or medium configuration must never be used to conceal the 1,392 non-boundary and 361 transport reaction GPR gaps."
+  },
+  "rows": [
+    {
+      "test_id": "test_absolute_extreme_coefficient_ratio",
+      "parameter": "",
+      "title": "Ratio Min/Max Non-Zero Coefficients",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "matrix_conditioning",
+      "root_cause": "Inherited template coefficients span 3.55e9; the smallest term must be traced before rescaling.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P2",
+      "recommended_action": "Trace the 1.023e-08 coefficient to its source and rescale only if units and mass basis remain unchanged."
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_DNA_c",
+      "title": "Biomass Consistency",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "The inherited hierarchical biomass pseudo-reactions include pooled species without formulae and several non-unit mass sums.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Replace the provisional iVS biomass with an HX composition-backed hierarchical biomass and document the normalization basis."
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_RNA_c",
+      "title": "Biomass Consistency",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "The inherited hierarchical biomass pseudo-reactions include pooled species without formulae and several non-unit mass sums.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Replace the provisional iVS biomass with an HX composition-backed hierarchical biomass and document the normalization basis."
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_carb_c",
+      "title": "Biomass Consistency",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "The inherited hierarchical biomass pseudo-reactions include pooled species without formulae and several non-unit mass sums.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Replace the provisional iVS biomass with an HX composition-backed hierarchical biomass and document the normalization basis."
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_cofactor_c",
+      "title": "Biomass Consistency",
+      "candidate_result": "failed",
+      "candidate_metric": "",
+      "baseline_result": "failed",
+      "baseline_metric": "",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "The inherited hierarchical biomass pseudo-reactions include pooled species without formulae and several non-unit mass sums.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Replace the provisional iVS biomass with an HX composition-backed hierarchical biomass and document the normalization basis."
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_pl_c",
+      "title": "Biomass Consistency",
+      "candidate_result": "failed",
+      "candidate_metric": "",
+      "baseline_result": "failed",
+      "baseline_metric": "",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "The inherited hierarchical biomass pseudo-reactions include pooled species without formulae and several non-unit mass sums.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Replace the provisional iVS biomass with an HX composition-backed hierarchical biomass and document the normalization basis."
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_pro_c",
+      "title": "Biomass Consistency",
+      "candidate_result": "failed",
+      "candidate_metric": "",
+      "baseline_result": "failed",
+      "baseline_metric": "",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "The inherited hierarchical biomass pseudo-reactions include pooled species without formulae and several non-unit mass sums.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Replace the provisional iVS biomass with an HX composition-backed hierarchical biomass and document the normalization basis."
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_um_c",
+      "title": "Biomass Consistency",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "The inherited hierarchical biomass pseudo-reactions include pooled species without formulae and several non-unit mass sums.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Replace the provisional iVS biomass with an HX composition-backed hierarchical biomass and document the normalization basis."
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "biomass",
+      "title": "Biomass Consistency",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "The inherited hierarchical biomass pseudo-reactions include pooled species without formulae and several non-unit mass sums.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Replace the provisional iVS biomass with an HX composition-backed hierarchical biomass and document the normalization basis."
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "BIOMASS_DNA_c",
+      "title": "Biomass Production In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "BIOMASS_RNA_c",
+      "title": "Biomass Production In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "BIOMASS_carb_c",
+      "title": "Biomass Production In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "BIOMASS_cofactor_c",
+      "title": "Biomass Production In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "medium_and_biomass",
+      "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "BIOMASS_ffa_c",
+      "title": "Biomass Production In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "BIOMASS_pl_c",
+      "title": "Biomass Production In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "BIOMASS_pro_c",
+      "title": "Biomass Production In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "BIOMASS_um_c",
+      "title": "Biomass Production In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "biomass",
+      "title": "Biomass Production In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "The Stage1 candidate intentionally closes every nutrient uptake by default, so biomass objectives have zero flux.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Set one documented, bounded HX growth medium as the SBML default; retain the other media as explicit task conditions."
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_DNA_c",
+      "title": "Blocked Biomass Precursors In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_RNA_c",
+      "title": "Blocked Biomass Precursors In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_carb_c",
+      "title": "Blocked Biomass Precursors In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_cofactor_c",
+      "title": "Blocked Biomass Precursors In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "0.3783783783783784",
+      "inherited_from_ivs": "yes",
+      "category": "medium_and_biomass",
+      "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_ffa_c",
+      "title": "Blocked Biomass Precursors In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_pl_c",
+      "title": "Blocked Biomass Precursors In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_pro_c",
+      "title": "Blocked Biomass Precursors In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "0.9523809523809523",
+      "inherited_from_ivs": "yes",
+      "category": "medium_and_biomass",
+      "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_um_c",
+      "title": "Blocked Biomass Precursors In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "biomass",
+      "title": "Blocked Biomass Precursors In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "medium_and_biomass",
+      "root_cause": "Closed default uptake prevents production of every biomass precursor; this is a medium configuration result, not evidence of 100% pathway absence.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Rerun after applying a bounded HX medium, then curate only the precursors that remain blocked."
+    },
+    {
+      "test_id": "test_biomass_precursors_open_production",
+      "parameter": "BIOMASS_pro_c",
+      "title": "Blocked Biomass Precursors In Complete Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "0.9523809523809523",
+      "baseline_result": "failed",
+      "baseline_metric": "0.9523809523809523",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "The inherited protein pseudo-reaction consumes charged tRNAs that remain blocked even in complete medium.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Review the tRNA-charging network and protein biomass representation; do not add direct precursor drains."
+    },
+    {
+      "test_id": "test_blocked_reactions",
+      "parameter": "",
+      "title": "Universally Blocked Reactions",
+      "candidate_result": "failed",
+      "candidate_metric": "0.158472553699284",
+      "baseline_result": "failed",
+      "baseline_metric": "0.158472553699284",
+      "inherited_from_ivs": "yes",
+      "category": "network_topology",
+      "root_cause": "The inherited scaffold contains 332 universally blocked reactions.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "conditional",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P1",
+      "recommended_action": "Classify each blocked reaction as medium-dependent, missing transport, missing chemistry, or unsupported template content before editing."
+    },
+    {
+      "test_id": "test_demand_specific_sbo_presence",
+      "parameter": "",
+      "title": "Demand Reaction SBO:0000628 Presence",
+      "candidate_result": "failed",
+      "candidate_metric": "0.0",
+      "baseline_result": "failed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_demand_specific_sbo_presence asserts missing_count == total_count.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+    },
+    {
+      "test_id": "test_direct_metabolites_in_biomass",
+      "parameter": "BIOMASS_DNA_c",
+      "title": "Ratio of Direct Metabolites in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "tool_runtime_and_medium",
+      "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P0",
+      "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+    },
+    {
+      "test_id": "test_direct_metabolites_in_biomass",
+      "parameter": "BIOMASS_RNA_c",
+      "title": "Ratio of Direct Metabolites in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "tool_runtime_and_medium",
+      "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P0",
+      "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+    },
+    {
+      "test_id": "test_direct_metabolites_in_biomass",
+      "parameter": "BIOMASS_carb_c",
+      "title": "Ratio of Direct Metabolites in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "tool_runtime_and_medium",
+      "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P0",
+      "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+    },
+    {
+      "test_id": "test_direct_metabolites_in_biomass",
+      "parameter": "BIOMASS_cofactor_c",
+      "title": "Ratio of Direct Metabolites in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.02702702702702703",
+      "inherited_from_ivs": "no",
+      "category": "tool_runtime_and_medium",
+      "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P0",
+      "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+    },
+    {
+      "test_id": "test_direct_metabolites_in_biomass",
+      "parameter": "BIOMASS_ffa_c",
+      "title": "Ratio of Direct Metabolites in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "tool_runtime_and_medium",
+      "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P0",
+      "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+    },
+    {
+      "test_id": "test_direct_metabolites_in_biomass",
+      "parameter": "BIOMASS_pl_c",
+      "title": "Ratio of Direct Metabolites in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "tool_runtime_and_medium",
+      "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P0",
+      "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+    },
+    {
+      "test_id": "test_direct_metabolites_in_biomass",
+      "parameter": "BIOMASS_pro_c",
+      "title": "Ratio of Direct Metabolites in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "tool_runtime_and_medium",
+      "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P0",
+      "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+    },
+    {
+      "test_id": "test_direct_metabolites_in_biomass",
+      "parameter": "BIOMASS_um_c",
+      "title": "Ratio of Direct Metabolites in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "tool_runtime_and_medium",
+      "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P0",
+      "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+    },
+    {
+      "test_id": "test_direct_metabolites_in_biomass",
+      "parameter": "biomass",
+      "title": "Ratio of Direct Metabolites in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "tool_runtime_and_medium",
+      "root_cause": "The closed default medium makes optimization infeasible; MEMOTE 0.17.0 then passes a dict to pytest.skip and reports a TypeError as failure.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P0",
+      "recommended_action": "Configure a bounded default medium and rerun; separately record the MEMOTE 0.17.0 pytest.skip compatibility defect."
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_DNA_c",
+      "title": "Number of Missing Essential Biomass Precursors",
+      "candidate_result": "failed",
+      "candidate_metric": "0.75",
+      "baseline_result": "failed",
+      "baseline_metric": "0.75",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_RNA_c",
+      "title": "Number of Missing Essential Biomass Precursors",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_carb_c",
+      "title": "Number of Missing Essential Biomass Precursors",
+      "candidate_result": "failed",
+      "candidate_metric": "16.5",
+      "baseline_result": "failed",
+      "baseline_metric": "16.5",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_cofactor_c",
+      "title": "Number of Missing Essential Biomass Precursors",
+      "candidate_result": "failed",
+      "candidate_metric": "0.8108108108108109",
+      "baseline_result": "failed",
+      "baseline_metric": "0.8108108108108109",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_ffa_c",
+      "title": "Number of Missing Essential Biomass Precursors",
+      "candidate_result": "failed",
+      "candidate_metric": "4.25",
+      "baseline_result": "failed",
+      "baseline_metric": "4.25",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_pl_c",
+      "title": "Number of Missing Essential Biomass Precursors",
+      "candidate_result": "failed",
+      "candidate_metric": "5.333333333333333",
+      "baseline_result": "failed",
+      "baseline_metric": "5.333333333333333",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_pro_c",
+      "title": "Number of Missing Essential Biomass Precursors",
+      "candidate_result": "failed",
+      "candidate_metric": "1.619047619047619",
+      "baseline_result": "failed",
+      "baseline_metric": "1.619047619047619",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_um_c",
+      "title": "Number of Missing Essential Biomass Precursors",
+      "candidate_result": "failed",
+      "candidate_metric": "11.333333333333334",
+      "baseline_result": "failed",
+      "baseline_metric": "11.333333333333334",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "biomass",
+      "title": "Number of Missing Essential Biomass Precursors",
+      "candidate_result": "failed",
+      "candidate_metric": "4.0",
+      "baseline_result": "failed",
+      "baseline_metric": "4.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "MEMOTE treats every hierarchical biomass sub-reaction as a complete BOF; the aggregate iVS biomass also uses pooled pseudo-metabolites.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Curate a single HX biomass objective plus clearly typed sub-reactions and validate all required monomer/cofactor content."
+    },
+    {
+      "test_id": "test_exchange_specific_sbo_presence",
+      "parameter": "",
+      "title": "Exchange Reaction SBO:0000627 Presence",
+      "candidate_result": "failed",
+      "candidate_metric": "0.0",
+      "baseline_result": "failed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_exchange_specific_sbo_presence asserts missing_count == total_count.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_DNA_c",
+      "title": "Unrealistic Growth Rate In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_RNA_c",
+      "title": "Unrealistic Growth Rate In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_carb_c",
+      "title": "Unrealistic Growth Rate In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_cofactor_c",
+      "title": "Unrealistic Growth Rate In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_ffa_c",
+      "title": "Unrealistic Growth Rate In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_pl_c",
+      "title": "Unrealistic Growth Rate In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_pro_c",
+      "title": "Unrealistic Growth Rate In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_um_c",
+      "title": "Unrealistic Growth Rate In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "biomass",
+      "title": "Unrealistic Growth Rate In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "MEMOTE 0.17.0 describes growth below 2.81 h-1 as expected but asserts the opposite boolean, so normal slow/no growth is reported failed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Retain the raw result, verify growth with a project task, and compare with a corrected MEMOTE implementation; do not alter bounds for this row."
+    },
+    {
+      "test_id": "test_find_deadends",
+      "parameter": "",
+      "title": "Dead-end Metabolites",
+      "candidate_result": "failed",
+      "candidate_metric": "0.06819553409776705",
+      "baseline_result": "failed",
+      "baseline_metric": "0.06819553409776705",
+      "inherited_from_ivs": "yes",
+      "category": "network_topology",
+      "root_cause": "The inherited scaffold contains 113 metabolites that are not consumed.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "conditional",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P2",
+      "recommended_action": "Trace dead ends pathway-by-pathway and prioritize biomass, lipid, redox, and transport-connected metabolites."
+    },
+    {
+      "test_id": "test_find_medium_metabolites",
+      "parameter": "",
+      "title": "Medium Components",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_runtime",
+      "root_cause": "MEMOTE 0.17.0 divides an integer by a list returned by its own external-metabolite helper and raises TypeError.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Use the project medium audit as authoritative and record this MEMOTE/Cobra compatibility defect."
+    },
+    {
+      "test_id": "test_find_metabolites_not_consumed_with_open_bounds",
+      "parameter": "",
+      "title": "Metabolite Consumption In Complete Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "0.292094146047073",
+      "baseline_result": "failed",
+      "baseline_metric": "0.292094146047073",
+      "inherited_from_ivs": "yes",
+      "category": "network_topology",
+      "root_cause": "Even complete medium leaves 484 metabolites unconsumable in the inherited network.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "conditional",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P2",
+      "recommended_action": "Audit reaction direction, compartment links, sinks, and unsupported metabolites; never add blanket drains."
+    },
+    {
+      "test_id": "test_find_metabolites_not_produced_with_open_bounds",
+      "parameter": "",
+      "title": "Metabolite Production In Complete Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "0.2764031382015691",
+      "baseline_result": "failed",
+      "baseline_metric": "0.2764031382015691",
+      "inherited_from_ivs": "yes",
+      "category": "network_topology",
+      "root_cause": "Even complete medium leaves 458 metabolites unproducible in the inherited network.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "conditional",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P2",
+      "recommended_action": "Audit missing reactions, directionality, compartment links, and medium assumptions with pathway evidence."
+    },
+    {
+      "test_id": "test_find_orphans",
+      "parameter": "",
+      "title": "Orphan Metabolites",
+      "candidate_result": "failed",
+      "candidate_metric": "0.06095353047676524",
+      "baseline_result": "failed",
+      "baseline_metric": "0.06095353047676524",
+      "inherited_from_ivs": "yes",
+      "category": "network_topology",
+      "root_cause": "The inherited scaffold contains 101 metabolites that are not produced.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "conditional",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P2",
+      "recommended_action": "Curate upstream chemistry/transport or remove unsupported isolated template reactions with provenance."
+    },
+    {
+      "test_id": "test_find_reactions_unbounded_flux_default_condition",
+      "parameter": "",
+      "title": "Unbounded Flux In Default Medium",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "0.24881141045958796",
+      "inherited_from_ivs": "yes",
+      "category": "medium_and_thermodynamics",
+      "root_cause": "With all uptake closed the candidate objective is infeasible, and MEMOTE assigns metric 1.0; the iVS baseline also has 24.88% unbounded nonblocked reactions.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P0",
+      "recommended_action": "Apply a bounded HX default medium, rerun, then curate any remaining unbounded cycles and missing thermodynamic constraints."
+    },
+    {
+      "test_id": "test_find_reactions_with_identical_genes",
+      "parameter": "",
+      "title": "Reactions With Identical Genes",
+      "candidate_result": "failed",
+      "candidate_metric": "0.1594272076372315",
+      "baseline_result": "failed",
+      "baseline_metric": "0.5412887828162292",
+      "inherited_from_ivs": "yes",
+      "category": "gpr_and_duplicates",
+      "root_cause": "Many reactions share identical GPRs; this can reflect multifunctional enzymes or duplicated chemistry rather than an error.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Review groups for true duplicate chemistry while preserving legitimate promiscuity and pathway series."
+    },
+    {
+      "test_id": "test_find_reactions_with_partially_identical_annotations",
+      "parameter": "",
+      "title": "Reactions With Partially Identical Annotations",
+      "candidate_result": "failed",
+      "candidate_metric": "0.2844868735083532",
+      "baseline_result": "failed",
+      "baseline_metric": "0.2844868735083532",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "Overlapping external reaction annotations identify candidate duplicates but do not prove stoichiometric identity.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Compare compartment, protonation, stoichiometry, direction, and evidence before merging any reactions."
+    },
+    {
+      "test_id": "test_find_stoichiometrically_balanced_cycles",
+      "parameter": "",
+      "title": "Stoichiometrically Balanced Cycles",
+      "candidate_result": "failed",
+      "candidate_metric": "0.0801909307875895",
+      "baseline_result": "failed",
+      "baseline_metric": "0.0801909307875895",
+      "inherited_from_ivs": "yes",
+      "category": "thermodynamic_consistency",
+      "root_cause": "The inherited scaffold has 168 reactions in stoichiometrically balanced cycles.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "conditional",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P1",
+      "recommended_action": "Resolve cycle directionality and transport energetics using Rhea/MetaCyc evidence before accepting flux predictions."
+    },
+    {
+      "test_id": "test_find_unique_metabolites",
+      "parameter": "",
+      "title": "Unique Metabolites",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "identifier_convention",
+      "root_cause": "MEMOTE cannot collapse the inherited bracketed/custom metabolite IDs across compartments, so it labels all 1,657 as unique.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "conditional",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Use exact chemical cross-references for identity checks; do not rename stable model IDs solely to satisfy this heuristic."
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_DNA_c",
+      "title": "Growth-associated Maintenance in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "Only one inherited protein/biomass-like reaction carries GAM; MEMOTE requires GAM in every reaction detected as biomass, including helper reactions.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Estimate HX GAM and place it once in the true biomass objective; do not duplicate GAM merely to satisfy helper-reaction tests."
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_RNA_c",
+      "title": "Growth-associated Maintenance in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "Only one inherited protein/biomass-like reaction carries GAM; MEMOTE requires GAM in every reaction detected as biomass, including helper reactions.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Estimate HX GAM and place it once in the true biomass objective; do not duplicate GAM merely to satisfy helper-reaction tests."
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_carb_c",
+      "title": "Growth-associated Maintenance in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "Only one inherited protein/biomass-like reaction carries GAM; MEMOTE requires GAM in every reaction detected as biomass, including helper reactions.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Estimate HX GAM and place it once in the true biomass objective; do not duplicate GAM merely to satisfy helper-reaction tests."
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_cofactor_c",
+      "title": "Growth-associated Maintenance in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "Only one inherited protein/biomass-like reaction carries GAM; MEMOTE requires GAM in every reaction detected as biomass, including helper reactions.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Estimate HX GAM and place it once in the true biomass objective; do not duplicate GAM merely to satisfy helper-reaction tests."
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_ffa_c",
+      "title": "Growth-associated Maintenance in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "Only one inherited protein/biomass-like reaction carries GAM; MEMOTE requires GAM in every reaction detected as biomass, including helper reactions.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Estimate HX GAM and place it once in the true biomass objective; do not duplicate GAM merely to satisfy helper-reaction tests."
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_pl_c",
+      "title": "Growth-associated Maintenance in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "Only one inherited protein/biomass-like reaction carries GAM; MEMOTE requires GAM in every reaction detected as biomass, including helper reactions.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Estimate HX GAM and place it once in the true biomass objective; do not duplicate GAM merely to satisfy helper-reaction tests."
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_um_c",
+      "title": "Growth-associated Maintenance in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "Only one inherited protein/biomass-like reaction carries GAM; MEMOTE requires GAM in every reaction detected as biomass, including helper reactions.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Estimate HX GAM and place it once in the true biomass objective; do not duplicate GAM merely to satisfy helper-reaction tests."
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "biomass",
+      "title": "Growth-associated Maintenance in Biomass Reaction",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "biomass",
+      "root_cause": "Only one inherited protein/biomass-like reaction carries GAM; MEMOTE requires GAM in every reaction detected as biomass, including helper reactions.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Estimate HX GAM and place it once in the true biomass objective; do not duplicate GAM merely to satisfy helper-reaction tests."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "asap",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ccds",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ecogene",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "hprd",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "kegg.genes",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ncbigene",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ncbigi",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ncbiprotein",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "refseq",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "uniprot",
+      "title": "Gene Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "The MEMOTE database panel is empty for HX genes; several requested namespaces are organism-specific or obsolete.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Populate only exact HX external identifiers and report non-applicable namespaces separately."
+    },
+    {
+      "test_id": "test_gene_product_annotation_presence",
+      "parameter": "",
+      "title": "Presence of Gene Annotation",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "passed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "no",
+      "category": "gene_annotations",
+      "root_cause": "All 202 accepted HX genes lack an SBML annotation mapping after template genes were removed.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Add SBO:0000243 plus evidence-backed HX locus/KO/EC cross-references; never attach the accession of a homolog as if it were HX."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "asap",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ccds",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ecogene",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "hprd",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "kegg.genes",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ncbigene",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ncbigi",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ncbiprotein",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "refseq",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "uniprot",
+      "title": "Gene Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "gene_annotations",
+      "root_cause": "MEMOTE calls complete absence a conformity failure, although no malformed identifier is present.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P3",
+      "recommended_action": "Validate the format of exact identifiers when available; do not fabricate an entry to make an absence-based test pass."
+    },
+    {
+      "test_id": "test_gene_protein_reaction_rule_presence",
+      "parameter": "",
+      "title": "Reactions without GPR",
+      "candidate_result": "failed",
+      "candidate_metric": "0.6644391408114558",
+      "baseline_result": "failed",
+      "baseline_metric": "0.11121718377088305",
+      "inherited_from_ivs": "yes",
+      "category": "gpr_coverage",
+      "root_cause": "Template GPRs were deliberately removed; 1,392 reactions remain without an accepted HX GPR instead of inheriting unsupported T66 genes.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "conditional",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P0",
+      "recommended_action": "Expand HX GPRs only through accepted orthology, KO/domain, localization, and manual lipid evidence."
+    },
+    {
+      "test_id": "test_metabolic_reaction_specific_sbo_presence",
+      "parameter": "",
+      "title": "Metabolic Reaction SBO:0000176 Presence",
+      "candidate_result": "failed",
+      "candidate_metric": "0.0006963788300835655",
+      "baseline_result": "failed",
+      "baseline_metric": "0.002779708130646282",
+      "inherited_from_ivs": "yes",
+      "category": "sbo_metadata_and_tool_assertion",
+      "root_cause": "One candidate metabolic reaction lacks the expected SBO term, but MEMOTE 0.17.0 also inverts the pass assertion for this test.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P1",
+      "recommended_action": "Add the correct SBO term to the single missing reaction and verify coverage with an independent local check."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "bigg.metabolite",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.1007845503922752",
+      "baseline_result": "failed",
+      "baseline_metric": "0.1007845503922752",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "biocyc",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.10380205190102595",
+      "baseline_result": "failed",
+      "baseline_metric": "0.10380205190102595",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "chebi",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.1019915509957755",
+      "baseline_result": "failed",
+      "baseline_metric": "0.1019915509957755",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "hmdb",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.29450814725407365",
+      "baseline_result": "failed",
+      "baseline_metric": "0.29450814725407365",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "inchi",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.26795413397706697",
+      "baseline_result": "failed",
+      "baseline_metric": "0.26795413397706697",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "inchikey",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.23295111647555825",
+      "baseline_result": "failed",
+      "baseline_metric": "0.23295111647555825",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "kegg.compound",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.12492456246228123",
+      "baseline_result": "failed",
+      "baseline_metric": "0.12492456246228123",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "metanetx.chemical",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.04224502112251056",
+      "baseline_result": "failed",
+      "baseline_metric": "0.04224502112251056",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "pubchem.compound",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "reactome",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "seed.compound",
+      "title": "Metabolite Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.08931804465902234",
+      "baseline_result": "failed",
+      "baseline_metric": "0.08931804465902234",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The inherited scaffold has incomplete per-database chemical cross-references.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Add only exact structure/compound mappings after charge, formula, protonation, and compartment-independent identity checks."
+    },
+    {
+      "test_id": "test_metabolite_annotation_wrong_ids",
+      "parameter": "pubchem.compound",
+      "title": "Metabolite Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The reported PubChem/Reactome conformity failures are caused by absent annotations, not malformed identifiers.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Distinguish missing optional namespaces from malformed present identifiers; populate only exact mappings."
+    },
+    {
+      "test_id": "test_metabolite_annotation_wrong_ids",
+      "parameter": "reactome",
+      "title": "Metabolite Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_annotations",
+      "root_cause": "The reported PubChem/Reactome conformity failures are caused by absent annotations, not malformed identifiers.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Distinguish missing optional namespaces from malformed present identifiers; populate only exact mappings."
+    },
+    {
+      "test_id": "test_metabolite_id_namespace_consistency",
+      "parameter": "",
+      "title": "Uniform Metabolite Identifier Namespace",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "identifier_convention",
+      "root_cause": "MEMOTE selects PubChem as a putative namespace although no PubChem annotations exist, then penalizes all custom internal IDs.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Keep stable internal IDs and enforce identity through annotations and a project namespace audit."
+    },
+    {
+      "test_id": "test_metabolite_sbo_presence",
+      "parameter": "",
+      "title": "Metabolite General SBO Presence",
+      "candidate_result": "failed",
+      "candidate_metric": "0.0",
+      "baseline_result": "failed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_metabolite_sbo_presence asserts missing_count == total_count.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+    },
+    {
+      "test_id": "test_metabolite_specific_sbo_presence",
+      "parameter": "",
+      "title": "Metabolite SBO:0000247 Presence",
+      "candidate_result": "failed",
+      "candidate_metric": "0.0",
+      "baseline_result": "failed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_metabolite_specific_sbo_presence asserts missing_count == total_count.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+    },
+    {
+      "test_id": "test_metabolites_formula_presence",
+      "parameter": "",
+      "title": "Metabolites without Formula",
+      "candidate_result": "failed",
+      "candidate_metric": "0.005431502715751358",
+      "baseline_result": "failed",
+      "baseline_metric": "0.005431502715751358",
+      "inherited_from_ivs": "yes",
+      "category": "metabolite_chemistry",
+      "root_cause": "Nine pooled biomass/pseudo-metabolites have no elemental formula.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "yes",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P1",
+      "recommended_action": "Represent pooled biomass species explicitly as pseudo-metabolites and validate whether formulas are meaningful before assigning any."
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "bigg.reaction",
+      "title": "Reaction Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.25441527446300716",
+      "baseline_result": "failed",
+      "baseline_metric": "0.25441527446300716",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "biocyc",
+      "title": "Reaction Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.48591885441527444",
+      "baseline_result": "failed",
+      "baseline_metric": "0.48591885441527444",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "brenda",
+      "title": "Reaction Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P2",
+      "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "ec-code",
+      "title": "Reaction Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.3632458233890215",
+      "baseline_result": "failed",
+      "baseline_metric": "0.3632458233890215",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "kegg.reaction",
+      "title": "Reaction Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.42911694510739856",
+      "baseline_result": "failed",
+      "baseline_metric": "0.42911694510739856",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "metanetx.reaction",
+      "title": "Reaction Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "0.07875894988066826",
+      "baseline_result": "failed",
+      "baseline_metric": "0.07875894988066826",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "reactome",
+      "title": "Reaction Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P2",
+      "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "rhea",
+      "title": "Reaction Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "seed.reaction",
+      "title": "Reaction Annotations Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "The inherited scaffold lacks one or more cross-references in each tested reaction namespace.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "partial",
+      "priority": "P2",
+      "recommended_action": "Transfer Rhea/KEGG/MetaCyc/ModelSEED identifiers only after exact stoichiometry, direction, and compartment-neutral chemistry checks."
+    },
+    {
+      "test_id": "test_reaction_annotation_wrong_ids",
+      "parameter": "brenda",
+      "title": "Reaction Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "For absent Brenda/Reactome/Rhea/SEED namespaces MEMOTE reports conformity failure even though no malformed ID exists.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Populate exact Rhea/SEED mappings where verified and treat optional namespace absence separately from identifier validity."
+    },
+    {
+      "test_id": "test_reaction_annotation_wrong_ids",
+      "parameter": "reactome",
+      "title": "Reaction Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "For absent Brenda/Reactome/Rhea/SEED namespaces MEMOTE reports conformity failure even though no malformed ID exists.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Populate exact Rhea/SEED mappings where verified and treat optional namespace absence separately from identifier validity."
+    },
+    {
+      "test_id": "test_reaction_annotation_wrong_ids",
+      "parameter": "rhea",
+      "title": "Reaction Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "For absent Brenda/Reactome/Rhea/SEED namespaces MEMOTE reports conformity failure even though no malformed ID exists.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Populate exact Rhea/SEED mappings where verified and treat optional namespace absence separately from identifier validity."
+    },
+    {
+      "test_id": "test_reaction_annotation_wrong_ids",
+      "parameter": "seed.reaction",
+      "title": "Reaction Annotation Conformity Per Database",
+      "candidate_result": "failed",
+      "candidate_metric": "1.0",
+      "baseline_result": "failed",
+      "baseline_metric": "1.0",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_annotations",
+      "root_cause": "For absent Brenda/Reactome/Rhea/SEED namespaces MEMOTE reports conformity failure even though no malformed ID exists.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Populate exact Rhea/SEED mappings where verified and treat optional namespace absence separately from identifier validity."
+    },
+    {
+      "test_id": "test_reaction_charge_balance",
+      "parameter": "",
+      "title": "Charge Balance",
+      "candidate_result": "failed",
+      "candidate_metric": "0.0005393743257820927",
+      "baseline_result": "failed",
+      "baseline_metric": "0.0005393743257820927",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_chemistry",
+      "root_cause": "One inherited reaction (AUR2032) is charge-unbalanced or contains an undefined charge.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P1",
+      "recommended_action": "Resolve metabolite charge/protonation and reaction equation from primary chemistry sources."
+    },
+    {
+      "test_id": "test_reaction_mass_balance",
+      "parameter": "",
+      "title": "Mass Balance",
+      "candidate_result": "failed",
+      "candidate_metric": "0.003236245954692557",
+      "baseline_result": "failed",
+      "baseline_metric": "0.003236245954692557",
+      "inherited_from_ivs": "yes",
+      "category": "reaction_chemistry",
+      "root_cause": "Six inherited reactions are mass-unbalanced or contain metabolites without formulae.",
+      "stage1_safe_fix": "conditional",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P1",
+      "recommended_action": "Curate each equation and pseudo-metabolite boundary explicitly; never balance by adding arbitrary H2O/H+."
+    },
+    {
+      "test_id": "test_reaction_sbo_presence",
+      "parameter": "",
+      "title": "Reaction General SBO Presence",
+      "candidate_result": "failed",
+      "candidate_metric": "0.0",
+      "baseline_result": "failed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_reaction_sbo_presence asserts missing_count == total_count.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+    },
+    {
+      "test_id": "test_sink_specific_sbo_presence",
+      "parameter": "",
+      "title": "Sink Reactions SBO:0000632 Presence",
+      "candidate_result": "failed",
+      "candidate_metric": "0.0",
+      "baseline_result": "failed",
+      "baseline_metric": "0.0",
+      "inherited_from_ivs": "yes",
+      "category": "tool_assertion",
+      "root_cause": "The underlying metric reports zero missing SBO annotations, but MEMOTE 0.17.0 test_sink_specific_sbo_presence asserts missing_count == total_count.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P3",
+      "recommended_action": "Preserve the raw failure and verify zero missing annotations with an independent local assertion; do not change a correct model to satisfy the inverted test."
+    },
+    {
+      "test_id": "test_transport_reaction_gpr_presence",
+      "parameter": "",
+      "title": "Fraction of Transport Reactions without GPR",
+      "candidate_result": "failed",
+      "candidate_metric": "0.8636363636363636",
+      "baseline_result": "failed",
+      "baseline_metric": "0.3614457831325301",
+      "inherited_from_ivs": "yes",
+      "category": "transport_gpr",
+      "root_cause": "After rejecting template genes, 361 transport reactions lack an HX transporter GPR.",
+      "stage1_safe_fix": "no",
+      "needs_hx_experiment": "conditional",
+      "needs_chemistry_curation": "yes",
+      "tool_namespace_not_applicable": "no",
+      "priority": "P1",
+      "recommended_action": "Combine TCDB/sequence/topology/localization evidence and substrate class; do not assign broad transporters by name alone."
+    },
+    {
+      "test_id": "test_transport_reaction_specific_sbo_presence",
+      "parameter": "",
+      "title": "Transport Reaction SBO:0000185 Presence",
+      "candidate_result": "failed",
+      "candidate_metric": "0.007177033492822967",
+      "baseline_result": "failed",
+      "baseline_metric": "0.007228915662650603",
+      "inherited_from_ivs": "yes",
+      "category": "sbo_metadata_and_tool_assertion",
+      "root_cause": "Three candidate transport reactions lack a recognized transport SBO term, while MEMOTE 0.17.0 inverts the test assertion.",
+      "stage1_safe_fix": "yes",
+      "needs_hx_experiment": "no",
+      "needs_chemistry_curation": "no",
+      "tool_namespace_not_applicable": "yes",
+      "priority": "P1",
+      "recommended_action": "Classify and annotate the three reactions, then verify independently of the inverted MEMOTE assertion."
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+  "model_path": "data/external/hx308/reference_models/models/iVS1191.xml",
+  "model_sha256": "7dc70852cbdf9d2bf80ed214986c956e6e3cddb2ffd0f9e497b80ce28f9eb1be",
+  "overall_gate": "INCOMPLETE",
+  "checks": [
+    {
+      "gate_id": "model_hash_consistent",
+      "status": "PASS",
+      "details": "7dc70852cbdf9d2bf80ed214986c956e6e3cddb2ffd0f9e497b80ce28f9eb1be"
+    },
+    {
+      "gate_id": "sbml_l3_fbc_roundtrip",
+      "status": "PASS",
+      "details": "structural_status=PASS"
+    },
+    {
+      "gate_id": "memote_artifacts_and_provenance",
+      "status": "PASS",
+      "details": "exit_code=0; version=0.17.0"
+    },
+    {
+      "gate_id": "memote_failed_tests_resolved",
+      "status": "INCOMPLETE",
+      "details": "failed_or_error=112; unresolved=112; accepted_waivers=0"
+    },
+    {
+      "gate_id": "required_custom_tasks",
+      "status": "INCOMPLETE",
+      "details": "{\"ERROR\": 0, \"FAIL\": 0, \"NOT_CONFIGURED\": 17, \"PASS\": 0}"
+    },
+    {
+      "gate_id": "memote_total_score",
+      "status": "INFORMATIONAL",
+      "details": "0.9012434750142468"
+    }
+  ],
+  "unresolved_memote_failures": [
+    {
+      "test_id": "test_absolute_extreme_coefficient_ratio",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_DNA_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_RNA_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_carb_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_cofactor_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_pl_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_pro_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "BIOMASS_um_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_consistency",
+      "parameter": "biomass",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_default_production",
+      "parameter": "BIOMASS_cofactor_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_cofactor_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_precursors_default_production",
+      "parameter": "BIOMASS_pro_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_biomass_precursors_open_production",
+      "parameter": "BIOMASS_pro_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_blocked_reactions",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_demand_specific_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_DNA_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_RNA_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_carb_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_cofactor_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_ffa_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_pl_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_pro_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "BIOMASS_um_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_essential_precursors_not_in_biomass",
+      "parameter": "biomass",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_exchange_specific_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_DNA_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_RNA_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_carb_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_cofactor_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_ffa_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_pl_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_pro_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "BIOMASS_um_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_fast_growth_default",
+      "parameter": "biomass",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_deadends",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_medium_metabolites",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_metabolites_not_consumed_with_open_bounds",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_metabolites_not_produced_with_open_bounds",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_orphans",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_reactions_unbounded_flux_default_condition",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_reactions_with_identical_genes",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_reactions_with_partially_identical_annotations",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_stoichiometrically_balanced_cycles",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_find_unique_metabolites",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_DNA_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_RNA_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_carb_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_cofactor_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_ffa_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_pl_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "BIOMASS_um_c",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gam_in_biomass",
+      "parameter": "biomass",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "asap",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ccds",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ecogene",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "hprd",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "kegg.genes",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ncbigene",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ncbigi",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "ncbiprotein",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "refseq",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_overview",
+      "parameter": "uniprot",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "asap",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ccds",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ecogene",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "hprd",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "kegg.genes",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ncbigene",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ncbigi",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "ncbiprotein",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "refseq",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_product_annotation_wrong_ids",
+      "parameter": "uniprot",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_protein_reaction_rule_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_gene_specific_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolic_reaction_specific_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "bigg.metabolite",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "biocyc",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "chebi",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "hmdb",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "inchi",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "inchikey",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "kegg.compound",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "metanetx.chemical",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "pubchem.compound",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "reactome",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_overview",
+      "parameter": "seed.compound",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_wrong_ids",
+      "parameter": "pubchem.compound",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_annotation_wrong_ids",
+      "parameter": "reactome",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_id_namespace_consistency",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolite_specific_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_metabolites_formula_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "bigg.reaction",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "biocyc",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "brenda",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "ec-code",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "kegg.reaction",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "metanetx.reaction",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "reactome",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "rhea",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_overview",
+      "parameter": "seed.reaction",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_wrong_ids",
+      "parameter": "brenda",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_wrong_ids",
+      "parameter": "reactome",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_wrong_ids",
+      "parameter": "rhea",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_annotation_wrong_ids",
+      "parameter": "seed.reaction",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_charge_balance",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_mass_balance",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_reaction_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_sink_specific_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_transport_reaction_gpr_presence",
+      "parameter": "",
+      "result": "failed"
+    },
+    {
+      "test_id": "test_transport_reaction_specific_sbo_presence",
+      "parameter": "",
+      "result": "failed"
+    }
+  ],
+  "interpretation": "MEMOTE total score is informational; release PASS additionally requires structural integrity, resolved individual MEMOTE failures, and every required custom task to pass."
+}

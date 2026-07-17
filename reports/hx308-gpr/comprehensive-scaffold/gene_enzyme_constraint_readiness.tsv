@@ -1,0 +1,469 @@
+gene_id	accepted_reaction_ids	accepted_reaction_count	gene_model_risk	sequence_available	compartment_supported	gpr_accepted	enzyme_constraint_ready	reason
+A0016	AUR1743	1		true	true	true	true	Ready for parameter collection
+A0039	AUR0001;AUR0036	2		true	true	true	true	Ready for parameter collection
+A0047	AUR0460	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A0058	AUR0528	1		true	true	true	true	Ready for parameter collection
+A0064	AUR0017	1		true	true	true	true	Ready for parameter collection
+A0074	AUR1465	1		true	true	true	true	Ready for parameter collection
+A0084	AUR0438;AUR0451	2		true	true	true	true	Ready for parameter collection
+A0085	AUR1464	1		true	true	true	true	Ready for parameter collection
+A0121	AUR1036	1		true	true	true	true	Ready for parameter collection
+A0141	AUR0515	1		true	true	true	true	Ready for parameter collection
+A0142	AUR0515	1		true	true	true	true	Ready for parameter collection
+A0153	AUR0551	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A0161	AUR0012;AUR0253;AUR0702;AUR2033	4		true	true	true	true	Ready for parameter collection
+A0182	AUR1137	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A0279	AUR1252;AUR1957	2		true	true	true	true	Ready for parameter collection
+A0302	AUR1163	1		true	true	true	true	Ready for parameter collection
+A0361	AUR0077	1		true	true	true	true	Ready for parameter collection
+A0368	AUR0465	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A0369	AUR0465	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A0378	AUR0005;AUR0048;AUR0481	3		true	true	true	true	Ready for parameter collection
+A0394	AUR0060	1		true	true	true	true	Ready for parameter collection
+A0443	AUR0427;AUR0428	2		true	true	true	true	Ready for parameter collection
+A0468	AUR0344	1		true	true	true	true	Ready for parameter collection
+A0485	AUR0324	1		true	true	true	true	Ready for parameter collection
+A0496	AUR0444;AUR0445	2		true	true	true	true	Ready for parameter collection
+A0498	AUR0295	1		true	true	true	true	Ready for parameter collection
+A0503	AUR0519	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A0558	AUR0257	1		true	true	true	true	Ready for parameter collection
+A0560	AUR0074	1		true	true	true	true	Ready for parameter collection
+A0614	AUR0039	1		true	true	true	true	Ready for parameter collection
+A0646	AUR1155	1		true	true	true	true	Ready for parameter collection
+A0683	AUR1411;AUR1412	2		true	true	true	true	Ready for parameter collection
+A0688	AUR0383;AUR0384;AUR0385;AUR0386;AUR0387;AUR0388;AUR0451;AUR0503;AUR0507;AUR1282	10		true	true	true	true	Ready for parameter collection
+A0728	AUR0021	1		true	true	true	true	Ready for parameter collection
+A0737	AUR0317	1		true	true	true	true	Ready for parameter collection
+A0743	AUR1218	1		true	true	true	true	Ready for parameter collection
+A0759	AUR0741	1		true	true	true	true	Ready for parameter collection
+A0821	AUR0012;AUR0253;AUR0702;AUR2033	4		true	true	true	true	Ready for parameter collection
+A0848	AUR1730	1		true	true	true	true	Ready for parameter collection
+A0849	AUR0296	1		true	true	true	true	Ready for parameter collection
+A0851	AUR0861	1		true	true	true	true	Ready for parameter collection
+A0910	AUR0243;AUR0246;AUR0305	3		true	true	true	true	Ready for parameter collection
+A0948	AUR0149	1		true	true	true	true	Ready for parameter collection
+A0973	AUR1421	1		true	true	true	true	Ready for parameter collection
+A0978	AUR0618;AUR0624;AUR0657;AUR1786;AUR1787;AUR1830;AUR2034	7		true	true	true	true	Ready for parameter collection
+A0987	AUR0743	1		true	true	true	true	Ready for parameter collection
+A1002	AUR0793;AUR0816	2		true	true	true	true	Ready for parameter collection
+A1019	AUR0534;AUR0537	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1034	AUR0389;AUR0399	2		true	true	true	true	Ready for parameter collection
+A1047	AUR0480	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1135	AUR0242	1		true	true	true	true	Ready for parameter collection
+A1155	AUR0743	1		true	true	true	true	Ready for parameter collection
+A1181	AUR1095;AUR1097;AUR1099;AUR1101;AUR1103;AUR1107;AUR1109;AUR1111	8		true	true	true	true	Ready for parameter collection
+A1182	AUR1329;AUR1331	2		true	true	true	true	Ready for parameter collection
+A1206	AUR1470	1		true	true	true	true	Ready for parameter collection
+A1227	AUR0332;AUR0334	2		true	true	true	true	Ready for parameter collection
+A1236	AUR0017	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1260	AUR0284	1		true	true	true	true	Ready for parameter collection
+A1281	AUR0402;AUR0403	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1320	AUR0339;AUR0447	2		true	true	true	true	Ready for parameter collection
+A1327	AUR0350	1		true	true	true	true	Ready for parameter collection
+A1329	AUR0815	1		true	true	true	true	Ready for parameter collection
+A1395	AUR0141;AUR0142	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1396	AUR0141;AUR0142	2		true	true	true	true	Ready for parameter collection
+A1418	AUR0324	1		true	true	true	true	Ready for parameter collection
+A1421	AUR0229;AUR0236	2		true	true	true	true	Ready for parameter collection
+A1426	AUR0415;AUR0423;AUR1284	3	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1441	AUR0067;AUR0068	2		true	true	true	true	Ready for parameter collection
+A1461	AUR0291	1		true	true	true	true	Ready for parameter collection
+A1470	AUR0244	1		true	true	true	true	Ready for parameter collection
+A1485	AUR0538	1		true	true	true	true	Ready for parameter collection
+A1510	AUR1038	1		true	true	true	true	Ready for parameter collection
+A1529	AUR0415;AUR0423;AUR1284	3		true	true	true	true	Ready for parameter collection
+A1546	AUR1372	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1569	AUR0103;AUR0225;AUR1330	3		true	true	true	true	Ready for parameter collection
+A1577	AUR0402;AUR0403	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1597	AUR0182;AUR0183	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1630	AUR0310	1		true	true	true	true	Ready for parameter collection
+A1641	AUR0618;AUR0624;AUR0657;AUR1786;AUR1787;AUR2034	6		true	true	true	true	Ready for parameter collection
+A1660	AUR0156;AUR0502	2		true	true	true	true	Ready for parameter collection
+A1678	AUR0144	1		true	true	true	true	Ready for parameter collection
+A1735	AUR0815	1		true	true	true	true	Ready for parameter collection
+A1746	AUR0411;AUR0412;AUR0437	3		true	true	true	true	Ready for parameter collection
+A1789	AUR1984;AUR1985	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A1804	AUR0017;AUR0020;AUR0308	3		true	true	true	true	Ready for parameter collection
+A1805	AUR1153	1		true	true	true	true	Ready for parameter collection
+A1874	AUR0362;AUR0364;AUR0366;AUR0368;AUR0370;AUR0372;AUR0433;AUR0435;AUR0449;AUR0452;AUR0509;AUR1131;AUR1193	13		true	true	true	true	Ready for parameter collection
+A1875	AUR0463;AUR0464	2		true	true	true	true	Ready for parameter collection
+A1883	AUR0085	1		true	true	true	true	Ready for parameter collection
+A1905	AUR0501	1		true	true	true	true	Ready for parameter collection
+A1910	AUR0237	1		true	true	true	true	Ready for parameter collection
+A1919	AUR0215;AUR2079	2		true	true	true	true	Ready for parameter collection
+A1956	AUR0814;AUR0818	2		true	true	true	true	Ready for parameter collection
+A1957	AUR0461	1		true	true	true	true	Ready for parameter collection
+A1958	AUR0446;AUR0462	2		true	true	true	true	Ready for parameter collection
+A1961	AUR0791;AUR0819;AUR0821;AUR0822;AUR0823;AUR0824;AUR0825;AUR0826;AUR0827;AUR0828;AUR0829;AUR0867;AUR0868;AUR0870;AUR0872	15		true	true	true	true	Ready for parameter collection
+A1973	AUR0389;AUR0583	2		true	true	true	true	Ready for parameter collection
+A1976	AUR0154	1		true	true	true	true	Ready for parameter collection
+A2023	AUR1951;AUR1952	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A2029	AUR0587	1		true	true	true	true	Ready for parameter collection
+A2032	AUR0187;AUR0336	2		true	true	true	true	Ready for parameter collection
+A2038	AUR1136	1		true	true	true	true	Ready for parameter collection
+A2043	AUR1034	1		true	true	true	true	Ready for parameter collection
+A2073	AUR1155	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A2075	AUR0400;AUR0584	2		true	true	true	true	Ready for parameter collection
+A2091	AUR0086;AUR1761	2		true	true	true	true	Ready for parameter collection
+A2107	AUR0148	1		true	true	true	true	Ready for parameter collection
+A2108	AUR0148	1		true	true	true	true	Ready for parameter collection
+A2113	AUR0815	1		true	true	true	true	Ready for parameter collection
+A2114	AUR0815	1		true	true	true	true	Ready for parameter collection
+A2134	AUR0347;AUR1854	2		true	true	true	true	Ready for parameter collection
+A2157	AUR0781	1		true	true	true	true	Ready for parameter collection
+A2164	AUR0784;AUR0785;AUR0786;AUR1404;AUR1405;AUR1406;AUR1407;AUR1408;AUR1409;AUR1410;AUR1782;AUR1990;AUR1991;AUR1992;AUR1993;AUR1994;AUR1995;AUR1996;AUR1997;AUR1998;AUR1999;AUR2000;AUR2001;AUR2002;AUR2003;AUR2004;AUR2005;AUR2006;AUR2007;AUR2008;AUR2009	31		true	true	true	true	Ready for parameter collection
+A2177	AUR1447	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A2221	AUR1138;AUR1139	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A2222	AUR0171;AUR0180	2		true	true	true	true	Ready for parameter collection
+A2252	AUR1939	1		true	true	true	true	Ready for parameter collection
+A2254	AUR0618;AUR0624;AUR0657;AUR1786;AUR1787;AUR1830;AUR2034	7		true	true	true	true	Ready for parameter collection
+A2296	AUR0577	1		true	true	true	true	Ready for parameter collection
+A2406	AUR0107	1		true	true	true	true	Ready for parameter collection
+A2407	AUR1987	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A2412	AUR0301	1		true	true	true	true	Ready for parameter collection
+A2504	AUR0478	1		true	true	true	true	Ready for parameter collection
+A2585	AUR0023	1		true	true	true	true	Ready for parameter collection
+A2623	AUR0759;AUR1182;AUR1183;AUR1184;AUR1185;AUR1186;AUR1187;AUR1188;AUR1189	9		true	true	true	true	Ready for parameter collection
+A2635	AUR0618;AUR0624;AUR0657;AUR1786;AUR1787;AUR2034	6		true	true	true	true	Ready for parameter collection
+A2640	AUR0175	1		true	true	true	true	Ready for parameter collection
+A2648	AUR0280	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A2670	AUR2013;AUR2014;AUR2017;AUR2019;AUR2020;AUR2021;AUR2022	7		true	true	true	true	Ready for parameter collection
+A2687	AUR1054	1		true	true	true	true	Ready for parameter collection
+A2692	AUR0241	1		true	true	true	true	Ready for parameter collection
+A2732	AUR0413	1		true	true	true	true	Ready for parameter collection
+A2754	AUR0012;AUR0094;AUR0253;AUR0702;AUR2033	5		true	true	true	true	Ready for parameter collection
+A2757	AUR0011;AUR0380;AUR0381;AUR0382	4		true	true	true	true	Ready for parameter collection
+A2772	AUR0672	1		true	true	true	true	Ready for parameter collection
+A2790	AUR0234;AUR0235	2		true	true	true	true	Ready for parameter collection
+A2854	AUR1148	1		true	true	true	true	Ready for parameter collection
+A2901	AUR1368	1		true	true	true	true	Ready for parameter collection
+A2904	AUR0529	1		true	true	true	true	Ready for parameter collection
+A2906	AUR0014;AUR0703	2		true	true	true	true	Ready for parameter collection
+A2915	AUR0268	1		true	true	true	true	Ready for parameter collection
+A2921	AUR0020;AUR0308	2		true	true	true	true	Ready for parameter collection
+A2934	AUR0167;AUR0168;AUR1758	3		true	true	true	true	Ready for parameter collection
+A2942	AUR1073	1		true	true	true	true	Ready for parameter collection
+A2964	AUR0170;AUR0228	2		true	true	true	true	Ready for parameter collection
+A2978	AUR1744;AUR1745;AUR1819	3		true	true	true	true	Ready for parameter collection
+A3004	AUR0469	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3009	AUR1262	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3060	AUR0480	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3062	AUR0567	1		true	true	true	true	Ready for parameter collection
+A3084	AUR0172;AUR0173;AUR0252	3		true	true	true	true	Ready for parameter collection
+A3090	AUR0007	1		true	true	true	true	Ready for parameter collection
+A3111	AUR0315	1		true	true	true	true	Ready for parameter collection
+A3164	AUR0345	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3175	AUR0457;AUR1288	2		true	true	true	true	Ready for parameter collection
+A3176	AUR1399	1		true	true	true	true	Ready for parameter collection
+A3238	AUR0146	1		true	true	true	true	Ready for parameter collection
+A3247	AUR0836;AUR1378;AUR1379	3		true	true	true	true	Ready for parameter collection
+A3248	AUR1093	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3249	AUR0836;AUR1378;AUR1379	3		true	true	true	true	Ready for parameter collection
+A3254	AUR0014;AUR0703	2		true	true	true	true	Ready for parameter collection
+A3255	AUR0014;AUR0703	2		true	true	true	true	Ready for parameter collection
+A3256	AUR0014;AUR0703	2		true	true	true	true	Ready for parameter collection
+A3257	AUR0014;AUR0703	2		true	true	true	true	Ready for parameter collection
+A3258	AUR0014;AUR0703	2		true	true	true	true	Ready for parameter collection
+A3266	AUR0834;AUR0835	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3282	AUR0467	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3290	AUR1043	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3298	AUR0007	1		true	true	true	true	Ready for parameter collection
+A3331	AUR0293	1		true	true	true	true	Ready for parameter collection
+A3384	AUR0020;AUR0308	2		true	true	true	true	Ready for parameter collection
+A3392	AUR0164	1		true	true	true	true	Ready for parameter collection
+A3415	AUR0093	1		true	true	true	true	Ready for parameter collection
+A3417	AUR0058;AUR0059	2		true	true	true	true	Ready for parameter collection
+A3433	AUR0491;AUR0494;AUR0499;AUR0500	4	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3441	AUR0281	1		true	true	true	true	Ready for parameter collection
+A3507	AUR0018	1		true	true	true	true	Ready for parameter collection
+A3510	AUR1122;AUR1123	2	giant_or_chunked_protein;swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3538	AUR0618;AUR0624;AUR0657;AUR1786;AUR1787;AUR1830;AUR2034	7		true	true	true	true	Ready for parameter collection
+A3566	AUR0038;AUR0052;AUR1042;AUR1232	4		true	true	true	true	Ready for parameter collection
+A3578	AUR0457;AUR1288	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3587	AUR1237	1		true	true	true	true	Ready for parameter collection
+A3592	AUR0255	1		true	true	true	true	Ready for parameter collection
+A3643	AUR0159;AUR0162	2		true	true	true	true	Ready for parameter collection
+A3659	AUR0069	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3662	AUR0350	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3675	AUR1043	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3681	AUR0067;AUR0068	2		true	true	true	true	Ready for parameter collection
+A3688	AUR0153	1		true	true	true	true	Ready for parameter collection
+A3726	AUR0267	1		true	true	true	true	Ready for parameter collection
+A3753	AUR0077	1		true	true	true	true	Ready for parameter collection
+A3787	AUR0017	1		true	true	true	true	Ready for parameter collection
+A3804	AUR1746	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3868	AUR0325	1		true	true	true	true	Ready for parameter collection
+A3899	AUR1152	1		true	true	true	true	Ready for parameter collection
+A3911	AUR0232;AUR0233;AUR0239;AUR0240;AUR1223	5		true	true	true	true	Ready for parameter collection
+A3914	AUR1377	1		true	true	true	true	Ready for parameter collection
+A3944	AUR0415;AUR0423	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A3952	AUR0791;AUR0819;AUR0821;AUR0822;AUR0823;AUR0824;AUR0825;AUR0826;AUR0827;AUR0828;AUR0829;AUR0867;AUR0868;AUR0870;AUR0872	15		true	true	true	true	Ready for parameter collection
+A3998	AUR0225	1		true	true	true	true	Ready for parameter collection
+A4049	AUR1469	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4067	AUR0207;AUR1062;AUR1063;AUR1064;AUR1065;AUR1066;AUR1090	7		true	true	true	true	Ready for parameter collection
+A4068	AUR1458	1		true	true	true	true	Ready for parameter collection
+A4087	AUR1461	1		true	true	true	true	Ready for parameter collection
+A4113	AUR0505	1		true	true	true	true	Ready for parameter collection
+A4117	AUR0513	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4160	AUR0247	1		true	true	true	true	Ready for parameter collection
+A4202	AUR0375	1		true	true	true	true	Ready for parameter collection
+A4221	AUR0280	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4264	AUR1293	1		true	true	true	true	Ready for parameter collection
+A4294	AUR1334;AUR1335;AUR1336;AUR1337;AUR1338;AUR1339;AUR1340;AUR1341;AUR1342;AUR1343;AUR1344;AUR1345;AUR1346;AUR1347;AUR1348	15	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4311	AUR0029	1		true	true	true	true	Ready for parameter collection
+A4315	AUR0446	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4384	AUR0014;AUR0703	2		true	true	true	true	Ready for parameter collection
+A4398	AUR0186;AUR1755	2	giant_or_chunked_protein;swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4460	AUR1797	1		true	true	true	true	Ready for parameter collection
+A4469	AUR0152	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4481	AUR1334;AUR1335;AUR1336;AUR1337;AUR1338;AUR1339;AUR1340;AUR1341;AUR1342;AUR1343;AUR1344;AUR1345;AUR1346;AUR1347;AUR1348	15		true	true	true	true	Ready for parameter collection
+A4488	AUR0389;AUR0583	2		true	true	true	true	Ready for parameter collection
+A4493	AUR0390;AUR0391;AUR0392;AUR0393;AUR0394;AUR0395;AUR0396;AUR0397;AUR0398;AUR0418	10		true	true	true	true	Ready for parameter collection
+A4525	AUR0490	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4533	AUR0335;AUR0337	2		true	true	true	true	Ready for parameter collection
+A4576	AUR0866;AUR1333	2		true	true	true	true	Ready for parameter collection
+A4586	AUR0321;AUR1227	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4588	AUR0360;AUR0361	2		true	true	true	true	Ready for parameter collection
+A4597	AUR0004;AUR0482	2		true	true	true	true	Ready for parameter collection
+A4621	AUR0306	1		true	true	true	true	Ready for parameter collection
+A4643	AUR0782;AUR0784;AUR0786;AUR1198;AUR1224	5		true	true	true	true	Ready for parameter collection
+A4702	AUR0090	1		true	true	true	true	Ready for parameter collection
+A4705	AUR0439;AUR0440;AUR0441	3	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4717	AUR0274	1		true	true	true	true	Ready for parameter collection
+A4736	AUR0103;AUR0225;AUR1330	3		true	true	true	true	Ready for parameter collection
+A4737	AUR0566	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4747	AUR0008	1		true	true	true	true	Ready for parameter collection
+A4758	AUR0107;AUR1741	2		true	true	true	true	Ready for parameter collection
+A4769	AUR0107;AUR1741	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4781	AUR0353	1		true	true	true	true	Ready for parameter collection
+A4819	AUR0545	1		true	true	true	true	Ready for parameter collection
+A4822	AUR0815	1		true	true	true	true	Ready for parameter collection
+A4826	AUR0501	1		true	true	true	true	Ready for parameter collection
+A4833	AUR1265	1		true	true	true	true	Ready for parameter collection
+A4857	AUR1068	1		true	true	true	true	Ready for parameter collection
+A4859	AUR0782;AUR0784;AUR0786;AUR1198;AUR1224	5		true	true	true	true	Ready for parameter collection
+A4875	AUR0524;AUR0525	2		true	true	true	true	Ready for parameter collection
+A4880	AUR0478	1		true	true	true	true	Ready for parameter collection
+A4888	AUR0008	1		true	true	true	true	Ready for parameter collection
+A4949	AUR0442	1		true	true	true	true	Ready for parameter collection
+A4956	AUR0009	1		true	true	true	true	Ready for parameter collection
+A4957	AUR2055	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4988	AUR1128;AUR1129	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A4994	AUR0221;AUR0223;AUR0576;AUR0631;AUR0635;AUR0639;AUR0643;AUR0647;AUR0651;AUR0663;AUR1621;AUR1711;AUR1715;AUR1719;AUR1727;AUR2081	16		true	true	true	true	Ready for parameter collection
+A5029	AUR1367	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5030	AUR0150	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5033	AUR0238	1		true	true	true	true	Ready for parameter collection
+A5037	AUR0419;AUR0420	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5082	AUR0526;AUR0527	2		true	true	true	true	Ready for parameter collection
+A5137	AUR0104;AUR0326;AUR0330	3	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5141	AUR0092	1		true	true	true	true	Ready for parameter collection
+A5179	AUR0413	1		true	true	true	true	Ready for parameter collection
+A5194	AUR0055;AUR1235;AUR1236	3		true	true	true	true	Ready for parameter collection
+A5232	AUR0027	1		true	true	true	true	Ready for parameter collection
+A5283	AUR0095	1		true	true	true	true	Ready for parameter collection
+A5305	AUR0327	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5352	AUR0350	1		true	true	true	true	Ready for parameter collection
+A5365	AUR0432	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5366	AUR0020;AUR0308	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5391	AUR0815	1		true	true	true	true	Ready for parameter collection
+A5414	AUR0131;AUR0132	2		true	true	true	true	Ready for parameter collection
+A5441	AUR0185;AUR0199	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5461	AUR0350	1		true	true	true	true	Ready for parameter collection
+A5474	AUR0203	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5479	AUR0352;AUR1473	2		true	true	true	true	Ready for parameter collection
+A5515	AUR0517	1		true	true	true	true	Ready for parameter collection
+A5548	AUR0294;AUR0350	2		true	true	true	true	Ready for parameter collection
+A5559	AUR0030;AUR0031;AUR0458	3		true	true	true	true	Ready for parameter collection
+A5573	AUR0480	1		true	true	true	true	Ready for parameter collection
+A5578	AUR0866;AUR1333	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5580	AUR0044;AUR0045;AUR0078;AUR1030;AUR1031;AUR1037	6	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5586	AUR0174;AUR1272;AUR1736	3		true	true	true	true	Ready for parameter collection
+A5631	AUR0190	1		true	true	true	true	Ready for parameter collection
+A5647	AUR0259	1		true	true	true	true	Ready for parameter collection
+A5678	AUR1623;AUR1721	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5681	AUR1467	1		true	true	true	true	Ready for parameter collection
+A5682	AUR0579;AUR0582;AUR0585	3		true	true	true	true	Ready for parameter collection
+A5694	AUR0189;AUR1757	2		true	true	true	true	Ready for parameter collection
+A5711	AUR1266;AUR1267	2		true	true	true	true	Ready for parameter collection
+A5712	AUR1266;AUR1267	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5713	AUR0201;AUR0297;AUR0299	3		true	true	true	true	Ready for parameter collection
+A5725	AUR0121	1		true	true	true	true	Ready for parameter collection
+A5736	AUR0553	1		true	true	true	true	Ready for parameter collection
+A5739	AUR0056;AUR0118	2		true	true	true	true	Ready for parameter collection
+A5753	AUR0519	1		true	true	true	true	Ready for parameter collection
+A5762	AUR0208	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A5798	AUR0217;AUR0661;AUR1619;AUR1709;AUR1713;AUR1717;AUR1725	7		true	true	true	true	Ready for parameter collection
+A5831	AUR1074;AUR1075	2		true	true	true	true	Ready for parameter collection
+A5849	AUR1265	1		true	true	true	true	Ready for parameter collection
+A5872	AUR0126;AUR0191;AUR0194;AUR0196;AUR0272;AUR0298;AUR0300	7		true	true	true	true	Ready for parameter collection
+A5908	AUR0576	1		true	true	true	true	Ready for parameter collection
+A5973	AUR0043	1		true	true	true	true	Ready for parameter collection
+A6009	AUR0290	1		true	true	true	true	Ready for parameter collection
+A6013	AUR0166	1		true	true	true	true	Ready for parameter collection
+A6046	AUR0414	1		true	true	true	true	Ready for parameter collection
+A6091	AUR1455	1		true	true	true	true	Ready for parameter collection
+A6108	AUR0184;AUR0198;AUR1061;AUR1756	4	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A6131	AUR0166	1		true	true	true	true	Ready for parameter collection
+A6147	AUR0035	1		true	true	true	true	Ready for parameter collection
+A6158	AUR0011;AUR0380;AUR0381;AUR0382	4		true	true	true	true	Ready for parameter collection
+A6168	AUR0356;AUR0358	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A6183	AUR0012;AUR0253;AUR0702;AUR2033	4		true	true	true	true	Ready for parameter collection
+A6260	AUR0335;AUR0337	2		true	true	true	true	Ready for parameter collection
+A6298	AUR0049;AUR1233	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A6312	AUR1105	1		true	true	true	true	Ready for parameter collection
+A6358	AUR0032	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A6362	AUR0256	1		true	true	true	true	Ready for parameter collection
+A6414	AUR0506	1		true	true	true	true	Ready for parameter collection
+A6443	AUR0492;AUR0495;AUR0497	3		true	true	true	true	Ready for parameter collection
+A6449	AUR0739;AUR1175	2	conflicting_multidomain_annotation	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A6457	AUR0169;AUR0184;AUR0338;AUR0341	4	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A6460	AUR0548;AUR0552	2		true	true	true	true	Ready for parameter collection
+A6469	AUR1769	1		true	true	true	true	Ready for parameter collection
+A6483	AUR0777	1		true	true	true	true	Ready for parameter collection
+A6492	AUR1037	1		true	true	true	true	Ready for parameter collection
+A6501	AUR1049	1		true	true	true	true	Ready for parameter collection
+A6508	AUR0390;AUR0391;AUR0392;AUR0393;AUR0394;AUR0395;AUR0396;AUR0397;AUR0398;AUR0418	10		true	true	true	true	Ready for parameter collection
+A6513	AUR0815	1		true	true	true	true	Ready for parameter collection
+A6514	AUR0815	1		true	true	true	true	Ready for parameter collection
+A6544	AUR0181;AUR2057	2		true	true	true	true	Ready for parameter collection
+A6547	AUR0404;AUR0405;AUR0406;AUR0429	4		true	true	true	true	Ready for parameter collection
+A6563	AUR0576	1		true	true	true	true	Ready for parameter collection
+A6564	AUR0016	1		true	true	true	true	Ready for parameter collection
+A6570	AUR0017	1		true	true	true	true	Ready for parameter collection
+A6598	AUR0271	1		true	true	true	true	Ready for parameter collection
+A6599	AUR0271	1		true	true	true	true	Ready for parameter collection
+A6606	AUR0033	1		true	true	true	true	Ready for parameter collection
+A6623	AUR0307	1		true	true	true	true	Ready for parameter collection
+A6628	AUR0238	1		true	true	true	true	Ready for parameter collection
+A6673	AUR0459	1		true	true	true	true	Ready for parameter collection
+A6683	AUR0258;AUR0261;AUR0262;AUR1276	4		true	true	true	true	Ready for parameter collection
+A6708	AUR0038	1		true	true	true	true	Ready for parameter collection
+A6713	AUR0004;AUR0482	2		true	true	true	true	Ready for parameter collection
+A6721	AUR0806	1		true	true	true	true	Ready for parameter collection
+A6749	AUR0350	1		true	true	true	true	Ready for parameter collection
+A6750	AUR0350	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A6752	AUR0350	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A6756	AUR0037	1		true	true	true	true	Ready for parameter collection
+A6765	AUR0087	1		true	true	true	true	Ready for parameter collection
+A6787	AUR2010	1		true	true	true	true	Ready for parameter collection
+A6796	AUR1446;AUR1449	2		true	true	true	true	Ready for parameter collection
+A6830	AUR0209;AUR0210;AUR0211	3		true	true	true	true	Ready for parameter collection
+A6835	AUR0302;AUR0303;AUR1085	3		true	true	true	true	Ready for parameter collection
+A6840	AUR0618;AUR0624;AUR0657;AUR1786;AUR1787;AUR1830;AUR2034	7		true	true	true	true	Ready for parameter collection
+A6841	AUR0618;AUR0624;AUR0657;AUR1786;AUR1787;AUR1830;AUR2034	7		true	true	true	true	Ready for parameter collection
+A6859	AUR0407	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A6870	AUR0007	1		true	true	true	true	Ready for parameter collection
+A6912	AUR0479	1		true	true	true	true	Ready for parameter collection
+A6942	AUR0085	1		true	true	true	true	Ready for parameter collection
+A6946	AUR0014;AUR0455;AUR0703;AUR0714;AUR0715;AUR1739	6		true	true	true	true	Ready for parameter collection
+A6950	AUR0130	1		true	true	true	true	Ready for parameter collection
+A6955	AUR0672	1		true	true	true	true	Ready for parameter collection
+A6964	AUR0339;AUR0351;AUR0447;AUR1091	4		true	true	true	true	Ready for parameter collection
+A6967	AUR0158;AUR0170;AUR0228	3		true	true	true	true	Ready for parameter collection
+A6992	AUR0442;AUR1116;AUR1117	3		true	true	true	true	Ready for parameter collection
+A7054	AUR0359;AUR0408;AUR0409;AUR0410;AUR0580;AUR0581;AUR0586	7	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7093	AUR1029;AUR1040	2		true	true	true	true	Ready for parameter collection
+A7097	AUR1920	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7108	AUR1142;AUR1143	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7126	AUR0318	1		true	true	true	true	Ready for parameter collection
+A7206	AUR0188;AUR1086	2		true	true	true	true	Ready for parameter collection
+A7217	AUR0104;AUR0326;AUR0330;AUR0331	4		true	true	true	true	Ready for parameter collection
+A7218	AUR1298	1		true	true	true	true	Ready for parameter collection
+A7235	AUR0151	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7243	AUR1411;AUR1412	2		true	true	true	true	Ready for parameter collection
+A7299	AUR0425	1		true	true	true	true	Ready for parameter collection
+A7317	AUR0413;AUR0423	2		true	true	true	true	Ready for parameter collection
+A7337	AUR0578	1		true	true	true	true	Ready for parameter collection
+A7338	AUR0139;AUR0357	2		true	true	true	true	Ready for parameter collection
+A7351	AUR0064	1		true	true	true	true	Ready for parameter collection
+A7363	AUR1112;AUR1114	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7372	AUR0324	1		true	true	true	true	Ready for parameter collection
+A7397	AUR1067	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7406	AUR0217;AUR0661;AUR1619;AUR1709;AUR1713;AUR1717;AUR1725	7		true	true	true	true	Ready for parameter collection
+A7438	AUR0065	1		true	true	true	true	Ready for parameter collection
+A7475	AUR0309	1		true	true	true	true	Ready for parameter collection
+A7544	AUR0208	1		true	true	true	true	Ready for parameter collection
+A7548	AUR0356	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7551	AUR0313	1	multifunctional_domain_architecture	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7565	AUR0242	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7576	AUR0089	1		true	true	true	true	Ready for parameter collection
+A7598	AUR0178	1		true	true	true	true	Ready for parameter collection
+A7605	AUR1041	1		true	true	true	true	Ready for parameter collection
+A7608	AUR1473	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7628	AUR0134	1		true	true	true	true	Ready for parameter collection
+A7630	AUR0038;AUR0052;AUR1042;AUR1232	4		true	true	true	true	Ready for parameter collection
+A7677	AUR0521	1		true	true	true	true	Ready for parameter collection
+A7683	AUR0176	1		true	true	true	true	Ready for parameter collection
+A7723	AUR0002;AUR1034;AUR1035	3		true	true	true	true	Ready for parameter collection
+A7763	AUR0001;AUR0036	2		true	true	true	true	Ready for parameter collection
+A7775	AUR1087	1		true	true	true	true	Ready for parameter collection
+A7797	AUR0567	1		true	true	true	true	Ready for parameter collection
+A7830	AUR0815	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7838	AUR0487	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7846	AUR1957	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A7883	AUR1215;AUR1216	2		true	true	true	true	Ready for parameter collection
+A7913	AUR0122	1		true	true	true	true	Ready for parameter collection
+A7932	AUR0181;AUR2057	2		true	true	true	true	Ready for parameter collection
+A8031	AUR0150	1		true	true	true	true	Ready for parameter collection
+A8047	AUR0120	1		true	true	true	true	Ready for parameter collection
+A8048	AUR0321;AUR1227	2		true	true	true	true	Ready for parameter collection
+A8064	AUR0806	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8065	AUR1945	1		true	true	true	true	Ready for parameter collection
+A8093	AUR0782;AUR0784;AUR0786;AUR1198;AUR1224	5		true	true	true	true	Ready for parameter collection
+A8103	AUR1093	1		true	true	true	true	Ready for parameter collection
+A8211	AUR1447	1		true	true	true	true	Ready for parameter collection
+A8231	AUR0183	1		true	true	true	true	Ready for parameter collection
+A8252	AUR0255	1		true	true	true	true	Ready for parameter collection
+A8264	AUR0128	1		true	true	true	true	Ready for parameter collection
+A8284	AUR0350	1		true	true	true	true	Ready for parameter collection
+A8296	AUR0065	1		true	true	true	true	Ready for parameter collection
+A8316	AUR0177;AUR1451	2		true	true	true	true	Ready for parameter collection
+A8364	AUR0085	1		true	true	true	true	Ready for parameter collection
+A8389	AUR0546	1		true	true	true	true	Ready for parameter collection
+A8391	AUR1771	1		true	true	true	true	Ready for parameter collection
+A8433	AUR0292	1		true	true	true	true	Ready for parameter collection
+A8453	AUR1454	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8471	AUR1364;AUR1366	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8480	AUR0054	1		true	true	true	true	Ready for parameter collection
+A8485	AUR1367	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8486	AUR1367	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8487	AUR1367	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8488	AUR1367	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8511	AUR0200	1		true	true	true	true	Ready for parameter collection
+A8534	AUR1265	1		true	true	true	true	Ready for parameter collection
+A8558	AUR0177;AUR1451	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8584	AUR0404;AUR0405;AUR0406;AUR0429	4		true	true	true	true	Ready for parameter collection
+A8620	AUR0035	1		true	true	true	true	Ready for parameter collection
+A8622	AUR0320	1	multifunctional_domain_architecture	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8662	AUR0021	1		true	true	true	true	Ready for parameter collection
+A8682	AUR0148	1		true	true	true	true	Ready for parameter collection
+A8687	AUR0042	1		true	true	true	true	Ready for parameter collection
+A8779	AUR0448	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8788	AUR0085	1		true	true	true	true	Ready for parameter collection
+A8819	AUR1944	1		true	true	true	true	Ready for parameter collection
+A8930	AUR0170;AUR0179;AUR0228	3		true	true	true	true	Ready for parameter collection
+A8939	AUR1367	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8941	AUR1367	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A8947	AUR0006	1		true	true	true	true	Ready for parameter collection
+A8969	AUR0017	1		true	true	true	true	Ready for parameter collection
+A8976	AUR0216;AUR0217;AUR2079	3		true	true	true	true	Ready for parameter collection
+A8983	AUR0778	1		true	true	true	true	Ready for parameter collection
+A8984	AUR1368	1		true	true	true	true	Ready for parameter collection
+A9011	AUR0003	1		true	true	true	true	Ready for parameter collection
+A9033	AUR0589	1	giant_or_chunked_protein	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A9038	AUR1273	1		true	true	true	true	Ready for parameter collection
+A9040	AUR0285;AUR0286;AUR0287;AUR0297;AUR0299	5	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A9090	AUR0076	1		true	true	true	true	Ready for parameter collection
+A9137	AUR0836;AUR1378;AUR1379	3		true	true	true	true	Ready for parameter collection
+A9138	AUR0836;AUR1378;AUR1379	3		true	true	true	true	Ready for parameter collection
+A9139	AUR0836;AUR1378;AUR1379	3		true	true	true	true	Ready for parameter collection
+A9156	AUR0310	1		true	true	true	true	Ready for parameter collection
+A9159	AUR0028	1		true	true	true	true	Ready for parameter collection
+A9163	AUR0414;AUR1285	2	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A9209	AUR0542	1		true	true	true	true	Ready for parameter collection
+A9227	AUR1783	1	swissprot_partial_fragment_or_fusion	true	true	true	false	GSMM GPR accepted, but gene-model/domain risk blocks enzyme-constraint parameterisation
+A9247	AUR0486	1		true	true	true	true	Ready for parameter collection
+A9251	AUR0292	1		true	true	true	true	Ready for parameter collection
+A9257	AUR1363	1		true	true	true	true	Ready for parameter collection
+A9308	AUR0014;AUR0015;AUR0311;AUR0312;AUR0703;AUR0714;AUR0715	7		true	true	true	true	Ready for parameter collection
+A9312	AUR0293	1		true	true	true	true	Ready for parameter collection

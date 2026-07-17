@@ -1,0 +1,26 @@
+{
+  "enhanced_row_count": 9326,
+  "enhanced_unique_gene_ids": 9326,
+  "duplicate_gene_ids": [],
+  "same_gene_id_set_as_gff": true,
+  "same_gene_id_set_as_legacy_table": true,
+  "coordinate_mismatch_count": 0,
+  "length_mismatch_count": 0,
+  "enhanced_genes_with_ko": 3623,
+  "enhanced_unique_ko_ids": 2204,
+  "legacy_genes_with_ko": 1569,
+  "legacy_unique_ko_ids": 1246,
+  "merged_genes_with_ko": 3894,
+  "merged_unique_ko_ids": 2477,
+  "gene_level_relationships": {
+    "concordant": 1156,
+    "disjoint_conflict": 142,
+    "enhanced_only": 2325,
+    "legacy_only": 271,
+    "no_ko": 5432
+  },
+  "gene_ko_evidence_pairs": 4036,
+  "excluded_gene_ids": [
+    "A6800"
+  ]
+}

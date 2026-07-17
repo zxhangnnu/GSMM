@@ -1,0 +1,2 @@
+id	issue	sequence_id	start	end	strand	cds_length_nt	cds_modulo_3	provided_length_aa	decision	rationale
+A6800	CDS length is not divisible by three; provided protein ends in X	Contig5	1	1935	-	1480	1	494	exclude_from_metabolic_gpr_candidates_pending_review	Gene touches the Contig5 boundary and is annotated as a transposon/reverse-transcriptase candidate without KEGG evidence.

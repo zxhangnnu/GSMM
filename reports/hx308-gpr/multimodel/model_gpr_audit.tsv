@@ -1,0 +1,4 @@
+model_id	species	species_without_id	reactions	declared_gene_products_or_note_tokens	unique_gpr_gene_tokens	reactions_with_gpr	reactions_with_and	reactions_with_or	reactions_with_kegg	reactions_with_ec	reactions_with_metanetx
+iVS1191	1657	0	2095	1191	1188	1630	178	596	1196	1334	1930
+iCS1079	1454	0	1610	1079	1074	1211	10	539	0	1294	0
+iCY1170_DHA	1659	3	1769	1170	1170	1463	31	667	0	1319	0

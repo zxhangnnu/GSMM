@@ -1,0 +1,26 @@
+{
+  "model": "/data/p232701007/projectsAgents/research/GSMM/data/processed/hx308/model/stage1_multireference_union/iHX308_GEM_v0_1_simulation_ready_draft.xml",
+  "model_sha256": "8f240c168da51c3a7e6c313b8544f57e4c6f6f3bb695835695db0c37d9564f6e",
+  "tcdb_exact_accession_candidates": 297,
+  "tcdb_genes_already_in_full_model_gpr": 107,
+  "tcdb_genes_not_in_full_model_gpr": 190,
+  "tcdb_with_tmbed_topology": 103,
+  "priority_local_TranSyT_candidates": 47,
+  "transport_new_GPRs_automatically_accepted": 0,
+  "transport_triage_counts": {
+    "accessory_not_a_transport_reaction_GPR": 42,
+    "already_represented_in_full_model_GPR": 107,
+    "complex_subunit_or_soluble_ATPase_review": 47,
+    "priority_local_TranSyT_candidate": 47,
+    "topology_conflict_or_nonmembrane_hit_review": 54
+  },
+  "incomplete_complex_template_records": 13,
+  "incomplete_complex_clusters": 12,
+  "complex_new_GPRs_automatically_accepted": 0,
+  "transyt_checkout": {
+    "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/software/transyt",
+    "commit": "6dca6d1ff9142eda4e55b80c19889b51017ef65a",
+    "execution_status": "checkout_ready_but_local_runner_requires_Maven11_and_server_dependencies;no_external_sequence_upload_authorized"
+  },
+  "policy": "Candidate generation is high recall; substrate-, membrane-, coupling-, compartment- and Boolean-specific evidence is required before a transport/complex GPR becomes simulation-active."
+}
