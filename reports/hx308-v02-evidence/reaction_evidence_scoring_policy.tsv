@@ -1,0 +1,6 @@
+score_domain	group_id	weight	allowed_scores	availability_field	independence_rule	minimum_completed_sources	grade_a_threshold	grade_a_min_coverage	grade_b_threshold	grade_b_min_coverage	conflict_penalty_cap	notes
+reaction	R_species	0.35	0;0.25;0.50;0.75;1.00	A_species	measurements from the same HX308 experiment count once	1			0.65	0.65	0.30	Direct HX308 biochemistry, omics, phenotype, medium or product evidence
+reaction	R_phylogeny	0.20	0;0.25;0.50;0.75;1.00	A_phylogeny	related models inheriting the same template reaction count once	1			0.65	0.65	0.30	Reaction-level conservation in close strains and lineages
+reaction	R_pathway_context	0.20	0;0.25;0.50;0.75;1.00	A_pathway_context	multiple consequences of one pathway observation count once	1			0.65	0.65	0.30	Upstream/downstream closure, measured participants, colocalization and complex context
+reaction	R_reference_consensus	0.15	0;0.25;0.50;0.75;1.00	A_reference_consensus	near-identical model descendants are one reference family	2			0.65	0.65	0.30	Consensus across quality-controlled models or curated reaction databases
+reaction	R_mechanism	0.10	0;0.25;0.50;0.75;1.00	A_mechanism	one thermodynamic or transport mechanism analysis counts once	1			0.65	0.65	0.30	Spontaneity, transport, thermodynamic feasibility or known mechanism

@@ -1,0 +1,184 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1546,
+      "sha256": "c5de7c0dd3d45bbcc3e91a9b494b937f636a87d3bca4192be2b5300af06d0cad"
+    },
+    "accepted_reactions.tsv": {
+      "bytes": 267,
+      "sha256": "6791266c11471dc2c9432746b85dca5fadfccaf1464e19e21cb45182bfc36bd8"
+    },
+    "atomic_evidence_adjudications.tsv": {
+      "bytes": 5002621,
+      "sha256": "1fab8445452728dc75aae37ad17212ef38ec0ab65dc0366e864033fd8c732208"
+    },
+    "atomic_evidence_ledger.tsv": {
+      "bytes": 7923233,
+      "sha256": "c45c86382ae4c69076dc0c62ffc712fca6d84d45b8dd86cb84717bdbcfdb3a0f"
+    },
+    "atomic_evidence_source_records.tsv": {
+      "bytes": 6782871,
+      "sha256": "b318dcf521bdb21bea2fa815bfaf8a8424d3f047b55f41658a35d5c9a8158ba3"
+    },
+    "blocked_candidates.tsv": {
+      "bytes": 1684819,
+      "sha256": "3f6208c09fa0a91a5ce5d29556486edc289bdb18331c720fc6b32178e92fa85f"
+    },
+    "candidate_review_queue.tsv": {
+      "bytes": 831049,
+      "sha256": "0f9be08f7c5bf578e0a65795c938152b86cfbad36b49651a55c5b0c5a67b3217"
+    },
+    "compartment_assignments.tsv": {
+      "bytes": 1718166,
+      "sha256": "f9344e69947ce8297a70161b7b0d4f92808a7ddc957c33f74e641c5a6da3a677"
+    },
+    "complex_completion.tsv": {
+      "bytes": 5148,
+      "sha256": "53335e17d24e8139336a2cfc5504ecbecc03405c7690967a41ede2cb2398423e"
+    },
+    "curation_decisions.tsv": {
+      "bytes": 871087,
+      "sha256": "fbb388de82a1344cb69c8834274c0a20b1c4bd0cd02790000d28934b97414322"
+    },
+    "evidence_bundle_schema.json": {
+      "bytes": 42117,
+      "sha256": "d00ec6290e8921fa813e36b45f2a0de3374d37a557ffeee9687bbfa0e0d84653"
+    },
+    "evidence_label_scores.tsv": {
+      "bytes": 7552,
+      "sha256": "91e4116c49db2344b869c4985451f43384766ca6aab7aafbeb7031b3e58c6424"
+    },
+    "evidence_score_calibration.tsv": {
+      "bytes": 462,
+      "sha256": "506bdd0a0c9ede25b54776c514a7757569cf516ef1e4b7fe7109aac844795aed"
+    },
+    "evidence_scoring_policy.tsv": {
+      "bytes": 2461,
+      "sha256": "68b3a96a3e369353101c73ac7cf169735b4766b1a54438e34136c29e09ca31fc"
+    },
+    "evidence_source_correlation.tsv": {
+      "bytes": 648,
+      "sha256": "35504ecbcfde28d0a7ff5e60d06d6e87ea8c9db1fac81f3cf7298664e40a1b7a"
+    },
+    "evidence_source_registry.tsv": {
+      "bytes": 5691,
+      "sha256": "9eb2cea277f33228e04e99ffdbc1793d2e9e5058aba820c342764e9136b13564"
+    },
+    "gene_mining_candidates.tsv": {
+      "bytes": 2035507,
+      "sha256": "aa0fd1e1c9fa873b5570b0a7c33a2fe87f7838a3932c11e11555cfd46e755582"
+    },
+    "gene_model_repair_candidates.tsv": {
+      "bytes": 4031,
+      "sha256": "bc5305ba54cdd605e2de18d7e6a30868c6ddee88051a5b07cead29cf12af5e11"
+    },
+    "gene_reaction_evidence_matrix.tsv": {
+      "bytes": 9944357,
+      "sha256": "88ad720cc4cfe9772913eab1bf5bd89d8d966412f927d5575c26562f94e0a639"
+    },
+    "gpr_proposals.tsv": {
+      "bytes": 928785,
+      "sha256": "47c9a5bb081c68c6d2611791cd20ec5f0cb1b71d001794420b9a785225e9a7c7"
+    },
+    "modeling_construct_gate.tsv": {
+      "bytes": 140811,
+      "sha256": "510de3e8c8cebda985d589aa6d3985cc9e42542dfc63652b1d321a13b7bcefab"
+    },
+    "orphan_reaction_registry.tsv": {
+      "bytes": 315058,
+      "sha256": "97b2eab46124062bf6a99b1e51fdd43b60c22101928116298d93024bdb4eb232"
+    },
+    "priority_gap_casebook.md": {
+      "bytes": 724,
+      "sha256": "bd9da2f33e3e855b7bf5a47cf8ca70b8a20cf3bd25b40023b80804cb481a2d34"
+    },
+    "reaction_evidence_scoring_policy.tsv": {
+      "bytes": 1293,
+      "sha256": "cc5863d83e02aa145a926e5e6f2a0a2d875b465c06eeb43bc2307781c8675c09"
+    },
+    "reaction_existence_evidence.tsv": {
+      "bytes": 3434562,
+      "sha256": "1704820995c8708523ff08f26716ba08ebca4b3487e65f18a9636e42eaba8753"
+    },
+    "reaction_status_registry.tsv": {
+      "bytes": 1684819,
+      "sha256": "3f6208c09fa0a91a5ce5d29556486edc289bdb18331c720fc6b32178e92fa85f"
+    },
+    "rejected_reactions.tsv": {
+      "bytes": 267,
+      "sha256": "6791266c11471dc2c9432746b85dca5fadfccaf1464e19e21cb45182bfc36bd8"
+    },
+    "score_decision_ledger.tsv": {
+      "bytes": 1559053,
+      "sha256": "6d9f7a1779cf952ee55653820ab893af10c2c4d8a4cac4eddfa2c67c2f19145b"
+    },
+    "structure_hits.tsv": {
+      "bytes": 125610,
+      "sha256": "094f8e975bd2a89d56d83a5283376fcc0b6805ae3a1fe6940e9acd7284dcf66f"
+    },
+    "transport_completion.tsv": {
+      "bytes": 101764,
+      "sha256": "d5b53b80e38a7f553dcc0c2236c7543a6ff633d998ca4aeff7ef7bc7571c4cf2"
+    },
+    "unresolved_cluster_gene_evidence.tsv": {
+      "bytes": 1162685,
+      "sha256": "96377201aaa029c4521e74f4b2bc93f8023a60b51310d76915b5f53b7c6b514f"
+    }
+  },
+  "build_command": "python scripts/build_hx308_v02_evidence.py",
+  "claims": {
+    "modern_localization_tools_completed": false,
+    "provisional_status_is_final_curation": false,
+    "score_automatically_activates_reaction": false,
+    "structure_search_completed": false,
+    "unavailable_source_treated_as_negative": false
+  },
+  "counts": {
+    "atomic_evidence_rows": 91516,
+    "gene_grades": {
+      "B": 247,
+      "C": 1046,
+      "D": 9894
+    },
+    "gene_reaction_pairs": 11187,
+    "gene_recommendations": {
+      "candidate_only": 10940,
+      "suggest_supported_manual_review": 247
+    },
+    "modeling_constructs": 512,
+    "priority_mining_candidates": 5621,
+    "reaction_recommendations": {
+      "candidate_only": 3534,
+      "use_modeling_role_gate": 512
+    },
+    "reaction_rows": 4046,
+    "status_registry": 4046,
+    "structure_rows_unavailable": 853,
+    "unresolved_cluster_gene_records": 3715
+  },
+  "environment": {
+    "cobra": "0.31.1",
+    "python": "3.12.13"
+  },
+  "freeze_date": "2026-07-17",
+  "inputs": {
+    "config/hx308_stage1_media_exchange_mapping.tsv": "0a200bcb90c3d493a1877ae3122dc9c1ca39a38847fd9d926c93cc5d941355f6",
+    "config/hx308_v02_evidence_label_scores.tsv": "91e4116c49db2344b869c4985451f43384766ca6aab7aafbeb7031b3e58c6424",
+    "config/hx308_v02_evidence_scoring_policy.tsv": "68b3a96a3e369353101c73ac7cf169735b4766b1a54438e34136c29e09ca31fc",
+    "data/processed/hx308/annotation/hx308_gene_ko_full_evidence.tsv": "6cb83d73a97c431f4476194a8e4cfd9ee02588147732164cd5c5799bca49c041",
+    "data/processed/hx308/annotation/hx308_swissprot_best_hits.tsv": "1a37f195d308b486e719744a3b8b3b6475ab2c190a35a2b5a90656a94c4db4f3",
+    "data/processed/hx308/annotation/interpro109.0/hx308_all_proteins_gene_evidence.tsv": "8d5f50644232ae5bcaa87c8a6c6b003bf39cc84c443d1b9580bcf2f9e9d336d4",
+    "data/processed/hx308/gpr/multimodel/reaction_gpr_candidate_ledger.tsv": "fc64c8566cbdf77b09f30e65b2f2b9039a8271cb9f4f033086d57b63521ad892",
+    "models/hx308/stage1/v0.1/models/iHX308-GENRE-v0.1-full.json": "7ad6384258ccbc30bf3c1b8c285d7e3d75177f4af6354067564ad1980430d094",
+    "reports/hx308-gpr/comprehensive-scaffold/leaf_evidence_audit.tsv": "bec3327570135771c88893f934a72fe5389bcb49746f6b8912de171d140f4939",
+    "reports/hx308-gpr/transport-complex-completion/incomplete_complex_queue.tsv": "d4823b5e869133b2e6306a5bdbf5eb302ce3910448ae212f794e8246d44fc4c7",
+    "reports/hx308-gpr/transport-complex-completion/transport_candidate_triage.tsv": "8203cc0c4ac0559a97e35980c929dd8568f26eecd7f612b8946977509bffa8a8",
+    "reports/hx308-lipid-gene-model-audit/audit_classification.tsv": "8377389bc512beb3629055cd718c62b407311dd4e3d62a36b1c2ea1c0199aa9f",
+    "reports/hx308-v02-baseline/v01_reaction_baseline.tsv": "0fb034fddea8adbd7163e3654a9637b4e76a49313c24be81d20376c242f13e40",
+    "reports/hx308-v02-blueprint-crosswalk/reaction_crosswalk.tsv": "4c4a293cb5087d35e68473d64b7cb717b95b026f299712eba96cca2904da8e23",
+    "reports/hx308-v02-localization/localization_consensus.tsv": "25b8db2cb3ef1fa719733c028694431b5bc82f5c69b70f33a878d2356ab9abf4",
+    "reports/hx308-v02-reference-models/reference_model_registry.tsv": "dc22b089a38ad6f209b8305ee93f648d4bae12c88173c4278b7fecb737a6712a"
+  },
+  "qa_status": "PASS_WITH_DECLARED_EVIDENCE_GAPS",
+  "schema_version": "1.0.0"
+}

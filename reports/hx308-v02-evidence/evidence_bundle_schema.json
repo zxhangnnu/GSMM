@@ -1,0 +1,1657 @@
+{
+  "composite_foreign_keys": [
+    {
+      "from_fields": [
+        "reaction_id",
+        "gene_id"
+      ],
+      "from_table": "candidate_review_queue.tsv",
+      "to_fields": [
+        "reaction_id",
+        "gene_id"
+      ],
+      "to_table": "gene_reaction_evidence_matrix.tsv"
+    },
+    {
+      "from_fields": [
+        "reaction_id",
+        "gene_id"
+      ],
+      "from_table": "score_decision_ledger.tsv",
+      "to_fields": [
+        "reaction_id",
+        "gene_id"
+      ],
+      "to_table": "gene_reaction_evidence_matrix.tsv"
+    },
+    {
+      "from_fields": [
+        "reaction_id",
+        "gene_id"
+      ],
+      "from_table": "gene_mining_candidates.tsv",
+      "to_fields": [
+        "reaction_id",
+        "gene_id"
+      ],
+      "to_table": "gene_reaction_evidence_matrix.tsv"
+    }
+  ],
+  "enums": {
+    "accepted_reactions.tsv.decision_status": [
+      "provisional_pending_model_build",
+      "final"
+    ],
+    "accepted_reactions.tsv.evidence_status": [
+      "Verified",
+      "Supported",
+      "Orphan-biological",
+      "Candidate",
+      "Rejected"
+    ],
+    "accepted_reactions.tsv.gene_score_status": [
+      "applicable",
+      "not_applicable"
+    ],
+    "accepted_reactions.tsv.gpr_gate_status": [
+      "pass",
+      "incomplete",
+      "fail",
+      "not_applicable"
+    ],
+    "accepted_reactions.tsv.hard_gate_status": [
+      "pending",
+      "fail",
+      "pass_condition_controlled",
+      "pass_task_scoped",
+      "pass_provisional_topology_only",
+      "fail_unscoped_demand",
+      "fail_unscoped_biomass",
+      "fail_no_explicit_approval_or_expiry",
+      "fail_unclassified",
+      "fail_undocumented_exchange"
+    ],
+    "accepted_reactions.tsv.legacy_gpr_audit_status": [
+      "not_applicable_modeling_construct",
+      "present_requires_removal_review",
+      "none_expected",
+      "not_applicable_enzyme_reaction"
+    ],
+    "accepted_reactions.tsv.simulation_status": [
+      "active",
+      "inactive_retained",
+      "excluded"
+    ],
+    "atomic_evidence_ledger.tsv.availability": [
+      "0",
+      "1"
+    ],
+    "atomic_evidence_ledger.tsv.detail_class": [
+      "source_record",
+      "adjudication"
+    ],
+    "atomic_evidence_ledger.tsv.entity_type": [
+      "gene_reaction",
+      "cluster_gene",
+      "gene",
+      "reaction",
+      "availability_policy",
+      "source_query_audit",
+      "reaction_specific_adjudication"
+    ],
+    "atomic_evidence_ledger.tsv.group_id": [
+      "E_evolution",
+      "E_structure",
+      "E_function",
+      "E_mechanism",
+      "E_context",
+      "R_species",
+      "R_phylogeny",
+      "R_pathway_context",
+      "R_reference_consensus",
+      "R_mechanism",
+      "direction_conflict",
+      "gene_model_conflict",
+      "paralog_conflict"
+    ],
+    "atomic_evidence_ledger.tsv.observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "blocked_candidates.tsv.decision_status": [
+      "provisional_pending_model_build",
+      "final"
+    ],
+    "blocked_candidates.tsv.evidence_status": [
+      "Verified",
+      "Supported",
+      "Orphan-biological",
+      "Candidate",
+      "Rejected"
+    ],
+    "blocked_candidates.tsv.gene_score_status": [
+      "applicable",
+      "not_applicable"
+    ],
+    "blocked_candidates.tsv.gpr_gate_status": [
+      "pass",
+      "incomplete",
+      "fail",
+      "not_applicable"
+    ],
+    "blocked_candidates.tsv.hard_gate_status": [
+      "pending",
+      "fail",
+      "pass_condition_controlled",
+      "pass_task_scoped",
+      "pass_provisional_topology_only",
+      "fail_unscoped_demand",
+      "fail_unscoped_biomass",
+      "fail_no_explicit_approval_or_expiry",
+      "fail_unclassified",
+      "fail_undocumented_exchange"
+    ],
+    "blocked_candidates.tsv.legacy_gpr_audit_status": [
+      "not_applicable_modeling_construct",
+      "present_requires_removal_review",
+      "none_expected",
+      "not_applicable_enzyme_reaction"
+    ],
+    "blocked_candidates.tsv.simulation_status": [
+      "active",
+      "inactive_retained",
+      "excluded"
+    ],
+    "candidate_review_queue.tsv.entity_type": [
+      "gene_reaction"
+    ],
+    "candidate_review_queue.tsv.gene_grade": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "candidate_review_queue.tsv.hard_gate_status": [
+      "pass",
+      "fail"
+    ],
+    "candidate_review_queue.tsv.review_status": [
+      "pending_manual_review"
+    ],
+    "compartment_assignments.tsv.assignment_status": [
+      "provisional_not_activation_sufficient"
+    ],
+    "compartment_assignments.tsv.compartment_consensus_status": [
+      "provisional_single_source"
+    ],
+    "compartment_assignments.tsv.topology_consensus_status": [
+      "provisional_single_source"
+    ],
+    "complex_completion.tsv.review_status": [
+      "draft_incomplete_missing_complex_leaf"
+    ],
+    "complex_completion.tsv.simulation_gate": [
+      "blocked"
+    ],
+    "complex_completion.tsv.v02_completion_status": [
+      "incomplete_blocked"
+    ],
+    "curation_decisions.tsv.decision": [
+      "provisional_pending_model_build",
+      "final"
+    ],
+    "curation_decisions.tsv.evidence_status": [
+      "Verified",
+      "Supported",
+      "Orphan-biological",
+      "Candidate",
+      "Rejected"
+    ],
+    "curation_decisions.tsv.hard_gate_status": [
+      "pending",
+      "fail",
+      "pass_condition_controlled",
+      "pass_task_scoped",
+      "pass_provisional_topology_only",
+      "fail_unscoped_demand",
+      "fail_unscoped_biomass",
+      "fail_no_explicit_approval_or_expiry",
+      "fail_unclassified",
+      "fail_undocumented_exchange"
+    ],
+    "curation_decisions.tsv.simulation_status": [
+      "active",
+      "inactive_retained",
+      "excluded"
+    ],
+    "evidence_label_scores.tsv.availability": [
+      "0",
+      "1"
+    ],
+    "evidence_label_scores.tsv.observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "evidence_label_scores.tsv.score_domain": [
+      "gene",
+      "reaction"
+    ],
+    "evidence_label_scores.tsv.source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "evidence_score_calibration.tsv.calibration_status": [
+      "not_performed_no_independent_labels"
+    ],
+    "evidence_scoring_policy.tsv.score_domain": [
+      "gene",
+      "reaction"
+    ],
+    "evidence_source_registry.tsv.source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_mining_candidates.tsv.adjudication_status": [
+      "blocked_pending_missing_search_families"
+    ],
+    "gene_mining_candidates.tsv.curated_hmm_status": [
+      "not_run_out_of_scope"
+    ],
+    "gene_mining_candidates.tsv.gene_model_audit_status": [
+      "targeted_only_not_global"
+    ],
+    "gene_mining_candidates.tsv.interpro_pfam_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_mining_candidates.tsv.length_motif_status": [
+      "completed_from_swissprot_interpro"
+    ],
+    "gene_mining_candidates.tsv.localization_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_mining_candidates.tsv.miniprot_exonerate_status": [
+      "targeted_only_not_global"
+    ],
+    "gene_mining_candidates.tsv.omics_support_status": [
+      "not_available"
+    ],
+    "gene_mining_candidates.tsv.orthology_hog_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_mining_candidates.tsv.reviewed_homolog_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_mining_candidates.tsv.structure_search_status": [
+      "not_run_out_of_scope"
+    ],
+    "gene_mining_candidates.tsv.tblastn_status": [
+      "not_run_out_of_scope"
+    ],
+    "gene_model_repair_candidates.tsv.validation_status": [
+      "no_repair_required",
+      "requires_transcript_or_read_validation"
+    ],
+    "gene_reaction_evidence_matrix.tsv.A_context": [
+      "0",
+      "1"
+    ],
+    "gene_reaction_evidence_matrix.tsv.A_evolution": [
+      "0",
+      "1"
+    ],
+    "gene_reaction_evidence_matrix.tsv.A_function": [
+      "0",
+      "1"
+    ],
+    "gene_reaction_evidence_matrix.tsv.A_mechanism": [
+      "0",
+      "1"
+    ],
+    "gene_reaction_evidence_matrix.tsv.A_structure": [
+      "0",
+      "1"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_context": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_context_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_context_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_evolution": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_evolution_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_evolution_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_function": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_function_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_function_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_mechanism": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_mechanism_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_mechanism_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_structure": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_structure_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "gene_reaction_evidence_matrix.tsv.E_structure_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "gene_reaction_evidence_matrix.tsv.accepted_current_leaf": [
+      "false",
+      "true"
+    ],
+    "gene_reaction_evidence_matrix.tsv.coverage_limited": [
+      "false",
+      "true"
+    ],
+    "gene_reaction_evidence_matrix.tsv.current_full_gpr_member": [
+      "false",
+      "true"
+    ],
+    "gene_reaction_evidence_matrix.tsv.gene_grade": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "gene_reaction_evidence_matrix.tsv.gene_support_recommendation": [
+      "candidate_only",
+      "suggest_supported_manual_review"
+    ],
+    "gene_reaction_evidence_matrix.tsv.hard_gate_status": [
+      "pass",
+      "fail"
+    ],
+    "gene_reaction_evidence_matrix.tsv.review_status": [
+      "scored_requires_manual_decision"
+    ],
+    "gpr_proposals.tsv.complex_gate_status": [
+      "PASS_no_incomplete_complex_logic",
+      "alternative_template_systems_OR",
+      "complete_or_supported_branch_GPR",
+      "incomplete_GPR",
+      "not_recorded"
+    ],
+    "gpr_proposals.tsv.proposal_status": [
+      "carry_forward_current_unchanged",
+      "pending_manual_review"
+    ],
+    "modeling_construct_gate.tsv.gate_status": [
+      "pass_condition_controlled",
+      "pass_task_scoped",
+      "pass_provisional_topology_only",
+      "fail_unscoped_demand",
+      "fail_unscoped_biomass",
+      "fail_no_explicit_approval_or_expiry",
+      "fail_unclassified",
+      "fail_undocumented_exchange"
+    ],
+    "modeling_construct_gate.tsv.modeling_role": [
+      "measured_or_documented_exchange",
+      "task_demand",
+      "biomass_assembly",
+      "temporary_sink",
+      "unclassified_modeling_construct"
+    ],
+    "modeling_construct_gate.tsv.simulation_action": [
+      "retain_with_gate",
+      "close_or_exclude"
+    ],
+    "orphan_reaction_registry.tsv.v01_simulation_status": [
+      "active",
+      "inactive_retained"
+    ],
+    "reaction_evidence_scoring_policy.tsv.score_domain": [
+      "reaction"
+    ],
+    "reaction_existence_evidence.tsv.A_mechanism": [
+      "0",
+      "1"
+    ],
+    "reaction_existence_evidence.tsv.A_pathway_context": [
+      "0",
+      "1"
+    ],
+    "reaction_existence_evidence.tsv.A_phylogeny": [
+      "0",
+      "1"
+    ],
+    "reaction_existence_evidence.tsv.A_reference_consensus": [
+      "0",
+      "1"
+    ],
+    "reaction_existence_evidence.tsv.A_species": [
+      "0",
+      "1"
+    ],
+    "reaction_existence_evidence.tsv.R_mechanism": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "reaction_existence_evidence.tsv.R_mechanism_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "reaction_existence_evidence.tsv.R_mechanism_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "reaction_existence_evidence.tsv.R_pathway_context": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "reaction_existence_evidence.tsv.R_pathway_context_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "reaction_existence_evidence.tsv.R_pathway_context_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "reaction_existence_evidence.tsv.R_phylogeny": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "reaction_existence_evidence.tsv.R_phylogeny_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "reaction_existence_evidence.tsv.R_phylogeny_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "reaction_existence_evidence.tsv.R_reference_consensus": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "reaction_existence_evidence.tsv.R_reference_consensus_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "reaction_existence_evidence.tsv.R_reference_consensus_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "reaction_existence_evidence.tsv.R_species": [
+      "",
+      "0.00",
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "reaction_existence_evidence.tsv.R_species_observation_status": [
+      "support",
+      "no_support",
+      "no_hit",
+      "conflict",
+      "not_applicable"
+    ],
+    "reaction_existence_evidence.tsv.R_species_source_run_status": [
+      "completed",
+      "not_run_out_of_scope"
+    ],
+    "reaction_existence_evidence.tsv.direct_species_override": [
+      "false",
+      "true"
+    ],
+    "reaction_existence_evidence.tsv.hard_gate_status": [
+      "pending",
+      "fail",
+      "not_applicable_modeling_role_gate"
+    ],
+    "reaction_existence_evidence.tsv.modeling_construct": [
+      "false",
+      "true"
+    ],
+    "reaction_existence_evidence.tsv.reaction_score_status": [
+      "applicable",
+      "not_applicable_modeling_construct"
+    ],
+    "reaction_existence_evidence.tsv.reaction_support_recommendation": [
+      "candidate_only",
+      "suggest_supported_manual_review",
+      "use_modeling_role_gate"
+    ],
+    "reaction_existence_evidence.tsv.review_status": [
+      "scored_requires_manual_decision",
+      "scored_as_modeling_construct"
+    ],
+    "reaction_existence_evidence.tsv.v01_simulation_status": [
+      "active",
+      "inactive_retained"
+    ],
+    "reaction_status_registry.tsv.decision_status": [
+      "provisional_pending_model_build",
+      "final"
+    ],
+    "reaction_status_registry.tsv.evidence_status": [
+      "Verified",
+      "Supported",
+      "Orphan-biological",
+      "Candidate",
+      "Rejected"
+    ],
+    "reaction_status_registry.tsv.gene_score_status": [
+      "applicable",
+      "not_applicable"
+    ],
+    "reaction_status_registry.tsv.gpr_gate_status": [
+      "pass",
+      "incomplete",
+      "fail",
+      "not_applicable"
+    ],
+    "reaction_status_registry.tsv.hard_gate_status": [
+      "pending",
+      "fail",
+      "pass_condition_controlled",
+      "pass_task_scoped",
+      "pass_provisional_topology_only",
+      "fail_unscoped_demand",
+      "fail_unscoped_biomass",
+      "fail_no_explicit_approval_or_expiry",
+      "fail_unclassified",
+      "fail_undocumented_exchange"
+    ],
+    "reaction_status_registry.tsv.legacy_gpr_audit_status": [
+      "not_applicable_modeling_construct",
+      "present_requires_removal_review",
+      "none_expected",
+      "not_applicable_enzyme_reaction"
+    ],
+    "reaction_status_registry.tsv.simulation_status": [
+      "active",
+      "inactive_retained",
+      "excluded"
+    ],
+    "rejected_reactions.tsv.decision_status": [
+      "provisional_pending_model_build",
+      "final"
+    ],
+    "rejected_reactions.tsv.evidence_status": [
+      "Verified",
+      "Supported",
+      "Orphan-biological",
+      "Candidate",
+      "Rejected"
+    ],
+    "rejected_reactions.tsv.gene_score_status": [
+      "applicable",
+      "not_applicable"
+    ],
+    "rejected_reactions.tsv.gpr_gate_status": [
+      "pass",
+      "incomplete",
+      "fail",
+      "not_applicable"
+    ],
+    "rejected_reactions.tsv.hard_gate_status": [
+      "pending",
+      "fail",
+      "pass_condition_controlled",
+      "pass_task_scoped",
+      "pass_provisional_topology_only",
+      "fail_unscoped_demand",
+      "fail_unscoped_biomass",
+      "fail_no_explicit_approval_or_expiry",
+      "fail_unclassified",
+      "fail_undocumented_exchange"
+    ],
+    "rejected_reactions.tsv.legacy_gpr_audit_status": [
+      "not_applicable_modeling_construct",
+      "present_requires_removal_review",
+      "none_expected",
+      "not_applicable_enzyme_reaction"
+    ],
+    "rejected_reactions.tsv.simulation_status": [
+      "active",
+      "inactive_retained",
+      "excluded"
+    ],
+    "score_decision_ledger.tsv.entity_type": [
+      "gene_reaction"
+    ],
+    "score_decision_ledger.tsv.grade": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "score_decision_ledger.tsv.manual_decision": [
+      "pending",
+      "accepted",
+      "blocked",
+      "rejected"
+    ],
+    "score_decision_ledger.tsv.recommendation": [
+      "candidate_only",
+      "suggest_supported_manual_review"
+    ],
+    "structure_hits.tsv.available_for_scoring": [
+      "false",
+      "true"
+    ],
+    "structure_hits.tsv.catalytic_site_status": [
+      "not_evaluated"
+    ],
+    "structure_hits.tsv.decision": [
+      "missing_evidence_not_negative_support"
+    ],
+    "structure_hits.tsv.foldseek_source_run_status": [
+      "not_run_out_of_scope"
+    ],
+    "structure_hits.tsv.observation_status": [
+      "not_applicable"
+    ],
+    "structure_hits.tsv.usalign_source_run_status": [
+      "not_run_out_of_scope"
+    ],
+    "transport_completion.tsv.simulation_gate": [
+      "no_automatic_activation"
+    ],
+    "transport_completion.tsv.v02_completion_status": [
+      "candidate_queue_only"
+    ],
+    "unresolved_cluster_gene_evidence.tsv.mapping_status": [
+      "cluster_level_not_scored"
+    ]
+  },
+  "foreign_keys": [
+    {
+      "from": "gene_reaction_evidence_matrix.tsv.reaction_id",
+      "to": "reaction_existence_evidence.tsv.reaction_id"
+    },
+    {
+      "from": "reaction_status_registry.tsv.reaction_id",
+      "to": "reaction_existence_evidence.tsv.reaction_id"
+    },
+    {
+      "from": "modeling_construct_gate.tsv.reaction_id",
+      "to": "reaction_existence_evidence.tsv.reaction_id"
+    },
+    {
+      "from": "orphan_reaction_registry.tsv.reaction_id",
+      "to": "reaction_existence_evidence.tsv.reaction_id"
+    },
+    {
+      "from": "gpr_proposals.tsv.reaction_id",
+      "to": "reaction_existence_evidence.tsv.reaction_id"
+    },
+    {
+      "from": "curation_decisions.tsv.reaction_id",
+      "to": "reaction_status_registry.tsv.reaction_id"
+    },
+    {
+      "from": "accepted_reactions.tsv.reaction_id",
+      "to": "reaction_status_registry.tsv.reaction_id"
+    },
+    {
+      "from": "blocked_candidates.tsv.reaction_id",
+      "to": "reaction_status_registry.tsv.reaction_id"
+    },
+    {
+      "from": "rejected_reactions.tsv.reaction_id",
+      "to": "reaction_status_registry.tsv.reaction_id"
+    },
+    {
+      "from": "gene_model_repair_candidates.tsv.gene_id",
+      "to": "compartment_assignments.tsv.gene_id"
+    },
+    {
+      "from": "gene_reaction_evidence_matrix.tsv.gene_id",
+      "to": "compartment_assignments.tsv.gene_id"
+    },
+    {
+      "from": "structure_hits.tsv.gene_id",
+      "to": "compartment_assignments.tsv.gene_id"
+    },
+    {
+      "from": "transport_completion.tsv.gene_id",
+      "to": "compartment_assignments.tsv.gene_id"
+    },
+    {
+      "from": "atomic_evidence_ledger.tsv.source_id",
+      "to": "evidence_source_registry.tsv.source_id"
+    },
+    {
+      "from": "atomic_evidence_source_records.tsv.atomic_evidence_id",
+      "to": "atomic_evidence_ledger.tsv.atomic_evidence_id"
+    },
+    {
+      "from": "atomic_evidence_adjudications.tsv.atomic_evidence_id",
+      "to": "atomic_evidence_ledger.tsv.atomic_evidence_id"
+    },
+    {
+      "from": "unresolved_cluster_gene_evidence.tsv.atomic_evidence_id",
+      "to": "atomic_evidence_ledger.tsv.atomic_evidence_id"
+    },
+    {
+      "from": "unresolved_cluster_gene_evidence.tsv.gene_id",
+      "to": "compartment_assignments.tsv.gene_id"
+    }
+  ],
+  "missing_values": "Empty score means source unavailable or score not applicable; status fields disambiguate it from completed no-support.",
+  "multi_value_foreign_keys": [
+    {
+      "allow_empty": false,
+      "delimiter": ";",
+      "from": "gene_reaction_evidence_matrix.tsv.atomic_evidence_ids",
+      "to": "atomic_evidence_ledger.tsv.atomic_evidence_id"
+    },
+    {
+      "allow_empty": true,
+      "delimiter": ";",
+      "from": "gene_reaction_evidence_matrix.tsv.penalty_evidence_ids",
+      "to": "atomic_evidence_ledger.tsv.atomic_evidence_id"
+    },
+    {
+      "allow_empty": true,
+      "delimiter": ";",
+      "from": "reaction_existence_evidence.tsv.atomic_evidence_ids",
+      "to": "atomic_evidence_ledger.tsv.atomic_evidence_id"
+    },
+    {
+      "allow_empty": true,
+      "delimiter": ";",
+      "from": "reaction_existence_evidence.tsv.penalty_evidence_ids",
+      "to": "atomic_evidence_ledger.tsv.atomic_evidence_id"
+    },
+    {
+      "allow_empty": true,
+      "delimiter": ";",
+      "from": "unresolved_cluster_gene_evidence.tsv.candidate_reaction_ids",
+      "to": "reaction_existence_evidence.tsv.reaction_id"
+    },
+    {
+      "allow_empty": true,
+      "delimiter": ";",
+      "from": "atomic_evidence_ledger.tsv.reaction_id",
+      "to": "reaction_existence_evidence.tsv.reaction_id"
+    },
+    {
+      "allow_empty": true,
+      "delimiter": ";",
+      "from": "atomic_evidence_ledger.tsv.gene_id",
+      "to": "compartment_assignments.tsv.gene_id"
+    },
+    {
+      "allow_empty": true,
+      "delimiter": ";",
+      "from": "atomic_evidence_source_records.tsv.parent_atomic_evidence_ids",
+      "to": "atomic_evidence_ledger.tsv.atomic_evidence_id"
+    },
+    {
+      "allow_empty": true,
+      "delimiter": ";",
+      "from": "atomic_evidence_adjudications.tsv.parent_atomic_evidence_ids",
+      "to": "atomic_evidence_ledger.tsv.atomic_evidence_id"
+    }
+  ],
+  "primary_keys": {
+    "accepted_reactions.tsv": [
+      "reaction_id"
+    ],
+    "atomic_evidence_adjudications.tsv": [
+      "atomic_evidence_id"
+    ],
+    "atomic_evidence_ledger.tsv": [
+      "atomic_evidence_id"
+    ],
+    "atomic_evidence_source_records.tsv": [
+      "atomic_evidence_id"
+    ],
+    "blocked_candidates.tsv": [
+      "reaction_id"
+    ],
+    "candidate_review_queue.tsv": [
+      "queue_id"
+    ],
+    "compartment_assignments.tsv": [
+      "gene_id"
+    ],
+    "complex_completion.tsv": [
+      "reaction_cluster_id",
+      "template_model",
+      "template_reaction_id"
+    ],
+    "curation_decisions.tsv": [
+      "curation_id"
+    ],
+    "evidence_label_scores.tsv": [
+      "rule_id"
+    ],
+    "evidence_score_calibration.tsv": [
+      "calibration_id"
+    ],
+    "evidence_scoring_policy.tsv": [
+      "score_domain",
+      "group_id"
+    ],
+    "evidence_source_correlation.tsv": [
+      "correlation_group"
+    ],
+    "evidence_source_registry.tsv": [
+      "source_id"
+    ],
+    "gene_mining_candidates.tsv": [
+      "candidate_id"
+    ],
+    "gene_model_repair_candidates.tsv": [
+      "repair_id"
+    ],
+    "gene_reaction_evidence_matrix.tsv": [
+      "evidence_id"
+    ],
+    "gpr_proposals.tsv": [
+      "proposal_id"
+    ],
+    "modeling_construct_gate.tsv": [
+      "reaction_id"
+    ],
+    "orphan_reaction_registry.tsv": [
+      "orphan_id"
+    ],
+    "reaction_evidence_scoring_policy.tsv": [
+      "score_domain",
+      "group_id"
+    ],
+    "reaction_existence_evidence.tsv": [
+      "reaction_evidence_id"
+    ],
+    "reaction_status_registry.tsv": [
+      "reaction_id"
+    ],
+    "rejected_reactions.tsv": [
+      "reaction_id"
+    ],
+    "score_decision_ledger.tsv": [
+      "decision_id"
+    ],
+    "structure_hits.tsv": [
+      "structure_evidence_id"
+    ],
+    "transport_completion.tsv": [
+      "gene_id"
+    ],
+    "unresolved_cluster_gene_evidence.tsv": [
+      "cluster_evidence_id"
+    ]
+  },
+  "schema_version": "1.0.0",
+  "tables": {
+    "accepted_reactions.tsv": {
+      "fields": [
+        "status_id",
+        "reaction_id",
+        "evidence_status",
+        "gene_score_status",
+        "gpr_gate_status",
+        "legacy_gpr_audit_status",
+        "simulation_status",
+        "bounds_before",
+        "bounds_after_provisional",
+        "reaction_score",
+        "reaction_coverage",
+        "hard_gate_status",
+        "hard_gate_vector",
+        "reviewer",
+        "review_date",
+        "decision_status",
+        "rationale"
+      ],
+      "primary_key": [
+        "reaction_id"
+      ],
+      "row_count": 0
+    },
+    "atomic_evidence_adjudications.tsv": {
+      "fields": [
+        "atomic_evidence_id",
+        "query_id",
+        "target_id",
+        "source_record_locator",
+        "identity",
+        "query_coverage",
+        "target_coverage",
+        "e_value",
+        "bitscore",
+        "tm_score",
+        "evidence_label",
+        "expected_target",
+        "comparison_rule",
+        "parent_atomic_evidence_ids"
+      ],
+      "primary_key": [
+        "atomic_evidence_id"
+      ],
+      "row_count": 35194
+    },
+    "atomic_evidence_ledger.tsv": {
+      "fields": [
+        "atomic_evidence_id",
+        "detail_class",
+        "entity_type",
+        "reaction_id",
+        "gene_id",
+        "group_id",
+        "source_id",
+        "observation_status",
+        "availability"
+      ],
+      "primary_key": [
+        "atomic_evidence_id"
+      ],
+      "row_count": 91516
+    },
+    "atomic_evidence_source_records.tsv": {
+      "fields": [
+        "atomic_evidence_id",
+        "query_id",
+        "target_id",
+        "source_record_locator",
+        "identity",
+        "query_coverage",
+        "target_coverage",
+        "e_value",
+        "bitscore",
+        "tm_score",
+        "evidence_label",
+        "expected_target",
+        "comparison_rule",
+        "parent_atomic_evidence_ids"
+      ],
+      "primary_key": [
+        "atomic_evidence_id"
+      ],
+      "row_count": 56322
+    },
+    "blocked_candidates.tsv": {
+      "fields": [
+        "status_id",
+        "reaction_id",
+        "evidence_status",
+        "gene_score_status",
+        "gpr_gate_status",
+        "legacy_gpr_audit_status",
+        "simulation_status",
+        "bounds_before",
+        "bounds_after_provisional",
+        "reaction_score",
+        "reaction_coverage",
+        "hard_gate_status",
+        "hard_gate_vector",
+        "reviewer",
+        "review_date",
+        "decision_status",
+        "rationale"
+      ],
+      "primary_key": [
+        "reaction_id"
+      ],
+      "row_count": 4046
+    },
+    "candidate_review_queue.tsv": {
+      "fields": [
+        "queue_id",
+        "entity_type",
+        "reaction_id",
+        "gene_id",
+        "priority",
+        "gene_grade",
+        "score",
+        "coverage",
+        "hard_gate_status",
+        "review_reason",
+        "review_status"
+      ],
+      "primary_key": [
+        "queue_id"
+      ],
+      "row_count": 5868
+    },
+    "compartment_assignments.tsv": {
+      "fields": [
+        "gene_id",
+        "provisional_compartment",
+        "compartment_consensus_status",
+        "topology_consensus_status",
+        "conflict_count",
+        "authorization_gaps",
+        "assignment_status",
+        "activation_gate"
+      ],
+      "primary_key": [
+        "gene_id"
+      ],
+      "row_count": 9326
+    },
+    "complex_completion.tsv": {
+      "fields": [
+        "reaction_cluster_id",
+        "template_model",
+        "template_reaction_id",
+        "template_gpr",
+        "mapped_template_leaves",
+        "missing_template_leaves",
+        "candidate_gene_ids",
+        "gpr_completeness",
+        "review_status",
+        "next_action",
+        "v02_completion_status",
+        "simulation_gate"
+      ],
+      "primary_key": [
+        "reaction_cluster_id",
+        "template_model",
+        "template_reaction_id"
+      ],
+      "row_count": 13
+    },
+    "curation_decisions.tsv": {
+      "fields": [
+        "curation_id",
+        "reaction_id",
+        "decision",
+        "evidence_status",
+        "simulation_status",
+        "hard_gate_status",
+        "reviewer",
+        "review_date",
+        "rationale"
+      ],
+      "primary_key": [
+        "curation_id"
+      ],
+      "row_count": 4046
+    },
+    "evidence_label_scores.tsv": {
+      "fields": [
+        "score_domain",
+        "group_id",
+        "rule_id",
+        "priority",
+        "match_pattern",
+        "source_run_status",
+        "observation_status",
+        "availability",
+        "score",
+        "source_family",
+        "rationale"
+      ],
+      "primary_key": [
+        "rule_id"
+      ],
+      "row_count": 39
+    },
+    "evidence_score_calibration.tsv": {
+      "fields": [
+        "calibration_id",
+        "threshold_policy",
+        "label_set",
+        "positive_examples",
+        "negative_examples",
+        "holdout_examples",
+        "sensitivity",
+        "specificity",
+        "calibration_status",
+        "rationale"
+      ],
+      "primary_key": [
+        "calibration_id"
+      ],
+      "row_count": 1
+    },
+    "evidence_scoring_policy.tsv": {
+      "fields": [
+        "score_domain",
+        "group_id",
+        "weight",
+        "allowed_scores",
+        "availability_field",
+        "independence_rule",
+        "minimum_completed_sources",
+        "grade_a_threshold",
+        "grade_a_min_coverage",
+        "grade_b_threshold",
+        "grade_b_min_coverage",
+        "conflict_penalty_cap",
+        "notes"
+      ],
+      "primary_key": [
+        "score_domain",
+        "group_id"
+      ],
+      "row_count": 10
+    },
+    "evidence_source_correlation.tsv": {
+      "fields": [
+        "correlation_group",
+        "source_families",
+        "aggregation_rule",
+        "independent_vote_count",
+        "rationale"
+      ],
+      "primary_key": [
+        "correlation_group"
+      ],
+      "row_count": 4
+    },
+    "evidence_source_registry.tsv": {
+      "fields": [
+        "source_id",
+        "group_ids",
+        "source_family",
+        "source_version",
+        "source_path",
+        "source_sha256",
+        "source_run_status",
+        "access_date",
+        "independence_groups",
+        "license_or_access",
+        "license_evidence",
+        "notes"
+      ],
+      "primary_key": [
+        "source_id"
+      ],
+      "row_count": 13
+    },
+    "gene_mining_candidates.tsv": {
+      "fields": [
+        "candidate_id",
+        "reaction_id",
+        "gene_id",
+        "priority",
+        "target_modules",
+        "orthology_hog_status",
+        "reviewed_homolog_status",
+        "curated_hmm_status",
+        "interpro_pfam_status",
+        "structure_search_status",
+        "length_motif_status",
+        "localization_status",
+        "tblastn_status",
+        "miniprot_exonerate_status",
+        "gene_model_audit_status",
+        "omics_support_status",
+        "score",
+        "coverage",
+        "adjudication_status",
+        "next_action"
+      ],
+      "primary_key": [
+        "candidate_id"
+      ],
+      "row_count": 5621
+    },
+    "gene_model_repair_candidates.tsv": {
+      "fields": [
+        "repair_id",
+        "gene_id",
+        "role",
+        "classification",
+        "candidate_id",
+        "current_length_aa",
+        "candidate_length_aa",
+        "evidence",
+        "gpr_action",
+        "validation_status",
+        "limitation"
+      ],
+      "primary_key": [
+        "repair_id"
+      ],
+      "row_count": 5
+    },
+    "gene_reaction_evidence_matrix.tsv": {
+      "fields": [
+        "evidence_id",
+        "reaction_id",
+        "reaction_name",
+        "gene_id",
+        "priority",
+        "target_modules",
+        "candidate_origins",
+        "accepted_current_leaf",
+        "current_full_gpr_member",
+        "template_leaf_ids",
+        "template_models",
+        "source_records",
+        "atomic_evidence_ids",
+        "E_evolution_source_run_status",
+        "E_evolution_observation_status",
+        "A_evolution",
+        "E_evolution",
+        "E_evolution_rule_id",
+        "E_evolution_source_family",
+        "E_evolution_evidence_label",
+        "E_structure_source_run_status",
+        "E_structure_observation_status",
+        "A_structure",
+        "E_structure",
+        "E_structure_rule_id",
+        "E_structure_source_family",
+        "E_structure_evidence_label",
+        "E_function_source_run_status",
+        "E_function_observation_status",
+        "A_function",
+        "E_function",
+        "E_function_rule_id",
+        "E_function_source_family",
+        "E_function_evidence_label",
+        "E_mechanism_source_run_status",
+        "E_mechanism_observation_status",
+        "A_mechanism",
+        "E_mechanism",
+        "E_mechanism_rule_id",
+        "E_mechanism_source_family",
+        "E_mechanism_evidence_label",
+        "E_context_source_run_status",
+        "E_context_observation_status",
+        "A_context",
+        "E_context",
+        "E_context_rule_id",
+        "E_context_source_family",
+        "E_context_evidence_label",
+        "C_gene",
+        "S_observed",
+        "S_effective",
+        "P_conflict",
+        "penalty_evidence_ids",
+        "S_gene_final",
+        "gene_grade",
+        "coverage_limited",
+        "independent_support_groups",
+        "hard_gate_status",
+        "hard_gate_reasons",
+        "gene_support_recommendation",
+        "review_status"
+      ],
+      "primary_key": [
+        "evidence_id"
+      ],
+      "row_count": 11187
+    },
+    "gpr_proposals.tsv": {
+      "fields": [
+        "proposal_id",
+        "reaction_id",
+        "current_gpr",
+        "proposed_gpr",
+        "logic_type",
+        "supported_gene_ids",
+        "proposal_status",
+        "complex_gate_status",
+        "rationale"
+      ],
+      "primary_key": [
+        "proposal_id"
+      ],
+      "row_count": 2939
+    },
+    "modeling_construct_gate.tsv": {
+      "fields": [
+        "reaction_id",
+        "modeling_role",
+        "source",
+        "condition_or_task",
+        "allowed_bounds",
+        "expiry_or_removal_rule",
+        "gate_status",
+        "simulation_action",
+        "reviewer",
+        "review_date",
+        "rationale"
+      ],
+      "primary_key": [
+        "reaction_id"
+      ],
+      "row_count": 512
+    },
+    "orphan_reaction_registry.tsv": {
+      "fields": [
+        "orphan_id",
+        "reaction_id",
+        "reaction_name",
+        "priority",
+        "target_modules",
+        "reaction_score",
+        "reaction_coverage",
+        "v01_simulation_status",
+        "orphan_activation_eligible",
+        "reason",
+        "next_action"
+      ],
+      "primary_key": [
+        "orphan_id"
+      ],
+      "row_count": 1408
+    },
+    "reaction_evidence_scoring_policy.tsv": {
+      "fields": [
+        "score_domain",
+        "group_id",
+        "weight",
+        "allowed_scores",
+        "availability_field",
+        "independence_rule",
+        "minimum_completed_sources",
+        "grade_a_threshold",
+        "grade_a_min_coverage",
+        "grade_b_threshold",
+        "grade_b_min_coverage",
+        "conflict_penalty_cap",
+        "notes"
+      ],
+      "primary_key": [
+        "score_domain",
+        "group_id"
+      ],
+      "row_count": 5
+    },
+    "reaction_existence_evidence.tsv": {
+      "fields": [
+        "reaction_evidence_id",
+        "reaction_id",
+        "reaction_name",
+        "priority",
+        "target_modules",
+        "v01_simulation_status",
+        "modeling_construct",
+        "reaction_score_status",
+        "R_species_source_run_status",
+        "R_species_observation_status",
+        "A_species",
+        "R_species",
+        "R_species_rule_id",
+        "R_species_source_family",
+        "R_species_evidence_label",
+        "R_phylogeny_source_run_status",
+        "R_phylogeny_observation_status",
+        "A_phylogeny",
+        "R_phylogeny",
+        "R_phylogeny_rule_id",
+        "R_phylogeny_source_family",
+        "R_phylogeny_evidence_label",
+        "R_pathway_context_source_run_status",
+        "R_pathway_context_observation_status",
+        "A_pathway_context",
+        "R_pathway_context",
+        "R_pathway_context_rule_id",
+        "R_pathway_context_source_family",
+        "R_pathway_context_evidence_label",
+        "R_reference_consensus_source_run_status",
+        "R_reference_consensus_observation_status",
+        "A_reference_consensus",
+        "R_reference_consensus",
+        "R_reference_consensus_rule_id",
+        "R_reference_consensus_source_family",
+        "R_reference_consensus_evidence_label",
+        "R_mechanism_source_run_status",
+        "R_mechanism_observation_status",
+        "A_mechanism",
+        "R_mechanism",
+        "R_mechanism_rule_id",
+        "R_mechanism_source_family",
+        "R_mechanism_evidence_label",
+        "C_reaction",
+        "S_reaction_observed",
+        "S_reaction_effective",
+        "P_reaction_conflict",
+        "penalty_evidence_ids",
+        "atomic_evidence_ids",
+        "S_reaction_final",
+        "independent_support_groups",
+        "direct_species_override",
+        "hard_gate_status",
+        "hard_gate_reasons",
+        "reaction_support_recommendation",
+        "review_status"
+      ],
+      "primary_key": [
+        "reaction_evidence_id"
+      ],
+      "row_count": 4046
+    },
+    "reaction_status_registry.tsv": {
+      "fields": [
+        "status_id",
+        "reaction_id",
+        "evidence_status",
+        "gene_score_status",
+        "gpr_gate_status",
+        "legacy_gpr_audit_status",
+        "simulation_status",
+        "bounds_before",
+        "bounds_after_provisional",
+        "reaction_score",
+        "reaction_coverage",
+        "hard_gate_status",
+        "hard_gate_vector",
+        "reviewer",
+        "review_date",
+        "decision_status",
+        "rationale"
+      ],
+      "primary_key": [
+        "reaction_id"
+      ],
+      "row_count": 4046
+    },
+    "rejected_reactions.tsv": {
+      "fields": [
+        "status_id",
+        "reaction_id",
+        "evidence_status",
+        "gene_score_status",
+        "gpr_gate_status",
+        "legacy_gpr_audit_status",
+        "simulation_status",
+        "bounds_before",
+        "bounds_after_provisional",
+        "reaction_score",
+        "reaction_coverage",
+        "hard_gate_status",
+        "hard_gate_vector",
+        "reviewer",
+        "review_date",
+        "decision_status",
+        "rationale"
+      ],
+      "primary_key": [
+        "reaction_id"
+      ],
+      "row_count": 0
+    },
+    "score_decision_ledger.tsv": {
+      "fields": [
+        "decision_id",
+        "entity_type",
+        "reaction_id",
+        "gene_id",
+        "score",
+        "coverage",
+        "grade",
+        "recommendation",
+        "manual_decision",
+        "reviewer",
+        "review_date",
+        "rationale"
+      ],
+      "primary_key": [
+        "decision_id"
+      ],
+      "row_count": 11187
+    },
+    "structure_hits.tsv": {
+      "fields": [
+        "structure_evidence_id",
+        "gene_id",
+        "query_structure_source",
+        "target_structure",
+        "foldseek_source_run_status",
+        "usalign_source_run_status",
+        "observation_status",
+        "tm_score",
+        "query_coverage",
+        "catalytic_site_status",
+        "available_for_scoring",
+        "decision"
+      ],
+      "primary_key": [
+        "structure_evidence_id"
+      ],
+      "row_count": 853
+    },
+    "transport_completion.tsv": {
+      "fields": [
+        "gene_id",
+        "tcids",
+        "tc_descriptions",
+        "transport_family_mechanism",
+        "tmbed_any_tm",
+        "tmbed_multipass",
+        "tmbed_alpha_tm_count",
+        "wolf_primary_compartment",
+        "already_in_full_model_gpr",
+        "triage_state",
+        "next_action",
+        "automatic_gpr_action",
+        "v02_completion_status",
+        "simulation_gate"
+      ],
+      "primary_key": [
+        "gene_id"
+      ],
+      "row_count": 297
+    },
+    "unresolved_cluster_gene_evidence.tsv": {
+      "fields": [
+        "cluster_evidence_id",
+        "reaction_cluster_id",
+        "template_model",
+        "template_reaction_id",
+        "gene_id",
+        "candidate_reaction_ids",
+        "candidate_compartments",
+        "mapping_status",
+        "atomic_evidence_id",
+        "source_record_locator",
+        "rationale"
+      ],
+      "primary_key": [
+        "cluster_evidence_id"
+      ],
+      "row_count": 3715
+    }
+  }
+}

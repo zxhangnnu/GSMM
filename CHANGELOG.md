@@ -6,6 +6,7 @@
 
 ### Added
 
+- 构建 iHX308 v0.2 原子化证据、评分、深挖队列与三轴状态冻结包：对 11,187 个无歧义 gene–reaction pairs 和全部 4,046 条 v0.1 Full 反应分别计算基因支持与反应存在证据，另保留 3,715 条无法唯一落到区室化反应的 cluster-level 基因记录；将 512 条 modeling constructs 从生物学评分中隔离并对失败门禁零封。91,516 条原子索引无损分层连接精确来源记录与反应特异 adjudication，明确 expected target、比较规则、parent atom 和 conflict-only penalty；没有因文件体积删除、抽样或降精度，普通 Git 文件仅通过无损规范化控制体积，必要的大模型继续使用 Git LFS。完成但无命中为 `completed + no_hit`，未运行为 `not_run_out_of_scope + not_applicable`，二者均不进入覆盖率或形成阴性分数。反应评分不重复使用参考 crosswalk 作为系统发育/通路证据，既有 GPR 仅逐字保留而不推断布尔逻辑，带历史 GPR 的自发反应另列移除复核；方向、区室、运输和网络安全未完成前硬门禁保持 `pending`，校准也排除既有接纳标签。当前结果明确为非激活的 `PASS_WITH_DECLARED_EVIDENCE_GAPS`，并通过 schema、外键、枚举、manifest、存储策略和干净目录逐字节重建门禁。
 - 冻结 iHX308 v0.2 脂质/萜类蓝图与参考化学 crosswalk：区分 n-3/n-6 DPA、C16/C18 Δ9 去饱和、显式/泛化脂类和完整肉碱入口；对 13 个质检合格参考模型逐实体执行结构优先、区室安全映射，将位置异构、generic pool、区室未决和重复候选分别记账并禁止进入 exact reaction signature，所有表均由 schema、主键、枚举、逐来源对账和 manifest 哈希约束。
 - 建立 iHX308 v0.2 全蛋白定位运行账本与保守共识：以 9,326 条冻结蛋白为主键，完整保留 WoLF PSORT/TMbed 已运行标签、分数和拓扑；为 DeepLoc 2.1、TargetP 2.0 和 SignalP 6.0/6.0i 生成各 9,326 行 `not_run_unlicensed + not_applicable` raw-schema 记录，不伪造预测或把未运行当阴性。冻结 333 条定位/拓扑冲突和 3,111 个强制复核蛋白，并明确当前单来源区室与拓扑证据不足以单独解除 localization-sensitive 激活门禁。
 - 冻结 iHX308 v0.2 分层参考模型库：登记并物化 15 个精确版本模型，额外锁定 5 个代码/数据/支持资源的 release、commit、DOI、许可证、SHA-256 和适用/禁迁移范围；下载与 ZIP 解压实施字节上限、路径和重复成员防护。逐模型执行 SBML/COBRA JSON 导入、质量/电荷、GPR、区室、标识符、目标模块和光合排除质检；对 3 个光合来源按文本命中与冻结的叶绿体/类囊体区室并集生成 2,634 条实体级排除。13 个模型可进入逐实体筛选，`iRhto1120C/N` 按同一相关 source family 记录，AlphaGEM 已取得可审计工件但仅作 candidate-only，旧式 `iCY1170_DHA` 因结构错误无法无损导入而保持格式阻塞。

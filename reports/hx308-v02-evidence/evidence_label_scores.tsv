@@ -1,0 +1,40 @@
+score_domain	group_id	rule_id	priority	match_pattern	source_run_status	observation_status	availability	score	source_family	rationale
+gene	E_evolution	GEVO001	10	rbh=true;independent_count=(2plus|3plus)	completed	support	1	1.00	orthology_reviewed_homology	Convergent near-relative RBH with at least two independently recorded upstream observations
+gene	E_evolution	GEVO002	20	rbh=true	completed	support	1	0.75	orthology_reviewed_homology	Convergent near-relative RBH with limited additional evidence
+gene	E_evolution	GEVO002B	25	leaf_independent_count=(2plus|3plus)	completed	support	1	0.75	orthology_reviewed_homology	At least two upstream evolution observations without using a prior acceptance label as a feature
+gene	E_evolution	GEVO003	30	candidate=true;orthology_quality=high_coverage	completed	support	1	0.75	orthology_reviewed_homology	Direct high-coverage near-relative candidate
+gene	E_evolution	GEVO004	40	candidate=true;orthology_quality=(partial_or_low_identity|partial_fragment)	completed	support	1	0.50	orthology_reviewed_homology	Partial orthology candidate
+gene	E_evolution	GEVO005	50	candidate=true;orthology_quality=.+	completed	support	1	0.25	orthology_reviewed_homology	Weak but recorded orthology candidate
+gene	E_evolution	GEVO099	990	completed_no_hit	completed	no_hit	0		orthology_reviewed_homology	Evolution sources completed globally but contain no reaction-specific record for this pair; no-hit is not a negative score
+gene	E_structure	GSTR001	10	structure_pair_reviewed	completed	support	1	0.75	structure_similarity	A query-target structure pair was independently reviewed; reserved for a future completed run
+gene	E_structure	GSTR099	990	not_run_out_of_scope	not_run_out_of_scope	not_applicable	0		structure_similarity	Foldseek and US-align were not run in this frozen evidence pass
+gene	E_function	GFUN001	10	ko=present;eggnog=exact_concordance	completed	support	1	1.00	ko_eggnog_swissprot	KO and exact eggNOG concordance without using the downstream acceptance label
+gene	E_function	GFUN002	20	ko=present;eggnog=(partial_concordance|consensus_only_gene)	completed	support	1	0.75	ko_eggnog_swissprot	KO and partial or consensus functional concordance
+gene	E_function	GFUN003	30	ko=present;swissprot=strong_full_like	completed	support	1	0.75	ko_eggnog_swissprot	KO plus strong full-length reviewed homology
+gene	E_function	GFUN004	40	ko=present	completed	support	1	0.50	ko_eggnog_swissprot	Recorded KO support without full cross-source concordance
+gene	E_function	GFUN005	50	swissprot=(strong_full_like|remote_full_length_candidate)	completed	support	1	0.50	ko_eggnog_swissprot	Reviewed homology supports a full-length functional-family candidate
+gene	E_function	GFUN006	60	swissprot=(partial_fragment_or_fusion_candidate|weak_or_ambiguous)	completed	support	1	0.25	ko_eggnog_swissprot	Weak or partial reviewed homology only
+gene	E_function	GFUN099	990	completed_no_hit	completed	no_hit	0		ko_eggnog_swissprot	Function sources completed globally but contain no reaction-specific matching record for this pair; no-hit is not a negative score
+gene	E_mechanism	GMEC001	10	gene_model=confirmed_complete;domain_support=true	completed	support	1	1.00	domain_architecture_gene_model	Confirmed complete gene model with expected domain architecture
+gene	E_mechanism	GMEC002	20	interpro_match=true	completed	support	1	0.75	domain_architecture_gene_model	Reaction-specific InterPro support independent of a prior acceptance label
+gene	E_mechanism	GMEC003	30	gene_model=(likely_truncated_gene_model|likely_false_fusion);domain_support=true	completed	support	1	0.50	domain_architecture_gene_model	Expected domains remain but the gene model requires repair
+gene	E_mechanism	GMEC004	40	interpro_completed_no_reaction_support	completed	no_support	1	0.00	domain_architecture_gene_model	InterPro completed but does not provide reaction-specific mechanism support
+gene	E_mechanism	GMEC099	990	completed_no_hit	completed	no_hit	0		domain_architecture_gene_model	Mechanism sources completed globally but contain no reaction-specific matching record for this pair; no-hit is not a negative score
+gene	E_context	GCTX001	10	hard_localization_conflict=true	completed	conflict	1	0.00	localization_topology	Completed localization/topology evidence conflicts with the reaction compartment
+gene	E_context	GCTX002	20	localization=(positive_|cytosolic_no_strong_conflict|extracellular_plus_signal_peptide)	completed	support	1	0.75	localization_topology	Legacy completed localization/topology supports the reaction context
+gene	E_context	GCTX003	30	provisional_compartment_match=true	completed	support	1	0.50	localization_topology	Single-source provisional compartment is compatible but not activation-sufficient
+gene	E_context	GCTX004	40	localization_completed_no_reaction_support	completed	no_support	1	0.00	localization_topology	Completed localization/topology does not support the reaction compartment
+gene	E_context	GCTX099	990	completed_no_hit	completed	no_hit	0		localization_topology	Localization source completed globally but no interpretable reaction-specific call is available; no-hit is not a negative score
+reaction	R_species	RSPE001	10	direct_hx308_reaction_evidence=true	completed	support	1	1.00	hx308_species_observation	Direct HX308 reaction-level biochemical or phenotype evidence
+reaction	R_species	RSPE099	990	not_run_out_of_scope	not_run_out_of_scope	not_applicable	0		hx308_species_observation	No reaction-resolved HX308 experiment is frozen in this evidence pass
+reaction	R_phylogeny	RPHY001	10	independent_phylogeny_count=2plus	completed	support	1	1.00	phylogenetic_reaction_conservation	Two independent reaction-resolved phylogeny observations
+reaction	R_phylogeny	RPHY002	20	independent_phylogeny_count=1	completed	support	1	0.75	phylogenetic_reaction_conservation	One reaction-resolved phylogeny observation
+reaction	R_phylogeny	RPHY099	990	not_run_out_of_scope	not_run_out_of_scope	not_applicable	0		phylogenetic_reaction_conservation	No independent reaction-level phylogeny source distinct from the model crosswalk is frozen
+reaction	R_pathway_context	RPAT001	10	independent_pathway_context=true	completed	support	1	0.75	pathway_network_context	Independent species-level pathway closure evidence
+reaction	R_pathway_context	RPAT099	990	not_run_out_of_scope	not_run_out_of_scope	not_applicable	0		pathway_network_context	Blueprint membership and prior model activity are not counted as biological pathway evidence
+reaction	R_reference_consensus	RREF001	10	reference_family_count=3plus	completed	support	1	1.00	qualified_reference_consensus	Three or more de-correlated qualified reference families map exactly
+reaction	R_reference_consensus	RREF002	20	reference_family_count=2	completed	support	1	0.75	qualified_reference_consensus	Two de-correlated qualified reference families map exactly
+reaction	R_reference_consensus	RREF003	30	reference_family_count=1	completed	support	1	0.50	qualified_reference_consensus	One qualified reference family maps exactly
+reaction	R_reference_consensus	RREF099	990	reference_family_count=0	completed	no_hit	0		qualified_reference_consensus	Reference crosswalk completed but has no exact mapping for this reaction; no-hit is not a negative score
+reaction	R_mechanism	RMEC001	10	curated_mechanism=true	completed	support	1	0.75	chemical_mechanism	Curated spontaneous transport or thermodynamic mechanism evidence
+reaction	R_mechanism	RMEC099	990	not_run_out_of_scope	not_run_out_of_scope	not_applicable	0		chemical_mechanism	Mass and charge are hard gates and are not recycled as mechanism evidence

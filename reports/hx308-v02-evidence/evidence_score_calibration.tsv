@@ -1,0 +1,2 @@
+calibration_id	threshold_policy	label_set	positive_examples	negative_examples	holdout_examples	sensitivity	specificity	calibration_status	rationale
+CAL001	gene_B_or_A+C>=0.65+two_groups+hard_gate_pass	not_available_independent_of_feature_generation	0	0	0			not_performed_no_independent_labels	Legacy accepted_for_leaf and current-model membership are downstream curation labels and are excluded from score features and performance estimation to prevent leakage.

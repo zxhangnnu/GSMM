@@ -1,0 +1,5 @@
+correlation_group	source_families	aggregation_rule	independent_vote_count	rationale
+COR001	KOfam;eggNOG;Swiss-Prot_name	collapse annotations propagated from one homology hit	1	Prevents repeated functional labels from becoming multiple votes.
+COR002	Foldseek;US-align	one query-target structure pair is one family	1	Structure aligners on the same pair are correlated.
+COR003	WoLF_PSort;DeepLoc;TargetP;SignalP	retain observations but use one context score group	1	Predictors are not independent biological experiments.
+COR004	reference_models_same_source_family	collapse descendants and standardized copies	1	Avoid model lineage pseudo-replication.
