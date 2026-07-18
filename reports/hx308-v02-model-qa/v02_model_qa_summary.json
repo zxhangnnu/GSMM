@@ -2900,6 +2900,50 @@
     "high_confidence": [],
     "simulation_ready": []
   },
+  "annotation_enrichment": {
+    "bound_changes": 0,
+    "changed_components_by_type": {
+      "metabolite": 3241,
+      "reaction": 5260
+    },
+    "chemistry_changes": 0,
+    "deleted_entity_counts": {
+      "genes": 0,
+      "metabolites": 0,
+      "reactions": 0
+    },
+    "entity_counts_after": {
+      "genes": 1650,
+      "metabolites": 3659,
+      "reactions": 4073
+    },
+    "entity_counts_before": {
+      "genes": 1650,
+      "metabolites": 3659,
+      "reactions": 4073
+    },
+    "gene_accession_policy": "No homolog accession is asserted as an HX308 UniProt, NCBI, RefSeq, or KEGG gene accession.",
+    "gpr_changes": 0,
+    "ledger_rows": 8501,
+    "ledger_rows_by_namespace": {
+      "bigg.metabolite": 9,
+      "bigg.reaction": 898,
+      "biocyc": 1314,
+      "brenda": 1731,
+      "chebi": 117,
+      "kegg.compound": 3,
+      "kegg.reaction": 19,
+      "pubchem.compound": 1864,
+      "reactome": 987,
+      "rhea": 657,
+      "sbo": 52,
+      "seed.compound": 7,
+      "seed.reaction": 843
+    },
+    "reactome_policy": "Rhea-to-Reactome links are exact reaction cross-references; they do not assert HX308 pathway membership or expression.",
+    "schema_version": "1.0.0",
+    "status": "PASS"
+  },
   "default_medium": {
     "condition_id": "HX308_seed_v2",
     "exchange_count": 42,
@@ -2939,7 +2983,7 @@
     }
   },
   "flux_topology_status": "PASS_DIAGNOSTIC_COMPLETED",
-  "freeze_date": "2026-07-17",
+  "freeze_date": "2026-07-18",
   "full_simulation_required_task_blocker_count": 0,
   "layer_invariants": {
     "bounds_mismatches": [],
@@ -2981,34 +3025,42 @@
   "memote_baseline_comparison": {
     "strictly_exceeds_v01": true,
     "v01_frozen_total_score": 0.8958743038684406,
-    "v02_simulation_ready_total_score": 0.8983316063422506
+    "v02_simulation_ready_total_score": 0.9114786473010954
+  },
+  "memote_external_target": {
+    "observed_total_score": 0.9114786473010954,
+    "passes": true,
+    "reference_model": "iVS1191",
+    "reference_total_score": 0.9012434750142468,
+    "required_margin": 0.01,
+    "required_total_score": 0.9112434750142469
   },
   "memote_runs": {
     "full": {
       "artifact_hashes_verified": true,
       "exit_code": 0,
-      "expected_model_sha256": "32e6729c86025e467844abd10e5909efddb1994f9ad8a0596834cd35a48a4699",
-      "memote_total_score": 0.7117953790816595,
+      "expected_model_sha256": "bf542dcce957617c804137764fe187b5a74e0fe8c6375721223ae67590ae2ca0",
+      "memote_total_score": 0.7233829742951435,
       "metadata_path": "memote/full/run_metadata.json",
-      "observed_model_sha256": "32e6729c86025e467844abd10e5909efddb1994f9ad8a0596834cd35a48a4699",
+      "observed_model_sha256": "bf542dcce957617c804137764fe187b5a74e0fe8c6375721223ae67590ae2ca0",
       "status": "completed_bound_to_current_model"
     },
     "high_confidence": {
       "artifact_hashes_verified": true,
       "exit_code": 0,
-      "expected_model_sha256": "306004bbb89c243d66afcce2af006480d36373bf6d7876e9be3b9276641e8d8e",
-      "memote_total_score": 0.4977984870202931,
+      "expected_model_sha256": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51",
+      "memote_total_score": 0.5097693539641105,
       "metadata_path": "memote/high_confidence/run_metadata.json",
-      "observed_model_sha256": "306004bbb89c243d66afcce2af006480d36373bf6d7876e9be3b9276641e8d8e",
+      "observed_model_sha256": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51",
       "status": "completed_bound_to_current_model"
     },
     "simulation_ready": {
       "artifact_hashes_verified": true,
       "exit_code": 0,
-      "expected_model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
-      "memote_total_score": 0.8983316063422506,
+      "expected_model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
+      "memote_total_score": 0.9114786473010954,
       "metadata_path": "memote/simulation_ready/run_metadata.json",
-      "observed_model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+      "observed_model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
       "status": "completed_bound_to_current_model"
     }
   },
@@ -3033,7 +3085,8 @@
   },
   "prohibited_claims": [
     "Candidate evidence grade is not equivalent to organism-specific phenotype validation.",
-    "Topology task status is not HX308 yield or composition validation."
+    "Topology task status is not HX308 yield or composition validation.",
+    "A higher MEMOTE annotation score is not experimental proof of higher biological accuracy."
   ],
   "release_blockers": [],
   "release_comparison": {
@@ -3046,17 +3099,26 @@
       "no_release_blockers": true,
       "operational_energy_cycle_screen_passes": true,
       "required_task_gate_improves_from_incomplete_to_pass": true,
+      "simulation_ready_memote_exceeds_ivs1191_by_one_percentage_point": true,
       "simulation_ready_memote_strictly_exceeds_v01": true
     },
     "comparison_scope": "Frozen v0.1 engineering baseline versus the v0.2 simulation-ready release gates; topology PASS does not imply HX308 yield validation.",
+    "external_memote_target": {
+      "observed_margin": 0.01023517228684856,
+      "reference_memote_version": "0.17.0",
+      "reference_model": "iVS1191",
+      "reference_total_score": 0.9012434750142468,
+      "required_margin": 0.01,
+      "required_total_score": 0.9112434750142469
+    },
     "known_memote_tradeoffs": [
       {
         "interpretation": "MEMOTE exact floating-point equality flags closed aggregate reaction AUR2032 after SBML coefficient ordering; the weighted product charges sum to one conceptually, the reaction remains 0,0, and the active-ordinary balance gate has zero failures.",
         "test": "test_reaction_charge_balance"
       },
       {
-        "interpretation": "The new balanced PBOX chemistry is retained even where external database/SBO annotations are incomplete; annotations are not fabricated to optimize MEMOTE.",
-        "test": "annotation denominator metrics"
+        "interpretation": "Swiss-Prot and eggNOG homolog accessions remain explicitly labelled as homolog evidence and are not asserted as public accessions assigned to HX308 genes.",
+        "test": "gene annotation namespace metrics"
       }
     ],
     "memote_section_comparison": {
@@ -3067,22 +3129,22 @@
         "v02": 0.333333333333
       },
       "annotation_met": {
-        "delta": -0.0036365416800000494,
-        "interpretation": "Small denominator dilution from newly added PBOX metabolites; no legacy metabolite annotation was deleted to raise the total score.",
+        "delta": 0.06493167507199993,
+        "interpretation": "Improved with exact InChIKey-to-PubChem and MNXref-derived public cross-references; no metabolites were deleted.",
         "v01": 0.589919037156,
-        "v02": 0.586282495476
+        "v02": 0.654850712228
       },
       "annotation_rxn": {
-        "delta": -0.0006079042539999246,
-        "interpretation": "Small denominator dilution from 27 new PBOX reactions whose evidence and decision provenance are carried outside database xrefs.",
+        "delta": 0.08770976665100005,
+        "interpretation": "Improved with exact MNXref, EC-to-BRENDA, and Rhea-to-Reactome cross-references; no reactions were deleted.",
         "v01": 0.762327086122,
-        "v02": 0.761719181868
+        "v02": 0.850036852773
       },
       "annotation_sbo": {
-        "delta": -0.003913253208999934,
-        "interpretation": "Small denominator dilution from new PBOX entities; this is retained rather than assigning speculative SBO/database annotations for score.",
+        "delta": -0.00016795042999995236,
+        "interpretation": "Post-PBOX SBO classification assigns the new metabolites and reactions their actual component roles.",
         "v01": 0.997525676613,
-        "v02": 0.993612423404
+        "v02": 0.997357726183
       },
       "consistency": {
         "delta": 0.011226842283000082,
@@ -3113,10 +3175,10 @@
       "default_biomass_objective": 0.5662252452469283,
       "default_medium_condition": "HX308_seed_v2",
       "default_medium_exchange_count": 42,
-      "memote_score_delta": 0.0024573024738100413,
-      "memote_total_score": 0.8983316063422506,
+      "memote_score_delta": 0.015604343432654821,
+      "memote_total_score": 0.9114786473010954,
       "model": "iHX308_GEM_v0_2_simulation_ready",
-      "model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+      "model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
       "operational_energy_cycle_count": 0,
       "required_task_gate": "PASS",
       "task_status_counts": {
@@ -3149,7 +3211,7 @@
       "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
       "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GENRE-v0.2-full.xml",
       "model_scope": "iHX308-GENRE-v0.2-full",
-      "model_sha256": "32e6729c86025e467844abd10e5909efddb1994f9ad8a0596834cd35a48a4699",
+      "model_sha256": "bf542dcce957617c804137764fe187b5a74e0fe8c6375721223ae67590ae2ca0",
       "required_task_gate": "PASS",
       "status_counts": {
         "ERROR": 0,
@@ -3175,7 +3237,7 @@
       "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
       "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GEM-v0.2-high-confidence.xml",
       "model_scope": "iHX308-GEM-v0.2-high-confidence",
-      "model_sha256": "306004bbb89c243d66afcce2af006480d36373bf6d7876e9be3b9276641e8d8e",
+      "model_sha256": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51",
       "required_task_gate": "INCOMPLETE",
       "status_counts": {
         "ERROR": 0,
@@ -3201,7 +3263,7 @@
       "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
       "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
       "model_scope": "iHX308-GEM-v0.2-simulation-ready",
-      "model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+      "model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
       "required_task_gate": "PASS",
       "status_counts": {
         "ERROR": 0,

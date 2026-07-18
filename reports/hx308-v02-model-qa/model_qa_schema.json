@@ -15,6 +15,23 @@
   "missing_values": "Empty constraint fields mean that constraint type is not needed for the explicit v0.2 task binding; a non-ready mapping never implies a pass.",
   "schema_version": "1.0.0",
   "tables": {
+    "annotation_enrichment_ledger.tsv": {
+      "fields": [
+        "component_type",
+        "component_id",
+        "namespace",
+        "added_identifiers",
+        "mapping_basis",
+        "source_path",
+        "source_version"
+      ],
+      "primary_key": [
+        "component_type",
+        "component_id",
+        "namespace"
+      ],
+      "row_count": 8501
+    },
     "legacy_safe_carry_forward_ledger.tsv": {
       "fields": [
         "carry_id",

@@ -11,7 +11,7 @@
   ],
   "model_scope": "iHX308-GEM-v0.2-high-confidence",
   "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GEM-v0.2-high-confidence.xml",
-  "model_sha256": "306004bbb89c243d66afcce2af006480d36373bf6d7876e9be3b9276641e8d8e",
+  "model_sha256": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51",
   "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
   "binding_sha256": "8d5170d735119a29cc31fc460e5c22cec603e2ba31270970170b78c10ee5c514",
   "task_count": 17,

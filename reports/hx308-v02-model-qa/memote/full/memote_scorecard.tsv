@@ -1,10 +1,10 @@
 scope	identifier	parameter	result	metric	score	title
-overall	memote_total_score		informational_not_sole_gate	0.711795379082	0.711795379082	MEMOTE total score
+overall	memote_total_score		informational_not_sole_gate	0.723382974295	0.723382974295	MEMOTE total score
 section	consistency		informational_not_sole_gate	0.512867639218	0.512867639218	MEMOTE section score
-section	annotation_met		informational_not_sole_gate	0.547817015495	0.547817015495	MEMOTE section score
-section	annotation_rxn		informational_not_sole_gate	0.735616662575	0.735616662575	MEMOTE section score
+section	annotation_met		informational_not_sole_gate	0.609648415535	0.609648415535	MEMOTE section score
+section	annotation_rxn		informational_not_sole_gate	0.815574105901	0.815574105901	MEMOTE section score
 section	annotation_gene		informational_not_sole_gate	0.333333333333	0.333333333333	MEMOTE section score
-section	annotation_sbo		informational_not_sole_gate	0.978772515207	0.978772515207	MEMOTE section score
+section	annotation_sbo		informational_not_sole_gate	0.981435004664	0.981435004664	MEMOTE section score
 test	test_absolute_extreme_coefficient_ratio		failed	1.0	0	Ratio Min/Max Non-Zero Coefficients
 test	test_biomass_consistency	BIOMASS_DNA_c	failed	1.0	0	Biomass Consistency
 test	test_biomass_consistency	BIOMASS_RNA_c	failed	1.0	0	Biomass Consistency
@@ -76,7 +76,7 @@ test	test_detect_energy_generating_cycles	MNXM89557	failed			Erroneous Energy-ge
 test	test_direct_metabolites_in_biomass	BIOMASS_DNA_c	passed	0.0	1	Ratio of Direct Metabolites in Biomass Reaction
 test	test_direct_metabolites_in_biomass	BIOMASS_RNA_c	passed	0.0	1	Ratio of Direct Metabolites in Biomass Reaction
 test	test_direct_metabolites_in_biomass	BIOMASS_carb_c	passed	0.0	1	Ratio of Direct Metabolites in Biomass Reaction
-test	test_direct_metabolites_in_biomass	BIOMASS_cofactor_c	passed	0.02702702702702703	0.972972972973	Ratio of Direct Metabolites in Biomass Reaction
+test	test_direct_metabolites_in_biomass	BIOMASS_cofactor_c	passed	0.05405405405405406	0.945945945946	Ratio of Direct Metabolites in Biomass Reaction
 test	test_direct_metabolites_in_biomass	BIOMASS_ffa_c	passed	0.0	1	Ratio of Direct Metabolites in Biomass Reaction
 test	test_direct_metabolites_in_biomass	BIOMASS_pl_c	passed	0.0	1	Ratio of Direct Metabolites in Biomass Reaction
 test	test_direct_metabolites_in_biomass	BIOMASS_pro_c	passed	0.0	1	Ratio of Direct Metabolites in Biomass Reaction
@@ -115,7 +115,7 @@ test	test_find_orphans		failed	0.05083356108226291	0.949166438918	Orphan Metabol
 test	test_find_pure_metabolic_reactions		passed	0.7097962190031918	0.290203780997	Purely Metabolic Reactions
 test	test_find_reactions_unbounded_flux_default_condition		failed	0.24405506883604505	0.755944931164	Unbounded Flux In Default Medium
 test	test_find_reactions_with_identical_genes		failed	0.40608887797692117	0.593911122023	Reactions With Identical Genes
-test	test_find_reactions_with_partially_identical_annotations		failed	0.1468205254112448	0.853179474589	Reactions With Partially Identical Annotations
+test	test_find_reactions_with_partially_identical_annotations		failed	0.38718389393567393	0.612816106064	Reactions With Partially Identical Annotations
 test	test_find_reversible_oxygen_reactions		passed	0.10294117647058823	0.897058823529	Number of Reversible Oxygen-Containing Reactions
 test	test_find_stoichiometrically_balanced_cycles		failed	0.10090842131107292	0.899091578689	Stoichiometrically Balanced Cycles
 test	test_find_transport_reactions		passed	0.16498895163270316	0.835011048367	Transport Reactions
@@ -159,33 +159,33 @@ test	test_growth_from_data_qualitative	NOTSET	skipped			Growth Prediction
 test	test_inconsistent_min_stoichiometry		failed	10	-9	Minimal Inconsistent Net Stoichiometries
 test	test_matrix_rank		passed	0.7323839921433832	0.267616007857	Rank
 test	test_metabolic_coverage		passed	2.471480582524272	-1.47148058252	Metabolic Coverage
-test	test_metabolic_reaction_specific_sbo_presence		failed	0.00933932895191975	0.990660671048	Metabolic Reaction SBO:0000176 Presence
-test	test_metabolite_annotation_overview	bigg.metabolite	failed	0.5927849139109046	0.407215086089	Metabolite Annotations Per Database
+test	test_metabolic_reaction_specific_sbo_presence		failed	0.0003459010722933241	0.999654098928	Metabolic Reaction SBO:0000176 Presence
+test	test_metabolite_annotation_overview	bigg.metabolite	failed	0.5925116151954086	0.407488384805	Metabolite Annotations Per Database
 test	test_metabolite_annotation_overview	biocyc	failed	0.5941514074883848	0.405848592512	Metabolite Annotations Per Database
-test	test_metabolite_annotation_overview	chebi	failed	0.45340256900792564	0.546597430992	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	chebi	failed	0.45121617928395735	0.548783820716	Metabolite Annotations Per Database
 test	test_metabolite_annotation_overview	hmdb	failed	0.6805138015851325	0.319486198415	Metabolite Annotations Per Database
 test	test_metabolite_annotation_overview	inchi	failed	0.6684886581033069	0.331511341897	Metabolite Annotations Per Database
 test	test_metabolite_annotation_overview	inchikey	failed	0.4607816343263187	0.539218365674	Metabolite Annotations Per Database
 test	test_metabolite_annotation_overview	kegg.compound	failed	0.4066684886581033	0.593331511342	Metabolite Annotations Per Database
 test	test_metabolite_annotation_overview	metanetx.chemical	failed	0.566274938507789	0.433725061492	Metabolite Annotations Per Database
-test	test_metabolite_annotation_overview	pubchem.compound	failed	1.0	0	Metabolite Annotations Per Database
-test	test_metabolite_annotation_overview	reactome	failed	1.0	0	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	pubchem.compound	failed	0.4905711943153867	0.509428805685	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	reactome	failed	0.8644438371139656	0.135556162886	Metabolite Annotations Per Database
 test	test_metabolite_annotation_overview	seed.compound	failed	0.38999726701284504	0.610002732987	Metabolite Annotations Per Database
-test	test_metabolite_annotation_presence		failed	0.006832467887400929	0.993167532113	Presence of Metabolite Annotation
+test	test_metabolite_annotation_presence		passed	0.0	1	Presence of Metabolite Annotation
 test	test_metabolite_annotation_wrong_ids	bigg.metabolite	passed	0.0	1	Metabolite Annotation Conformity Per Database
-test	test_metabolite_annotation_wrong_ids	biocyc	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	biocyc	failed	0.00202020202020202	0.99797979798	Metabolite Annotation Conformity Per Database
 test	test_metabolite_annotation_wrong_ids	chebi	passed	0.0	1	Metabolite Annotation Conformity Per Database
 test	test_metabolite_annotation_wrong_ids	hmdb	passed	0.0	1	Metabolite Annotation Conformity Per Database
 test	test_metabolite_annotation_wrong_ids	inchi	passed	0.0	1	Metabolite Annotation Conformity Per Database
 test	test_metabolite_annotation_wrong_ids	inchikey	passed	0.0	1	Metabolite Annotation Conformity Per Database
 test	test_metabolite_annotation_wrong_ids	kegg.compound	failed	0.00783049286043298	0.99216950714	Metabolite Annotation Conformity Per Database
 test	test_metabolite_annotation_wrong_ids	metanetx.chemical	passed	0.0	1	Metabolite Annotation Conformity Per Database
-test	test_metabolite_annotation_wrong_ids	pubchem.compound	failed	1.0	0	Metabolite Annotation Conformity Per Database
-test	test_metabolite_annotation_wrong_ids	reactome	failed	1.0	0	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	pubchem.compound	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	reactome	passed	0.0	1	Metabolite Annotation Conformity Per Database
 test	test_metabolite_annotation_wrong_ids	seed.compound	passed	0.0	1	Metabolite Annotation Conformity Per Database
 test	test_metabolite_id_namespace_consistency		failed	1.0	0	Uniform Metabolite Identifier Namespace
-test	test_metabolite_sbo_presence		failed	0.006832467887400929	0.993167532113	Metabolite General SBO Presence
-test	test_metabolite_specific_sbo_presence		failed	0.006832467887400929	0.993167532113	Metabolite SBO:0000247 Presence
+test	test_metabolite_sbo_presence		failed	0.0	1	Metabolite General SBO Presence
+test	test_metabolite_specific_sbo_presence		failed	0.0	1	Metabolite SBO:0000247 Presence
 test	test_metabolites_charge_presence		passed	0.0	1	Metabolites without Charge
 test	test_metabolites_formula_presence		failed	0.030609456135556164	0.969390543864	Metabolites without Formula
 test	test_metabolites_presence		passed	1.0	0	Total Metabolites
@@ -193,29 +193,29 @@ test	test_model_id_presence		passed	0.0	1	Model Identifier
 test	test_ngam_presence		failed	1.0	0	Non-Growth Associated Maintenance Reaction
 test	test_number_independent_conservation_relations		passed	0.18474993167532114	0.815250068325	Independent Conservation Relations
 test	test_protein_complex_presence		passed	0.03412717898355021	0.965872821016	Enzyme Complexes
-test	test_reaction_annotation_overview	bigg.reaction	failed	0.6164988951632703	0.383501104837	Reaction Annotations Per Database
-test	test_reaction_annotation_overview	biocyc	failed	0.7355757426958016	0.264424257304	Reaction Annotations Per Database
-test	test_reaction_annotation_overview	brenda	failed	1.0	0	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	bigg.reaction	failed	0.5968573533022342	0.403142646698	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	biocyc	failed	0.7304198379572796	0.269580162043	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	brenda	failed	0.5750061379818315	0.424993862018	Reaction Annotations Per Database
 test	test_reaction_annotation_overview	ec-code	failed	0.5435796710041738	0.456420328996	Reaction Annotations Per Database
-test	test_reaction_annotation_overview	kegg.reaction	failed	0.5786889270807758	0.421311072919	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	kegg.reaction	failed	0.5781978885342499	0.421802111466	Reaction Annotations Per Database
 test	test_reaction_annotation_overview	metanetx.reaction	failed	0.5261478026025043	0.473852197397	Reaction Annotations Per Database
-test	test_reaction_annotation_overview	reactome	failed	1.0	0	Reaction Annotations Per Database
-test	test_reaction_annotation_overview	rhea	failed	0.8210164497913086	0.178983550209	Reaction Annotations Per Database
-test	test_reaction_annotation_overview	seed.reaction	failed	0.8615271298796956	0.13847287012	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	reactome	failed	0.879450036827891	0.120549963172	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	rhea	failed	0.7166707586545544	0.283329241345	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	seed.reaction	failed	0.6577461330714461	0.342253866929	Reaction Annotations Per Database
 test	test_reaction_annotation_presence		passed	0.0	1	Presence of Reaction Annotation
 test	test_reaction_annotation_wrong_ids	bigg.reaction	passed	0.0	1	Reaction Annotation Conformity Per Database
 test	test_reaction_annotation_wrong_ids	biocyc	passed	0.0	1	Reaction Annotation Conformity Per Database
-test	test_reaction_annotation_wrong_ids	brenda	failed	1.0	0	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	brenda	passed	0.0	1	Reaction Annotation Conformity Per Database
 test	test_reaction_annotation_wrong_ids	ec-code	failed	0.0216056960471397	0.978394303953	Reaction Annotation Conformity Per Database
-test	test_reaction_annotation_wrong_ids	kegg.reaction	passed	0.0	1	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	kegg.reaction	failed	0.0004910385465259023	0.999508961453	Reaction Annotation Conformity Per Database
 test	test_reaction_annotation_wrong_ids	metanetx.reaction	passed	0.0	1	Reaction Annotation Conformity Per Database
-test	test_reaction_annotation_wrong_ids	reactome	failed	1.0	0	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	reactome	passed	0.0	1	Reaction Annotation Conformity Per Database
 test	test_reaction_annotation_wrong_ids	rhea	passed	0.0	1	Reaction Annotation Conformity Per Database
 test	test_reaction_annotation_wrong_ids	seed.reaction	passed	0.0	1	Reaction Annotation Conformity Per Database
 test	test_reaction_charge_balance		failed	0.07465618860510806	0.925343811395	Charge Balance
 test	test_reaction_id_namespace_consistency		failed	0.09035109256076602	0.909648907439	Uniform Reaction Identifier Namespace
 test	test_reaction_mass_balance		failed	0.09121526803255683	0.908784731967	Mass Balance
-test	test_reaction_sbo_presence		failed	0.006629020378099681	0.993370979622	Reaction General SBO Presence
+test	test_reaction_sbo_presence		failed	0.0	1	Reaction General SBO Presence
 test	test_reactions_presence		passed	1.0	0	Total Reactions
 test	test_sbml_level		passed	0.0	1	SBML Level and Version
 test	test_sink_specific_sbo_presence		failed	0.0	1	Sink Reactions SBO:0000632 Presence

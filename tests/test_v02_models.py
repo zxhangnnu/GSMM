@@ -64,6 +64,10 @@ def test_v02_manifest_binds_complete_canonical_and_derived_artifacts() -> None:
     assert manifest["counts"]["peroxisomal_formal_score_rows"] == 27
     assert manifest["counts"]["peroxisomal_formal_status_rows"] == 27
     assert manifest["counts"]["peroxisomal_unvalidated_gprs_retained"] == 0
+    assert manifest["counts"]["annotation_enrichment_ledger_rows"] > 0
+    assert manifest["counts"]["annotation_enrichment_deleted_reactions"] == 0
+    assert manifest["counts"]["annotation_enrichment_deleted_metabolites"] == 0
+    assert manifest["counts"]["annotation_enrichment_deleted_genes"] == 0
     assert manifest["counts"]["task_acceptance_rows"] == 51
     for relationship in manifest["canonical_derived_relationships"].values():
         for field in ("canonical_xml", "derived_json", "derived_mat"):
@@ -261,6 +265,7 @@ def test_invariants_schemas_and_qa_support_release_without_fabrication() -> None
     assert qa_schema["tables"]["v02_task_acceptance_matrix.tsv"]["row_count"] == 51
     assert qa_schema["tables"]["peroxisomal_score_decision_ledger.tsv"]["row_count"] == 27
     assert qa_schema["tables"]["peroxisomal_reaction_status_registry.tsv"]["row_count"] == 27
+    assert qa_schema["tables"]["annotation_enrichment_ledger.tsv"]["row_count"] > 0
 
     qa = json.loads((QA_DIR / "v02_model_qa_summary.json").read_text(encoding="utf-8"))
     assert qa["technical_build_status"] == "PASS"
@@ -290,6 +295,17 @@ def test_invariants_schemas_and_qa_support_release_without_fabrication() -> None
     assert qa["memote_baseline_comparison"]["v02_simulation_ready_total_score"] > (
         qa["memote_baseline_comparison"]["v01_frozen_total_score"]
     )
+    assert qa["memote_external_target"]["passes"] is True
+    assert qa["memote_external_target"]["observed_total_score"] >= (
+        qa["memote_external_target"]["required_total_score"]
+    )
+    assert qa["annotation_enrichment"]["status"] == "PASS"
+    assert qa["annotation_enrichment"]["deleted_entity_counts"] == {
+        "reactions": 0, "metabolites": 0, "genes": 0
+    }
+    assert qa["annotation_enrichment"]["chemistry_changes"] == 0
+    assert qa["annotation_enrichment"]["bound_changes"] == 0
+    assert qa["annotation_enrichment"]["gpr_changes"] == 0
     assert qa["release_comparison"]["strictly_better_for_v02_acceptance_scope"] is True
     assert all(qa["release_comparison"]["acceptance_gates"].values())
     assert qa["peroxisomal_resolution"] == {
@@ -355,12 +371,13 @@ def test_simulation_ready_is_immediately_usable_and_strictly_better_than_v01() -
     assert comparison["v02"]["memote_total_score"] > comparison["v01"][
         "memote_total_score"
     ]
+    assert comparison["external_memote_target"]["observed_margin"] >= 0.01
     assert comparison["v02"]["operational_energy_cycle_count"] == 0
     sections = comparison["memote_section_comparison"]
     assert sections["consistency"]["delta"] > 0
     assert sections["annotation_gene"]["delta"] == 0
-    assert sections["annotation_met"]["delta"] < 0
-    assert sections["annotation_rxn"]["delta"] < 0
+    assert sections["annotation_met"]["delta"] > 0
+    assert sections["annotation_rxn"]["delta"] > 0
     assert sections["annotation_sbo"]["delta"] < 0
     assert all(section["interpretation"] for section in sections.values())
 

@@ -1,0 +1,44 @@
+{
+  "bound_changes": 0,
+  "changed_components_by_type": {
+    "metabolite": 3241,
+    "reaction": 5260
+  },
+  "chemistry_changes": 0,
+  "deleted_entity_counts": {
+    "genes": 0,
+    "metabolites": 0,
+    "reactions": 0
+  },
+  "entity_counts_after": {
+    "genes": 1650,
+    "metabolites": 3659,
+    "reactions": 4073
+  },
+  "entity_counts_before": {
+    "genes": 1650,
+    "metabolites": 3659,
+    "reactions": 4073
+  },
+  "gene_accession_policy": "No homolog accession is asserted as an HX308 UniProt, NCBI, RefSeq, or KEGG gene accession.",
+  "gpr_changes": 0,
+  "ledger_rows": 8501,
+  "ledger_rows_by_namespace": {
+    "bigg.metabolite": 9,
+    "bigg.reaction": 898,
+    "biocyc": 1314,
+    "brenda": 1731,
+    "chebi": 117,
+    "kegg.compound": 3,
+    "kegg.reaction": 19,
+    "pubchem.compound": 1864,
+    "reactome": 987,
+    "rhea": 657,
+    "sbo": 52,
+    "seed.compound": 7,
+    "seed.reaction": 843
+  },
+  "reactome_policy": "Rhea-to-Reactome links are exact reaction cross-references; they do not assert HX308 pathway membership or expression.",
+  "schema_version": "1.0.0",
+  "status": "PASS"
+}

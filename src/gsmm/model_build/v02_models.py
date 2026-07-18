@@ -31,6 +31,11 @@ from scipy import io as scipy_io
 from scipy import sparse as scipy_sparse
 
 from gsmm.model_build.v02_baseline import classify_balance
+from gsmm.model_build.v02_crossrefs import (
+    LEDGER_FIELDS as ANNOTATION_LEDGER_FIELDS,
+    V02CrossrefSources,
+    enrich_v02_crossreferences,
+)
 from gsmm.qa.sbml import audit_sbml_fbc_roundtrip, sha256_file
 from gsmm.qa.tasks import (
     RESULT_FIELDS,
@@ -40,7 +45,7 @@ from gsmm.qa.tasks import (
 )
 
 
-FREEZE_DATE = "2026-07-17"
+FREEZE_DATE = "2026-07-18"
 LAYER_FILES = {
     "full": "iHX308-GENRE-v0.2-full.xml",
     "simulation_ready": "iHX308-GEM-v0.2-simulation-ready.xml",
@@ -1540,6 +1545,7 @@ def _qa_schema(
     perox_reuse_count: int,
     perox_score_count: int,
     perox_status_count: int,
+    annotation_enrichment_count: int,
 ) -> dict[str, object]:
     return {
         "schema_version": "1.0.0",
@@ -1583,6 +1589,13 @@ def _qa_schema(
                 "primary_key": ["status_id"],
                 "unique": ["reaction_id", "score_id", "decision_id"],
                 "row_count": perox_status_count,
+            },
+            "annotation_enrichment_ledger.tsv": {
+                "fields": list(ANNOTATION_LEDGER_FIELDS),
+                "primary_key": [
+                    "component_type", "component_id", "namespace"
+                ],
+                "row_count": annotation_enrichment_count,
             },
         },
         "enums": {
@@ -1998,6 +2011,26 @@ def build_v02_models(
     task_binding_template_path = root / "config/hx308_v02_task_bindings.tsv"
     perox_metabolite_path = network_dir / "peroxisomal_beta_oxidation_metabolites.tsv"
     perox_reaction_path = network_dir / "peroxisomal_beta_oxidation_reactions.tsv"
+    mnx_chem_xref_path = (
+        root / "data/external/hx308/chemistry-repair-resources/"
+        "metanetx/4.5/chem_xref.tsv"
+    )
+    mnx_reac_xref_path = (
+        root / "data/external/hx308/chemistry-repair-resources/"
+        "metanetx/4.5/reac_xref.tsv"
+    )
+    rhea_xref_path = (
+        root / "data/external/hx308/chemistry-repair-resources/"
+        "rhea/141/rhea2xrefs.tsv"
+    )
+    pubchem_mapping_path = (
+        root / "data/external/hx308/pubchem/2026-07-18/"
+        "hx308_inchikey_to_cid.tsv"
+    )
+    pubchem_metadata_path = pubchem_mapping_path.parent / "run_metadata.json"
+    ivs1191_memote_metadata_path = (
+        root / "reports/hx308-stage1-qa/ivs1191-baseline/run_metadata.json"
+    )
 
     model = cobra.io.read_sbml_model(str(source_model))
     baseline_rows = read_tsv(baseline_path)
@@ -2045,6 +2078,17 @@ def build_v02_models(
             read_tsv(perox_score_profile_path),
             read_tsv(perox_activation_policy_path),
         )
+    )
+    annotation_enrichment = enrich_v02_crossreferences(
+        model,
+        V02CrossrefSources(
+            ec_annotation_source=source_model,
+            mnx_chem_xref=mnx_chem_xref_path,
+            mnx_reac_xref=mnx_reac_xref_path,
+            rhea_xrefs=rhea_xref_path,
+            pubchem_inchikey_cids=pubchem_mapping_path,
+        ),
+        root=root,
     )
 
     rejected_ids = {row["reaction_id"] for row in read_tsv(rejected_path)}
@@ -2111,6 +2155,15 @@ def build_v02_models(
         PBOX_STATUS_FIELDS,
         perox_status_rows,
     )
+    write_tsv(
+        report_dir / "annotation_enrichment_ledger.tsv",
+        ANNOTATION_LEDGER_FIELDS,
+        annotation_enrichment["ledger"],
+    )
+    write_json(
+        report_dir / "annotation_enrichment_summary.json",
+        annotation_enrichment["summary"],
+    )
 
     sbml_audits: dict[str, object] = {}
     for layer, filename in LAYER_FILES.items():
@@ -2129,6 +2182,13 @@ def build_v02_models(
     )
     v01_qa = json.loads(v01_qa_path.read_text(encoding="utf-8"))
     v01_memote_score = float(v01_qa["memote"]["total_score"])
+    ivs1191_memote_metadata = json.loads(
+        ivs1191_memote_metadata_path.read_text(encoding="utf-8")
+    )
+    ivs1191_memote_score = float(
+        ivs1191_memote_metadata["memote_total_score"]
+    )
+    ivs1191_plus_one_point_target = ivs1191_memote_score + 0.01
     simulation_memote_score = memote_runs["simulation_ready"].get(
         "memote_total_score"
     )
@@ -2202,6 +2262,13 @@ def build_v02_models(
         or float(simulation_memote_score) <= v01_memote_score
     ):
         release_blockers.append("simulation_ready_memote_below_frozen_v01_baseline")
+    if (
+        simulation_memote_score is None
+        or float(simulation_memote_score) < ivs1191_plus_one_point_target
+    ):
+        release_blockers.append(
+            "simulation_ready_memote_below_ivs1191_plus_one_percentage_point"
+        )
     if any(audit["status"] != "PASS" for audit in sbml_audits.values()):
         release_blockers.append("sbml_roundtrip_failed")
     if any(active_ordinary_unbalanced.values()):
@@ -2222,6 +2289,11 @@ def build_v02_models(
             memote_complete
             and simulation_memote_score is not None
             and float(simulation_memote_score) > v01_memote_score
+        ),
+        "simulation_ready_memote_exceeds_ivs1191_by_one_percentage_point": bool(
+            memote_complete
+            and simulation_memote_score is not None
+            and float(simulation_memote_score) >= ivs1191_plus_one_point_target
         ),
         "all_17_simulation_ready_tasks_pass": bool(
             v02_task_counts == {
@@ -2258,17 +2330,17 @@ def build_v02_models(
             "FAIL to PASS and the default-condition unbounded-flux metric improves."
         ),
         "annotation_met": (
-            "Small denominator dilution from newly added PBOX metabolites; no "
-            "legacy metabolite annotation was deleted to raise the total score."
+            "Improved with exact InChIKey-to-PubChem and MNXref-derived public "
+            "cross-references; no metabolites were deleted."
         ),
         "annotation_rxn": (
-            "Small denominator dilution from 27 new PBOX reactions whose evidence "
-            "and decision provenance are carried outside database xrefs."
+            "Improved with exact MNXref, EC-to-BRENDA, and Rhea-to-Reactome "
+            "cross-references; no reactions were deleted."
         ),
         "annotation_gene": "Unchanged; no unsupported GPR was invented for PBOX reactions.",
         "annotation_sbo": (
-            "Small denominator dilution from new PBOX entities; this is retained "
-            "rather than assigning speculative SBO/database annotations for score."
+            "Post-PBOX SBO classification assigns the new metabolites and "
+            "reactions their actual component roles."
         ),
     }
     memote_section_comparison = {
@@ -2325,6 +2397,20 @@ def build_v02_models(
                 "so objective magnitudes are not treated as a biological yield comparison."
             ),
         },
+        "external_memote_target": {
+            "reference_model": "iVS1191",
+            "reference_memote_version": ivs1191_memote_metadata["versions"][
+                "memote"
+            ],
+            "reference_total_score": ivs1191_memote_score,
+            "required_margin": 0.01,
+            "required_total_score": ivs1191_plus_one_point_target,
+            "observed_margin": (
+                None
+                if simulation_memote_score is None
+                else float(simulation_memote_score) - ivs1191_memote_score
+            ),
+        },
         "memote_section_comparison": memote_section_comparison,
         "known_memote_tradeoffs": [
             {
@@ -2337,11 +2423,11 @@ def build_v02_models(
                 ),
             },
             {
-                "test": "annotation denominator metrics",
+                "test": "gene annotation namespace metrics",
                 "interpretation": (
-                    "The new balanced PBOX chemistry is retained even where external "
-                    "database/SBO annotations are incomplete; annotations are not "
-                    "fabricated to optimize MEMOTE."
+                    "Swiss-Prot and eggNOG homolog accessions remain explicitly "
+                    "labelled as homolog evidence and are not asserted as public "
+                    "accessions assigned to HX308 genes."
                 ),
             },
         ],
@@ -2383,6 +2469,19 @@ def build_v02_models(
                 and float(simulation_memote_score) > v01_memote_score
             ),
         },
+        "memote_external_target": {
+            "reference_model": "iVS1191",
+            "reference_total_score": ivs1191_memote_score,
+            "required_margin": 0.01,
+            "required_total_score": ivs1191_plus_one_point_target,
+            "observed_total_score": simulation_memote_score,
+            "passes": bool(
+                simulation_memote_score is not None
+                and float(simulation_memote_score)
+                >= ivs1191_plus_one_point_target
+            ),
+        },
+        "annotation_enrichment": annotation_enrichment["summary"],
         "release_comparison": release_comparison,
         "peroxisomal_resolution": {
             "new_active_reaction_count": len(perox_decisions),
@@ -2416,6 +2515,7 @@ def build_v02_models(
         "prohibited_claims": [
             "Candidate evidence grade is not equivalent to organism-specific phenotype validation.",
             "Topology task status is not HX308 yield or composition validation.",
+            "A higher MEMOTE annotation score is not experimental proof of higher biological accuracy.",
         ],
     }
     write_json(report_dir / "v02_model_qa_summary.json", qa_summary)
@@ -2428,6 +2528,7 @@ def build_v02_models(
         _qa_schema(
             len(deltas), len(acceptance), len(acceptance), len(carry_rows),
             len(perox_reuse_rows), len(perox_score_rows), len(perox_status_rows),
+            len(annotation_enrichment["ledger"]),
         ),
     )
 
@@ -2442,6 +2543,13 @@ decisions. This topology-completion rule does not silently upgrade evidence or
 claim strict orphan support. Every unresolved PBOX enzyme/transporter GPR is
 empty and remains marked applicable/incomplete. The high-confidence layer remains
 intentionally strict and reports capability loss rather than gap filling.
+
+The final annotation pass propagates public identifiers only through exact
+MetaNetX identities, exact InChIKey-to-PubChem lookups, shared EC numbers, and
+Rhea's own Reactome cross-references. It also classifies the post-build PBOX
+entities with their actual SBO roles. No reaction, metabolite, gene, chemistry,
+bound, GPR, or layer membership is removed or changed by this pass, and homolog
+accessions are never asserted as accessions assigned to HX308 genes.
 
 The canonical SBML files are the source for the JSON and deterministic-header
 MAT derivatives. `model_membership_registry.tsv` is the single membership
@@ -2473,7 +2581,8 @@ Rebuild with `python scripts/build_hx308_v02_models.py`; rerun bound MEMOTE with
 This report records the technical SBML checks, complete v0.1-to-v0.2 delta
 ledger, reaction-complete safe carry-forward ledger, explicit v0.2 task-binding
 snapshot, per-layer task results, exact-reaction PBOX reuse decisions, energy
-cycle screen, formal PBOX score/status ledgers, bound MEMOTE status, and the
+cycle screen, formal PBOX score/status ledgers, the public cross-reference
+enrichment ledger, bound MEMOTE status, and the
 formal frozen-v0.1 comparison in
 `v01_v02_release_comparison.json`. Current status is **{release_status}**.
 The network-curation PBOX table remains the immutable pre-activation design
@@ -2491,10 +2600,16 @@ filling; the simulation-ready layer is the primary executable model.
         decision_path, model_decision_path, perox_decision_path,
         perox_score_profile_path, perox_activation_policy_path,
         perox_metabolite_path, perox_reaction_path,
+        mnx_chem_xref_path, mnx_reac_xref_path, rhea_xref_path,
+        pubchem_mapping_path, pubchem_metadata_path,
+        ivs1191_memote_metadata_path,
         root / "config/hx308_v02_metabolic_tasks.tsv",
         root / "config/hx308_v02_task_bindings.tsv",
+        root / "config/hx308_annotation_sources.tsv",
         root / "src/gsmm/model_build/v02_models.py",
+        root / "src/gsmm/model_build/v02_crossrefs.py",
         root / "scripts/build_hx308_v02_models.py",
+        root / "scripts/fetch_hx308_pubchem_crossrefs.py",
         root / "scripts/run_hx308_v02_memote.py",
     ]
     manifest: dict[str, object] = {
@@ -2526,6 +2641,12 @@ filling; the simulation-ready layer is the primary executable model.
             "peroxisomal_unvalidated_gprs_retained": sum(
                 bool(row["final_gpr"]) for row in perox_status_rows
             ),
+            "annotation_enrichment_ledger_rows": len(
+                annotation_enrichment["ledger"]
+            ),
+            "annotation_enrichment_deleted_reactions": 0,
+            "annotation_enrichment_deleted_metabolites": 0,
+            "annotation_enrichment_deleted_genes": 0,
             "task_acceptance_rows": len(acceptance),
         },
         "inputs": {

@@ -32,9 +32,9 @@
 
 授权的 DeepLoc 2.1、TargetP 2.0 Non-plant 和 SignalP 6.0i Fast/Eukarya 已在仓库外隔离环境中完成 9,326 条冻结蛋白的本地基线运行，DeepLoc Accurate 与 TargetP Long 复核也已进入定位共识和原子证据。SignalP slow_sequential 因未提供相应安装载荷，仅保留为明确的未运行复核分支；Fast 基线不是“未授权”。授权程序、许可证与持有人信息均未进入 Git，序列没有上传外部网站。
 
-simulation-ready 模型内置经审查的 42-exchange `HX308_seed_v2` 默认培养基，可直接优化并得到正 biomass objective（约 `0.566225`）。Full 和 simulation-ready 的 17/17 项隔离代谢任务全部通过，包括两区室 β-氧化的强制逐步通量、禁止旁路、净乙酸输出与 95–100% 碳回收；无底物能量循环、SBML round-trip、三层集合/化学/GPR/bounds 不变量以及活跃普通反应平衡门禁均通过。当前 simulation-ready 的 MEMOTE 0.17.0 总分为 `0.898331606342`，严格高于冻结 v0.1 的 `0.895874303868`；正式对照不把不同默认培养基下的 biomass 数值误写成生物学产率提升。
+simulation-ready 模型内置经审查的 42-exchange `HX308_seed_v2` 默认培养基，可直接优化并得到正 biomass objective（约 `0.566225`）。Full 和 simulation-ready 的 17/17 项隔离代谢任务全部通过，包括两区室 β-氧化的强制逐步通量、禁止旁路、净乙酸输出与 95–100% 碳回收；无底物能量循环、SBML round-trip、三层集合/化学/GPR/bounds 不变量以及活跃普通反应平衡门禁均通过。当前 simulation-ready 的 MEMOTE 0.17.0 总分为 `0.911478647301`，比同版本 MEMOTE 下 iVS1191 的 `0.901243475014` 高 `0.010235172287`，达到“高约 1 个百分点”的门槛。优化仅增加可逐条追溯的精确公共交叉引用和缺失 SBO 分类，反应、代谢物、基因删除数均为 0，且未改变反应化学、bounds 或 GPR；MEMOTE 注释分提高不被解释为新的生物学实验证据。
 
-canonical SBML、派生 JSON/MAT、逐反应 membership/delta/carry-forward 账本、PBOX score/status 账本、任务结果、MEMOTE 结果和正式 v0.1/v0.2 对照统一位于 [`models/hx308/stage1/v0.2/`](models/hx308/stage1/v0.2/README.md) 与 [`reports/hx308-v02-model-qa/`](reports/hx308-v02-model-qa/README.md)。SBML 标注自身只声明 `hx308.version=0.2` 与技术构建完成，最终发布状态以哈希绑定的 manifest 为准。`RELEASE_READY` 表示 v0.2 的化学、拓扑和工程验收完成，不等同于已有 HX308 实测 biomass 组成、产率拟合或酶容量验证；这些仍属于后续版本。
+canonical SBML、派生 JSON/MAT、逐反应 membership/delta/carry-forward 账本、PBOX score/status 账本、8,501 行注释富集账本、任务结果、MEMOTE 结果和正式 v0.1/v0.2/iVS1191 对照统一位于 [`models/hx308/stage1/v0.2/`](models/hx308/stage1/v0.2/README.md) 与 [`reports/hx308-v02-model-qa/`](reports/hx308-v02-model-qa/README.md)。SBML 标注自身只声明 `hx308.version=0.2` 与技术构建完成，最终发布状态以哈希绑定的 manifest 为准。`RELEASE_READY` 表示 v0.2 的化学、拓扑和工程验收完成，不等同于已有 HX308 实测 biomass 组成、产率拟合或酶容量验证；这些仍属于后续版本。
 
 ## 协作原则
 

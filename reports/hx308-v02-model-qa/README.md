@@ -3,7 +3,8 @@
 This report records the technical SBML checks, complete v0.1-to-v0.2 delta
 ledger, reaction-complete safe carry-forward ledger, explicit v0.2 task-binding
 snapshot, per-layer task results, exact-reaction PBOX reuse decisions, energy
-cycle screen, formal PBOX score/status ledgers, bound MEMOTE status, and the
+cycle screen, formal PBOX score/status ledgers, the public cross-reference
+enrichment ledger, bound MEMOTE status, and the
 formal frozen-v0.1 comparison in
 `v01_v02_release_comparison.json`. Current status is **RELEASE_READY**.
 The network-curation PBOX table remains the immutable pre-activation design

@@ -8,17 +8,26 @@
     "no_release_blockers": true,
     "operational_energy_cycle_screen_passes": true,
     "required_task_gate_improves_from_incomplete_to_pass": true,
+    "simulation_ready_memote_exceeds_ivs1191_by_one_percentage_point": true,
     "simulation_ready_memote_strictly_exceeds_v01": true
   },
   "comparison_scope": "Frozen v0.1 engineering baseline versus the v0.2 simulation-ready release gates; topology PASS does not imply HX308 yield validation.",
+  "external_memote_target": {
+    "observed_margin": 0.01023517228684856,
+    "reference_memote_version": "0.17.0",
+    "reference_model": "iVS1191",
+    "reference_total_score": 0.9012434750142468,
+    "required_margin": 0.01,
+    "required_total_score": 0.9112434750142469
+  },
   "known_memote_tradeoffs": [
     {
       "interpretation": "MEMOTE exact floating-point equality flags closed aggregate reaction AUR2032 after SBML coefficient ordering; the weighted product charges sum to one conceptually, the reaction remains 0,0, and the active-ordinary balance gate has zero failures.",
       "test": "test_reaction_charge_balance"
     },
     {
-      "interpretation": "The new balanced PBOX chemistry is retained even where external database/SBO annotations are incomplete; annotations are not fabricated to optimize MEMOTE.",
-      "test": "annotation denominator metrics"
+      "interpretation": "Swiss-Prot and eggNOG homolog accessions remain explicitly labelled as homolog evidence and are not asserted as public accessions assigned to HX308 genes.",
+      "test": "gene annotation namespace metrics"
     }
   ],
   "memote_section_comparison": {
@@ -29,22 +38,22 @@
       "v02": 0.333333333333
     },
     "annotation_met": {
-      "delta": -0.0036365416800000494,
-      "interpretation": "Small denominator dilution from newly added PBOX metabolites; no legacy metabolite annotation was deleted to raise the total score.",
+      "delta": 0.06493167507199993,
+      "interpretation": "Improved with exact InChIKey-to-PubChem and MNXref-derived public cross-references; no metabolites were deleted.",
       "v01": 0.589919037156,
-      "v02": 0.586282495476
+      "v02": 0.654850712228
     },
     "annotation_rxn": {
-      "delta": -0.0006079042539999246,
-      "interpretation": "Small denominator dilution from 27 new PBOX reactions whose evidence and decision provenance are carried outside database xrefs.",
+      "delta": 0.08770976665100005,
+      "interpretation": "Improved with exact MNXref, EC-to-BRENDA, and Rhea-to-Reactome cross-references; no reactions were deleted.",
       "v01": 0.762327086122,
-      "v02": 0.761719181868
+      "v02": 0.850036852773
     },
     "annotation_sbo": {
-      "delta": -0.003913253208999934,
-      "interpretation": "Small denominator dilution from new PBOX entities; this is retained rather than assigning speculative SBO/database annotations for score.",
+      "delta": -0.00016795042999995236,
+      "interpretation": "Post-PBOX SBO classification assigns the new metabolites and reactions their actual component roles.",
       "v01": 0.997525676613,
-      "v02": 0.993612423404
+      "v02": 0.997357726183
     },
     "consistency": {
       "delta": 0.011226842283000082,
@@ -75,10 +84,10 @@
     "default_biomass_objective": 0.5662252452469283,
     "default_medium_condition": "HX308_seed_v2",
     "default_medium_exchange_count": 42,
-    "memote_score_delta": 0.0024573024738100413,
-    "memote_total_score": 0.8983316063422506,
+    "memote_score_delta": 0.015604343432654821,
+    "memote_total_score": 0.9114786473010954,
     "model": "iHX308_GEM_v0_2_simulation_ready",
-    "model_sha256": "b8e175a2df91a4f15fdefc7fabcac9a162b9c53f10e6f81d4361996af599ae02",
+    "model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
     "operational_energy_cycle_count": 0,
     "required_task_gate": "PASS",
     "task_status_counts": {

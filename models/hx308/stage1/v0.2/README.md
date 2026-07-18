@@ -10,6 +10,13 @@ claim strict orphan support. Every unresolved PBOX enzyme/transporter GPR is
 empty and remains marked applicable/incomplete. The high-confidence layer remains
 intentionally strict and reports capability loss rather than gap filling.
 
+The final annotation pass propagates public identifiers only through exact
+MetaNetX identities, exact InChIKey-to-PubChem lookups, shared EC numbers, and
+Rhea's own Reactome cross-references. It also classifies the post-build PBOX
+entities with their actual SBO roles. No reaction, metabolite, gene, chemistry,
+bound, GPR, or layer membership is removed or changed by this pass, and homolog
+accessions are never asserted as accessions assigned to HX308 genes.
+
 The canonical SBML files are the source for the JSON and deterministic-header
 MAT derivatives. `model_membership_registry.tsv` is the single membership
 registry. Legacy COBRA groups are preserved in deterministic

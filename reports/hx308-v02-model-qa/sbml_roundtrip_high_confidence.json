@@ -102,7 +102,7 @@
   ],
   "missing_gpr_gene_ids": {},
   "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GEM-v0.2-high-confidence.xml",
-  "model_sha256": "306004bbb89c243d66afcce2af006480d36373bf6d7876e9be3b9276641e8d8e",
+  "model_sha256": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51",
   "roundtrip_changed_gprs": [],
   "roundtrip_changed_ids": {},
   "sbml_level": 3,

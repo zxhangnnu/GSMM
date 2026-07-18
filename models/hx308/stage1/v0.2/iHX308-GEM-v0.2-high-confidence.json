@@ -2,7 +2,7 @@
     "annotation": {
         "hx308.build_status": "technical_build_complete_release_status_in_manifest",
         "hx308.chemistry_scaffold": "iVS1191",
-        "hx308.freeze_date": "2026-07-17",
+        "hx308.freeze_date": "2026-07-18",
         "hx308.gene_set_sha256": "e784a0c31d93e619097caaccc66a4a50d33b780f02b10aea57822ee360575bec",
         "hx308.layer": "high_confidence",
         "hx308.release_status_source": "manifest.json",
@@ -19,7 +19,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "atp",
-                "biocyc": "META:ATP",
+                "biocyc": [
+                    "ATP",
+                    "META:ATP"
+                ],
                 "chebi": [
                     "CHEBI:15422",
                     "CHEBI:237958",
@@ -31,6 +34,20 @@
                 "inchikey": "ZKHQWZAMYRWXGA-KQYNXXCUSA-J",
                 "kegg.compound": "C00002",
                 "metanetx.chemical": "MNXM3",
+                "pubchem.compound": "5461108",
+                "reactome": [
+                    "R-ALL-113592",
+                    "R-ALL-113593",
+                    "R-ALL-114570",
+                    "R-ALL-114571",
+                    "R-ALL-139836",
+                    "R-ALL-211579",
+                    "R-ALL-29358",
+                    "R-ALL-389573",
+                    "R-ALL-5632460",
+                    "R-ALL-5696069",
+                    "R-ALL-8931885"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00002"
             },
@@ -43,7 +60,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "h",
-                "biocyc": "META:PROTON",
+                "biocyc": [
+                    "META:PROTON",
+                    "PROTON"
+                ],
                 "chebi": [
                     "CHEBI:15378",
                     "CHEBI:24636",
@@ -55,6 +75,38 @@
                 "inchikey": "GPRLSGONYQIRFK-UHFFFAOYSA-N",
                 "kegg.compound": "C00080",
                 "metanetx.chemical": "MNXM1",
+                "pubchem.compound": "1038",
+                "reactome": [
+                    "R-ALL-1132304",
+                    "R-ALL-113529",
+                    "R-ALL-1470067",
+                    "R-ALL-156540",
+                    "R-ALL-1614597",
+                    "R-ALL-163953",
+                    "R-ALL-193465",
+                    "R-ALL-194688",
+                    "R-ALL-2000349",
+                    "R-ALL-2429673",
+                    "R-ALL-2872447",
+                    "R-ALL-351626",
+                    "R-ALL-372511",
+                    "R-ALL-374900",
+                    "R-ALL-425969",
+                    "R-ALL-425978",
+                    "R-ALL-425999",
+                    "R-ALL-427899",
+                    "R-ALL-428040",
+                    "R-ALL-428548",
+                    "R-ALL-5228597",
+                    "R-ALL-5244410",
+                    "R-ALL-5668577",
+                    "R-ALL-6783901",
+                    "R-ALL-70106",
+                    "R-ALL-74722",
+                    "R-ALL-9631150",
+                    "R-ALL-9668967",
+                    "R-ALL-9683057"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00067"
             },
@@ -78,6 +130,7 @@
                 "inchikey": "XTWYTFMLZFPYCI-KQYNXXCUSA-K",
                 "kegg.compound": "C00008",
                 "metanetx.chemical": "MNXM7",
+                "pubchem.compound": "7058055",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00008"
             },
@@ -104,6 +157,10 @@
                 "inchi": "InChI=1S/H2O/h1H2",
                 "inchikey": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
                 "kegg.compound": "C00001",
+                "pubchem.compound": [
+                    "22247451",
+                    "962"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00001"
             },
@@ -120,10 +177,15 @@
             "annotation": {
                 "bigg.metabolite": "pi",
                 "biocyc": [
+                    "CPD-16459",
+                    "CPD-20124",
+                    "Isoprenoid-Derivatives",
                     "META:CPD-16459",
                     "META:CPD-20124",
                     "META:PHOSPHATE-GROUP",
-                    "META:Pi"
+                    "META:Pi",
+                    "PHOSPHATE-GROUP",
+                    "Pi"
                 ],
                 "chebi": [
                     "CHEBI:18367",
@@ -143,6 +205,23 @@
                 "inchikey": "NBIIXXVUZAFLBC-UHFFFAOYSA-L",
                 "kegg.compound": "C00009",
                 "metanetx.chemical": "MNXM9",
+                "pubchem.compound": "3681305",
+                "reactome": [
+                    "R-ALL-109277",
+                    "R-ALL-1132287",
+                    "R-ALL-113548",
+                    "R-ALL-113550",
+                    "R-ALL-113551",
+                    "R-ALL-114640",
+                    "R-ALL-2255331",
+                    "R-ALL-29372",
+                    "R-ALL-5228339",
+                    "R-ALL-8851226",
+                    "R-ALL-8851513",
+                    "R-ALL-947590",
+                    "R-ALL-9755011",
+                    "R-ALL-9839058"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": [
                     "cpd00009",
@@ -160,7 +239,9 @@
                 "bigg.metabolite": "ppi",
                 "biocyc": [
                     "META:PPI",
-                    "META:PYROPHOSPHATE-GROUP"
+                    "META:PYROPHOSPHATE-GROUP",
+                    "PPI",
+                    "PYROPHOSPHATE-GROUP"
                 ],
                 "chebi": [
                     "CHEBI:18361",
@@ -174,6 +255,17 @@
                 "inchikey": "XPPKVPWEQAFLFU-UHFFFAOYSA-K",
                 "kegg.compound": "C00013",
                 "metanetx.chemical": "MNXM11",
+                "pubchem.compound": "4097574",
+                "reactome": [
+                    "R-ALL-111294",
+                    "R-ALL-113541",
+                    "R-ALL-113542",
+                    "R-ALL-114654",
+                    "R-ALL-159450",
+                    "R-ALL-2046049",
+                    "R-ALL-389593",
+                    "R-ALL-6806656"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": [
                     "cpd00012",
@@ -200,6 +292,7 @@
                 "inchikey": "PGAVKCOVUIYSFO-XVFCMESISA-J",
                 "kegg.compound": "C00075",
                 "metanetx.chemical": "MNXM121",
+                "pubchem.compound": "7058168",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00062"
             },
@@ -223,6 +316,10 @@
                 "inchikey": "QGWNDRXFNXRZMB-UUOKFMHZSA-K",
                 "kegg.compound": "C00035",
                 "metanetx.chemical": "MNXM30",
+                "pubchem.compound": [
+                    "135398618",
+                    "178342610"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00031"
             },
@@ -245,6 +342,10 @@
                 "inchikey": "HSCJRCZFDFQWRP-ABVWGUQPSA-L",
                 "kegg.compound": "C00052",
                 "metanetx.chemical": "MNXM741188",
+                "pubchem.compound": [
+                    "178341976",
+                    "9549262"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00043"
             },
@@ -271,6 +372,10 @@
                 "inchi": "InChI=1S/H2O/h1H2",
                 "inchikey": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
                 "kegg.compound": "C00001",
+                "pubchem.compound": [
+                    "22247451",
+                    "962"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00001"
             },
@@ -292,6 +397,7 @@
                 "inchikey": "WQZGKKKJIJFFOK-GASJEMHNSA-N",
                 "kegg.compound": "C00031",
                 "metanetx.chemical": "MNXM735619",
+                "pubchem.compound": "5793",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00027"
             },
@@ -317,6 +423,7 @@
                 "inchikey": "XCCTYIAWTASOJW-XVFCMESISA-K",
                 "kegg.compound": "C00015",
                 "metanetx.chemical": "MNXM17",
+                "pubchem.compound": "20056717",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00014"
             },
@@ -338,6 +445,7 @@
                 "inchikey": "MVMSCBBUIHUTGJ-JGQUBWHWSA-L",
                 "kegg.compound": "C02280",
                 "metanetx.chemical": "MNXM728365",
+                "pubchem.compound": "135449516",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd01536"
             },
@@ -361,6 +469,10 @@
                 "inchikey": "XKMLYUALXHKNFT-UUOKFMHZSA-J",
                 "kegg.compound": "C00044",
                 "metanetx.chemical": "MNXM51",
+                "pubchem.compound": [
+                    "135398632",
+                    "176448101"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00038"
             },
@@ -373,7 +485,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaasn",
-                "biocyc": "META:ASN-tRNAs",
+                "biocyc": [
+                    "ASN-tRNAs",
+                    "META:ASN-tRNAs"
+                ],
                 "chebi": "CHEBI:29172",
                 "kegg.compound": "C01637",
                 "metanetx.chemical": "MNXM90665",
@@ -392,7 +507,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaala",
-                "biocyc": "META:ALA-tRNAs",
+                "biocyc": [
+                    "ALA-tRNAs",
+                    "META:ALA-tRNAs"
+                ],
                 "chebi": "CHEBI:29170",
                 "kegg.compound": "C01635",
                 "metanetx.chemical": "MNXM89576",
@@ -427,7 +545,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnagln",
-                "biocyc": "META:GLN-tRNAs",
+                "biocyc": [
+                    "GLN-tRNAs",
+                    "META:GLN-tRNAs"
+                ],
                 "chebi": "CHEBI:29168",
                 "kegg.compound": "C01640",
                 "metanetx.chemical": "MNXM71",
@@ -462,7 +583,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnagly",
-                "biocyc": "META:GLY-tRNAs",
+                "biocyc": [
+                    "GLY-tRNAs",
+                    "META:GLY-tRNAs"
+                ],
                 "chebi": "CHEBI:29176",
                 "kegg.compound": "C01642",
                 "metanetx.chemical": "MNXM90340",
@@ -497,7 +621,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaser",
-                "biocyc": "META:SER-tRNAs",
+                "biocyc": [
+                    "META:SER-tRNAs",
+                    "SER-tRNAs"
+                ],
                 "chebi": "CHEBI:29179",
                 "kegg.compound": "C01650",
                 "metanetx.chemical": "MNXM91028",
@@ -516,7 +643,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnathr",
-                "biocyc": "META:THR-tRNAs",
+                "biocyc": [
+                    "META:THR-tRNAs",
+                    "THR-tRNAs"
+                ],
                 "chebi": "CHEBI:29180",
                 "kegg.compound": "C01651",
                 "metanetx.chemical": "MNXM90883",
@@ -551,7 +681,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "o2",
-                "biocyc": "META:OXYGEN-MOLECULE",
+                "biocyc": [
+                    "META:OXYGEN-MOLECULE",
+                    "OXYGEN-MOLECULE"
+                ],
                 "chebi": [
                     "CHEBI:15379",
                     "CHEBI:26689",
@@ -562,6 +695,22 @@
                 "inchikey": "MYMOFIZGZYHOMD-UHFFFAOYSA-N",
                 "kegg.compound": "C00007",
                 "metanetx.chemical": "MNXM735438",
+                "pubchem.compound": "977",
+                "reactome": [
+                    "R-ALL-1131511",
+                    "R-ALL-113533",
+                    "R-ALL-113534",
+                    "R-ALL-113535",
+                    "R-ALL-113685",
+                    "R-ALL-1222561",
+                    "R-ALL-1236709",
+                    "R-ALL-189461",
+                    "R-ALL-2230955",
+                    "R-ALL-29368",
+                    "R-ALL-351593",
+                    "R-ALL-352327",
+                    "R-ALL-5668566"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00007"
             },
@@ -574,7 +723,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "h",
-                "biocyc": "META:PROTON",
+                "biocyc": [
+                    "META:PROTON",
+                    "PROTON"
+                ],
                 "chebi": [
                     "CHEBI:15378",
                     "CHEBI:24636",
@@ -586,6 +738,38 @@
                 "inchikey": "GPRLSGONYQIRFK-UHFFFAOYSA-N",
                 "kegg.compound": "C00080",
                 "metanetx.chemical": "MNXM1",
+                "pubchem.compound": "1038",
+                "reactome": [
+                    "R-ALL-1132304",
+                    "R-ALL-113529",
+                    "R-ALL-1470067",
+                    "R-ALL-156540",
+                    "R-ALL-1614597",
+                    "R-ALL-163953",
+                    "R-ALL-193465",
+                    "R-ALL-194688",
+                    "R-ALL-2000349",
+                    "R-ALL-2429673",
+                    "R-ALL-2872447",
+                    "R-ALL-351626",
+                    "R-ALL-372511",
+                    "R-ALL-374900",
+                    "R-ALL-425969",
+                    "R-ALL-425978",
+                    "R-ALL-425999",
+                    "R-ALL-427899",
+                    "R-ALL-428040",
+                    "R-ALL-428548",
+                    "R-ALL-5228597",
+                    "R-ALL-5244410",
+                    "R-ALL-5668577",
+                    "R-ALL-6783901",
+                    "R-ALL-70106",
+                    "R-ALL-74722",
+                    "R-ALL-9631150",
+                    "R-ALL-9668967",
+                    "R-ALL-9683057"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00067"
             },
@@ -598,7 +782,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnacys",
-                "biocyc": "META:CYS-tRNAs",
+                "biocyc": [
+                    "CYS-tRNAs",
+                    "META:CYS-tRNAs"
+                ],
                 "chebi": "CHEBI:29167",
                 "kegg.compound": "C01639",
                 "metanetx.chemical": "MNXM162355",
@@ -633,7 +820,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaleu",
-                "biocyc": "META:LEU-tRNAs",
+                "biocyc": [
+                    "LEU-tRNAs",
+                    "META:LEU-tRNAs"
+                ],
                 "chebi": "CHEBI:29169",
                 "kegg.compound": "C01645",
                 "metanetx.chemical": "MNXM90880",
@@ -668,7 +858,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaile",
-                "biocyc": "META:ILE-tRNAs",
+                "biocyc": [
+                    "ILE-tRNAs",
+                    "META:ILE-tRNAs"
+                ],
                 "chebi": "CHEBI:29174",
                 "kegg.compound": "C01644",
                 "metanetx.chemical": "MNXM90879",
@@ -703,7 +896,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaval",
-                "biocyc": "META:VAL-tRNAs",
+                "biocyc": [
+                    "META:VAL-tRNAs",
+                    "VAL-tRNAs"
+                ],
                 "chebi": "CHEBI:29183",
                 "kegg.compound": "C01653",
                 "metanetx.chemical": "MNXM90885",
@@ -738,7 +934,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnalys",
-                "biocyc": "META:LYS-tRNAs",
+                "biocyc": [
+                    "LYS-tRNAs",
+                    "META:LYS-tRNAs"
+                ],
                 "chebi": "CHEBI:29185",
                 "kegg.compound": "C01646",
                 "metanetx.chemical": "MNXM90881",
@@ -773,7 +972,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnapro",
-                "biocyc": "META:PRO-tRNAs",
+                "biocyc": [
+                    "META:PRO-tRNAs",
+                    "PRO-tRNAs"
+                ],
                 "chebi": "CHEBI:29177",
                 "kegg.compound": "C01649",
                 "metanetx.chemical": "MNXM90667",
@@ -805,7 +1007,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnahis",
-                "biocyc": "META:HIS-tRNAs",
+                "biocyc": [
+                    "HIS-tRNAs",
+                    "META:HIS-tRNAs"
+                ],
                 "chebi": "CHEBI:29178",
                 "kegg.compound": "C01643",
                 "metanetx.chemical": "MNXM90878",
@@ -840,7 +1045,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnatrp",
-                "biocyc": "META:TRP-tRNAs",
+                "biocyc": [
+                    "META:TRP-tRNAs",
+                    "TRP-tRNAs"
+                ],
                 "chebi": "CHEBI:29181",
                 "kegg.compound": "C01652",
                 "metanetx.chemical": "MNXM90755",
@@ -875,7 +1083,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaphe",
-                "biocyc": "META:PHE-tRNAs",
+                "biocyc": [
+                    "META:PHE-tRNAs",
+                    "PHE-tRNAs"
+                ],
                 "chebi": "CHEBI:29184",
                 "kegg.compound": "C01648",
                 "metanetx.chemical": "MNXM90753",
@@ -910,7 +1121,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnatyr",
-                "biocyc": "META:TYR-tRNAs",
+                "biocyc": [
+                    "META:TYR-tRNAs",
+                    "TYR-tRNAs"
+                ],
                 "chebi": "CHEBI:29182",
                 "kegg.compound": "C00787",
                 "metanetx.chemical": "MNXM90668",
@@ -953,6 +1167,7 @@
                 "inchikey": "PCDQPRRSZKQHHS-XVFCMESISA-J",
                 "kegg.compound": "C00063",
                 "metanetx.chemical": "MNXM63",
+                "pubchem.compound": "7058166",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00052"
             },
@@ -973,6 +1188,16 @@
                 ],
                 "kegg.compound": "C00350",
                 "metanetx.chemical": "MNXM115",
+                "reactome": [
+                    "R-ALL-1500581",
+                    "R-ALL-1524083",
+                    "R-ALL-1602375",
+                    "R-ALL-3234112",
+                    "R-ALL-5681998",
+                    "R-ALL-5683630",
+                    "R-ALL-939760",
+                    "R-ALL-947595"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd11456"
             },
@@ -985,7 +1210,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnamet",
-                "biocyc": "META:Elongation-tRNAMet",
+                "biocyc": [
+                    "Elongation-tRNAMet",
+                    "META:Elongation-tRNAMet"
+                ],
                 "chebi": "CHEBI:29173",
                 "kegg.compound": "C01647",
                 "metanetx.chemical": "MNXM90882",
@@ -1018,10 +1246,15 @@
             "annotation": {
                 "bigg.metabolite": "pi",
                 "biocyc": [
+                    "CPD-16459",
+                    "CPD-20124",
+                    "Isoprenoid-Derivatives",
                     "META:CPD-16459",
                     "META:CPD-20124",
                     "META:PHOSPHATE-GROUP",
-                    "META:Pi"
+                    "META:Pi",
+                    "PHOSPHATE-GROUP",
+                    "Pi"
                 ],
                 "chebi": [
                     "CHEBI:18367",
@@ -1041,6 +1274,23 @@
                 "inchikey": "NBIIXXVUZAFLBC-UHFFFAOYSA-L",
                 "kegg.compound": "C00009",
                 "metanetx.chemical": "MNXM9",
+                "pubchem.compound": "3681305",
+                "reactome": [
+                    "R-ALL-109277",
+                    "R-ALL-1132287",
+                    "R-ALL-113548",
+                    "R-ALL-113550",
+                    "R-ALL-113551",
+                    "R-ALL-114640",
+                    "R-ALL-2255331",
+                    "R-ALL-29372",
+                    "R-ALL-5228339",
+                    "R-ALL-8851226",
+                    "R-ALL-8851513",
+                    "R-ALL-947590",
+                    "R-ALL-9755011",
+                    "R-ALL-9839058"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": [
                     "cpd00009",
@@ -1056,7 +1306,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "datp",
-                "biocyc": "META:DATP",
+                "biocyc": [
+                    "DATP",
+                    "META:DATP"
+                ],
                 "chebi": [
                     "CHEBI:16284",
                     "CHEBI:495505",
@@ -1067,6 +1320,12 @@
                 "inchikey": "SUYVUBYJARFZHO-RRKCRQDMSA-J",
                 "kegg.compound": "C00131",
                 "metanetx.chemical": "MNXM286",
+                "pubchem.compound": "25320183",
+                "reactome": [
+                    "R-ALL-110644",
+                    "R-ALL-110653",
+                    "R-ALL-29604"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00115"
             },
@@ -1079,7 +1338,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "dgtp",
-                "biocyc": "META:DGTP",
+                "biocyc": [
+                    "DGTP",
+                    "META:DGTP"
+                ],
                 "chebi": [
                     "CHEBI:16497",
                     "CHEBI:57794",
@@ -1090,6 +1352,12 @@
                 "inchikey": "HAAZLUGHYHWQIW-KVQBGUIXSA-J",
                 "kegg.compound": "C00286",
                 "metanetx.chemical": "MNXM344",
+                "pubchem.compound": "135398598",
+                "reactome": [
+                    "R-ALL-110672",
+                    "R-ALL-110681",
+                    "R-ALL-29892"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00241"
             },
@@ -1102,7 +1370,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "dctp",
-                "biocyc": "META:DCTP",
+                "biocyc": [
+                    "DCTP",
+                    "META:DCTP"
+                ],
                 "chebi": [
                     "CHEBI:16311",
                     "CHEBI:57724",
@@ -1113,6 +1384,12 @@
                 "inchikey": "RGWHQCVHVJXOKC-SHYZEUOFSA-J",
                 "kegg.compound": "C00458",
                 "metanetx.chemical": "MNXM360",
+                "pubchem.compound": "25244665",
+                "reactome": [
+                    "R-ALL-110660",
+                    "R-ALL-110669",
+                    "R-ALL-30185"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00356"
             },
@@ -1125,7 +1402,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "dttp",
-                "biocyc": "META:TTP",
+                "biocyc": [
+                    "META:TTP",
+                    "TTP"
+                ],
                 "chebi": [
                     "CHEBI:18077",
                     "CHEBI:37568",
@@ -1136,6 +1416,14 @@
                 "inchikey": "NHVNXKFIZYSCEB-XLPZGREQSA-J",
                 "kegg.compound": "C00459",
                 "metanetx.chemical": "MNXM394",
+                "pubchem.compound": "11988283",
+                "reactome": [
+                    "R-ALL-110711",
+                    "R-ALL-110719",
+                    "R-ALL-30187",
+                    "R-ALL-8851240",
+                    "R-ALL-9726187"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00357"
             },
@@ -1147,8 +1435,13 @@
         },
         {
             "annotation": {
-                "bigg.metabolite": "nh4",
+                "bigg.metabolite": [
+                    "nh3",
+                    "nh4"
+                ],
                 "biocyc": [
+                    "AMMONIA",
+                    "AMMONIUM",
                     "META:AMMONIA",
                     "META:AMMONIUM"
                 ],
@@ -1168,6 +1461,22 @@
                     "C01342"
                 ],
                 "metanetx.chemical": "MNXM729302",
+                "pubchem.compound": [
+                    "16741146",
+                    "223"
+                ],
+                "reactome": [
+                    "R-ALL-1132163",
+                    "R-ALL-113561",
+                    "R-ALL-140912",
+                    "R-ALL-2022135",
+                    "R-ALL-29382",
+                    "R-ALL-31633",
+                    "R-ALL-389843",
+                    "R-ALL-5693978",
+                    "R-ALL-76230",
+                    "R-ALL-9822968"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": [
                     "cpd00013",
@@ -1190,6 +1499,7 @@
                 "inchikey": "YYGNTYWPHWGJRM-AAJYLUCBSA-N",
                 "kegg.compound": "C00751",
                 "metanetx.chemical": "MNXM733532",
+                "pubchem.compound": "638072",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00559"
             },
@@ -1202,9 +1512,13 @@
         {
             "annotation": {
                 "bigg.metabolite": "ttdca",
-                "biocyc": "META:CPD-7836",
+                "biocyc": [
+                    "CPD-7836",
+                    "META:CPD-7836"
+                ],
                 "chebi": [
                     "CHEBI:134623",
+                    "CHEBI:178059",
                     "CHEBI:28875",
                     "CHEBI:30807"
                 ],
@@ -1213,6 +1527,12 @@
                 "inchikey": "TUNFSRHWOTWDNC-UHFFFAOYSA-M",
                 "kegg.compound": "C06424",
                 "metanetx.chemical": "MNXM314",
+                "pubchem.compound": "4075158",
+                "reactome": [
+                    "R-ALL-400514",
+                    "R-ALL-6803774",
+                    "R-ALL-879604"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd03847"
             },
@@ -1225,9 +1545,15 @@
         {
             "annotation": {
                 "bigg.metabolite": "hdca",
-                "biocyc": "META:PALMITATE",
+                "biocyc": [
+                    "META:PALMITATE",
+                    "PALMITATE"
+                ],
                 "chebi": [
                     "CHEBI:15756",
+                    "CHEBI:168544",
+                    "CHEBI:178060",
+                    "CHEBI:229583",
                     "CHEBI:7896"
                 ],
                 "hmdb": "HMDB00220",
@@ -1235,6 +1561,18 @@
                 "inchikey": "IPCSVZSSVZVIGE-UHFFFAOYSA-M",
                 "kegg.compound": "C00249",
                 "metanetx.chemical": "MNXM108",
+                "pubchem.compound": "504166",
+                "reactome": [
+                    "R-ALL-2453691",
+                    "R-ALL-3632881",
+                    "R-ALL-390435",
+                    "R-ALL-400150",
+                    "R-ALL-400452",
+                    "R-ALL-426576",
+                    "R-ALL-5690516",
+                    "R-ALL-76168",
+                    "R-ALL-8848337"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00214"
             },
@@ -1247,8 +1585,12 @@
         {
             "annotation": {
                 "bigg.metabolite": "ocdca",
-                "biocyc": "META:STEARIC_ACID",
+                "biocyc": [
+                    "META:STEARIC_ACID",
+                    "STEARIC_ACID"
+                ],
                 "chebi": [
+                    "CHEBI:168383",
                     "CHEBI:25629",
                     "CHEBI:28842"
                 ],
@@ -1257,6 +1599,7 @@
                 "inchikey": "QIQXTHQIDYTFRH-UHFFFAOYSA-M",
                 "kegg.compound": "C01530",
                 "metanetx.chemical": "MNXM236",
+                "pubchem.compound": "3033836",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd01080"
             },
@@ -1279,6 +1622,7 @@
                 "inchikey": "SECPZKHBENQXJG-FPLPWBNLSA-M",
                 "kegg.compound": "C08362",
                 "metanetx.chemical": "MNXM730223",
+                "pubchem.compound": "5461012",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd05274"
             },
@@ -1291,13 +1635,43 @@
         {
             "annotation": {
                 "bigg.metabolite": "chsterol",
-                "biocyc": "META:CHOLESTEROL",
-                "chebi": "CHEBI:16113",
+                "biocyc": [
+                    "CHOLESTEROL",
+                    "META:CHOLESTEROL"
+                ],
+                "chebi": [
+                    "CHEBI:140435",
+                    "CHEBI:16113",
+                    "CHEBI:172955"
+                ],
                 "hmdb": "HMDB00067",
                 "inchi": "InChI=1S/C27H46O/c1-18(2)7-6-8-19(3)23-11-12-24-22-10-9-20-17-21(28)13-15-26(20,4)25(22)14-16-27(23,24)5/h9,18-19,21-25,28H,6-8,10-17H2,1-5H3/t19-,21+,22+,23-,24+,25+,26+,27-/m1/s1",
                 "inchikey": "HVYWMOMLDIMFJA-DPAQBDIFSA-N",
                 "kegg.compound": "C00187",
                 "metanetx.chemical": "MNXM726122",
+                "pubchem.compound": "5997",
+                "reactome": [
+                    "R-ALL-163586",
+                    "R-ALL-171069",
+                    "R-ALL-171083",
+                    "R-ALL-171095",
+                    "R-ALL-171135",
+                    "R-ALL-171149",
+                    "R-ALL-174672",
+                    "R-ALL-176478",
+                    "R-ALL-193156",
+                    "R-ALL-193384",
+                    "R-ALL-193840",
+                    "R-ALL-196084",
+                    "R-ALL-216762",
+                    "R-ALL-2239405",
+                    "R-ALL-2429660",
+                    "R-ALL-8847704",
+                    "R-ALL-8848047",
+                    "R-ALL-8866305",
+                    "R-ALL-8876478",
+                    "R-ALL-8951853"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd00160"
             },
@@ -1335,6 +1709,7 @@
                 "inchikey": "UWHZIFQPPBDJPM-FPLPWBNLSA-M",
                 "kegg.compound": "C21944",
                 "metanetx.chemical": "MNXM739462",
+                "pubchem.compound": "5461069",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd25615"
             },
@@ -1350,7 +1725,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "dcsptn1",
-                "biocyc": "META:CPD-17364",
+                "biocyc": [
+                    "CPD-17364",
+                    "META:CPD-17364"
+                ],
                 "chebi": [
                     "CHEBI:65136",
                     "CHEBI:77226"
@@ -1359,6 +1737,12 @@
                 "inchi": "InChI=1S/C22H34O2/c1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22(23)24/h6-7,9-10,12-13,15-16,18-19H,2-5,8,11,14,17,20-21H2,1H3,(H,23,24)/p-1/b7-6-,10-9-,13-12-,16-15-,19-18-",
                 "inchikey": "AVKOENOBFIYBSA-WMPRHZDHSA-M",
                 "metanetx.chemical": "MNXM11427",
+                "pubchem.compound": "86289177",
+                "reactome": [
+                    "R-ALL-2066764",
+                    "R-ALL-2066768",
+                    "R-ALL-9025155"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd35641"
             },
@@ -1381,6 +1765,7 @@
                 "inchikey": "MBMBGCFOFBJSGT-KUBAVDMBSA-M",
                 "kegg.compound": "C06429",
                 "metanetx.chemical": "MNXM741271",
+                "pubchem.compound": "40486925",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd03852"
             },
@@ -1414,8 +1799,10 @@
             "annotation": {
                 "bigg.metabolite": "so4",
                 "biocyc": [
+                    "HSO4",
                     "META:HSO4",
-                    "META:SULFATE"
+                    "META:SULFATE",
+                    "SULFATE"
                 ],
                 "chebi": [
                     "CHEBI:16189",
@@ -1427,6 +1814,14 @@
                 "inchikey": "QAOWNCQODCNURD-UHFFFAOYSA-L",
                 "kegg.compound": "C00059",
                 "metanetx.chemical": "MNXM58",
+                "pubchem.compound": "1117",
+                "reactome": [
+                    "R-ALL-1606845",
+                    "R-ALL-1609649",
+                    "R-ALL-1614584",
+                    "R-ALL-174375",
+                    "R-ALL-427648"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": [
                     "cpd00048",
@@ -1442,8 +1837,12 @@
         {
             "annotation": {
                 "bigg.metabolite": "tmndnc",
-                "biocyc": "META:5Z8Z11Z14Z17Z-EICOSAPENTAENOATE",
+                "biocyc": [
+                    "5Z8Z11Z14Z17Z-EICOSAPENTAENOATE",
+                    "META:5Z8Z11Z14Z17Z-EICOSAPENTAENOATE"
+                ],
                 "chebi": [
+                    "CHEBI:190750",
                     "CHEBI:28364",
                     "CHEBI:58562"
                 ],
@@ -1452,6 +1851,12 @@
                 "inchikey": "JAZBEHYOTPTENJ-JLNKQSITSA-M",
                 "kegg.compound": "C06428",
                 "metanetx.chemical": "MNXM727959",
+                "pubchem.compound": "25245749",
+                "reactome": [
+                    "R-ALL-2026977",
+                    "R-ALL-400199",
+                    "R-ALL-9020469"
+                ],
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd03851"
             },
@@ -1463,13 +1868,17 @@
         },
         {
             "annotation": {
-                "biocyc": "META:CPD-4162",
+                "biocyc": [
+                    "CPD-4162",
+                    "META:CPD-4162"
+                ],
                 "chebi": "CHEBI:28824",
                 "hmdb": "HMDB00937",
                 "inchi": "InChI=1S/C29H48O/c1-7-21(19(2)3)9-8-20(4)25-12-13-26-24-11-10-22-18-23(30)14-16-28(22,5)27(24)15-17-29(25,26)6/h8-10,19-21,23-27,30H,7,11-18H2,1-6H3/b9-8+/t20-,21-,23+,24+,25-,26+,27+,28+,29-/m1/s1",
                 "inchikey": "HCXVJBMSMIARIN-PHZDYDNGSA-N",
                 "kegg.compound": "C05442",
                 "metanetx.chemical": "MNXM739074",
+                "pubchem.compound": "5280794",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd03225"
             },
@@ -1482,7 +1891,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaasp",
-                "biocyc": "META:ASP-tRNAs",
+                "biocyc": [
+                    "ASP-tRNAs",
+                    "META:ASP-tRNAs"
+                ],
                 "chebi": "CHEBI:29186",
                 "kegg.compound": "C01638",
                 "metanetx.chemical": "MNXM90752",
@@ -1517,7 +1929,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaarg",
-                "biocyc": "META:ARG-tRNAs",
+                "biocyc": [
+                    "ARG-tRNAs",
+                    "META:ARG-tRNAs"
+                ],
                 "chebi": "CHEBI:29171",
                 "kegg.compound": "C01636",
                 "metanetx.chemical": "MNXM90751",
@@ -1552,7 +1967,10 @@
         {
             "annotation": {
                 "bigg.metabolite": "trnaglu",
-                "biocyc": "META:GLT-tRNAs",
+                "biocyc": [
+                    "GLT-tRNAs",
+                    "META:GLT-tRNAs"
+                ],
                 "chebi": "CHEBI:29175",
                 "kegg.compound": "C01641",
                 "metanetx.chemical": "MNXM90886",
@@ -1679,6 +2097,7 @@
         },
         {
             "annotation": {
+                "bigg.metabolite": "SA_FREE_FA",
                 "metanetx.chemical": "MNXM92650",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd16064"
@@ -1690,12 +2109,16 @@
         },
         {
             "annotation": {
-                "biocyc": "META:CPD-556",
+                "biocyc": [
+                    "CPD-556",
+                    "META:CPD-556"
+                ],
                 "chebi": "CHEBI:17495",
                 "inchi": "InChI=1S/C33H56O6/c1-19(2)7-6-8-20(3)24-11-12-25-23-10-9-21-17-22(13-15-32(21,4)26(23)14-16-33(24,25)5)38-31-30(37)29(36)28(35)27(18-34)39-31/h9,19-20,22-31,34-37H,6-8,10-18H2,1-5H3/t20-,22+,23+,24-,25+,26+,27-,28-,29+,30-,31-,32+,33-/m1/s1",
                 "inchikey": "FSMCJUNYLQOAIM-UQBZCTSOSA-N",
                 "kegg.compound": "C03855",
                 "metanetx.chemical": "MNXM735338",
+                "pubchem.compound": "440145",
                 "sbo": "SBO:0000247",
                 "seed.compound": "cpd02405"
             },
@@ -1773,8 +2196,32 @@
         },
         {
             "annotation": {
-                "bigg.reaction": "EX_h2o_e",
-                "biocyc": "META:TRANS-RXN-145",
+                "bigg.reaction": [
+                    "EX_h2o_e",
+                    "H2Ot",
+                    "H2Otcx",
+                    "H2Oter",
+                    "H2Otex",
+                    "H2Otf",
+                    "H2Otg",
+                    "H2Oth",
+                    "H2Othu",
+                    "H2Otly",
+                    "H2Otm",
+                    "H2Otn",
+                    "H2Otp",
+                    "H2Otpp",
+                    "H2Ots",
+                    "H2Otu_syn",
+                    "H2Otv"
+                ],
+                "biocyc": [
+                    "META:TRANS-RXN-145",
+                    "RXN-22387",
+                    "TRANS-RXN-145",
+                    "TRANS-RXN0-547",
+                    "TRANS-RXN0-603"
+                ],
                 "hx308.confidence_score": "1",
                 "hx308.gpr_completeness": "unresolved_GPR",
                 "hx308.review_status": "unresolved_no_template_GPR",
@@ -1788,7 +2235,35 @@
                 "hx308.v02.simulation_status": "active",
                 "hx308.v02.status_id": "RSTAT02286",
                 "metanetx.reaction": "MNXR98641",
-                "sbo": "SBO:0000627"
+                "reactome": [
+                    "R-HSA-432010",
+                    "R-HSA-432054",
+                    "R-HSA-432065",
+                    "R-HSA-432067",
+                    "R-HSA-445714",
+                    "R-HSA-507868",
+                    "R-HSA-507870"
+                ],
+                "rhea": [
+                    "29667",
+                    "29668",
+                    "29669",
+                    "29670"
+                ],
+                "sbo": "SBO:0000627",
+                "seed.reaction": [
+                    "rxn05319",
+                    "rxn08686",
+                    "rxn08687",
+                    "rxn09643",
+                    "rxn09745",
+                    "rxn09812",
+                    "rxn09838",
+                    "rxn09874",
+                    "rxn31175",
+                    "rxn33306",
+                    "rxn34181"
+                ]
             },
             "gene_reaction_rule": "",
             "id": "EX_h2o_e",
@@ -1802,8 +2277,25 @@
         },
         {
             "annotation": {
-                "bigg.reaction": "EX_o2_e",
-                "biocyc": "META:TRANS-RXN0-474",
+                "bigg.reaction": [
+                    "EX_o2_e",
+                    "O2t",
+                    "O2tcx",
+                    "O2ter",
+                    "O2tex",
+                    "O2thr",
+                    "O2tl",
+                    "O2tm",
+                    "O2tn",
+                    "O2tp",
+                    "O2tpp",
+                    "O2trhu",
+                    "O2tu"
+                ],
+                "biocyc": [
+                    "META:TRANS-RXN0-474",
+                    "TRANS-RXN0-474"
+                ],
                 "hx308.confidence_score": "1",
                 "hx308.gpr_completeness": "unresolved_GPR",
                 "hx308.review_status": "unresolved_no_template_GPR",
@@ -1817,7 +2309,20 @@
                 "hx308.v02.simulation_status": "active",
                 "hx308.v02.status_id": "RSTAT02330",
                 "metanetx.reaction": "MNXR102090",
-                "sbo": "SBO:0000627"
+                "sbo": "SBO:0000627",
+                "seed.reaction": [
+                    "rxn05468",
+                    "rxn09031",
+                    "rxn09032",
+                    "rxn09641",
+                    "rxn09734",
+                    "rxn31180",
+                    "rxn31196",
+                    "rxn32715",
+                    "rxn32722",
+                    "rxn34182",
+                    "rxn34543"
+                ]
             },
             "gene_reaction_rule": "",
             "id": "EX_o2_e",
@@ -1831,8 +2336,24 @@
         },
         {
             "annotation": {
-                "bigg.reaction": "EX_nh4_e",
-                "biocyc": "META:RXN-9615",
+                "bigg.reaction": [
+                    "EX_nh3_e",
+                    "EX_nh4_e",
+                    "NH3te",
+                    "NH4t",
+                    "NH4tex",
+                    "NH4ti",
+                    "NH4tm",
+                    "NH4tn",
+                    "NH4tp",
+                    "NH4tpp",
+                    "NH4tr"
+                ],
+                "biocyc": [
+                    "META:RXN-9615",
+                    "RXN-9615",
+                    "TRANS-RXN0-544"
+                ],
                 "hx308.confidence_score": "1",
                 "hx308.gpr_completeness": "unresolved_GPR",
                 "hx308.review_status": "unresolved_no_template_GPR",
@@ -1846,7 +2367,26 @@
                 "hx308.v02.simulation_status": "active",
                 "hx308.v02.status_id": "RSTAT02326",
                 "metanetx.reaction": "MNXR101950",
-                "sbo": "SBO:0000627"
+                "reactome": "R-HSA-444416",
+                "rhea": [
+                    "28747",
+                    "28748",
+                    "28749",
+                    "28750"
+                ],
+                "sbo": "SBO:0000627",
+                "seed.reaction": [
+                    "rxn05466",
+                    "rxn08986",
+                    "rxn08987",
+                    "rxn09736",
+                    "rxn09835",
+                    "rxn13364",
+                    "rxn29187",
+                    "rxn29241",
+                    "rxn29242",
+                    "rxn39085"
+                ]
             },
             "gene_reaction_rule": "",
             "id": "EX_nh3_e",
@@ -1888,7 +2428,14 @@
         },
         {
             "annotation": {
-                "bigg.reaction": "EX_so4_e",
+                "bigg.reaction": [
+                    "EX_so4_e",
+                    "HMR_9626",
+                    "SO4tex",
+                    "SO4ti",
+                    "SO4tl",
+                    "SO4tn"
+                ],
                 "hx308.confidence_score": "1",
                 "hx308.gpr_completeness": "unresolved_GPR",
                 "hx308.review_status": "unresolved_no_template_GPR",
@@ -1902,7 +2449,23 @@
                 "hx308.v02.simulation_status": "active",
                 "hx308.v02.status_id": "RSTAT02360",
                 "metanetx.reaction": "MNXR104469",
-                "sbo": "SBO:0000627"
+                "reactome": "R-HSA-8875871",
+                "rhea": [
+                    "34983",
+                    "34984",
+                    "34985",
+                    "34986"
+                ],
+                "sbo": "SBO:0000627",
+                "seed.reaction": [
+                    "rxn05238",
+                    "rxn09261",
+                    "rxn31171",
+                    "rxn31183",
+                    "rxn32972",
+                    "rxn32975",
+                    "rxn34545"
+                ]
             },
             "gene_reaction_rule": "",
             "id": "EX_slf_e",

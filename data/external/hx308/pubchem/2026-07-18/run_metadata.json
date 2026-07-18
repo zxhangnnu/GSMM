@@ -1,0 +1,18 @@
+{
+  "access_date": "2026-07-18",
+  "cid_link_count": 1543,
+  "documentation": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+  "input_inchikey_count": 1435,
+  "mapped_inchikey_count": 1346,
+  "mapping_path": "data/external/hx308/pubchem/2026-07-18/hx308_inchikey_to_cid.tsv",
+  "mapping_sha256": "2ff117e9674dbdfc0959164c71358989845d6628c7180515cea0e2f81eb7511b",
+  "matching_rule": "exact InChIKey lookup; all returned CIDs retained",
+  "model_path": "models/hx308/stage1/v0.2/iHX308-GENRE-v0.2-full.xml",
+  "model_sha256": "bf542dcce957617c804137764fe187b5a74e0fe8c6375721223ae67590ae2ca0",
+  "official_endpoint": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/property/InChIKey/CSV",
+  "output_namespace": "PubChem CID",
+  "query_namespace": "InChIKey",
+  "schema_version": "1.0.0",
+  "source": "PubChem PUG REST",
+  "unmapped_inchikey_count": 89
+}
