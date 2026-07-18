@@ -21,6 +21,7 @@
         "component_id",
         "namespace",
         "added_identifiers",
+        "removed_identifiers",
         "mapping_basis",
         "source_path",
         "source_version"
@@ -30,7 +31,7 @@
         "component_id",
         "namespace"
       ],
-      "row_count": 8501
+      "row_count": 12798
     },
     "legacy_safe_carry_forward_ledger.tsv": {
       "fields": [

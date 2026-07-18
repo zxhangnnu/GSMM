@@ -11,7 +11,7 @@
   ],
   "model_scope": "iHX308-GENRE-v0.2-full",
   "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GENRE-v0.2-full.xml",
-  "model_sha256": "bf542dcce957617c804137764fe187b5a74e0fe8c6375721223ae67590ae2ca0",
+  "model_sha256": "59c3095d2b8d7a5b5fe521afefdfa74bbcf0124c20ac81cec4f61a46fb19f3c3",
   "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
   "binding_sha256": "8d5170d735119a29cc31fc460e5c22cec603e2ba31270970170b78c10ee5c514",
   "task_count": 17,

@@ -2015,6 +2015,10 @@ def build_v02_models(
         root / "data/external/hx308/chemistry-repair-resources/"
         "metanetx/4.5/chem_xref.tsv"
     )
+    mnx_chem_prop_path = (
+        root / "data/external/hx308/chemistry-repair-resources/"
+        "metanetx/4.5/chem_prop.tsv"
+    )
     mnx_reac_xref_path = (
         root / "data/external/hx308/chemistry-repair-resources/"
         "metanetx/4.5/reac_xref.tsv"
@@ -2083,6 +2087,7 @@ def build_v02_models(
         model,
         V02CrossrefSources(
             ec_annotation_source=source_model,
+            mnx_chem_prop=mnx_chem_prop_path,
             mnx_chem_xref=mnx_chem_xref_path,
             mnx_reac_xref=mnx_reac_xref_path,
             rhea_xrefs=rhea_xref_path,
@@ -2330,12 +2335,16 @@ def build_v02_models(
             "FAIL to PASS and the default-condition unbounded-flux metric improves."
         ),
         "annotation_met": (
-            "Improved with exact InChIKey-to-PubChem and MNXref-derived public "
-            "cross-references; no metabolites were deleted."
+            "Improved with exact InChIKey-to-PubChem, unique InChIKey-to-MNXM, "
+            "unanimous resolvable reverse MNXref identities, and MNXref-derived public "
+            "cross-references; legacy namespace strings are preserved losslessly "
+            "and no metabolites were deleted."
         ),
         "annotation_rxn": (
-            "Improved with exact MNXref, EC-to-BRENDA, and Rhea-to-Reactome "
-            "cross-references; no reactions were deleted."
+            "Improved with unanimous resolvable reverse MNXref identities, exact MNXref, "
+            "EC-to-BRENDA, and Rhea-to-Reactome cross-references; legacy "
+            "namespace strings are preserved losslessly and no reactions were "
+            "deleted."
         ),
         "annotation_gene": "Unchanged; no unsupported GPR was invented for PBOX reactions.",
         "annotation_sbo": (
@@ -2545,10 +2554,13 @@ empty and remains marked applicable/incomplete. The high-confidence layer remain
 intentionally strict and reports capability loss rather than gap filling.
 
 The final annotation pass propagates public identifiers only through exact
-MetaNetX identities, exact InChIKey-to-PubChem lookups, shared EC numbers, and
-Rhea's own Reactome cross-references. It also classifies the post-build PBOX
-entities with their actual SBO roles. No reaction, metabolite, gene, chemistry,
-bound, GPR, or layer membership is removed or changed by this pass, and homolog
+MetaNetX identities, unique exact InChIKey-to-MNXM identities, unanimous resolvable
+primary-public-xref-to-MNXref identities, exact InChIKey-to-PubChem lookups, shared EC
+numbers, and Rhea's own Reactome cross-references. Mechanically unambiguous legacy
+namespace strings are normalized only when their original values are retained in
+an appropriate or `hx308.legacy` namespace. The pass also classifies post-build
+PBOX entities with their actual SBO roles. No reaction, metabolite, gene,
+chemistry, bound, GPR, or layer membership is removed or changed, and homolog
 accessions are never asserted as accessions assigned to HX308 genes.
 
 The canonical SBML files are the source for the JSON and deterministic-header
@@ -2600,7 +2612,8 @@ filling; the simulation-ready layer is the primary executable model.
         decision_path, model_decision_path, perox_decision_path,
         perox_score_profile_path, perox_activation_policy_path,
         perox_metabolite_path, perox_reaction_path,
-        mnx_chem_xref_path, mnx_reac_xref_path, rhea_xref_path,
+        mnx_chem_prop_path, mnx_chem_xref_path, mnx_reac_xref_path,
+        rhea_xref_path,
         pubchem_mapping_path, pubchem_metadata_path,
         ivs1191_memote_metadata_path,
         root / "config/hx308_v02_metabolic_tasks.tsv",

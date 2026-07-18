@@ -2901,10 +2901,17 @@
     "simulation_ready": []
   },
   "annotation_enrichment": {
+    "annotation_information_loss_count": 0,
+    "annotation_normalization_audit": {
+      "filtered_mnxref_biocyc_values_preserved": 4,
+      "kegg_glycan_namespace_migrations": 17,
+      "legacy_ec_fields_normalized": 128
+    },
+    "annotation_normalization_policy": "Normalize only mechanically unambiguous legacy formatting; every removed public-namespace string is retained verbatim in a correct or hx308.legacy namespace.",
     "bound_changes": 0,
     "changed_components_by_type": {
-      "metabolite": 3241,
-      "reaction": 5260
+      "metabolite": 5877,
+      "reaction": 6921
     },
     "chemistry_changes": 0,
     "deleted_entity_counts": {
@@ -2924,22 +2931,48 @@
     },
     "gene_accession_policy": "No homolog accession is asserted as an HX308 UniProt, NCBI, RefSeq, or KEGG gene accession.",
     "gpr_changes": 0,
-    "ledger_rows": 8501,
+    "ledger_rows": 12798,
     "ledger_rows_by_namespace": {
-      "bigg.metabolite": 9,
-      "bigg.reaction": 898,
-      "biocyc": 1314,
-      "brenda": 1731,
-      "chebi": 117,
-      "kegg.compound": 3,
-      "kegg.reaction": 19,
+      "bigg.metabolite": 390,
+      "bigg.reaction": 1090,
+      "biocyc": 2173,
+      "brenda": 1846,
+      "chebi": 650,
+      "ec-code": 128,
+      "hx308.legacy_biocyc_alias": 4,
+      "hx308.legacy_ec_code_serialization": 128,
+      "hx308.legacy_kegg_reaction_variant": 2,
+      "kegg.compound": 60,
+      "kegg.glycan": 17,
+      "kegg.reaction": 33,
+      "metanetx.chemical": 705,
+      "metanetx.reaction": 423,
       "pubchem.compound": 1864,
-      "reactome": 987,
-      "rhea": 657,
+      "reactome": 1263,
+      "rhea": 932,
       "sbo": 52,
-      "seed.compound": 7,
-      "seed.reaction": 843
+      "seed.compound": 119,
+      "seed.reaction": 919
     },
+    "mnx_inchikey_policy": "Add MNXM only when an unannotated metabolite has an exact InChIKey with one unique MNXref 4.5 identity; ambiguous and conflicting existing annotations are retained unchanged.",
+    "mnx_metabolite_identity_audit": {
+      "ambiguous_inchikey_not_added": 15,
+      "conflicting_source_xrefs_not_added": 25,
+      "exact_unique_mnx_added": 522,
+      "exact_unique_mnx_added_from_existing_xref": 183,
+      "existing_mnx_conflict_not_overwritten": 518,
+      "existing_mnx_retained": 1267,
+      "no_inchikey": 1686,
+      "no_mnx_inchikey_match": 169,
+      "no_mnx_xref_match": 1327
+    },
+    "mnx_reaction_xref_audit": {
+      "conflicting_source_xrefs_not_added": 102,
+      "exact_unique_mnx_added_from_existing_xref": 423,
+      "existing_mnx_retained": 1930,
+      "no_mnx_xref_match": 1618
+    },
+    "mnx_reverse_xref_policy": "For components still lacking MNX identities, add one only when every resolvable primary existing public xref is unambiguous and all resolved xrefs agree on one MNXref 4.5 ID.",
     "reactome_policy": "Rhea-to-Reactome links are exact reaction cross-references; they do not assert HX308 pathway membership or expression.",
     "schema_version": "1.0.0",
     "status": "PASS"
@@ -3025,10 +3058,10 @@
   "memote_baseline_comparison": {
     "strictly_exceeds_v01": true,
     "v01_frozen_total_score": 0.8958743038684406,
-    "v02_simulation_ready_total_score": 0.9114786473010954
+    "v02_simulation_ready_total_score": 0.9136866854188498
   },
   "memote_external_target": {
-    "observed_total_score": 0.9114786473010954,
+    "observed_total_score": 0.9136866854188498,
     "passes": true,
     "reference_model": "iVS1191",
     "reference_total_score": 0.9012434750142468,
@@ -3039,10 +3072,10 @@
     "full": {
       "artifact_hashes_verified": true,
       "exit_code": 0,
-      "expected_model_sha256": "bf542dcce957617c804137764fe187b5a74e0fe8c6375721223ae67590ae2ca0",
-      "memote_total_score": 0.7233829742951435,
+      "expected_model_sha256": "59c3095d2b8d7a5b5fe521afefdfa74bbcf0124c20ac81cec4f61a46fb19f3c3",
+      "memote_total_score": 0.7250392840656895,
       "metadata_path": "memote/full/run_metadata.json",
-      "observed_model_sha256": "bf542dcce957617c804137764fe187b5a74e0fe8c6375721223ae67590ae2ca0",
+      "observed_model_sha256": "59c3095d2b8d7a5b5fe521afefdfa74bbcf0124c20ac81cec4f61a46fb19f3c3",
       "status": "completed_bound_to_current_model"
     },
     "high_confidence": {
@@ -3057,10 +3090,10 @@
     "simulation_ready": {
       "artifact_hashes_verified": true,
       "exit_code": 0,
-      "expected_model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
-      "memote_total_score": 0.9114786473010954,
+      "expected_model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
+      "memote_total_score": 0.9136866854188498,
       "metadata_path": "memote/simulation_ready/run_metadata.json",
-      "observed_model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
+      "observed_model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
       "status": "completed_bound_to_current_model"
     }
   },
@@ -3104,7 +3137,7 @@
     },
     "comparison_scope": "Frozen v0.1 engineering baseline versus the v0.2 simulation-ready release gates; topology PASS does not imply HX308 yield validation.",
     "external_memote_target": {
-      "observed_margin": 0.01023517228684856,
+      "observed_margin": 0.012443210404602945,
       "reference_memote_version": "0.17.0",
       "reference_model": "iVS1191",
       "reference_total_score": 0.9012434750142468,
@@ -3129,16 +3162,16 @@
         "v02": 0.333333333333
       },
       "annotation_met": {
-        "delta": 0.06493167507199993,
-        "interpretation": "Improved with exact InChIKey-to-PubChem and MNXref-derived public cross-references; no metabolites were deleted.",
+        "delta": 0.08328819039899993,
+        "interpretation": "Improved with exact InChIKey-to-PubChem, unique InChIKey-to-MNXM, unanimous resolvable reverse MNXref identities, and MNXref-derived public cross-references; legacy namespace strings are preserved losslessly and no metabolites were deleted.",
         "v01": 0.589919037156,
-        "v02": 0.654850712228
+        "v02": 0.673207227555
       },
       "annotation_rxn": {
-        "delta": 0.08770976665100005,
-        "interpretation": "Improved with exact MNXref, EC-to-BRENDA, and Rhea-to-Reactome cross-references; no reactions were deleted.",
+        "delta": 0.09916176591400006,
+        "interpretation": "Improved with unanimous resolvable reverse MNXref identities, exact MNXref, EC-to-BRENDA, and Rhea-to-Reactome cross-references; legacy namespace strings are preserved losslessly and no reactions were deleted.",
         "v01": 0.762327086122,
-        "v02": 0.850036852773
+        "v02": 0.861488852036
       },
       "annotation_sbo": {
         "delta": -0.00016795042999995236,
@@ -3175,10 +3208,10 @@
       "default_biomass_objective": 0.5662252452469283,
       "default_medium_condition": "HX308_seed_v2",
       "default_medium_exchange_count": 42,
-      "memote_score_delta": 0.015604343432654821,
-      "memote_total_score": 0.9114786473010954,
+      "memote_score_delta": 0.017812381550409206,
+      "memote_total_score": 0.9136866854188498,
       "model": "iHX308_GEM_v0_2_simulation_ready",
-      "model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
+      "model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
       "operational_energy_cycle_count": 0,
       "required_task_gate": "PASS",
       "task_status_counts": {
@@ -3211,7 +3244,7 @@
       "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
       "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GENRE-v0.2-full.xml",
       "model_scope": "iHX308-GENRE-v0.2-full",
-      "model_sha256": "bf542dcce957617c804137764fe187b5a74e0fe8c6375721223ae67590ae2ca0",
+      "model_sha256": "59c3095d2b8d7a5b5fe521afefdfa74bbcf0124c20ac81cec4f61a46fb19f3c3",
       "required_task_gate": "PASS",
       "status_counts": {
         "ERROR": 0,
@@ -3263,7 +3296,7 @@
       "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
       "model_path": "/data/p232701007/projectsAgents/research/GSMM/models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
       "model_scope": "iHX308-GEM-v0.2-simulation-ready",
-      "model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
+      "model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
       "required_task_gate": "PASS",
       "status_counts": {
         "ERROR": 0,

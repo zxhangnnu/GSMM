@@ -13,7 +13,7 @@
   },
   "comparison_scope": "Frozen v0.1 engineering baseline versus the v0.2 simulation-ready release gates; topology PASS does not imply HX308 yield validation.",
   "external_memote_target": {
-    "observed_margin": 0.01023517228684856,
+    "observed_margin": 0.012443210404602945,
     "reference_memote_version": "0.17.0",
     "reference_model": "iVS1191",
     "reference_total_score": 0.9012434750142468,
@@ -38,16 +38,16 @@
       "v02": 0.333333333333
     },
     "annotation_met": {
-      "delta": 0.06493167507199993,
-      "interpretation": "Improved with exact InChIKey-to-PubChem and MNXref-derived public cross-references; no metabolites were deleted.",
+      "delta": 0.08328819039899993,
+      "interpretation": "Improved with exact InChIKey-to-PubChem, unique InChIKey-to-MNXM, unanimous resolvable reverse MNXref identities, and MNXref-derived public cross-references; legacy namespace strings are preserved losslessly and no metabolites were deleted.",
       "v01": 0.589919037156,
-      "v02": 0.654850712228
+      "v02": 0.673207227555
     },
     "annotation_rxn": {
-      "delta": 0.08770976665100005,
-      "interpretation": "Improved with exact MNXref, EC-to-BRENDA, and Rhea-to-Reactome cross-references; no reactions were deleted.",
+      "delta": 0.09916176591400006,
+      "interpretation": "Improved with unanimous resolvable reverse MNXref identities, exact MNXref, EC-to-BRENDA, and Rhea-to-Reactome cross-references; legacy namespace strings are preserved losslessly and no reactions were deleted.",
       "v01": 0.762327086122,
-      "v02": 0.850036852773
+      "v02": 0.861488852036
     },
     "annotation_sbo": {
       "delta": -0.00016795042999995236,
@@ -84,10 +84,10 @@
     "default_biomass_objective": 0.5662252452469283,
     "default_medium_condition": "HX308_seed_v2",
     "default_medium_exchange_count": 42,
-    "memote_score_delta": 0.015604343432654821,
-    "memote_total_score": 0.9114786473010954,
+    "memote_score_delta": 0.017812381550409206,
+    "memote_total_score": 0.9136866854188498,
     "model": "iHX308_GEM_v0_2_simulation_ready",
-    "model_sha256": "835d539feb72dd8e6fcb09d394c2f9083d53a56c6429f43e49d846969547f321",
+    "model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
     "operational_energy_cycle_count": 0,
     "required_task_gate": "PASS",
     "task_status_counts": {
