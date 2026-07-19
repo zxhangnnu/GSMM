@@ -1,0 +1,28 @@
+{
+  "schema_version": "hx308-v0.3-benchmark-config-1",
+  "baseline_version": "iHX308_v0.2",
+  "candidate_version": "iHX308_v0.3",
+  "omics_evidence": "data/processed/hx308/v03/omics/metabolomics/wt48_kegg_feature_evidence.tsv",
+  "models": {
+    "full": "models/hx308/stage1/v0.2/iHX308-GENRE-v0.2-full.xml",
+    "simulation_ready": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
+    "high_confidence": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-high-confidence.xml"
+  },
+  "v02_qa_summary": "reports/hx308-v02-model-qa/v02_model_qa_summary.json",
+  "v02_task_summary": "reports/hx308-v02-model-qa/metabolic_tasks_simulation_ready_summary.json",
+  "v02_memote_scorecards": {
+    "full": "reports/hx308-v02-model-qa/memote/full/memote_scorecard.tsv",
+    "simulation_ready": "reports/hx308-v02-model-qa/memote/simulation_ready/memote_scorecard.tsv",
+    "high_confidence": "reports/hx308-v02-model-qa/memote/high_confidence/memote_scorecard.tsv"
+  },
+  "processed_mapping_output": "data/processed/hx308/v03/omics/benchmark/v02_metabolite_identity_mapping.tsv",
+  "report_root": "reports/hx308-v03-omics-benchmark",
+  "acceptance_policy": {
+    "simulation_ready_memote_must_not_decrease": true,
+    "simulation_ready_required_tasks_must_all_pass": true,
+    "operational_energy_cycle_screen_must_pass": true,
+    "exact_metabolite_identity_coverage_must_not_decrease": true,
+    "omics_relative_intensity_must_not_be_used_as_flux_direction_or_thermodynamic_constraint": true,
+    "unmatched_metabolites_do_not_authorize_gap_filling": true
+  }
+}
