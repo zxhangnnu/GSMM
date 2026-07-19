@@ -1,0 +1,510 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 3318,
+      "sha256": "3a6e22b27807518c373100f2ba071649f5c8ac8bafd514f2db4294060fbd0d81"
+    },
+    "iHX308-GEM-v0.2-high-confidence.json": {
+      "bytes": 100803,
+      "sha256": "44c30f2166fdce26eaf6b6e6ffe11769d58b7dce50c3bb95a529edd40bb744c9"
+    },
+    "iHX308-GEM-v0.2-high-confidence.mat": {
+      "bytes": 109776,
+      "sha256": "fe7ff506396d77c8f2863f7e043fcc3a6d65b3268c8de41ea5becf90fe02fd6f"
+    },
+    "iHX308-GEM-v0.2-high-confidence.xml": {
+      "bytes": 229242,
+      "sha256": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51"
+    },
+    "iHX308-GEM-v0.2-simulation-ready.json": {
+      "bytes": 11854420,
+      "sha256": "e851f5d76ee5ffb7cd02436d21ccd699cd244668d251fd310d383c41b327f7ee"
+    },
+    "iHX308-GEM-v0.2-simulation-ready.mat": {
+      "bytes": 6444224,
+      "sha256": "bcfaadad0121b88779dc1dbd03e6d93aa1a547b0dce4edeb560f3ef655891fd1"
+    },
+    "iHX308-GEM-v0.2-simulation-ready.xml": {
+      "bytes": 23921515,
+      "sha256": "47d605465865ca7181bd8b63674f5e8585a491879abb262f83d199f6356354b6"
+    },
+    "iHX308-GENRE-v0.2-full.json": {
+      "bytes": 13868473,
+      "sha256": "2c91e8ca1666a6b3d0e43b20907cabd82c5b04d46ff0279c86f44860f9d8c571"
+    },
+    "iHX308-GENRE-v0.2-full.mat": {
+      "bytes": 8452464,
+      "sha256": "9ee721338c99c8514be5ee1781cff8ca055fe3d2a6de440d94295a2bba19afe5"
+    },
+    "iHX308-GENRE-v0.2-full.xml": {
+      "bytes": 27882499,
+      "sha256": "1040fcf14385a952560d21e813a3fd185e9f6307d21083d032157f929bf72e89"
+    },
+    "model_bundle_schema.json": {
+      "bytes": 2666,
+      "sha256": "4b833822c39a1881ec634bf835afe1e7fc2ef4d93abca9e67df76c3bef5d024b"
+    },
+    "model_group_registry.tsv": {
+      "bytes": 199613,
+      "sha256": "37ea4e81390d551f4e1660252bcfd271765e2c2841279433746ff43b1bd8a98a"
+    },
+    "model_layer_invariants.json": {
+      "bytes": 892,
+      "sha256": "151fbb9a764f9970943e1386dac704770136fa7f23c3f15bddb94078349c2253"
+    },
+    "model_membership_registry.tsv": {
+      "bytes": 2737494,
+      "sha256": "12a6711f861dc80e97ee29b792caa0321627dcc8f66b429d0c83b0b12de116db"
+    }
+  },
+  "build_command": "python scripts/build_hx308_v02_models.py",
+  "canonical_derived_relationships": {
+    "full": {
+      "canonical_xml": "iHX308-GENRE-v0.2-full.xml",
+      "derived_json": "iHX308-GENRE-v0.2-full.json",
+      "derived_mat": "iHX308-GENRE-v0.2-full.mat"
+    },
+    "high_confidence": {
+      "canonical_xml": "iHX308-GEM-v0.2-high-confidence.xml",
+      "derived_json": "iHX308-GEM-v0.2-high-confidence.json",
+      "derived_mat": "iHX308-GEM-v0.2-high-confidence.mat"
+    },
+    "simulation_ready": {
+      "canonical_xml": "iHX308-GEM-v0.2-simulation-ready.xml",
+      "derived_json": "iHX308-GEM-v0.2-simulation-ready.json",
+      "derived_mat": "iHX308-GEM-v0.2-simulation-ready.mat"
+    }
+  },
+  "canonical_format": "SBML Level 3 FBC XML",
+  "counts": {
+    "annotation_enrichment_deleted_genes": 0,
+    "annotation_enrichment_deleted_metabolites": 0,
+    "annotation_enrichment_deleted_reactions": 0,
+    "annotation_enrichment_ledger_rows": 12798,
+    "delta_rows": 334,
+    "full": {
+      "active_reactions": 3001,
+      "genes": 1648,
+      "metabolites": 3659,
+      "reactions": 4073
+    },
+    "group_membership_rows": 2095,
+    "high_confidence": {
+      "active_reactions": 15,
+      "genes": 0,
+      "metabolites": 89,
+      "reactions": 15
+    },
+    "membership_rows": 4073,
+    "peroxisomal_exact_reuse_rows": 3,
+    "peroxisomal_formal_score_rows": 27,
+    "peroxisomal_formal_status_rows": 27,
+    "peroxisomal_new_active_reactions": 27,
+    "peroxisomal_unvalidated_gprs_retained": 0,
+    "safe_carry_forward_rows": 4046,
+    "simulation_ready": {
+      "active_reactions": 3001,
+      "genes": 1648,
+      "metabolites": 2576,
+      "reactions": 3015
+    },
+    "task_acceptance_rows": 51
+  },
+  "derived_format_policy": "JSON and MAT are derived from the in-memory canonical registry serialized to SBML in the same build",
+  "environment": {
+    "cobra": "0.31.1",
+    "cuda_required": false,
+    "libsbml": "5.21.1",
+    "python": "3.12.13",
+    "scipy": "1.18.0"
+  },
+  "freeze_date": "2026-07-18",
+  "inputs": {
+    "config/hx308_annotation_sources.tsv": {
+      "bytes": 1564,
+      "sha256": "96b488d9ba5424e9d5eae1ba6701ea3abc1c23b3c7a3320c09fcdcc4be3d61a3"
+    },
+    "config/hx308_v02_metabolic_tasks.tsv": {
+      "bytes": 4210,
+      "sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684"
+    },
+    "config/hx308_v02_model_decisions.tsv": {
+      "bytes": 9406,
+      "sha256": "fc2a12ff85baf13a2afc82fe1f998c8260dbc0e6822919b9b4a9ae69b5a6d831"
+    },
+    "config/hx308_v02_peroxisomal_activation_policy.tsv": {
+      "bytes": 996,
+      "sha256": "e32b601b8fa5ba22b08135ccc0e43a0a402478ebd89369534b5bd5ad623bc5bb"
+    },
+    "config/hx308_v02_peroxisomal_decisions.tsv": {
+      "bytes": 21062,
+      "sha256": "7b538ad10851411358c814ef48f7387fb328172cf84409ff8c9d6d14a009d684"
+    },
+    "config/hx308_v02_peroxisomal_score_profiles.tsv": {
+      "bytes": 3182,
+      "sha256": "d07051f6402b5c7eca755b370c9c90c65ca527c44125547607843e567483c5e9"
+    },
+    "config/hx308_v02_task_bindings.tsv": {
+      "bytes": 15282,
+      "sha256": "af2d8129735096b5e1c5d6161872c1d6569049908e8d89ef55727d782ad653bc"
+    },
+    "data/external/hx308/chemistry-repair-resources/metanetx/4.5/chem_prop.tsv": {
+      "bytes": 809687076,
+      "sha256": "8463f8ee94a1eaec6d6820a05bf09455675a9eb41ac72230dd0d85c9d6c800d2"
+    },
+    "data/external/hx308/chemistry-repair-resources/metanetx/4.5/chem_xref.tsv": {
+      "bytes": 678508677,
+      "sha256": "ba2451ffd9ba3342f8a64a966f8540d08ca82d9f70a28ee84a03aeb0bf6ed135"
+    },
+    "data/external/hx308/chemistry-repair-resources/metanetx/4.5/reac_xref.tsv": {
+      "bytes": 80751943,
+      "sha256": "2610e2998f582043a4e9d1a8ce42b7a8f4e2480e54d03ded26a7e83fd401f229"
+    },
+    "data/external/hx308/chemistry-repair-resources/rhea/141/rhea2xrefs.tsv": {
+      "bytes": 1171146,
+      "sha256": "5c24c7fede0cf6d730c4ef6c4755260192afa8ecdb3908ab1076e28329dce007"
+    },
+    "data/external/hx308/pubchem/2026-07-18/hx308_inchikey_to_cid.tsv": {
+      "bytes": 63041,
+      "sha256": "2ff117e9674dbdfc0959164c71358989845d6628c7180515cea0e2f81eb7511b"
+    },
+    "data/external/hx308/pubchem/2026-07-18/run_metadata.json": {
+      "bytes": 869,
+      "sha256": "0ddb3ba13d56bc57ecd8e957ff65c9b0448185e6b44ec0f07159173eac756111"
+    },
+    "models/hx308/stage1/iHX308-GENRE-v0.1-full-reconstruction.xml": {
+      "bytes": 23148421,
+      "sha256": "06cb86e33e851fa5e08a5a8f8f3d325edb32a056bd46001f1f5a85f48d69e51e"
+    },
+    "reports/hx308-stage1-chemistry-repair/memote/memote_scorecard.tsv": {
+      "bytes": 23441,
+      "sha256": "34773822e7cea22c4dcc761c97d93d6f5b81a5cdf06a113ae5760dfbec129def"
+    },
+    "reports/hx308-stage1-qa/ivs1191-baseline/run_metadata.json": {
+      "bytes": 1569,
+      "sha256": "a5fe92a5ef9a8f260fb79d22c4040028fe5d3acc0ec627ffe3430136dbfc8a4c"
+    },
+    "reports/hx308-v02-baseline/v01_qa_baseline.json": {
+      "bytes": 1768,
+      "sha256": "d860886022c3be4b85eefbd97810574eda7552d02d5adb6f5391446090d293a7"
+    },
+    "reports/hx308-v02-baseline/v01_reaction_baseline.tsv": {
+      "bytes": 2500586,
+      "sha256": "0fb034fddea8adbd7163e3654a9637b4e76a49313c24be81d20376c242f13e40"
+    },
+    "reports/hx308-v02-evidence/reaction_status_registry.tsv": {
+      "bytes": 1684939,
+      "sha256": "8242c084352e00fb128ec24508294c726994e9ae89b65927658c0f781b661d14"
+    },
+    "reports/hx308-v02-evidence/rejected_reactions.tsv": {
+      "bytes": 267,
+      "sha256": "6791266c11471dc2c9432746b85dca5fadfccaf1464e19e21cb45182bfc36bd8"
+    },
+    "reports/hx308-v02-network-curation/peroxisomal_beta_oxidation_metabolites.tsv": {
+      "bytes": 3113,
+      "sha256": "7a80e85c297be5d0b3450ca15edb8f33f1e0daf6aea49f28b7abdce0ba2afe2c"
+    },
+    "reports/hx308-v02-network-curation/peroxisomal_beta_oxidation_reactions.tsv": {
+      "bytes": 20165,
+      "sha256": "71296d99d5022982d0ac2b4bee5d86f2146efb93fb104b647ba26a06daf73623"
+    },
+    "reports/hx308-v02-network-curation/reaction_chemistry_adjudications.tsv": {
+      "bytes": 4422,
+      "sha256": "5989b488ac81b7500f9185c28c31ea931a77b728c79cf39d4d47b056fe8bad90"
+    },
+    "scripts/build_hx308_v02_models.py": {
+      "bytes": 1363,
+      "sha256": "c956d260649f3ffffefae1a5c210f3e5062bd5b8469657602edbc04fe340f3ab"
+    },
+    "scripts/fetch_hx308_pubchem_crossrefs.py": {
+      "bytes": 5646,
+      "sha256": "3e61981c83a18fd816d1207e4ec3311b06cbc097b7e4b589f9d15f39bca36091"
+    },
+    "scripts/run_hx308_v02_memote.py": {
+      "bytes": 1934,
+      "sha256": "f795d886844db89fb4629cd075c37d52f7fe94975b0e47f5b075d097ad31e0aa"
+    },
+    "src/gsmm/model_build/v02_crossrefs.py": {
+      "bytes": 30942,
+      "sha256": "da6ccc714a04844d356d17d6787d894416e94e9be31fc45bb4c1b1d3169e0760"
+    },
+    "src/gsmm/model_build/v02_models.py": {
+      "bytes": 119179,
+      "sha256": "cacb3c402f562d92513bf0e7aed2214c25d0776dd747f66b9746b1e1addac9be"
+    }
+  },
+  "qa_artifacts": {
+    "README.md": {
+      "bytes": 659,
+      "sha256": "9ecc8f4271889eb2d5d96c24c7918fd270b7273be13cf6c172a5098bbdbd92a2"
+    },
+    "annotation_enrichment_ledger.tsv": {
+      "bytes": 2345016,
+      "sha256": "29e10bbac74b3529bd3d591058ed5d4a09c3d32af7efe9322188cad2bcab05d2"
+    },
+    "annotation_enrichment_summary.json": {
+      "bytes": 2766,
+      "sha256": "450e580ead0a1670027caf2cd9349d03530416a6b7dba736e47f1817f3eef84a"
+    },
+    "energy_cycle_qa.json": {
+      "bytes": 19197,
+      "sha256": "e90662bb0ba7f2a971cfb32b562ce44bffcdf3e5f32239847d252b1e22d6d2c5"
+    },
+    "flux_topology_qa.json": {
+      "bytes": 356487,
+      "sha256": "1abc8732ac602d3a18092be001d3a712de0500dcfc47efa123c8e297e46eb0ee"
+    },
+    "legacy_safe_carry_forward_ledger.tsv": {
+      "bytes": 2670787,
+      "sha256": "f7bf7e5021c9591c2ad113a5ec91f5b40aaf85e7b934ff975da91f531c7e6249"
+    },
+    "memote-pre-determinism/README.md": {
+      "bytes": 503,
+      "sha256": "afe1b42e80dddaa6a0e3eb0667227405aea1473b36c06a57584ce3de5b2ac35a"
+    },
+    "memote-pre-determinism/full/memote.html": {
+      "bytes": 5054587,
+      "sha256": "8b193c5945eff28735891e62b9b524aa504bcdde630e8466ce9a36db2369d73b"
+    },
+    "memote-pre-determinism/full/memote.json.gz": {
+      "bytes": 394336,
+      "sha256": "19835687faee6f665b10570c0140c548c6d09294374f3e0a8867be23d4cceffb"
+    },
+    "memote-pre-determinism/full/memote.scored.json.gz": {
+      "bytes": 346105,
+      "sha256": "5c1d6a458aaec39d217bf82f9532835b0eff653729166e9bcb9d4420e4f35886"
+    },
+    "memote-pre-determinism/full/memote_scorecard.tsv": {
+      "bytes": 23288,
+      "sha256": "6bed478ab8687c8d2b481467a9a58057390052d6cd37e74d89e2303243acc6c6"
+    },
+    "memote-pre-determinism/full/memote_stderr.txt": {
+      "bytes": 1087,
+      "sha256": "82a3a55c77e3b9d852c336f8d96da43909ec011062ee8f2fd2118cb4ae0023ea"
+    },
+    "memote-pre-determinism/full/memote_stdout.txt": {
+      "bytes": 5827963,
+      "sha256": "61ab62acd28ad73379202adf68fa5122ba42813d19b105ef23c17ead61935bbe"
+    },
+    "memote-pre-determinism/full/run_metadata.json": {
+      "bytes": 1555,
+      "sha256": "3c4131f1a0da07de2bb3caceaa2d47f76024c825e67201d244a13573862e2ede"
+    },
+    "memote-pre-determinism/high_confidence/memote.html": {
+      "bytes": 3655373,
+      "sha256": "2fa2b81cf5d52c65d5a15e13dc867bbb082e15ffce4221dd8ae7dff98ef94adf"
+    },
+    "memote-pre-determinism/high_confidence/memote.json.gz": {
+      "bytes": 28828,
+      "sha256": "d0ceaa2e5558d1225a965c4cd0d0615a5ecf26c783f67b5006bf71c03cc7c110"
+    },
+    "memote-pre-determinism/high_confidence/memote.scored.json.gz": {
+      "bytes": 28935,
+      "sha256": "258a0d52af86be31d54a8c7dec746d5ef9de7664ed7de8348f9faf37ddaa465c"
+    },
+    "memote-pre-determinism/high_confidence/memote_scorecard.tsv": {
+      "bytes": 21429,
+      "sha256": "dc8e07d09bd5312ee2d971a5e03460ce0f295ede2ee2f38b0783c17d01efcdee"
+    },
+    "memote-pre-determinism/high_confidence/memote_stderr.txt": {
+      "bytes": 1098,
+      "sha256": "ec3dfab18bf310cf736ee296ec0bdc563e44e911c04df059b4924a127b6faf15"
+    },
+    "memote-pre-determinism/high_confidence/memote_stdout.txt": {
+      "bytes": 248622,
+      "sha256": "de8b2d9a018580a3094f749a980d2253fec3475b0e2f86ee4abe7be8ee40181d"
+    },
+    "memote-pre-determinism/high_confidence/run_metadata.json": {
+      "bytes": 1584,
+      "sha256": "ad1f31509146c092d5a9ac4d71be4f15cc6fd79da8b8d187b7f82628439b355f"
+    },
+    "memote-pre-determinism/simulation_ready/memote.html": {
+      "bytes": 4593478,
+      "sha256": "203ba5c311f10e4e51259b3b01440e0265716ce386812c44e19e7e02c7c9dea2"
+    },
+    "memote-pre-determinism/simulation_ready/memote.json.gz": {
+      "bytes": 246456,
+      "sha256": "61af4be9fb61e76904d3a0b5bcc5394d4aeea73fdf706ff29188cedcce9ee5d2"
+    },
+    "memote-pre-determinism/simulation_ready/memote.scored.json.gz": {
+      "bytes": 206168,
+      "sha256": "c359af17df1dd0030f189c3ac6466a899cfb0b26472f100527eb3b6d494eb207"
+    },
+    "memote-pre-determinism/simulation_ready/memote_scorecard.tsv": {
+      "bytes": 23198,
+      "sha256": "b899a13cb444d5ec33a0f2ec0f6fb69f89cbb09d96db762c5b026fcc1710733c"
+    },
+    "memote-pre-determinism/simulation_ready/memote_stderr.txt": {
+      "bytes": 1099,
+      "sha256": "2e1659ca6cb7348e30433d58ebfafbf8f3ad12a38544a71958ee869919a329b1"
+    },
+    "memote-pre-determinism/simulation_ready/memote_stdout.txt": {
+      "bytes": 4167084,
+      "sha256": "489a3d4d7a5be7d757546066d2bf23f4ffc0ed1ce1797d2d1556c8cd40672abe"
+    },
+    "memote-pre-determinism/simulation_ready/run_metadata.json": {
+      "bytes": 1587,
+      "sha256": "fb93a21f134dbd2ba5eceb121bda885ad050a8336fb6681facd9808c304a9267"
+    },
+    "memote/full/memote.html": {
+      "bytes": 4883485,
+      "sha256": "9aed39b9531b0cfda615eed6de90554c54e853c8d1f576762d63821bdcc440a2"
+    },
+    "memote/full/memote.json.gz": {
+      "bytes": 357776,
+      "sha256": "043c444656dcf0e6f8bc0eeb2bbbfde831999a936cd977df58ff4f14b1392b35"
+    },
+    "memote/full/memote.scored.json.gz": {
+      "bytes": 281410,
+      "sha256": "02048571cc98177fb85ff8d708a71112917d4fc0b3c42fb486ac4959607a5cfd"
+    },
+    "memote/full/memote_scorecard.tsv": {
+      "bytes": 23461,
+      "sha256": "fd66f0dd1f7ebbb341b2cd86f96abd5091ed9011c7883e9a981df95c58a1f1d9"
+    },
+    "memote/full/memote_stderr.txt": {
+      "bytes": 1087,
+      "sha256": "82a3a55c77e3b9d852c336f8d96da43909ec011062ee8f2fd2118cb4ae0023ea"
+    },
+    "memote/full/memote_stdout.txt": {
+      "bytes": 5423822,
+      "sha256": "664a43968d9ecc04dbd650bb7dbb996be306d91a934067bf377338aabcf0675b"
+    },
+    "memote/full/run_metadata.json": {
+      "bytes": 1555,
+      "sha256": "f0915e624a32f5d953ecaa61b422ea6d526fcedb751982f6b7e51518c1dea44a"
+    },
+    "memote/high_confidence/memote.html": {
+      "bytes": 3655374,
+      "sha256": "47d5f6a45d3e099394e79023d83a1811b73ae5b67aa1782d062b68adb33d21bb"
+    },
+    "memote/high_confidence/memote.json.gz": {
+      "bytes": 28839,
+      "sha256": "5c901555be24fe3a29ace8d78bbd4da787f832b760862fec11faee6a9898848b"
+    },
+    "memote/high_confidence/memote.scored.json.gz": {
+      "bytes": 29125,
+      "sha256": "7fb8ab8596fb5d5453dae618f925ba2e21b6531e0a0ab55281a22918f09cc0ce"
+    },
+    "memote/high_confidence/memote_scorecard.tsv": {
+      "bytes": 21519,
+      "sha256": "5818da229ac73f97dd4d343635df175c95de11d8af59dcf3434e4cdb8e3cd619"
+    },
+    "memote/high_confidence/memote_stderr.txt": {
+      "bytes": 1098,
+      "sha256": "ec3dfab18bf310cf736ee296ec0bdc563e44e911c04df059b4924a127b6faf15"
+    },
+    "memote/high_confidence/memote_stdout.txt": {
+      "bytes": 243376,
+      "sha256": "060d150ec33b94ab98ecbde613c0dc39d2f211474aca1efef3dad3d5d0cf7f34"
+    },
+    "memote/high_confidence/run_metadata.json": {
+      "bytes": 1584,
+      "sha256": "ef0a65ef2106ddf4d24c05efb96c801ff3837c973109dd2a5761f465864e79a1"
+    },
+    "memote/simulation_ready/memote.html": {
+      "bytes": 4439051,
+      "sha256": "0cf358321176be2210c27d2bd843a4c2ee9d391b473c735d7606e1f8346dc237"
+    },
+    "memote/simulation_ready/memote.json.gz": {
+      "bytes": 207006,
+      "sha256": "c67e235a24ce56798a3b105633ec720db9c66f7446004140067e51e8bdc5f596"
+    },
+    "memote/simulation_ready/memote.scored.json.gz": {
+      "bytes": 165281,
+      "sha256": "25f588672a053ddfea5b90073e5c9f70ec5cec9857beb6994e75773ccbf165fd"
+    },
+    "memote/simulation_ready/memote_scorecard.tsv": {
+      "bytes": 23505,
+      "sha256": "8539584b8db3dd07b1111f7e9994a5e67fd4872d669c893688a048156eac31d5"
+    },
+    "memote/simulation_ready/memote_stderr.txt": {
+      "bytes": 1099,
+      "sha256": "2e1659ca6cb7348e30433d58ebfafbf8f3ad12a38544a71958ee869919a329b1"
+    },
+    "memote/simulation_ready/memote_stdout.txt": {
+      "bytes": 3818665,
+      "sha256": "ae9029c2a37b74ec7ae9e06dca66ad88b68a32d3313d981ea7407d610fb8b7df"
+    },
+    "memote/simulation_ready/run_metadata.json": {
+      "bytes": 1403,
+      "sha256": "91e180aedf8f601ac1e7627ef2803d1e499cb8c18d4d4f4e63388aadfbb2d8ad"
+    },
+    "metabolic_tasks_full.tsv": {
+      "bytes": 34198,
+      "sha256": "87858030f8b98d46baaae5375f2131ddc19ae645b84fa65ffb9012a8f24fc616"
+    },
+    "metabolic_tasks_full_summary.json": {
+      "bytes": 1010,
+      "sha256": "4c261149afe88b5a92ccb414c76fbdc61746ef2a53c8c6716e2496fb42b5e153"
+    },
+    "metabolic_tasks_high_confidence.tsv": {
+      "bytes": 19938,
+      "sha256": "2f6b380540cbca8696f7f7f9b338ebc820bbba6d13acc1988c65d4f111a539d3"
+    },
+    "metabolic_tasks_high_confidence_summary.json": {
+      "bytes": 1034,
+      "sha256": "651eb0d2d06b98128d50fc1143e55fa48cf9677d816b197fb2f1cbf120cb3fce"
+    },
+    "metabolic_tasks_simulation_ready.tsv": {
+      "bytes": 34617,
+      "sha256": "a3b3e57318973a147eb4d20f2ddaac86f3cc2cc8868a5393eb013e1199375deb"
+    },
+    "metabolic_tasks_simulation_ready_summary.json": {
+      "bytes": 984,
+      "sha256": "24850275774c4ef9c0116775973e8e762fbd28b66fdc4774674db6a218657899"
+    },
+    "model_qa_schema.json": {
+      "bytes": 5917,
+      "sha256": "09cd8d2e9cbf2503642e93ab604c4783591519776a428cd0c6acd48d864d29c7"
+    },
+    "peroxisomal_exact_reuse_ledger.tsv": {
+      "bytes": 1232,
+      "sha256": "f2f38eb2aa64a0f9b9ec7c44dd3e08fef50d3a6111dc085a9a91fe1d0863d998"
+    },
+    "peroxisomal_reaction_status_registry.tsv": {
+      "bytes": 25304,
+      "sha256": "80371271d2810bedd746a7728f3ac89bc1584d8667ade8749f51c28109a6a6cc"
+    },
+    "peroxisomal_score_decision_ledger.tsv": {
+      "bytes": 21365,
+      "sha256": "4c019152366865cdab9669359e4eee38a94c2ff7ff6de279786b2c4a1119b8b4"
+    },
+    "sbml_roundtrip_full.json": {
+      "bytes": 5244,
+      "sha256": "720c417c0cb290f411c8500c242a4c1c62ab0d11ff75b8ffef5bfe75f1b68378"
+    },
+    "sbml_roundtrip_high_confidence.json": {
+      "bytes": 5238,
+      "sha256": "b85484ad4c92c5b1f88f315f0aaaac56e1a20ba4e5469cdc503c974efa88c60c"
+    },
+    "sbml_roundtrip_simulation_ready.json": {
+      "bytes": 5207,
+      "sha256": "b6bb6d5a87fb12ba3e27f6a3f2ea7b14ef6fee815f30ece1dd1d6c3f740d6ae8"
+    },
+    "v01_to_v02_delta_ledger.tsv": {
+      "bytes": 114849,
+      "sha256": "91b75ff5c90b5f86a6e2e3723ce3e75871f1422375d9a8dac0e0b96e193216ea"
+    },
+    "v01_v02_release_comparison.json": {
+      "bytes": 4347,
+      "sha256": "8f826af6cb44b66c0c10177eeeafa224c89c92f90399d61388b2b11875bf474e"
+    },
+    "v02_model_qa_summary.json": {
+      "bytes": 102469,
+      "sha256": "f9eb91debc6701e61ff60a2a114df29a50162f2e8d08b2716d87d1852f6b07ba"
+    },
+    "v02_task_acceptance_matrix.tsv": {
+      "bytes": 89137,
+      "sha256": "c7174bc88698fa66882004c4ba7054f3fd873fd67a77b6270850652d03c12db2"
+    },
+    "v02_task_binding_snapshot.tsv": {
+      "bytes": 49311,
+      "sha256": "8d5170d735119a29cc31fc460e5c22cec603e2ba31270970170b78c10ee5c514"
+    }
+  },
+  "release_blockers": [],
+  "release_status": "RELEASE_READY",
+  "schema_version": "1.0.0",
+  "technical_build_status": "PASS"
+}

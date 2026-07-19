@@ -6,7 +6,8 @@
 
 ### Added
 
-- 增加 iHX308 v0.2 公开发布子集：公开标准 benchmark、31 培养基面板、聚合结果、固定 CPU 环境、引用和双许可边界；以 SHA-256 绑定完整私有 canonical 模型，但不上传 SBML/JSON/MAT、逐实体 crosswalk、逐基因/GPR/反应决定配置、受限定位输出、序列、许可证或本地路径。因 iVS1191/iCS1079 的 CC BY-NC-ND 记录不允许再分发改编内容，v0.1 旧模型载荷、详细逐实体报告及依赖这些私有工件的测试从当前公开树移除；既有远端历史仍需单独获批后重写清理。
+- 按项目所有者的公开分类决定发布完整 iHX308 v0.2 三层模型：Full GENRE、simulation-ready GEM 与 strict high-confidence 层均提供 canonical SBML 和 JSON/MAT，保留 membership/group registry、schema、invariants、SHA-256、模型 QA 与 benchmark。公开前仅把本机绝对路径规范化为仓库相对证据引用；三格式的反应、代谢物、基因、化学计量、bounds、目标和 GPR 逐项一致，simulation-ready 仍以 `0.5662252452` 正常最优生长。DeepLoc、TargetP、SignalP 的许可证、安装包、权重和持有人信息不上传。
+- 建立 iHX308 v0.2 公开发布基线：公开标准 benchmark、31 培养基面板、聚合结果、固定 CPU 环境、引用和双许可边界；剔除旧 v0.1 详细逐实体报告、逐基因/GPR/反应决定配置、序列、许可证和本地路径，保留可复现代码与公开验证。既有远端历史仍需单独获批后重写清理。
 - 将提交门禁改为 `routine`/`major` 风险分级：小型非实质文字修正通过自动范围检查，影响代码、模型、数据、结论、协议、治理或发布的提交继续执行独立子智能体审查，所有分支合并前仍须累计验收。
 - 移除仓库自定义 10 MiB 拒绝门禁与 SBML 强制 Git LFS 规则；模型精度和证据分辨率不因文件大小降低，是否公开由许可、敏感性、可重建性和托管平台实际限制决定。
 - 增加与 `main` 分支保护同名的 GitHub Actions 检查，验证 PR/push 提交的 Conventional Commit 字段、独立审查 tree/message 绑定、diff hygiene、敏感路径、大文件和 Git LFS pointer，避免缺失状态检查永久阻塞受审查 PR。

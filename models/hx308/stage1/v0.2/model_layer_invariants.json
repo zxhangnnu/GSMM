@@ -1,0 +1,37 @@
+{
+  "bounds_mismatches": [],
+  "checks": {
+    "active_simulation_subset_active_full": true,
+    "common_bounds_identical_or_approved": true,
+    "common_chemistry_identical": true,
+    "common_gpr_ast_identical": true,
+    "high_confidence_subset_simulation_ready": true,
+    "rejected_disjoint_full": true,
+    "simulation_ready_subset_full": true
+  },
+  "chemistry_mismatches": [],
+  "counts": {
+    "full": {
+      "active_reactions": 3001,
+      "genes": 1648,
+      "metabolites": 3659,
+      "reactions": 4073
+    },
+    "high_confidence": {
+      "active_reactions": 15,
+      "genes": 0,
+      "metabolites": 89,
+      "reactions": 15
+    },
+    "simulation_ready": {
+      "active_reactions": 3001,
+      "genes": 1648,
+      "metabolites": 2576,
+      "reactions": 3015
+    }
+  },
+  "gpr_mismatches": [],
+  "rejected_in_full": [],
+  "schema_version": "1.0.0",
+  "status": "PASS"
+}

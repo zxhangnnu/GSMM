@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "model_id": "iHX308-GEM-v0.2-simulation-ready",
   "model_path": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
-  "expected_model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
+  "expected_model_sha256": "47d605465865ca7181bd8b63674f5e8585a491879abb262f83d199f6356354b6",
   "biomass_reaction_id": "biomass",
   "reference_medium_id": "HX308_seed_v2",
   "growth_threshold": 1e-7,

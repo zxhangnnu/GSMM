@@ -1,16 +1,21 @@
 # iHX308 v0.2 public release record
 
-The v0.2 model passed the internal technical build and benchmark gates, but the
-SBML/JSON/MAT payloads are not included in this public tree. The reconstruction
-uses adapted reaction content from reference models whose recorded terms do not
-authorize redistribution of adaptations. Publishing only a different file
-format or removing annotations would not resolve that license boundary.
+The complete iHX308 v0.2 three-layer bundle is published in the adjacent
+[`v0.2/`](../v0.2/README.md) directory as canonical SBML plus JSON and MAT
+interoperability formats. `manifest.json` records the public canonical hashes.
 
-`manifest.json` records the exact canonical SBML hashes, model sizes and release
-status. Authorized holders of the private bundle can run the public benchmark
-code against those hashes. Aggregate benchmark outputs are published under
-`reports/hx308-v02-standard-benchmark/` and `reports/hx308-common-media-panel/`.
+The project owner classifies iHX308 as an independently curated HX308 model:
+it uses a distinct HX308 gene set, integrates several reference models and
+public biochemical databases, and applies HX308-specific evidence and manual
+adjudication. Reference models remain attributed; their original payloads are
+not redistributed as part of this release.
 
-No scientific information was deleted from the private canonical model to make
-it smaller or to satisfy a file-size threshold. Withholding is based only on
-license and sensitive-data boundaries, not on the former 10 MiB convention.
+Before publication, machine-specific absolute path prefixes were converted to
+repository-relative evidence references. This changed the JSON/XML byte hashes
+but did not change reaction sets, metabolite sets, genes, stoichiometry, bounds,
+objectives or GPRs. XML/JSON/MAT semantic identity and positive simulation-ready
+growth were revalidated after normalization.
+
+DeepLoc, TargetP and SignalP license files, installers, weights and license-holder
+information are excluded. No scientific information was deleted to meet a file
+size threshold, and the repository does not impose a 10 MiB model limit.

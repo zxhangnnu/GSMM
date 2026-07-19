@@ -2,10 +2,10 @@
 
 This report screens **31 named media** across aerobic, anoxic,
 strict carbon-free and strict nitrogen-free variants (124 solves).
-The exact privately retained model is identified by SHA-256
-`a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd`.
-The model payload and detailed uptake/rescue/omission flux tables are excluded
-from this public tree; `media_predictions.tsv` is the aggregate prediction table.
+The exact public simulation-ready model is identified by SHA-256
+`47d605465865ca7181bd8b63674f5e8585a491879abb262f83d199f6356354b6`.
+The model payload is published under `models/hx308/stage1/v0.2/`;
+`media_predictions.tsv` is the aggregate prediction table.
 
 `biomass_flux_model_units` is a model objective under finite assumed uptake caps.
 It is **not** a calibrated measured growth rate in h^-1.  Compare media using

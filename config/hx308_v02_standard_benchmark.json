@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "model_id": "iHX308-GEM-v0.2-simulation-ready",
   "model_path": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
-  "expected_model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
+  "expected_model_sha256": "47d605465865ca7181bd8b63674f5e8585a491879abb262f83d199f6356354b6",
   "biomass_reaction_id": "biomass",
   "pseudo_reaction_ids": [
     "biomass"
@@ -189,7 +189,7 @@
     {
       "evidence_id": "sbml_roundtrip",
       "path": "reports/hx308-v02-model-qa/sbml_roundtrip_simulation_ready.json",
-      "expected_artifact_sha256": "e14e5fe61e11ccd19ef432d94901594d0ead76f019e9201d0b78cbb9732db523",
+      "expected_artifact_sha256": "b6bb6d5a87fb12ba3e27f6a3f2ea7b14ef6fee815f30ece1dd1d6c3f740d6ae8",
       "model_hash_field": "model_sha256",
       "status_field": "status",
       "accepted_reported_statuses": ["PASS"],
@@ -198,7 +198,7 @@
     {
       "evidence_id": "memote",
       "path": "reports/hx308-v02-model-qa/memote/simulation_ready/run_metadata.json",
-      "expected_artifact_sha256": "bba768458adf02507461129617653b13efde57b37ecaec37251085b75539ed41",
+      "expected_artifact_sha256": "91e180aedf8f601ac1e7627ef2803d1e499cb8c18d4d4f4e63388aadfbb2d8ad",
       "model_hash_field": "model_sha256",
       "status_field": "exit_code",
       "accepted_reported_statuses": [0],
@@ -207,7 +207,7 @@
     {
       "evidence_id": "metabolic_tasks",
       "path": "reports/hx308-v02-model-qa/metabolic_tasks_simulation_ready_summary.json",
-      "expected_artifact_sha256": "b17130f65b892bba210f73a268644c14d18586de3151da27e3c633ff7851d0cd",
+      "expected_artifact_sha256": "24850275774c4ef9c0116775973e8e762fbd28b66fdc4774674db6a218657899",
       "model_hash_field": "model_sha256",
       "status_field": "required_task_gate",
       "accepted_reported_statuses": ["PASS"],
