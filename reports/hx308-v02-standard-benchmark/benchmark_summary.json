@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "run_status": "COMPLETED_WITH_DECLARED_LIMITATIONS",
+  "hard_failure_check_ids": [],
+  "model_id": "iHX308-GEM-v0.2-simulation-ready",
+  "model_path": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
+  "model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
+  "config_path": "config/hx308_v02_standard_benchmark.json",
+  "config_sha256": "9b4bcd031158bce380d50c2f5bd3834a5a2f9c5ec64bc8cd87887f5bc773a7f8",
+  "output_path": "reports/hx308-v02-standard-benchmark",
+  "versions": {
+    "python": "3.12.13",
+    "cobra": "0.31.1",
+    "solver": "optlang.glpk_interface"
+  },
+  "inventory": {
+    "reactions": 3015,
+    "metabolites": 2576,
+    "genes": 1648,
+    "compartments": 5,
+    "boundary_reactions": 455,
+    "exchange_reactions": 431,
+    "demand_reactions": 18,
+    "sink_reactions": 6,
+    "internal_reactions": 2560,
+    "internal_reactions_with_gpr": 2116,
+    "internal_gpr_coverage": 0.8265625,
+    "metabolites_with_formula": 2560,
+    "metabolite_formula_coverage": 0.9937888,
+    "metabolites_with_charge": 2576,
+    "metabolite_charge_coverage": 1.0,
+    "reaction_annotation_coverage": 1.0,
+    "metabolite_annotation_coverage": 1.0,
+    "gene_annotation_coverage": 1.0
+  },
+  "mass_charge": {
+    "checkable_reaction_count": 2197,
+    "balanced_reaction_count": 2196,
+    "unbalanced_reaction_count": 1,
+    "active_unbalanced_reaction_count": 0,
+    "inactive_unbalanced_reaction_count": 1,
+    "not_checkable_reaction_count": 818
+  },
+  "flux_solution_space": {
+    "fba_objective": 0.2483444,
+    "pfba_objective": 150.3593953,
+    "fba_active_reactions": 487,
+    "pfba_active_reactions": 462,
+    "pfba_total_absolute_flux": 150.3593953,
+    "condition_blocked_reactions": 1259,
+    "open_exchange_blocked_reactions": 1007,
+    "fva_fractions": [
+      0.9,
+      1.0
+    ]
+  },
+  "growth_conditions": {
+    "tested": 4,
+    "growth_positive": 4
+  },
+  "essentiality": {
+    "reported_condition_id": "HX308_seed_v2",
+    "essential_growth_ratio": 0.01,
+    "severe_growth_ratio": 0.5,
+    "strict_essential_gene_count": 42,
+    "strict_essential_reaction_count": 234,
+    "gene_condition_rows": 3296,
+    "reaction_condition_rows": 6030,
+    "synthetic_pair_rows": 3738,
+    "synthetic_lethal_pair_count": 33
+  },
+  "products": [
+    {
+      "product_id": "DHA",
+      "target_type": "exchange",
+      "target_id": "EX_c2263_e",
+      "growth_solver_status": "optimal",
+      "maximum_growth": 0.2483444,
+      "product_solver_status": "optimal",
+      "maximum_product_flux": 2.0100503,
+      "theoretical_carbon_yield": 0.7370184,
+      "experimentally_calibrated": false
+    },
+    {
+      "product_id": "EPA",
+      "target_type": "exchange",
+      "target_id": "EX_c2053_e",
+      "growth_solver_status": "optimal",
+      "maximum_growth": 0.2483444,
+      "product_solver_status": "optimal",
+      "maximum_product_flux": 2.2038567,
+      "theoretical_carbon_yield": 0.7346189,
+      "experimentally_calibrated": false
+    },
+    {
+      "product_id": "DPA_n6",
+      "target_type": "metabolite",
+      "target_id": "c225(6)[c]",
+      "growth_solver_status": "optimal",
+      "maximum_growth": 0.2483444,
+      "product_solver_status": "optimal",
+      "maximum_product_flux": 1.9851117,
+      "theoretical_carbon_yield": 0.7278743,
+      "experimentally_calibrated": false
+    },
+    {
+      "product_id": "TAG",
+      "target_type": "metabolite",
+      "target_id": "tagly[c]",
+      "growth_solver_status": "optimal",
+      "maximum_growth": 0.2483444,
+      "product_solver_status": "optimal",
+      "maximum_product_flux": 0.7460195,
+      "theoretical_carbon_yield": null,
+      "experimentally_calibrated": false
+    },
+    {
+      "product_id": "squalene",
+      "target_type": "metabolite",
+      "target_id": "sql[c]",
+      "growth_solver_status": "optimal",
+      "maximum_growth": 0.2483444,
+      "product_solver_status": "optimal",
+      "maximum_product_flux": 1.322314,
+      "theoretical_carbon_yield": 0.661157,
+      "experimentally_calibrated": false
+    },
+    {
+      "product_id": "cholesterol",
+      "target_type": "metabolite",
+      "target_id": "chtrol[c]",
+      "growth_solver_status": "optimal",
+      "maximum_growth": 0.2483444,
+      "product_solver_status": "optimal",
+      "maximum_product_flux": 1.1940299,
+      "theoretical_carbon_yield": 0.5373134,
+      "experimentally_calibrated": false
+    }
+  ],
+  "product_gene_dependencies": {
+    "DHA": {
+      "tested_genes": 1648,
+      "product_essential_genes": 3
+    },
+    "EPA": {
+      "tested_genes": 1648,
+      "product_essential_genes": 3
+    }
+  },
+  "nutrient_source_screens": {
+    "rows": 29,
+    "supports_growth": 28
+  },
+  "experimental_validation": {
+    "available": false,
+    "status": "NOT_AVAILABLE"
+  },
+  "checklist_status_counts": {
+    "NOT_APPLICABLE": 1,
+    "NOT_AVAILABLE": 1,
+    "NOT_VALIDATED": 2,
+    "PASS": 18,
+    "WARN": 1
+  }
+}

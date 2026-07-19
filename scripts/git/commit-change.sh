@@ -42,6 +42,7 @@ git commit \
   -m "Changes: $changes" \
   -m "Method: $method" \
   -m "Validation: $validation" \
+  -m "Review-Scope: major" \
   -m "Review-Agent: $review_agent" \
   -m "Review-Verdict: PASS" \
   -m "Reviewed-Tree: $reviewed_tree" \

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "release_version": "0.2.0-public",
+  "release_date": "2026-07-19",
+  "model_distribution_status": "withheld_pending_permission",
+  "reason": "Adapted reference-model content is not redistributed until upstream permission permits sharing derivatives.",
+  "canonical_models": [
+    {
+      "model_id": "iHX308-GENRE-v0.2-full",
+      "role": "full_genre",
+      "reactions": 4073,
+      "metabolites": 3659,
+      "sha256": "59c3095d2b8d7a5b5fe521afefdfa74bbcf0124c20ac81cec4f61a46fb19f3c3",
+      "payload_in_public_tree": false
+    },
+    {
+      "model_id": "iHX308-GEM-v0.2-simulation-ready",
+      "role": "simulation_ready",
+      "reactions": 3015,
+      "metabolites": 2576,
+      "genes": 1648,
+      "sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
+      "payload_in_public_tree": false
+    },
+    {
+      "model_id": "iHX308-GEM-v0.2-high-confidence",
+      "role": "strict_high_confidence_subset",
+      "reactions": 15,
+      "metabolites": 89,
+      "sha256": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51",
+      "payload_in_public_tree": false
+    }
+  ],
+  "public_aggregate_artifacts": [
+    {
+      "path": "reports/hx308-v02-standard-benchmark/benchmark_summary.json",
+      "sha256": "7e4a397c6e082d7d980957270c3c86658f97a0e244aec83d6129e318f976a0db"
+    },
+    {
+      "path": "reports/hx308-common-media-panel/panel_summary.json",
+      "sha256": "c2b1cced3da294066a3b4126be4e25f6968bdd21747c581fc6cb23e827477e53"
+    },
+    {
+      "path": "reports/gsmm-standard-benchmark-comparison.tsv",
+      "sha256": "3e4bbdddb3e11fc4efd17e4f34a0dc8065c0d5fed935329bdb1e9130fd606b46"
+    }
+  ],
+  "restricted_material_in_public_tree": false
+}

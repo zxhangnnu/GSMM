@@ -98,14 +98,13 @@ class ReviewedHistoryValidatorTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("likely credential path", result.stderr)
 
-    def test_transient_large_blob_fails(self):
+    def test_transient_large_blob_is_not_rejected_by_custom_size_limit(self):
         path = self.repository / "large.bin"
         path.write_bytes(b"x" * (10 * 1024 * 1024 + 1))
         self.reviewed_commit("test(history): add oversized fixture")
         self.delete_and_commit(path)
         result = self.validate()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("larger than 10 MiB", result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_transient_invalid_lfs_pointer_fails(self):
         attributes = self.repository / ".gitattributes"

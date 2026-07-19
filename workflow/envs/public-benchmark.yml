@@ -1,0 +1,14 @@
+name: ihx308-public-benchmark
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.13
+  - cobra=0.31.1
+  - python-libsbml=5.21.1
+  - numpy=2.5.1
+  - pandas=2.3.2
+  - scipy=1.18.0
+  - pytest=9.1.1
+  - pip
+  - pip:
+      - memote==0.17.0

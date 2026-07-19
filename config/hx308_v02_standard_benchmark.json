@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "iHX308-GEM-v0.2-simulation-ready",
+  "model_path": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
+  "expected_model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
+  "biomass_reaction_id": "biomass",
+  "pseudo_reaction_ids": [
+    "biomass"
+  ],
+  "task_bindings_path": "config/hx308_v02_task_bindings.tsv",
+  "conditions": [
+    {
+      "condition_id": "HX308_seed_v2",
+      "task_id": "GROWTH_HX308_SEED_V2",
+      "interpretation": "finite connectivity-smoke bounds; not measured uptake rates"
+    },
+    {
+      "condition_id": "HX308_GPYS_GLC50",
+      "task_id": "GROWTH_HX308_GPYS_GLC50",
+      "interpretation": "complex-medium connectivity proxy; not a quantitative growth-rate fit"
+    },
+    {
+      "condition_id": "HX308_SD_GLC40",
+      "task_id": "GROWTH_HX308_SD_GLC40",
+      "interpretation": "defined-core connectivity proxy used for normalized perturbation analyses"
+    },
+    {
+      "condition_id": "HX308_YPD_GLC20",
+      "task_id": "GROWTH_HX308_YPD_GLC20",
+      "interpretation": "complex-medium connectivity proxy; not a quantitative growth-rate fit"
+    }
+  ],
+  "baseline_condition_id": "HX308_SD_GLC40",
+  "essentiality_condition_ids": [
+    "HX308_SD_GLC40",
+    "HX308_seed_v2"
+  ],
+  "reported_essentiality_condition_id": "HX308_seed_v2",
+  "thresholds": {
+    "essential_growth_ratio": 0.01,
+    "severe_growth_ratio": 0.5
+  },
+  "fva_fractions": [
+    1.0,
+    0.9
+  ],
+  "production_growth_fractions": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "synthetic_lethal_max_genes_per_reaction": 20,
+  "robustness_axes": [
+    {
+      "axis_id": "glucose_uptake",
+      "exchange_reaction_id": "EX_dglc_e",
+      "uptake_values": [0.0, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0]
+    },
+    {
+      "axis_id": "oxygen_uptake",
+      "exchange_reaction_id": "EX_o2_e",
+      "uptake_values": [0.0, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0]
+    },
+    {
+      "axis_id": "ammonia_uptake",
+      "exchange_reaction_id": "EX_nh3_e",
+      "uptake_values": [0.0, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0]
+    }
+  ],
+  "source_screens": [
+    {
+      "screen_id": "sole_carbon_source",
+      "replace_exchange_reaction_id": "EX_dglc_e",
+      "sources": [
+        {"source_id": "glucose", "exchange_reaction_id": "EX_dglc_e", "uptake_limit": 10.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "fructose", "exchange_reaction_id": "EX_dfru_e", "uptake_limit": 10.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "galactose", "exchange_reaction_id": "EX_gal_e", "uptake_limit": 10.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "mannose", "exchange_reaction_id": "EX_man_e", "uptake_limit": 10.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "xylose", "exchange_reaction_id": "EX_xyl_e", "uptake_limit": 12.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "ribose", "exchange_reaction_id": "EX_rib_e", "uptake_limit": 12.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "glycerol", "exchange_reaction_id": "EX_gl_e", "uptake_limit": 20.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "acetate", "exchange_reaction_id": "EX_ac_e", "uptake_limit": 30.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "pyruvate", "exchange_reaction_id": "EX_pyr_e", "uptake_limit": 20.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "succinate", "exchange_reaction_id": "EX_succ_e", "uptake_limit": 15.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "citrate", "exchange_reaction_id": "EX_cit_e", "uptake_limit": 10.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "sucrose", "exchange_reaction_id": "EX_suc_e", "uptake_limit": 5.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "maltose", "exchange_reaction_id": "EX_mlt_e", "uptake_limit": 5.0, "normalization_basis": "60_C_mmol"},
+        {"source_id": "cellobiose", "exchange_reaction_id": "EX_cellob_e", "uptake_limit": 5.0, "normalization_basis": "60_C_mmol"}
+      ]
+    },
+    {
+      "screen_id": "sole_nitrogen_source",
+      "replace_exchange_reaction_id": "EX_nh3_e",
+      "sources": [
+        {"source_id": "ammonia", "exchange_reaction_id": "EX_nh3_e", "uptake_limit": 2.0, "normalization_basis": "2_N_mmol"},
+        {"source_id": "nitrate", "exchange_reaction_id": "EX_hno3_e", "uptake_limit": 2.0, "normalization_basis": "2_N_mmol"},
+        {"source_id": "nitrite", "exchange_reaction_id": "EX_hno2_e", "uptake_limit": 2.0, "normalization_basis": "2_N_mmol"},
+        {"source_id": "urea", "exchange_reaction_id": "EX_urea_e", "uptake_limit": 1.0, "normalization_basis": "2_N_mmol"},
+        {"source_id": "glutamate", "exchange_reaction_id": "EX_glu_e", "uptake_limit": 2.0, "normalization_basis": "2_N_mmol"},
+        {"source_id": "glutamine", "exchange_reaction_id": "EX_gln_e", "uptake_limit": 1.0, "normalization_basis": "2_N_mmol"},
+        {"source_id": "asparagine", "exchange_reaction_id": "EX_asn_e", "uptake_limit": 1.0, "normalization_basis": "2_N_mmol"},
+        {"source_id": "alanine", "exchange_reaction_id": "EX_ala_e", "uptake_limit": 2.0, "normalization_basis": "2_N_mmol"}
+      ]
+    },
+    {
+      "screen_id": "sole_sulfur_source",
+      "replace_exchange_reaction_id": "EX_slf_e",
+      "sources": [
+        {"source_id": "sulfate", "exchange_reaction_id": "EX_slf_e", "uptake_limit": 1.0, "normalization_basis": "1_S_mmol"},
+        {"source_id": "sulfite", "exchange_reaction_id": "EX_slfi_e", "uptake_limit": 1.0, "normalization_basis": "1_S_mmol"},
+        {"source_id": "thiosulfate", "exchange_reaction_id": "EX_tsulf_e", "uptake_limit": 0.5, "normalization_basis": "1_S_mmol"},
+        {"source_id": "cysteine", "exchange_reaction_id": "EX_cys_e", "uptake_limit": 1.0, "normalization_basis": "1_S_mmol"},
+        {"source_id": "methionine", "exchange_reaction_id": "EX_met_e", "uptake_limit": 1.0, "normalization_basis": "1_S_mmol"}
+      ]
+    },
+    {
+      "screen_id": "sole_phosphorus_source",
+      "replace_exchange_reaction_id": "EX_pi_e",
+      "sources": [
+        {"source_id": "orthophosphate", "exchange_reaction_id": "EX_pi_e", "uptake_limit": 1.0, "normalization_basis": "1_P_mmol"},
+        {"source_id": "diphosphate", "exchange_reaction_id": "EX_ppi_e", "uptake_limit": 0.5, "normalization_basis": "1_P_mmol"}
+      ]
+    }
+  ],
+  "products": [
+    {
+      "product_id": "DHA",
+      "target_type": "exchange",
+      "target_id": "EX_c2263_e",
+      "forbidden_uptake_ids": ["EX_c2263_e", "ex_c226(3)[e]"],
+      "carbon_atoms": 22,
+      "carbon_source_exchange_id": "EX_dglc_e",
+      "carbon_source_atoms": 6,
+      "run_gene_dependency": true
+    },
+    {
+      "product_id": "EPA",
+      "target_type": "exchange",
+      "target_id": "EX_c2053_e",
+      "forbidden_uptake_ids": ["EX_c2053_e", "ex_c205(3)[e]"],
+      "carbon_atoms": 20,
+      "carbon_source_exchange_id": "EX_dglc_e",
+      "carbon_source_atoms": 6,
+      "run_gene_dependency": true
+    },
+    {
+      "product_id": "DPA_n6",
+      "target_type": "metabolite",
+      "target_id": "c225(6)[c]",
+      "forbidden_uptake_ids": ["EX_c2256_e"],
+      "carbon_atoms": 22,
+      "carbon_source_exchange_id": "EX_dglc_e",
+      "carbon_source_atoms": 6,
+      "run_gene_dependency": false
+    },
+    {
+      "product_id": "TAG",
+      "target_type": "metabolite",
+      "target_id": "tagly[c]",
+      "forbidden_uptake_ids": [],
+      "run_gene_dependency": false
+    },
+    {
+      "product_id": "squalene",
+      "target_type": "metabolite",
+      "target_id": "sql[c]",
+      "forbidden_uptake_ids": [],
+      "carbon_atoms": 30,
+      "carbon_source_exchange_id": "EX_dglc_e",
+      "carbon_source_atoms": 6,
+      "run_gene_dependency": false
+    },
+    {
+      "product_id": "cholesterol",
+      "target_type": "metabolite",
+      "target_id": "chtrol[c]",
+      "forbidden_uptake_ids": [],
+      "carbon_atoms": 27,
+      "carbon_source_exchange_id": "EX_dglc_e",
+      "carbon_source_atoms": 6,
+      "run_gene_dependency": false
+    }
+  ],
+  "external_evidence": [
+    {
+      "evidence_id": "sbml_roundtrip",
+      "path": "reports/hx308-v02-model-qa/sbml_roundtrip_simulation_ready.json",
+      "expected_artifact_sha256": "e14e5fe61e11ccd19ef432d94901594d0ead76f019e9201d0b78cbb9732db523",
+      "model_hash_field": "model_sha256",
+      "status_field": "status",
+      "accepted_reported_statuses": ["PASS"],
+      "interpretation": "SBML Level 3 FBC parse and exact COBRApy round-trip"
+    },
+    {
+      "evidence_id": "memote",
+      "path": "reports/hx308-v02-model-qa/memote/simulation_ready/run_metadata.json",
+      "expected_artifact_sha256": "bba768458adf02507461129617653b13efde57b37ecaec37251085b75539ed41",
+      "model_hash_field": "model_sha256",
+      "status_field": "exit_code",
+      "accepted_reported_statuses": [0],
+      "interpretation": "MEMOTE 0.17.0 exact-model run metadata"
+    },
+    {
+      "evidence_id": "metabolic_tasks",
+      "path": "reports/hx308-v02-model-qa/metabolic_tasks_simulation_ready_summary.json",
+      "expected_artifact_sha256": "b17130f65b892bba210f73a268644c14d18586de3151da27e3c633ff7851d0cd",
+      "model_hash_field": "model_sha256",
+      "status_field": "required_task_gate",
+      "accepted_reported_statuses": ["PASS"],
+      "interpretation": "17 organism-specific isolated metabolic tasks"
+    },
+    {
+      "evidence_id": "energy_cycle",
+      "path": "reports/hx308-v02-model-qa/energy_cycle_qa.json",
+      "expected_artifact_sha256": "e90662bb0ba7f2a971cfb32b562ce44bffcdf3e5f32239847d252b1e22d6d2c5",
+      "status_field": "status",
+      "accepted_reported_statuses": ["PASS"],
+      "interpretation": "closed-uptake operational energy-dissipation screen"
+    }
+  ],
+  "experimental_validation": {
+    "available": false,
+    "interpretation": "No HX308 gene-knockout or quantitative flux phenotype dataset was supplied for v0.2"
+  }
+}

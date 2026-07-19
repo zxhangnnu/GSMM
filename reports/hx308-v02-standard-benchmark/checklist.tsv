@@ -1,0 +1,24 @@
+check_id	check	status	evidence
+NP40	Model and stoichiometric matrix load	PASS	3015 reactions
+NP41	Biomass objective is feasible	PASS	0.2483444
+NP42	Finite condition constraints recorded	PASS	4 conditions
+NP43	Mass and charge audit	WARN	checkable=2197; active_unbalanced=0; inactive_unbalanced=1
+NP45	Dead-end and blocked-reaction diagnostics	PASS	open_exchange_blocked=1007
+NP51	Stoichiometric and energy-cycle diagnostics	PASS	model/artifact-hash-bound external QA
+NP60	Every direct biomass precursor is producible	PASS	7/7
+NP_BIOMASS	Organism-specific biomass composition	NOT_VALIDATED	v0.2 biomass is a documented reference-derived provisional objective
+NP_GAM_NGAM	Organism-specific GAM and NGAM calibration	NOT_VALIDATED	maintenance values have not been fitted to HX308 chemostat or batch data
+NP68	Known product synthesis/secretion	PASS	6 configured products
+NP76	Blocked reactions under condition and open exchanges	PASS	both contexts reported
+NP79	Single-gene deletion	PASS	3296 condition-gene rows
+NP89	Reduced costs and shadow prices	PASS	FBA dual outputs recorded
+NP93	Single-reaction deletion	PASS	6030 condition-reaction rows
+MODERN_SBML	SBML Level 3 FBC and round-trip	PASS	model/artifact-hash-bound external QA
+MODERN_MEMOTE	MEMOTE standardized test suite	PASS	model/artifact-hash-bound external QA
+MODERN_TASKS	Organism-specific metabolic tasks	PASS	model/artifact-hash-bound external QA
+MODERN_FVA	FVA and alternate-optimum ranges	PASS	fractions=[0.9, 1.0]
+MODERN_PFBA	Parsimonious FBA	PASS	active=462
+MODERN_ROBUSTNESS	Nutrient and oxygen robustness	PASS	configured axes completed
+MODERN_DOUBLE_KO	Targeted double-gene synthetic-lethal screen	PASS	evaluated=3738
+MODERN_EXPERIMENT	Experimental phenotype agreement	NOT_AVAILABLE	No experimental accuracy is inferred from in-silico feasibility
+MODERN_EC	Enzyme-constrained calibration	NOT_APPLICABLE	Base GSMM benchmark; ecGEM is a separate model class

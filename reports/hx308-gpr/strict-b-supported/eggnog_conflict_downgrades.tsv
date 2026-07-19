@@ -1,2 +1,0 @@
-decision_candidate_id	reaction_id	proposed_hx_gpr	hx_gene_id	consensus_ko_ids	eggnog_ko_ids	comparison_class	independent_resolution	gate_action	evidence_ref	acceptance_state
-GPR_BSUP_AUR0519	AUR0519	A5753 or A0503	A0503	K00859	K02318	disjoint_conflict	none; no reaction-specific biochemical or manually curated resolution recorded	downgrade_entire_GPR_to_unresolved	reports/hx308-metabolic-annotation/eggnog_ko_comparison.tsv#A0503	unresolved_eggnog_disjoint_conflict

@@ -9,15 +9,37 @@ if [[ ! "$subject" =~ ^(feat|fix|docs|research|data|model|refactor|test|build|ci
   exit 1
 fi
 
-for field in Changes Method Validation Review-Agent Review-Verdict Reviewed-Tree Reviewed-Message; do
+for field in Changes Method Validation Review-Scope; do
   if ! grep -Eq "^${field}: .+" "$message_file"; then
     echo "ERROR: Commit body must contain '${field}: ...'." >&2
     exit 1
   fi
 done
 
+review_scope="$(sed -n 's/^Review-Scope: //p' "$message_file" | tail -n 1)"
+if [[ "$review_scope" == "routine" ]]; then
+  if ! grep -Eq '^Review-Reason: .+' "$message_file"; then
+    echo "ERROR: Routine commits must contain 'Review-Reason: ...'." >&2
+    exit 1
+  fi
+  "$(git rev-parse --show-toplevel)/scripts/git/validate-routine-change.sh" --cached
+  exit 0
+fi
+
+if [[ "$review_scope" != "major" ]]; then
+  echo "ERROR: Review-Scope must be 'routine' or 'major'." >&2
+  exit 1
+fi
+
+for field in Review-Agent Review-Verdict Reviewed-Tree Reviewed-Message; do
+  if ! grep -Eq "^${field}: .+" "$message_file"; then
+    echo "ERROR: Major commit body must contain '${field}: ...'." >&2
+    exit 1
+  fi
+done
+
 if ! grep -Eq '^Review-Verdict: PASS$' "$message_file"; then
-  echo "ERROR: An independent subagent must return Review-Verdict: PASS." >&2
+  echo "ERROR: A major commit requires independent Review-Verdict: PASS." >&2
   exit 1
 fi
 

@@ -1,6 +1,0 @@
-gene_id	current_span	left_neighbor	left_gap_bp	right_neighbor	right_gap_bp	candidate_context
-A1592	Contig14:981959-990689:-	A1591	1414	A1593	4245	A1593 correction would leave a 2207-bp non-overlapping gap.
-A1593	Contig14:994935-1001113:+	A1592	4245	A1594	278	992897-1001113 correction leaves 2207 bp to A1592 and 278 bp to A1594.
-A1117	Contig13:133565-138073:+	A1116	4225	A1118	319	132168-138073 correction leaves 2828 bp to A1116 and 319 bp to A1118.
-A5946	Contig3:3482599-3490262:-	A5945	643	A5948	2276	delta5DES split ends at 3483918; next supplier fusion CDS starts at 3484207 (288-bp gap).
-A3492	Contig1:275835-288244:-	A3481	2879	A3504	6070	No span change proposed; nearest supplier genes remain non-overlapping.

@@ -1,0 +1,8 @@
+metabolite_id	metabolite_name	biomass_coefficient	solver_status	maximum_demand_flux	producible
+biomass_carb[c]	Biomass: carbohydrates	0.147	optimal	1.570603	true
+biomass_dna[c]	Biomass: DNA	0.045	optimal	0.1652865	true
+biomass_pro[c]	Biomass: proteins and amino acids	0.487	optimal	0.1660881	true
+biomass_rna[c]	Biomass: RNA	0.132	optimal	0.1703752	true
+ffa[c]	Biomass: Free fatty acids	0.077	optimal	0.6590394	true
+pl[c]	Biomass: Polar lipids	0.085	optimal	0.7610309	true
+um[c]	Biomass: Unsaponifiable matter	0.027	optimal	0.4537294	true
