@@ -1,0 +1,78 @@
+{
+  "schema_version": "hx308-v0.3-omics-scope-1",
+  "condition": {
+    "condition_id": "HX308_WT_FERMENTATION_48H",
+    "strain": "Schizochytrium sp. HX-308",
+    "genotype": "wild_type",
+    "time_h": 48,
+    "medium_id": "HX308_fermentation_v1",
+    "source": "project_owner_upload_and_scope_confirmation",
+    "access_date": "2026-07-19"
+  },
+  "reference": {
+    "build_id": "HX308_second_generation_annotation_v1",
+    "genome_fasta": "01_genome_assembly/HX.308.fasta",
+    "genome_sha256": "9f01c4116388b7e8c18db150779abaf755bd3b2e2d313b021d3cfeb2a4c38333",
+    "annotation_gff": "02_genome_annotation/HX.308.gff",
+    "annotation_sha256": "4ef2d96bf4410f98e6ca9517fd7e91fd42268ee148729dd0d36944b6a193f06a",
+    "cds_fasta": "02_genome_annotation/HX.308.cds",
+    "cds_sha256": "d2baa54936b877b9e484c4fcaaa6b9117d263786c283822fc39f469c3302807f",
+    "protein_fasta": "02_genome_annotation/HX.308.pep",
+    "protein_sha256": "e784a0c31d93e619097caaccc66a4a50d33b780f02b10aea57822ee360575bec",
+    "future_long_read_policy": "reconcile_gene_structure_in_a_later_version_without_overwriting_this_input_freeze"
+  },
+  "transcriptome": {
+    "root": "03_short_read_transcriptome",
+    "library_layout": "paired_end",
+    "read_length_observed": 150,
+    "strandedness": "unknown_to_be_inferred",
+    "analysis_role": "condition_expression_and_soft_reaction_evidence_not_flux",
+    "samples": [
+      {
+        "sample_id": "HX308_WT_48H_R2",
+        "source_sample_id": "308_48_2",
+        "parallel_label": "2",
+        "read1": "03_short_read_transcriptome/Sample_WH24003583-BY20241210-1-S_308_48_2/WH24003583-BY20241210-1-S_308_48_2_combined_R1.fastq.gz",
+        "read2": "03_short_read_transcriptome/Sample_WH24003583-BY20241210-1-S_308_48_2/WH24003583-BY20241210-1-S_308_48_2_combined_R2.fastq.gz",
+        "read1_md5": "69c04cb96954cf9c998113e8cd188d87",
+        "read2_md5": "a77456a551a3ae0b8f610172fffa4442",
+        "read1_sha256": "b8f24f381f27edb08c10c9c33f8cae131a6fffe8ab13f09a5c0cb6331355afb1",
+        "read2_sha256": "fcb8c1e66e0f37c708edd49c93e4007553411874f9504afef84a0044959436f0"
+      },
+      {
+        "sample_id": "HX308_WT_48H_R3",
+        "source_sample_id": "308_48_3",
+        "parallel_label": "3",
+        "read1": "03_short_read_transcriptome/Sample_WH24003583-BY20241210-1-S_308_48_3/WH24003583-BY20241210-1-S_308_48_3_combined_R1.fastq.gz",
+        "read2": "03_short_read_transcriptome/Sample_WH24003583-BY20241210-1-S_308_48_3/WH24003583-BY20241210-1-S_308_48_3_combined_R2.fastq.gz",
+        "read1_md5": "f6b61aac481d44be79f2b0478ae4bcd5",
+        "read2_md5": "d4d2dcb87983d5c5504ce214a657a376",
+        "read1_sha256": "a0139ce14233f6b0931072c7e72ab4f0aedea7cc8f757e13f94486a95d731fb7",
+        "read2_sha256": "f511e1739184583fe2b1a9911554079747bf2ec7bd68da6b367e18bde9d62490"
+      }
+    ],
+    "checksum_verification": {
+      "status": "verified",
+      "date": "2026-07-19",
+      "method": "md5sum_against_supplier_sidecars_and_independent_sha256sum",
+      "result": "four_of_four_fastq_files_passed"
+    },
+    "replicate_caveat": "The owner described the two files as parallel samples; biological versus technical replicate status is not independently documented."
+  },
+  "metabolomics": {
+    "root": "06_metabolomics/48h-fenmentation",
+    "group_file": "06_metabolomics/48h-fenmentation/00_ReferenceGeneAnnotation/group.txt",
+    "report_info": "06_metabolomics/48h-fenmentation/00_ReferenceGeneAnnotation/report.info.txt",
+    "canonical_feature_table": "06_metabolomics/48h-fenmentation/1.1.Quant/meta_intensity_class_merge.tsv",
+    "included_group": "A",
+    "included_samples": ["A1", "A2", "A3"],
+    "excluded_groups": ["B", "C"],
+    "excluded_samples": ["B1", "B2", "B3", "C1", "C2", "C3"],
+    "exclusion_reason": "owner_confirmed_engineered_strains_out_of_scope_for_v0.3_wild_type_48h",
+    "quantitation_type": "relative_untargeted_peak_intensity",
+    "quantitation_type_evidence": "inferred_from_vendor_untargeted_report_and_unitless_peak_table_not_confirmed_as_absolute_by_owner",
+    "qc_sample_status": "none_declared_by_vendor_report",
+    "internal_standard_status": "not_documented_in_delivered_processed_results",
+    "analysis_role": "presence_same_condition_relative_abundance_and_candidate_mapping_only_not_direction_concentration_flux_or_thermodynamic_constraint"
+  }
+}

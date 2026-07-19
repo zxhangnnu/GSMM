@@ -1,0 +1,17 @@
+check_id	dimension	metric	value	unit	status	severity	interpretation
+MET001	grain	feature_id_duplicates	0	rows	PASS	low	Feature ID is a valid unique row key in the canonical merged table.
+MET002_A1	completeness	missing_or_invalid_intensity	0	features	PASS	low	All A-group intensities are numeric and populated.
+MET003_A1	validity	exact_1000_floor_share	0.016981	fraction	WARN	medium	A fixed 1000 intensity floor is present and must not be interpreted as measured abundance.
+MET002_A2	completeness	missing_or_invalid_intensity	0	features	PASS	low	All A-group intensities are numeric and populated.
+MET003_A2	validity	exact_1000_floor_share	0.016580	fraction	WARN	medium	A fixed 1000 intensity floor is present and must not be interpreted as measured abundance.
+MET002_A3	completeness	missing_or_invalid_intensity	0	features	PASS	low	All A-group intensities are numeric and populated.
+MET003_A3	validity	exact_1000_floor_share	0.015109	fraction	WARN	medium	A fixed 1000 intensity floor is present and must not be interpreted as measured abundance.
+MET004_A1_vs_A2	replicate_consistency	log1p_pearson_correlation	0.902366	correlation	PASS	low	A-group replicate concordance after log1p transformation.
+MET004_A1_vs_A3	replicate_consistency	log1p_pearson_correlation	0.907900	correlation	PASS	low	A-group replicate concordance after log1p transformation.
+MET004_A2_vs_A3	replicate_consistency	log1p_pearson_correlation	0.931847	correlation	PASS	low	A-group replicate concordance after log1p transformation.
+MET005	replicate_consistency	features_with_cv_above_0_5	1789	features	WARN	medium	High-variance features remain usable as uncertain evidence but should not drive hard model constraints.
+MET006	annotation	kegg_annotated_feature_fraction	0.058564	fraction	WARN	medium	Only KEGG-compound-mapped features can enter deterministic GSMM metabolite crosswalks.
+MET007	experimental_qc	dedicated_qc_samples	none_declared_by_vendor_report	status	WARN	high	The vendor report declares qc=no; batch drift and pooled-QC reproducibility cannot be verified.
+MET008	quantitation	internal_standard_and_absolute_scale	not_documented_in_delivered_processed_results	status	WARN	high	Relative untargeted intensities cannot be converted to intracellular concentration or flux bounds.
+MET009	scope	excluded_engineered_samples	6	samples	PASS	low	B1-B3 and C1-C3 are explicitly excluded; derivative tables contain only A1-A3.
+MET010	design	wild_type_only_contrast	none	contrast	WARN	medium	A-only data support state evidence but not differential metabolomics within this v0.3 scope.

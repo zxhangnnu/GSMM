@@ -1,0 +1,113 @@
+{
+  "schema_version": "hx308-v0.3-omics-intake-summary-1",
+  "condition": {
+    "condition_id": "HX308_WT_FERMENTATION_48H",
+    "strain": "Schizochytrium sp. HX-308",
+    "genotype": "wild_type",
+    "time_h": 48,
+    "medium_id": "HX308_fermentation_v1",
+    "source": "project_owner_upload_and_scope_confirmation",
+    "access_date": "2026-07-19"
+  },
+  "reference_build": "HX308_second_generation_annotation_v1",
+  "transcriptome": {
+    "included_samples": [
+      "HX308_WT_48H_R2",
+      "HX308_WT_48H_R3"
+    ],
+    "fastq_files": 4,
+    "checksum_status": {
+      "status": "verified",
+      "date": "2026-07-19",
+      "method": "md5sum_against_supplier_sidecars_and_independent_sha256sum",
+      "result": "four_of_four_fastq_files_passed"
+    },
+    "library_layout": "paired_end",
+    "strandedness": "unknown_to_be_inferred",
+    "counts_qc_status": "pending_standard_rnaseq_toolchain",
+    "replicate_caveat": "The owner described the two files as parallel samples; biological versus technical replicate status is not independently documented."
+  },
+  "metabolomics": {
+    "source_path": "data/raw/hx308/intake/06_metabolomics/48h-fenmentation/1.1.Quant/meta_intensity_class_merge.tsv",
+    "source_sha256": "f1001ceee4bc9b045e235bcfcbc0fc2521d549f4d1e8687ac09fc5436e247740",
+    "feature_rows": 7479,
+    "unique_feature_ids": 7479,
+    "included_samples": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "excluded_samples": [
+      "B1",
+      "B2",
+      "B3",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "derived_feature_table": "data/processed/hx308/v03/omics/metabolomics/wt48_features.tsv",
+    "derived_feature_sha256": "0f677385398b71bc5c11e382183c8a55ce3478488f276810645a9ffe5c0e9e42",
+    "derived_kegg_evidence_table": "data/processed/hx308/v03/omics/metabolomics/wt48_kegg_feature_evidence.tsv",
+    "derived_kegg_evidence_sha256": "1005385b5daa5fe13b11484d2ccb53605570655d8822e8d2ddfa5d613a353b1b",
+    "sample_profile": {
+      "A1": {
+        "numeric_n": 7479,
+        "missing_or_invalid_n": 0,
+        "zero_n": 0,
+        "floor_1000_n": 127,
+        "minimum": 1000.0,
+        "median": 220249.088592548,
+        "maximum": 9949205908.77693
+      },
+      "A2": {
+        "numeric_n": 7479,
+        "missing_or_invalid_n": 0,
+        "zero_n": 0,
+        "floor_1000_n": 124,
+        "minimum": 1000.0,
+        "median": 226548.215763123,
+        "maximum": 11171814612.9051
+      },
+      "A3": {
+        "numeric_n": 7479,
+        "missing_or_invalid_n": 0,
+        "zero_n": 0,
+        "floor_1000_n": 113,
+        "minimum": 1000.0,
+        "median": 228138.47573916,
+        "maximum": 9650553296.47336
+      }
+    },
+    "log1p_pearson_correlation": {
+      "A1_vs_A2": 0.9023656679046484,
+      "A1_vs_A3": 0.9078995486992636,
+      "A2_vs_A3": 0.931846985777412
+    },
+    "named_feature_n": 1445,
+    "formula_feature_n": 1445,
+    "kegg_annotated_feature_n": 438,
+    "distinct_kegg_compound_n": 425,
+    "kegg_feature_evidence_rows": 431,
+    "level_counts": {
+      "level1": 420,
+      "level2": 973,
+      "level3.1": 47,
+      "level3.2": 5,
+      "level4": 6034
+    },
+    "cv_profile": {
+      "numeric_n": 7479,
+      "median": 0.292562932065,
+      "p90": 0.762442449903,
+      "above_0_5_n": 1789
+    },
+    "quantitation_type": "relative_untargeted_peak_intensity",
+    "model_use_policy": "presence_same_condition_relative_abundance_and_candidate_mapping_only_not_direction_concentration_flux_or_thermodynamic_constraint"
+  },
+  "scope_gate": {
+    "included": "RNA 308_48_2 and 308_48_3; metabolomics A1-A3",
+    "excluded": "metabolomics B1-B3 and C1-C3",
+    "derivative_column_gate": "PASS"
+  },
+  "model_integration_gate": "READY_FOR_QUALITATIVE_METABOLITE_EVIDENCE_ONLY_RNA_COUNTS_PENDING"
+}
