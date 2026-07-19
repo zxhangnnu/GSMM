@@ -20,3 +20,25 @@ HX308_seed_v2	trace_element_stock_1l	5	CuSO4	copper sulfate (hydrate unspecified
 HX308_seed_v2	trace_element_stock_1l	6	NiSO4	nickel sulfate (hydrate unspecified)	NiSO4	6	g	1000			medium	needs_user_confirmation	结晶水形式未注明。
 HX308_seed_v2	trace_element_stock_1l	7	FeSO4	iron(II) sulfate (hydrate unspecified)	FeSO4	20	g	1000			medium	needs_user_confirmation	结晶水形式未注明；需确认是否为FeSO4·7H2O。
 HX308_seed_v2	trace_element_stock_1l	8	浓H2SO4	concentrated sulfuric acid	H2SO4	10	mL	1000			high	needs_user_confirmation	需补实际浓度或试剂等级；按10 mL加入后定容至1 L解读。
+HX308_fermentation_v1	salt_solution_700ml	1	Na2SO4	sodium sulfate	Na2SO4	12	g	700		12	high	confirmed_by_user	用户于2026-07-19确认最终浓度为12 g/L；按用户书写记录为无水形式，实际试剂水合形式仍可核对。
+HX308_fermentation_v1	salt_solution_700ml	2	MgSO4·7H2O	magnesium sulfate heptahydrate	MgSO4·7H2O	2	g	700		2	high	confirmed_by_user	用户于2026-07-19确认最终浓度为2 g/L。
+HX308_fermentation_v1	salt_solution_700ml	3	(NH4)2SO4	ammonium sulfate	(NH4)2SO4	4	g	700		4	high	confirmed_by_user	将用户书写的“NH42SO4”规范化为(NH4)2SO4，最终浓度为4 g/L。
+HX308_fermentation_v1	salt_solution_700ml	4	KCl	potassium chloride	KCl	0.5	g	700		0.5	high	confirmed_by_user	用户于2026-07-19确认最终浓度为0.5 g/L。
+HX308_fermentation_v1	salt_solution_700ml	5	K2SO4	potassium sulfate	K2SO4	0.7	g	700		0.7	high	confirmed_by_user	用户于2026-07-19确认最终浓度为0.7 g/L。
+HX308_fermentation_v1	salt_solution_700ml	6	CaCl2	calcium chloride	CaCl2	0.15	g	700		0.15	high	confirmed_by_user	用户于2026-07-19确认最终浓度为0.15 g/L；按用户书写记录为无水形式，实际试剂水合形式仍可核对。
+HX308_fermentation_v1	salt_solution_700ml	7	谷氨酸钠	monosodium glutamate	monosodium glutamate	20	g	700		20	high	confirmed_by_user	用户于2026-07-19确认最终浓度为20 g/L；具体水合形式/产品纯度仍可在摩尔换算前补充。
+HX308_fermentation_v1	glucose_phosphate_solution_200ml	1	葡萄糖	glucose		100	g	200		100	high	confirmed_by_user	用户于2026-07-19确认最终浓度为100 g/L；配制部分继承HX308_seed_v2。
+HX308_fermentation_v1	glucose_phosphate_solution_200ml	2	KH2PO4	potassium dihydrogen phosphate	KH2PO4	4	g	200		4	high	confirmed_by_user	用户于2026-07-19确认最终浓度为4 g/L；配制部分继承HX308_seed_v2。
+HX308_fermentation_v1	yeast_extract_solution_100ml	1	酵母粉	yeast extract		4	g	100		4	high	confirmed_by_user	用户于2026-07-19确认最终浓度为4 g/L；“酵母粉”沿用种子培养基定义为酵母提取物。
+HX308_fermentation_v1	final_additions	1	VB1	vitamin B1 stock		1	mg		1	0.001	high	inherited_from_seed_recipe	按用户“未提及成分与种子培养基一致”的规则继承；最终浓度1 mg/L，盐型/母液浓度/溶剂仍未提供。
+HX308_fermentation_v1	final_additions	2	VB6	vitamin B6 stock		1	mg		1	0.001	high	inherited_from_seed_recipe	按用户“未提及成分与种子培养基一致”的规则继承；最终浓度1 mg/L，具体维生素B6形式和母液信息仍未提供。
+HX308_fermentation_v1	final_additions	3	VB12	vitamin B12 stock		1	mg		5	0.001	high	inherited_from_seed_recipe	按用户“未提及成分与种子培养基一致”的规则继承；最终浓度1 mg/L，具体维生素B12形式和母液信息仍未提供。
+HX308_fermentation_v1	final_additions	4	微量元素	trace element stock					1		high	inherited_from_seed_recipe	按用户规则继承HX308_seed_v2的微量元素母液，以1 mL/L加入；各成分最终质量浓度另见hx308_media_final_composition.tsv。
+HX308_fermentation_v1	trace_element_stock_1l	1	MnCl2	manganese chloride (hydrate unspecified)	MnCl2	8	g	1000			medium	inherited_needs_user_confirmation	继承HX308_seed_v2；结晶水形式未注明。
+HX308_fermentation_v1	trace_element_stock_1l	2	ZnSO4	zinc sulfate (hydrate unspecified)	ZnSO4	8	g	1000			medium	inherited_needs_user_confirmation	继承HX308_seed_v2；结晶水形式未注明。
+HX308_fermentation_v1	trace_element_stock_1l	3	CoCl2	cobalt chloride (hydrate unspecified)	CoCl2	0.1	g	1000			medium	inherited_needs_user_confirmation	继承HX308_seed_v2；结晶水形式未注明。
+HX308_fermentation_v1	trace_element_stock_1l	4	NaMo…	sodium molybdate (likely; exact formula unclear)	Na2MoO4?	0.1	g	1000			low	inherited_needs_user_confirmation	继承HX308_seed_v2；原图疑似钼酸钠，但化学式笔迹不清，禁止在确认前换算摩尔浓度。
+HX308_fermentation_v1	trace_element_stock_1l	5	CuSO4	copper sulfate (hydrate unspecified)	CuSO4	6	g	1000			medium	inherited_needs_user_confirmation	继承HX308_seed_v2；结晶水形式未注明。
+HX308_fermentation_v1	trace_element_stock_1l	6	NiSO4	nickel sulfate (hydrate unspecified)	NiSO4	6	g	1000			medium	inherited_needs_user_confirmation	继承HX308_seed_v2；结晶水形式未注明。
+HX308_fermentation_v1	trace_element_stock_1l	7	FeSO4	iron(II) sulfate (hydrate unspecified)	FeSO4	20	g	1000			medium	inherited_needs_user_confirmation	继承HX308_seed_v2；结晶水形式未注明，需确认是否为FeSO4·7H2O。
+HX308_fermentation_v1	trace_element_stock_1l	8	浓H2SO4	concentrated sulfuric acid	H2SO4	10	mL	1000			high	inherited_needs_user_confirmation	继承HX308_seed_v2；需补实际浓度或试剂等级，按10 mL加入后定容至1 L解读。
