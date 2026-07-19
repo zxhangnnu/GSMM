@@ -1,0 +1,4 @@
+tool	version	build	channel	package_url	license	environment_prefix	access_date	role
+FastQC	0.12.1	hdfd78af_0	bioconda/noarch	https://conda.anaconda.org/bioconda/noarch/fastqc-0.12.1-hdfd78af_0.tar.bz2	GPL >=3	/data/p232701007/tool-envs/gsmm-rnaseq-v03	2026-07-19	per_file_raw_FASTQ_quality_control
+MultiQC	1.35	pyhdfd78af_1	bioconda/noarch	https://conda.anaconda.org/bioconda/noarch/multiqc-1.35-pyhdfd78af_1.conda	GPL-3.0-or-later	/data/p232701007/tool-envs/gsmm-rnaseq-v03	2026-07-19	aggregated_quality_control_report
+Salmon	2.3.4	hfa8f182_0	bioconda/linux-64	https://conda.anaconda.org/bioconda/linux-64/salmon-2.3.4-hfa8f182_0.conda	BSD-3-Clause	/data/p232701007/tool-envs/gsmm-rnaseq-v03	2026-07-19	decoy_aware_transcript_abundance_quantification

@@ -1,0 +1,143 @@
+{
+  "schema_version": "hx308-v0.3-omics-benchmark-comparison-1",
+  "comparison_status": "PASS",
+  "candidate_stage": "PASS_OMICS_INTEGRATED",
+  "manifest_validation": "PASS_CURRENT_MODEL_AND_QA_ARTIFACT_HASHES",
+  "transcriptomics_status": "reviewed_condition_evidence_tables_only",
+  "layers": {
+    "full": {
+      "model_id": "iHX308_GENRE_v0_3_full",
+      "model_path": "models/hx308/stage1/v0.3/iHX308-GENRE-v0.3-full.xml",
+      "model_sha256": "bcddbb6d4b3931533ba1422f5ab397e0dcf6b80f47de652390795289ce5a617c",
+      "reaction_count": 4073,
+      "metabolite_count": 3659,
+      "gene_count": 1648,
+      "distinct_model_kegg_compound_ids": 1605,
+      "candidate_compounds": 425,
+      "matched_compounds": 202,
+      "exact_identity_coverage": 0.4752941176470588,
+      "coverage_by_best_identification_level": {
+        "level1": {
+          "candidate_compounds": 298,
+          "matched_compounds": 186,
+          "coverage": 0.6241610738255033
+        },
+        "level2": {
+          "candidate_compounds": 126,
+          "matched_compounds": 16,
+          "coverage": 0.12698412698412698
+        },
+        "level3.1": {
+          "candidate_compounds": 1,
+          "matched_compounds": 0,
+          "coverage": 0.0
+        }
+      },
+      "memote_total_score": 0.725041124461,
+      "interpretation": "identity annotation coverage, not metabolite producibility or biological validation"
+    },
+    "simulation_ready": {
+      "model_id": "iHX308_GEM_v0_3_simulation_ready",
+      "model_path": "models/hx308/stage1/v0.3/iHX308-GEM-v0.3-simulation-ready.xml",
+      "model_sha256": "b62bbeadb825c5870346dd025f5a017394c7a3c275d9189d0a2a4f4dd95f8410",
+      "reaction_count": 3015,
+      "metabolite_count": 2576,
+      "gene_count": 1648,
+      "distinct_model_kegg_compound_ids": 1595,
+      "candidate_compounds": 425,
+      "matched_compounds": 202,
+      "exact_identity_coverage": 0.4752941176470588,
+      "coverage_by_best_identification_level": {
+        "level1": {
+          "candidate_compounds": 298,
+          "matched_compounds": 186,
+          "coverage": 0.6241610738255033
+        },
+        "level2": {
+          "candidate_compounds": 126,
+          "matched_compounds": 16,
+          "coverage": 0.12698412698412698
+        },
+        "level3.1": {
+          "candidate_compounds": 1,
+          "matched_compounds": 0,
+          "coverage": 0.0
+        }
+      },
+      "memote_total_score": 0.913687992485,
+      "interpretation": "identity annotation coverage, not metabolite producibility or biological validation"
+    },
+    "high_confidence": {
+      "model_id": "iHX308_GEM_v0_3_high_confidence",
+      "model_path": "models/hx308/stage1/v0.3/iHX308-GEM-v0.3-high-confidence.xml",
+      "model_sha256": "869a664c168945255ec20021610953d54fe27473c6ace3f32f01d4ad8658385f",
+      "reaction_count": 15,
+      "metabolite_count": 89,
+      "gene_count": 0,
+      "distinct_model_kegg_compound_ids": 78,
+      "candidate_compounds": 425,
+      "matched_compounds": 14,
+      "exact_identity_coverage": 0.03294117647058824,
+      "coverage_by_best_identification_level": {
+        "level1": {
+          "candidate_compounds": 298,
+          "matched_compounds": 13,
+          "coverage": 0.0436241610738255
+        },
+        "level2": {
+          "candidate_compounds": 126,
+          "matched_compounds": 1,
+          "coverage": 0.007936507936507936
+        },
+        "level3.1": {
+          "candidate_compounds": 1,
+          "matched_compounds": 0,
+          "coverage": 0.0
+        }
+      },
+      "memote_total_score": 0.509769353964,
+      "interpretation": "identity annotation coverage, not metabolite producibility or biological validation"
+    }
+  },
+  "simulation_ready_deltas": {
+    "exact_kegg_compound_matches": 2,
+    "exact_identity_coverage": 0.004705882352941171,
+    "memote_total_score": 1.3070659999891987e-06,
+    "required_task_passes": 0
+  },
+  "acceptance_gates": {
+    "simulation_ready_memote_non_decrease": true,
+    "all_required_simulation_ready_tasks_pass": true,
+    "operational_energy_cycle_screen_passes": true,
+    "simulation_ready_exact_identity_coverage_non_decrease": true,
+    "topology_component_counts_unchanged": true,
+    "reviewed_identity_only_policy_recorded": true
+  },
+  "improvement_flags": {
+    "exact_identity_coverage_improved": true,
+    "memote_total_score_improved": true
+  },
+  "functional_qa": {
+    "status": "PASS",
+    "simulation_ready_required_task_gate": "PASS",
+    "simulation_ready_task_status_counts": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_CONFIGURED": 0,
+      "PASS": 17
+    },
+    "energy_cycle_status": "PASS"
+  },
+  "reviewed_identity_decision_count": 2,
+  "distinct_kegg_compounds_added": [
+    "C16300",
+    "C16513"
+  ],
+  "processed_mapping": {
+    "path": "data/processed/hx308/v03/omics/benchmark/v03_metabolite_identity_mapping.tsv",
+    "sha256": "db9a55367ec4a63454f8b34239c9dd8a7869cea870ec2d0c998036683d961d8f",
+    "row_count": 425,
+    "redistribution_status": "restricted_project_derived_data_not_committed"
+  },
+  "interpretation": "The v0.3 gain is identity annotation coverage on existing entities. It does not establish flux, direction, concentration, compartment, thermodynamics, or authorization for gap filling."
+}

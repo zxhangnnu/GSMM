@@ -1,0 +1,44 @@
+{
+  "annotation_applications": 6,
+  "applications_by_layer": {
+    "full": 4,
+    "simulation_ready": 2
+  },
+  "build_status": "PASS_OMICS_INTEGRATED",
+  "distinct_kegg_compounds_added": [
+    "C16300",
+    "C16513"
+  ],
+  "expression_evidence_summary": {
+    "gpr_reactions_with_complete_quantification": 2116,
+    "integration_policy": {
+      "gpr_proxy": "AND=min, OR=max",
+      "interpretation": "transcript abundance is soft support, not enzyme activity or flux",
+      "low_expression_policy": "never delete or close a reaction from one condition and two untyped parallel samples",
+      "model_change": "none; evidence tables are linked without changing topology, GPRs, or bounds"
+    },
+    "model_gene_mapping_fraction": 1.0,
+    "path": "reports/hx308-v03-expression-evidence/summary.json",
+    "sha256": "03ef3b7be4926d09fb5fb16126a2194c6fb1b720ad58e2abae5d468ba0357487"
+  },
+  "omics_condition": "wild_type_48h",
+  "restricted_omics_input": {
+    "path": "data/processed/hx308/v03/omics/metabolomics/wt48_kegg_feature_evidence.tsv",
+    "redistribution_status": "restricted_project_derived_data_not_committed",
+    "sha256": "1005385b5daa5fe13b11484d2ccb53605570655d8822e8d2ddfa5d613a353b1b"
+  },
+  "reviewed_identity_decisions": 2,
+  "roundtrip_status": {
+    "full": "PASS",
+    "high_confidence": "PASS",
+    "simulation_ready": "PASS"
+  },
+  "schema_version": "hx308-v0.3-omics-model-build-1",
+  "source_model_sha256": {
+    "full": "59c3095d2b8d7a5b5fe521afefdfa74bbcf0124c20ac81cec4f61a46fb19f3c3",
+    "high_confidence": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51",
+    "simulation_ready": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd"
+  },
+  "topology_policy": "no metabolite, reaction, bound, GPR, compartment, or objective change",
+  "transcriptomics_status": "reviewed_condition_evidence_tables_only"
+}

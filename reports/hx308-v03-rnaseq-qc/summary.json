@@ -1,0 +1,185 @@
+{
+  "condition": "wild_type_48h",
+  "differential_expression_status": "not_applicable_single_condition_no_control",
+  "expression_threshold_counts": {
+    "HX308_WT_48H_R2": {
+      "tpm_ge_0_1": 9039,
+      "tpm_ge_1": 8498
+    },
+    "HX308_WT_48H_R3": {
+      "tpm_ge_0_1": 9035,
+      "tpm_ge_1": 8487
+    }
+  },
+  "fastqc": {
+    "estimated_duplicate_percentage_range": [
+      60.536868655631935,
+      61.37421971544844
+    ],
+    "fatal_failure_count_excluding_expected_rnaseq_duplication": 0,
+    "file_count": 4,
+    "files": {
+      "WH24003583-BY20241210-1-S_308_48_2_combined_R1_fastqc.zip": {
+        "basic": {
+          "%GC": "58",
+          "Encoding": "Sanger / Illumina 1.9",
+          "File type": "Conventional base calls",
+          "Filename": "WH24003583-BY20241210-1-S_308_48_2_combined_R1.fastq.gz",
+          "Sequence length": "150",
+          "Sequences flagged as poor quality": "0",
+          "Total Bases": "3.8 Gbp",
+          "Total Sequences": "25454093"
+        },
+        "estimated_duplicate_percentage": 61.37421971544844,
+        "modules": {
+          "Adapter Content": "pass",
+          "Basic Statistics": "pass",
+          "Overrepresented sequences": "pass",
+          "Per base N content": "pass",
+          "Per base sequence content": "warn",
+          "Per base sequence quality": "pass",
+          "Per sequence GC content": "pass",
+          "Per sequence quality scores": "pass",
+          "Sequence Duplication Levels": "fail",
+          "Sequence Length Distribution": "pass"
+        }
+      },
+      "WH24003583-BY20241210-1-S_308_48_2_combined_R2_fastqc.zip": {
+        "basic": {
+          "%GC": "58",
+          "Encoding": "Sanger / Illumina 1.9",
+          "File type": "Conventional base calls",
+          "Filename": "WH24003583-BY20241210-1-S_308_48_2_combined_R2.fastq.gz",
+          "Sequence length": "150",
+          "Sequences flagged as poor quality": "0",
+          "Total Bases": "3.8 Gbp",
+          "Total Sequences": "25454093"
+        },
+        "estimated_duplicate_percentage": 60.69807402291026,
+        "modules": {
+          "Adapter Content": "pass",
+          "Basic Statistics": "pass",
+          "Overrepresented sequences": "pass",
+          "Per base N content": "pass",
+          "Per base sequence content": "warn",
+          "Per base sequence quality": "pass",
+          "Per sequence GC content": "pass",
+          "Per sequence quality scores": "pass",
+          "Sequence Duplication Levels": "fail",
+          "Sequence Length Distribution": "pass"
+        }
+      },
+      "WH24003583-BY20241210-1-S_308_48_3_combined_R1_fastqc.zip": {
+        "basic": {
+          "%GC": "58",
+          "Encoding": "Sanger / Illumina 1.9",
+          "File type": "Conventional base calls",
+          "Filename": "WH24003583-BY20241210-1-S_308_48_3_combined_R1.fastq.gz",
+          "Sequence length": "150",
+          "Sequences flagged as poor quality": "0",
+          "Total Bases": "3.9 Gbp",
+          "Total Sequences": "26406011"
+        },
+        "estimated_duplicate_percentage": 61.11682122526457,
+        "modules": {
+          "Adapter Content": "pass",
+          "Basic Statistics": "pass",
+          "Overrepresented sequences": "pass",
+          "Per base N content": "pass",
+          "Per base sequence content": "warn",
+          "Per base sequence quality": "pass",
+          "Per sequence GC content": "pass",
+          "Per sequence quality scores": "pass",
+          "Sequence Duplication Levels": "fail",
+          "Sequence Length Distribution": "pass"
+        }
+      },
+      "WH24003583-BY20241210-1-S_308_48_3_combined_R2_fastqc.zip": {
+        "basic": {
+          "%GC": "58",
+          "Encoding": "Sanger / Illumina 1.9",
+          "File type": "Conventional base calls",
+          "Filename": "WH24003583-BY20241210-1-S_308_48_3_combined_R2.fastq.gz",
+          "Sequence length": "150",
+          "Sequences flagged as poor quality": "0",
+          "Total Bases": "3.9 Gbp",
+          "Total Sequences": "26406011"
+        },
+        "estimated_duplicate_percentage": 60.536868655631935,
+        "modules": {
+          "Adapter Content": "pass",
+          "Basic Statistics": "pass",
+          "Overrepresented sequences": "pass",
+          "Per base N content": "pass",
+          "Per base sequence content": "warn",
+          "Per base sequence quality": "pass",
+          "Per sequence GC content": "pass",
+          "Per sequence quality scores": "pass",
+          "Sequence Duplication Levels": "fail",
+          "Sequence Length Distribution": "pass"
+        }
+      }
+    },
+    "full_report": "data/processed/hx308/v03/omics/transcriptome/multiqc/multiqc_report.html",
+    "module_status_counts": {
+      "fail": 4,
+      "pass": 32,
+      "warn": 4
+    }
+  },
+  "gene_count": 9326,
+  "input_checksum_status_counts": {
+    "PASS": 4
+  },
+  "input_fastq_count": 4,
+  "parallel_sample_log1p_tpm_pearson": 0.9971128205916836,
+  "qc_caveats": [
+    "decoy_aware_mapping_rate_below_50_percent",
+    "fastqc_sequence_duplication_failure_all_files",
+    "fastqc_per_base_sequence_content_warning_all_files"
+  ],
+  "reference": {
+    "build_id": "HX308_second_generation_annotation_v1",
+    "decoy_count": 21,
+    "index_retained_all_transcript_ids": true,
+    "index_strategy": "CDS targets followed by whole-genome decoys",
+    "indexed_target_count": 9326,
+    "transcript_count": 9326,
+    "transcript_decoy_id_collision_count": 0
+  },
+  "replicate_interpretation": "parallel samples; biological versus technical replicate status is not independently documented",
+  "restricted_outputs": {
+    "gene_numreads_matrix": "data/processed/hx308/v03/omics/transcriptome/gene_numreads_matrix.tsv",
+    "gene_tpm_matrix": "data/processed/hx308/v03/omics/transcriptome/gene_tpm_matrix.tsv",
+    "redistribution_status": "restricted_project_derived_data_not_committed"
+  },
+  "salmon": {
+    "mapping_rate_source": "original FASTQ selective-alignment summary before deterministic RAD re-quantification",
+    "maximum_mapping_rate_percent": 46.03,
+    "minimum_mapping_rate_percent": 43.1,
+    "quantification_policy": "condition expression evidence only; no flux or bound constraints",
+    "samples": {
+      "HX308_WT_48H_R2": {
+        "detected_library_type": "IU",
+        "deterministic_rad_mapping_rate_percent": 100.0,
+        "mapping_rate_percent": 43.1,
+        "num_mapped_fragments": 10971141,
+        "num_processed_fragments": 25454093
+      },
+      "HX308_WT_48H_R3": {
+        "detected_library_type": "IU",
+        "deterministic_rad_mapping_rate_percent": 100.0,
+        "mapping_rate_percent": 46.03,
+        "num_mapped_fragments": 12155314,
+        "num_processed_fragments": 26406011
+      }
+    }
+  },
+  "schema_version": "hx308-v0.3-rnaseq-qc-1",
+  "status": "PASS_WITH_QC_CAVEAT",
+  "tool_versions": {
+    "fastqc": "FastQC v0.12.1",
+    "multiqc": "multiqc, version 1.35",
+    "salmon": "salmon 2.3.4"
+  }
+}

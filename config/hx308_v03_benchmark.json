@@ -8,6 +8,11 @@
     "simulation_ready": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
     "high_confidence": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-high-confidence.xml"
   },
+  "candidate_models": {
+    "full": "models/hx308/stage1/v0.3/iHX308-GENRE-v0.3-full.xml",
+    "simulation_ready": "models/hx308/stage1/v0.3/iHX308-GEM-v0.3-simulation-ready.xml",
+    "high_confidence": "models/hx308/stage1/v0.3/iHX308-GEM-v0.3-high-confidence.xml"
+  },
   "v02_qa_summary": "reports/hx308-v02-model-qa/v02_model_qa_summary.json",
   "v02_task_summary": "reports/hx308-v02-model-qa/metabolic_tasks_simulation_ready_summary.json",
   "v02_memote_scorecards": {
@@ -15,7 +20,17 @@
     "simulation_ready": "reports/hx308-v02-model-qa/memote/simulation_ready/memote_scorecard.tsv",
     "high_confidence": "reports/hx308-v02-model-qa/memote/high_confidence/memote_scorecard.tsv"
   },
+  "v03_build_summary": "reports/hx308-v03-model-qa/summary.json",
+  "v03_functional_qa_summary": "reports/hx308-v03-model-qa/functional_qa_summary.json",
+  "v03_manifest": "models/hx308/stage1/v0.3/manifest.json",
+  "v03_qa_root": "reports/hx308-v03-model-qa",
+  "v03_memote_scorecards": {
+    "full": "reports/hx308-v03-model-qa/memote/full/memote_scorecard.tsv",
+    "simulation_ready": "reports/hx308-v03-model-qa/memote/simulation_ready/memote_scorecard.tsv",
+    "high_confidence": "reports/hx308-v03-model-qa/memote/high_confidence/memote_scorecard.tsv"
+  },
   "processed_mapping_output": "data/processed/hx308/v03/omics/benchmark/v02_metabolite_identity_mapping.tsv",
+  "candidate_processed_mapping_output": "data/processed/hx308/v03/omics/benchmark/v03_metabolite_identity_mapping.tsv",
   "report_root": "reports/hx308-v03-omics-benchmark",
   "acceptance_policy": {
     "simulation_ready_memote_must_not_decrease": true,

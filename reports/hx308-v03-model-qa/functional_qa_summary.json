@@ -1,0 +1,90 @@
+{
+  "energy_cycle_detected_cycles": {},
+  "energy_cycle_status": "PASS",
+  "model_stage": "PASS_OMICS_INTEGRATED",
+  "schema_version": "hx308-v0.3-functional-qa-1",
+  "simulation_ready_required_task_gate": "PASS",
+  "status": "PASS",
+  "task_binding_policy": "v0.2 bindings inherited unchanged for topology non-regression",
+  "task_definitions": "config/hx308_v02_metabolic_tasks.tsv",
+  "task_summaries": {
+    "full": {
+      "binding_sha256": "867d529b8dd0d42fa42c018f7d29cdc6e89c91b0821c3acd2d3d8c522f0d4ffe",
+      "constraint_capabilities": [
+        "required_reaction_ids",
+        "required_reverse_reaction_ids",
+        "forbidden_reaction_ids",
+        "forbidden_uptake_ids",
+        "net_product_ids",
+        "carbon_recovery_rule"
+      ],
+      "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
+      "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
+      "model_path": "/data/p232701007/projectsAgents/research/GSMM-fermentation-medium/models/hx308/stage1/v0.3/iHX308-GENRE-v0.3-full.xml",
+      "model_scope": "iHX308-GENRE-v0.3-full",
+      "model_sha256": "bcddbb6d4b3931533ba1422f5ab397e0dcf6b80f47de652390795289ce5a617c",
+      "required_task_gate": "PASS",
+      "status_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_CONFIGURED": 0,
+        "PASS": 17
+      },
+      "target_solve_mode": "independent_isolated_model_context",
+      "task_count": 17,
+      "task_schema_version": "2.1.0"
+    },
+    "high_confidence": {
+      "binding_sha256": "867d529b8dd0d42fa42c018f7d29cdc6e89c91b0821c3acd2d3d8c522f0d4ffe",
+      "constraint_capabilities": [
+        "required_reaction_ids",
+        "required_reverse_reaction_ids",
+        "forbidden_reaction_ids",
+        "forbidden_uptake_ids",
+        "net_product_ids",
+        "carbon_recovery_rule"
+      ],
+      "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
+      "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
+      "model_path": "/data/p232701007/projectsAgents/research/GSMM-fermentation-medium/models/hx308/stage1/v0.3/iHX308-GEM-v0.3-high-confidence.xml",
+      "model_scope": "iHX308-GEM-v0.3-high-confidence",
+      "model_sha256": "869a664c168945255ec20021610953d54fe27473c6ace3f32f01d4ad8658385f",
+      "required_task_gate": "INCOMPLETE",
+      "status_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_CONFIGURED": 17,
+        "PASS": 0
+      },
+      "target_solve_mode": "independent_isolated_model_context",
+      "task_count": 17,
+      "task_schema_version": "2.1.0"
+    },
+    "simulation_ready": {
+      "binding_sha256": "867d529b8dd0d42fa42c018f7d29cdc6e89c91b0821c3acd2d3d8c522f0d4ffe",
+      "constraint_capabilities": [
+        "required_reaction_ids",
+        "required_reverse_reaction_ids",
+        "forbidden_reaction_ids",
+        "forbidden_uptake_ids",
+        "net_product_ids",
+        "carbon_recovery_rule"
+      ],
+      "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
+      "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes",
+      "model_path": "/data/p232701007/projectsAgents/research/GSMM-fermentation-medium/models/hx308/stage1/v0.3/iHX308-GEM-v0.3-simulation-ready.xml",
+      "model_scope": "iHX308-GEM-v0.3-simulation-ready",
+      "model_sha256": "b62bbeadb825c5870346dd025f5a017394c7a3c275d9189d0a2a4f4dd95f8410",
+      "required_task_gate": "PASS",
+      "status_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_CONFIGURED": 0,
+        "PASS": 17
+      },
+      "target_solve_mode": "independent_isolated_model_context",
+      "task_count": 17,
+      "task_schema_version": "2.1.0"
+    }
+  }
+}

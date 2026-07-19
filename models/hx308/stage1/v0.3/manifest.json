@@ -1,0 +1,286 @@
+{
+  "annotation_applications": 6,
+  "applications_by_layer": {
+    "full": 4,
+    "simulation_ready": 2
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 870,
+      "sha256": "1d8304011bc6bc74b9db6d8c10c609b9d7453a641bf0107a57668dd39cc384ea"
+    },
+    "iHX308-GEM-v0.3-high-confidence.json": {
+      "bytes": 100410,
+      "sha256": "317d61f34f80a546946d803a13fdecb99722cde068ac55d353192fc11faf28df"
+    },
+    "iHX308-GEM-v0.3-high-confidence.mat": {
+      "bytes": 109400,
+      "sha256": "f81b09da9c4b60fdd965d9ae407bc83e659f2e24f294bccd428e7436aea9d5d3"
+    },
+    "iHX308-GEM-v0.3-high-confidence.xml": {
+      "bytes": 229849,
+      "sha256": "869a664c168945255ec20021610953d54fe27473c6ace3f32f01d4ad8658385f"
+    },
+    "iHX308-GEM-v0.3-simulation-ready.json": {
+      "bytes": 11810807,
+      "sha256": "25048bf8044c4ca8625f1b9800a48297b3c773ab91b22d49a8a5c4130985eaa6"
+    },
+    "iHX308-GEM-v0.3-simulation-ready.mat": {
+      "bytes": 6348608,
+      "sha256": "d42f4ede2226b4727a0003604370de3df2d26be3e0d7a11fe5249c2e8b2b697e"
+    },
+    "iHX308-GEM-v0.3-simulation-ready.xml": {
+      "bytes": 24030318,
+      "sha256": "b62bbeadb825c5870346dd025f5a017394c7a3c275d9189d0a2a4f4dd95f8410"
+    },
+    "iHX308-GENRE-v0.3-full.json": {
+      "bytes": 13824952,
+      "sha256": "ecf55eececce741836ff75a0d5f631029213cb9e91a7d05e24a57974a4c851d6"
+    },
+    "iHX308-GENRE-v0.3-full.mat": {
+      "bytes": 8356864,
+      "sha256": "dec90335644cbed86f924c5851bc3265b8355ef35b0cac0a5d68c28bca4edf3f"
+    },
+    "iHX308-GENRE-v0.3-full.xml": {
+      "bytes": 27992732,
+      "sha256": "bcddbb6d4b3931533ba1422f5ab397e0dcf6b80f47de652390795289ce5a617c"
+    }
+  },
+  "build_status": "PASS_OMICS_INTEGRATED",
+  "canonical_derived_relationships": {
+    "full": {
+      "canonical_xml": "iHX308-GENRE-v0.3-full.xml",
+      "derived_json": "iHX308-GENRE-v0.3-full.json",
+      "derived_mat": "iHX308-GENRE-v0.3-full.mat"
+    },
+    "high_confidence": {
+      "canonical_xml": "iHX308-GEM-v0.3-high-confidence.xml",
+      "derived_json": "iHX308-GEM-v0.3-high-confidence.json",
+      "derived_mat": "iHX308-GEM-v0.3-high-confidence.mat"
+    },
+    "simulation_ready": {
+      "canonical_xml": "iHX308-GEM-v0.3-simulation-ready.xml",
+      "derived_json": "iHX308-GEM-v0.3-simulation-ready.json",
+      "derived_mat": "iHX308-GEM-v0.3-simulation-ready.mat"
+    }
+  },
+  "counts": {
+    "full": {
+      "genes": 1648,
+      "metabolites": 3659,
+      "reactions": 4073
+    },
+    "high_confidence": {
+      "genes": 0,
+      "metabolites": 89,
+      "reactions": 15
+    },
+    "simulation_ready": {
+      "genes": 1648,
+      "metabolites": 2576,
+      "reactions": 3015
+    }
+  },
+  "distinct_kegg_compounds_added": [
+    "C16300",
+    "C16513"
+  ],
+  "environment": {
+    "cobra": "0.31.1",
+    "cuda_required": false,
+    "libsbml": "5.21.1",
+    "python": "3.12.13",
+    "scipy": "1.18.0"
+  },
+  "expression_evidence_summary": {
+    "gpr_reactions_with_complete_quantification": 2116,
+    "integration_policy": {
+      "gpr_proxy": "AND=min, OR=max",
+      "interpretation": "transcript abundance is soft support, not enzyme activity or flux",
+      "low_expression_policy": "never delete or close a reaction from one condition and two untyped parallel samples",
+      "model_change": "none; evidence tables are linked without changing topology, GPRs, or bounds"
+    },
+    "model_gene_mapping_fraction": 1.0,
+    "path": "reports/hx308-v03-expression-evidence/summary.json",
+    "sha256": "03ef3b7be4926d09fb5fb16126a2194c6fb1b720ad58e2abae5d468ba0357487"
+  },
+  "freeze_date": "2026-07-19",
+  "inputs": {
+    "config/hx308_v03_metabolite_identity_decisions.tsv": "f74f64340e83dc9b8915d54177a2f1e6f9705a8c825e2f047f5d47c746c6e01b",
+    "data/processed/hx308/v03/omics/metabolomics/wt48_kegg_feature_evidence.tsv": "1005385b5daa5fe13b11484d2ccb53605570655d8822e8d2ddfa5d613a353b1b",
+    "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-high-confidence.xml": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51",
+    "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
+    "models/hx308/stage1/v0.2/iHX308-GENRE-v0.2-full.xml": "59c3095d2b8d7a5b5fe521afefdfa74bbcf0124c20ac81cec4f61a46fb19f3c3",
+    "reports/hx308-v03-expression-evidence/summary.json": "03ef3b7be4926d09fb5fb16126a2194c6fb1b720ad58e2abae5d468ba0357487"
+  },
+  "omics_condition": "wild_type_48h",
+  "qa_artifacts": {
+    "README.md": {
+      "bytes": 385,
+      "sha256": "a741cf04b4d43bf89a86d3b9b360ae4c9aaaae1f51412fa7839d9f6bbe709742"
+    },
+    "energy_cycle_qa.json": {
+      "bytes": 19158,
+      "sha256": "d81ebfa922b700ce4debcd501671d1c921a37b1e39da889361d64392f503c93d"
+    },
+    "functional_qa_summary.json": {
+      "bytes": 3909,
+      "sha256": "82b877a1c8ba93eaf43b3e1f3b6fed7ba74030b105266a289850ac26c01146fd"
+    },
+    "memote/full/memote.html": {
+      "bytes": 4883448,
+      "sha256": "1159bf8ba2998feb01194602674d3ff53ee420c0936acdeb8fa4aa85e3849bfd"
+    },
+    "memote/full/memote.json.gz": {
+      "bytes": 357879,
+      "sha256": "d0eb7aa714f277191f04c4a0541698039b26c266415e1aa05230492c3e1dafa7"
+    },
+    "memote/full/memote.scored.json.gz": {
+      "bytes": 281486,
+      "sha256": "3f0de0472ff2a1a6fddb871032d9da60c1edb4fe1acdb924c4033c4719b3ce45"
+    },
+    "memote/full/memote_scorecard.tsv": {
+      "bytes": 23463,
+      "sha256": "d757bab0bf4940b0d5d1caa2c37adfb2fcb3b3df0b6fd89f3e92086bf86a3241"
+    },
+    "memote/full/memote_stderr.txt": {
+      "bytes": 1107,
+      "sha256": "f19d8ed1e83702ded65783a0481b3497320ab55e91e8d4bbce190cfb291a14f9"
+    },
+    "memote/full/memote_stdout.txt": {
+      "bytes": 5426820,
+      "sha256": "a2f622093e0a13f8553e81ea83378116de94084764925a312cad34666676952d"
+    },
+    "memote/full/run_metadata.json": {
+      "bytes": 1615,
+      "sha256": "cf5f2b417771f6d7af1b2aeb65b5b30505e21f47b15b94d7cfa89cac9e502cf2"
+    },
+    "memote/high_confidence/memote.html": {
+      "bytes": 3655372,
+      "sha256": "3a101f01d80a8debff7094d1d08c4fe09e571eb6c1d3d726c8fc072d20d8f6e0"
+    },
+    "memote/high_confidence/memote.json.gz": {
+      "bytes": 28845,
+      "sha256": "8dc084632a3bc999fb8a016b22e6d0d48a77b547a13ab68cd3ed7518e3f22992"
+    },
+    "memote/high_confidence/memote.scored.json.gz": {
+      "bytes": 29128,
+      "sha256": "236720a8dfffa8a4627ded31ef9ef0c46aea56a74f354b6f9fe7d754f79ec8c6"
+    },
+    "memote/high_confidence/memote_scorecard.tsv": {
+      "bytes": 21519,
+      "sha256": "5818da229ac73f97dd4d343635df175c95de11d8af59dcf3434e4cdb8e3cd619"
+    },
+    "memote/high_confidence/memote_stderr.txt": {
+      "bytes": 1118,
+      "sha256": "99f5580c6c58fc73fbd753ffc93000490d4591ba22eb5b289ee3449fbf934c01"
+    },
+    "memote/high_confidence/memote_stdout.txt": {
+      "bytes": 246798,
+      "sha256": "8a474c61623f6902374840be06cf8b04d375772af2a2c52a1d2c7494e2e0275d"
+    },
+    "memote/high_confidence/run_metadata.json": {
+      "bytes": 1644,
+      "sha256": "bff5afe3438135e091504fa0e38bb3ca95c4c4407ea412efe3f4a9ada38d92f7"
+    },
+    "memote/simulation_ready/memote.html": {
+      "bytes": 4439046,
+      "sha256": "48183d2592ef850febe26627469931ebd8eeb57fca6ed06794ab04536a8e5065"
+    },
+    "memote/simulation_ready/memote.json.gz": {
+      "bytes": 206969,
+      "sha256": "2078758741dc6928299452b4e42989331d2441e472af2f3ddef6dc0e3cf710b3"
+    },
+    "memote/simulation_ready/memote.scored.json.gz": {
+      "bytes": 165260,
+      "sha256": "a44ae3c1727901bf0bec3edadd1394717f2897483ef8563bfcadce657e8f20c1"
+    },
+    "memote/simulation_ready/memote_scorecard.tsv": {
+      "bytes": 23504,
+      "sha256": "f69df7ee26e1a0a204f09c8fe77d3cec3b076196b65f5ab913593760ca83a073"
+    },
+    "memote/simulation_ready/memote_stderr.txt": {
+      "bytes": 1119,
+      "sha256": "cabb338ac38fb27d60bd69f7d010a443386f0218c9082bb764dd55d33c3bd7e0"
+    },
+    "memote/simulation_ready/memote_stdout.txt": {
+      "bytes": 3821584,
+      "sha256": "d43bb4fe61e70fe49ce921d87bf8c7a791bd39d1437c8486d9ae8d1d056ab1ad"
+    },
+    "memote/simulation_ready/run_metadata.json": {
+      "bytes": 1647,
+      "sha256": "7723ba6008d19a6496bfc6732d60c722796a007d4c768704d28b287ff36d8fe3"
+    },
+    "metabolic_tasks_full.tsv": {
+      "bytes": 34198,
+      "sha256": "f82dcd96674f3fe573ac16daa19a7b37a0fab4a6941c7d1f99266db4e53d4a92"
+    },
+    "metabolic_tasks_full_summary.json": {
+      "bytes": 1030,
+      "sha256": "ceb9f300996b859039de42a62ae6c5aa2487ac77bf256266705b18587c4b69e9"
+    },
+    "metabolic_tasks_high_confidence.tsv": {
+      "bytes": 19122,
+      "sha256": "3047a5fe120ea8ce8518605cd82435bcfb9da067ff632e9e7798fe3cc799a112"
+    },
+    "metabolic_tasks_high_confidence_summary.json": {
+      "bytes": 1054,
+      "sha256": "402ac1f3dff375d32fdcc4ec13337f1a4b8c90b11f67fb42cdcda72b39f40649"
+    },
+    "metabolic_tasks_simulation_ready.tsv": {
+      "bytes": 34617,
+      "sha256": "33a984af86efb7df18238ca4c817f1a519ebab8e657b1dd6da58d15036ea3a58"
+    },
+    "metabolic_tasks_simulation_ready_summary.json": {
+      "bytes": 1050,
+      "sha256": "3f27b70bf8dfe1d54782a62ca748c903327f96ec702423cbe55754da4b821a8f"
+    },
+    "metabolite_identity_ledger.tsv": {
+      "bytes": 2297,
+      "sha256": "4fb7a0dfdd637cf9d0d290bc5674b29c424f9798756498d81521987d2d0be81f"
+    },
+    "sbml_roundtrip_full.json": {
+      "bytes": 5264,
+      "sha256": "2aa807f6c5c92cb3f975b5ec9fb7c11f8a9afe1654ebe2775add8319885e5b84"
+    },
+    "sbml_roundtrip_high_confidence.json": {
+      "bytes": 5258,
+      "sha256": "3dff2926294439e6bfde17006c46de876b84f65ab5941ac244579086344f2a10"
+    },
+    "sbml_roundtrip_simulation_ready.json": {
+      "bytes": 5273,
+      "sha256": "b4087d8ade0452bc5da43925fda5a947d367aaa6b0b16f22e9b131813ef64c93"
+    },
+    "summary.json": {
+      "bytes": 1872,
+      "sha256": "33eb9b7cf7872c15b515c632ba065d5b6d444fce777a984de185fed9b7eb2400"
+    },
+    "v03_task_acceptance_matrix.tsv": {
+      "bytes": 88321,
+      "sha256": "c3e040d01566e98988d738246fe519a54e8a7c344c8987f8411a871ef49c64c3"
+    },
+    "v03_task_binding_snapshot.tsv": {
+      "bytes": 49515,
+      "sha256": "867d529b8dd0d42fa42c018f7d29cdc6e89c91b0821c3acd2d3d8c522f0d4ffe"
+    }
+  },
+  "restricted_omics_input": {
+    "path": "data/processed/hx308/v03/omics/metabolomics/wt48_kegg_feature_evidence.tsv",
+    "redistribution_status": "restricted_project_derived_data_not_committed",
+    "sha256": "1005385b5daa5fe13b11484d2ccb53605570655d8822e8d2ddfa5d613a353b1b"
+  },
+  "reviewed_identity_decisions": 2,
+  "roundtrip_status": {
+    "full": "PASS",
+    "high_confidence": "PASS",
+    "simulation_ready": "PASS"
+  },
+  "schema_version": "hx308-v0.3-omics-model-build-1",
+  "source_model_sha256": {
+    "full": "59c3095d2b8d7a5b5fe521afefdfa74bbcf0124c20ac81cec4f61a46fb19f3c3",
+    "high_confidence": "d15e4000b11cac80d43bcec00bbca5dfe956bad1323c9611e47afea4f6f1ae51",
+    "simulation_ready": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd"
+  },
+  "topology_policy": "no metabolite, reaction, bound, GPR, compartment, or objective change",
+  "transcriptomics_status": "reviewed_condition_evidence_tables_only"
+}

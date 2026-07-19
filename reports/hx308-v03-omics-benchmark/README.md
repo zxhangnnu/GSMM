@@ -1,35 +1,29 @@
 # HX-308 v0.3 omics benchmark
 
-This report freezes the v0.2 comparator before any v0.3 model change. The
-benchmark uses only exact KEGG compound identities from the owner-scoped A-group
-metabolomics derivative. The full compound-level mapping remains restricted
-under `data/processed/` and is not committed.
+This benchmark compares the immutable v0.2 model with the current v0.3
+wild-type 48 h omics candidate. The full compound-level mappings remain under
+`data/processed/` and are not committed.
 
-## v0.2 baseline
+## Simulation-ready comparison
 
-- Distinct KEGG compound candidates: 425
-- Simulation-ready exact matches: 200/425
-  (47.1%)
-- Best level-1 matches: 184/
-  298 (61.7%)
-- Best level-2 matches: 16/
-  126 (12.7%)
-- Simulation-ready MEMOTE: 0.913686685419
-- Required metabolic tasks: 17/
-  17 PASS
-- Operational energy-cycle screen: PASS
+| Gate | v0.2 | v0.3 candidate | Result |
+|---|---:|---:|---|
+| Exact KEGG identities | 200/425 | 202/425 | PASS |
+| Level-1 exact identities | 184/298 | 186/298 | PASS |
+| MEMOTE | 0.913686685419 | 0.913687992485 | PASS |
+| Required tasks | 17/17 | 17/17 | PASS |
+| Energy-cycle screen | PASS | PASS | PASS |
 
-## v0.3 non-regression gates
+## Interpretation
 
-The v0.3 simulation-ready model must keep MEMOTE at or above
-`0.913686685419`, retain all
-17 required task passes and the operational energy
-screen, and retain at least 200 exact KEGG identity
-matches. Better exact identity coverage is useful only when supported by a
-reviewed identity correction or addition; unmatched observations never authorize
-reaction gap filling. Relative peak intensity does not define direction,
-concentration, flux, compartment, or thermodynamic bounds.
+The candidate adds two reviewed KEGG identities to chemical entities already
+present in v0.2. Reactions, metabolites, bounds, GPRs, compartments, and the
+objective are unchanged. Relative peak intensity is not used as flux,
+direction, concentration, or thermodynamic evidence, and unmatched peaks do
+not authorize gap filling.
 
-RNA expression concordance will be added after standard counting and library
-QC. Until then this is a frozen v0.2 baseline, not evidence that v0.3 has already
-improved.
+Short-read transcriptomics passed the declared condition-evidence gate with QC
+caveats and is linked as soft gene/reaction expression support only. It does not
+close reactions or constrain bounds or fluxes. The long-read transcriptome can
+later refine gene models without changing this frozen short-read/metabolomics
+intake.

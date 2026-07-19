@@ -1,0 +1,216 @@
+scope	identifier	parameter	result	metric	score	title
+overall	memote_total_score		informational_not_sole_gate	0.509769353964	0.509769353964	MEMOTE total score
+section	consistency		informational_not_sole_gate	0.571428571429	0.571428571429	MEMOTE section score
+section	annotation_met		informational_not_sole_gate	0.665219611849	0.665219611849	MEMOTE section score
+section	annotation_rxn		informational_not_sole_gate	0.716666666667	0.716666666667	MEMOTE section score
+section	annotation_gene		informational_not_sole_gate	0	0	MEMOTE section score
+section	annotation_sbo		informational_not_sole_gate	0.454545454545	0.454545454545	MEMOTE section score
+test	test_absolute_extreme_coefficient_ratio		passed	0.0	1	Ratio Min/Max Non-Zero Coefficients
+test	test_biomass_consistency	BIOMASS_DNA_c	failed	1.0	0	Biomass Consistency
+test	test_biomass_consistency	BIOMASS_RNA_c	failed	1.0	0	Biomass Consistency
+test	test_biomass_consistency	BIOMASS_carb_c	failed	1.0	0	Biomass Consistency
+test	test_biomass_consistency	BIOMASS_ffa_c	passed	0.0	1	Biomass Consistency
+test	test_biomass_consistency	BIOMASS_pl_c	failed			Biomass Consistency
+test	test_biomass_consistency	BIOMASS_pro_c	failed			Biomass Consistency
+test	test_biomass_consistency	BIOMASS_um_c	failed	1.0	0	Biomass Consistency
+test	test_biomass_consistency	biomass	failed	1.0	0	Biomass Consistency
+test	test_biomass_default_production	BIOMASS_DNA_c	failed	1.0	0	Biomass Production In Default Medium
+test	test_biomass_default_production	BIOMASS_RNA_c	failed	1.0	0	Biomass Production In Default Medium
+test	test_biomass_default_production	BIOMASS_carb_c	failed	1.0	0	Biomass Production In Default Medium
+test	test_biomass_default_production	BIOMASS_ffa_c	failed	1.0	0	Biomass Production In Default Medium
+test	test_biomass_default_production	BIOMASS_pl_c	failed	1.0	0	Biomass Production In Default Medium
+test	test_biomass_default_production	BIOMASS_pro_c	failed	1.0	0	Biomass Production In Default Medium
+test	test_biomass_default_production	BIOMASS_um_c	failed	1.0	0	Biomass Production In Default Medium
+test	test_biomass_default_production	biomass	failed	1.0	0	Biomass Production In Default Medium
+test	test_biomass_open_production	BIOMASS_DNA_c	failed	1.0	0	Biomass Production In Complete Medium
+test	test_biomass_open_production	BIOMASS_RNA_c	failed	1.0	0	Biomass Production In Complete Medium
+test	test_biomass_open_production	BIOMASS_carb_c	failed	1.0	0	Biomass Production In Complete Medium
+test	test_biomass_open_production	BIOMASS_ffa_c	failed	1.0	0	Biomass Production In Complete Medium
+test	test_biomass_open_production	BIOMASS_pl_c	failed	1.0	0	Biomass Production In Complete Medium
+test	test_biomass_open_production	BIOMASS_pro_c	failed	1.0	0	Biomass Production In Complete Medium
+test	test_biomass_open_production	BIOMASS_um_c	failed	1.0	0	Biomass Production In Complete Medium
+test	test_biomass_open_production	biomass	failed	1.0	0	Biomass Production In Complete Medium
+test	test_biomass_precursors_default_production	BIOMASS_DNA_c	failed	1.0	0	Blocked Biomass Precursors In Default Medium
+test	test_biomass_precursors_default_production	BIOMASS_RNA_c	failed	1.0	0	Blocked Biomass Precursors In Default Medium
+test	test_biomass_precursors_default_production	BIOMASS_carb_c	failed	1.0	0	Blocked Biomass Precursors In Default Medium
+test	test_biomass_precursors_default_production	BIOMASS_ffa_c	failed	1.0	0	Blocked Biomass Precursors In Default Medium
+test	test_biomass_precursors_default_production	BIOMASS_pl_c	failed	1.0	0	Blocked Biomass Precursors In Default Medium
+test	test_biomass_precursors_default_production	BIOMASS_pro_c	failed	1.0	0	Blocked Biomass Precursors In Default Medium
+test	test_biomass_precursors_default_production	BIOMASS_um_c	failed	1.0	0	Blocked Biomass Precursors In Default Medium
+test	test_biomass_precursors_default_production	biomass	failed	1.0	0	Blocked Biomass Precursors In Default Medium
+test	test_biomass_precursors_open_production	BIOMASS_DNA_c	failed	1.0	0	Blocked Biomass Precursors In Complete Medium
+test	test_biomass_precursors_open_production	BIOMASS_RNA_c	failed	1.0	0	Blocked Biomass Precursors In Complete Medium
+test	test_biomass_precursors_open_production	BIOMASS_carb_c	failed	1.0	0	Blocked Biomass Precursors In Complete Medium
+test	test_biomass_precursors_open_production	BIOMASS_ffa_c	failed	1.0	0	Blocked Biomass Precursors In Complete Medium
+test	test_biomass_precursors_open_production	BIOMASS_pl_c	failed	1.0	0	Blocked Biomass Precursors In Complete Medium
+test	test_biomass_precursors_open_production	BIOMASS_pro_c	failed	1.0	0	Blocked Biomass Precursors In Complete Medium
+test	test_biomass_precursors_open_production	BIOMASS_um_c	failed	1.0	0	Blocked Biomass Precursors In Complete Medium
+test	test_biomass_precursors_open_production	biomass	failed	1.0	0	Blocked Biomass Precursors In Complete Medium
+test	test_biomass_presence		passed	0.0	1	Biomass Reactions Identified
+test	test_biomass_specific_sbo_presence		passed	0.0	1	Biomass Reactions SBO:0000629 Presence
+test	test_blocked_reactions		failed	1.0	0	Universally Blocked Reactions
+test	test_compartments_presence		passed	0.0	1	Total Compartments
+test	test_degrees_of_freedom		passed	0.0	1	Degrees Of Freedom
+test	test_demand_specific_sbo_presence		skipped	1.0	0	Demand Reaction SBO:0000628 Presence
+test	test_detect_energy_generating_cycles	MNXM10	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM121	passed	0.0	1	Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM12233	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM191	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM208	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM21	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM223	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM3	passed	0.0	1	Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM38	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM423	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM51	passed	0.0	1	Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM558	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM6	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM63	failed			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM7517	skipped			Erroneous Energy-generating Cycles
+test	test_detect_energy_generating_cycles	MNXM89557	skipped			Erroneous Energy-generating Cycles
+test	test_direct_metabolites_in_biomass	BIOMASS_DNA_c	failed	1.0	0	Ratio of Direct Metabolites in Biomass Reaction
+test	test_direct_metabolites_in_biomass	BIOMASS_RNA_c	failed	1.0	0	Ratio of Direct Metabolites in Biomass Reaction
+test	test_direct_metabolites_in_biomass	BIOMASS_carb_c	failed	1.0	0	Ratio of Direct Metabolites in Biomass Reaction
+test	test_direct_metabolites_in_biomass	BIOMASS_ffa_c	failed	1.0	0	Ratio of Direct Metabolites in Biomass Reaction
+test	test_direct_metabolites_in_biomass	BIOMASS_pl_c	failed	1.0	0	Ratio of Direct Metabolites in Biomass Reaction
+test	test_direct_metabolites_in_biomass	BIOMASS_pro_c	failed	1.0	0	Ratio of Direct Metabolites in Biomass Reaction
+test	test_direct_metabolites_in_biomass	BIOMASS_um_c	failed	1.0	0	Ratio of Direct Metabolites in Biomass Reaction
+test	test_direct_metabolites_in_biomass	biomass	failed	1.0	0	Ratio of Direct Metabolites in Biomass Reaction
+test	test_essential_precursors_not_in_biomass	BIOMASS_DNA_c	failed	7.25	-6.25	Number of Missing Essential Biomass Precursors
+test	test_essential_precursors_not_in_biomass	BIOMASS_RNA_c	failed	9.333333333333334	-8.33333333333	Number of Missing Essential Biomass Precursors
+test	test_essential_precursors_not_in_biomass	BIOMASS_carb_c	failed	17.0	-16	Number of Missing Essential Biomass Precursors
+test	test_essential_precursors_not_in_biomass	BIOMASS_ffa_c	failed	4.625	-3.625	Number of Missing Essential Biomass Precursors
+test	test_essential_precursors_not_in_biomass	BIOMASS_pl_c	failed	6.166666666666667	-5.16666666667	Number of Missing Essential Biomass Precursors
+test	test_essential_precursors_not_in_biomass	BIOMASS_pro_c	failed	1.619047619047619	-0.619047619048	Number of Missing Essential Biomass Precursors
+test	test_essential_precursors_not_in_biomass	BIOMASS_um_c	failed	12.333333333333334	-11.3333333333	Number of Missing Essential Biomass Precursors
+test	test_essential_precursors_not_in_biomass	biomass	failed	4.0	-3	Number of Missing Essential Biomass Precursors
+test	test_exchange_specific_sbo_presence		failed	0.0	1	Exchange Reaction SBO:0000627 Presence
+test	test_fast_growth_default	BIOMASS_DNA_c	failed	1.0	0	Unrealistic Growth Rate In Default Medium
+test	test_fast_growth_default	BIOMASS_RNA_c	failed	1.0	0	Unrealistic Growth Rate In Default Medium
+test	test_fast_growth_default	BIOMASS_carb_c	failed	1.0	0	Unrealistic Growth Rate In Default Medium
+test	test_fast_growth_default	BIOMASS_ffa_c	failed	1.0	0	Unrealistic Growth Rate In Default Medium
+test	test_fast_growth_default	BIOMASS_pl_c	failed	1.0	0	Unrealistic Growth Rate In Default Medium
+test	test_fast_growth_default	BIOMASS_pro_c	failed	1.0	0	Unrealistic Growth Rate In Default Medium
+test	test_fast_growth_default	BIOMASS_um_c	failed	1.0	0	Unrealistic Growth Rate In Default Medium
+test	test_fast_growth_default	biomass	failed	1.0	0	Unrealistic Growth Rate In Default Medium
+test	test_fbc_presence		passed	0.0	1	FBC enabled
+test	test_find_constrained_pure_metabolic_reactions		failed	1.0	0	Purely Metabolic Reactions with Constraints
+test	test_find_constrained_transport_reactions		failed	1.0	0	Transport Reactions with Constraints
+test	test_find_deadends		failed	0.30337078651685395	0.696629213483	Dead-end Metabolites
+test	test_find_disconnected		passed	0.0	1	Metabolite Connectivity
+test	test_find_duplicate_metabolites_in_compartments		passed	0.0	1	Duplicate Metabolites in Identical Compartments
+test	test_find_duplicate_reactions		passed	0.0	1	Duplicate Reactions
+test	test_find_medium_metabolites		failed	1.0	0	Medium Components
+test	test_find_metabolites_not_consumed_with_open_bounds		failed	0.9213483146067416	0.0786516853933	Metabolite Consumption In Complete Medium
+test	test_find_metabolites_not_produced_with_open_bounds		failed	0.9213483146067416	0.0786516853933	Metabolite Production In Complete Medium
+test	test_find_orphans		failed	0.5393258426966292	0.460674157303	Orphan Metabolites
+test	test_find_pure_metabolic_reactions		failed	0.0	1	Purely Metabolic Reactions
+test	test_find_reactions_unbounded_flux_default_condition		failed	1.0	0	Unbounded Flux In Default Medium
+test	test_find_reactions_with_identical_genes		passed	0.0	1	Reactions With Identical Genes
+test	test_find_reactions_with_partially_identical_annotations		passed	0.0	1	Reactions With Partially Identical Annotations
+test	test_find_reversible_oxygen_reactions		passed	1.0	0	Number of Reversible Oxygen-Containing Reactions
+test	test_find_stoichiometrically_balanced_cycles		passed	0.0	1	Stoichiometrically Balanced Cycles
+test	test_find_transport_reactions		failed	0.0	1	Transport Reactions
+test	test_find_unique_metabolites		failed	1.0	0	Unique Metabolites
+test	test_gam_in_biomass	BIOMASS_DNA_c	failed	1.0	0	Growth-associated Maintenance in Biomass Reaction
+test	test_gam_in_biomass	BIOMASS_RNA_c	failed	1.0	0	Growth-associated Maintenance in Biomass Reaction
+test	test_gam_in_biomass	BIOMASS_carb_c	failed	1.0	0	Growth-associated Maintenance in Biomass Reaction
+test	test_gam_in_biomass	BIOMASS_ffa_c	failed	1.0	0	Growth-associated Maintenance in Biomass Reaction
+test	test_gam_in_biomass	BIOMASS_pl_c	failed	1.0	0	Growth-associated Maintenance in Biomass Reaction
+test	test_gam_in_biomass	BIOMASS_pro_c	passed	0.0	1	Growth-associated Maintenance in Biomass Reaction
+test	test_gam_in_biomass	BIOMASS_um_c	failed	1.0	0	Growth-associated Maintenance in Biomass Reaction
+test	test_gam_in_biomass	biomass	failed	1.0	0	Growth-associated Maintenance in Biomass Reaction
+test	test_gene_essentiality_from_data_qualitative	NOTSET	skipped			Gene Essentiality Prediction
+test	test_gene_product_annotation_overview	asap	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_overview	ccds	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_overview	ecogene	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_overview	hprd	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_overview	kegg.genes	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_overview	ncbigene	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_overview	ncbigi	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_overview	ncbiprotein	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_overview	refseq	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_overview	uniprot	failed			Gene Annotations Per Database
+test	test_gene_product_annotation_presence		failed	1.0	0	Presence of Gene Annotation
+test	test_gene_product_annotation_wrong_ids	asap	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_product_annotation_wrong_ids	ccds	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_product_annotation_wrong_ids	ecogene	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_product_annotation_wrong_ids	hprd	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_product_annotation_wrong_ids	kegg.genes	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_product_annotation_wrong_ids	ncbigene	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_product_annotation_wrong_ids	ncbigi	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_product_annotation_wrong_ids	ncbiprotein	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_product_annotation_wrong_ids	refseq	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_product_annotation_wrong_ids	uniprot	failed	1.0	0	Gene Annotation Conformity Per Database
+test	test_gene_protein_reaction_rule_presence		failed	0.5333333333333333	0.466666666667	Reactions without GPR
+test	test_gene_sbo_presence		skipped	1.0	0	Gene General SBO Presence
+test	test_gene_specific_sbo_presence		skipped	1.0	0	Gene SBO:0000243 Presence
+test	test_genes_presence		failed	1.0	0	Total Genes
+test	test_growth_from_data_qualitative	NOTSET	skipped			Growth Prediction
+test	test_inconsistent_min_stoichiometry		passed	0	1	Minimal Inconsistent Net Stoichiometries
+test	test_matrix_rank		passed	1.0	0	Rank
+test	test_metabolic_coverage		failed	1.0	0	Metabolic Coverage
+test	test_metabolic_reaction_specific_sbo_presence		skipped	1.0	0	Metabolic Reaction SBO:0000176 Presence
+test	test_metabolite_annotation_overview	bigg.metabolite	failed	0.06741573033707865	0.932584269663	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	biocyc	failed	0.11235955056179775	0.887640449438	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	chebi	failed	0.10112359550561797	0.898876404494	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	hmdb	failed	0.6292134831460674	0.370786516854	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	inchi	failed	0.6067415730337079	0.393258426966	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	inchikey	failed	0.5955056179775281	0.404494382022	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	kegg.compound	failed	0.10112359550561797	0.898876404494	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	metanetx.chemical	failed	0.0449438202247191	0.955056179775	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	pubchem.compound	failed	0.5955056179775281	0.404494382022	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	reactome	failed	0.7865168539325843	0.213483146067	Metabolite Annotations Per Database
+test	test_metabolite_annotation_overview	seed.compound	failed	0.0898876404494382	0.910112359551	Metabolite Annotations Per Database
+test	test_metabolite_annotation_presence		passed	0.0	1	Presence of Metabolite Annotation
+test	test_metabolite_annotation_wrong_ids	bigg.metabolite	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	biocyc	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	chebi	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	hmdb	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	inchi	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	inchikey	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	kegg.compound	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	metanetx.chemical	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	pubchem.compound	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	reactome	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_annotation_wrong_ids	seed.compound	passed	0.0	1	Metabolite Annotation Conformity Per Database
+test	test_metabolite_id_namespace_consistency		failed	1.0	0	Uniform Metabolite Identifier Namespace
+test	test_metabolite_sbo_presence		failed	0.0	1	Metabolite General SBO Presence
+test	test_metabolite_specific_sbo_presence		failed	0.0	1	Metabolite SBO:0000247 Presence
+test	test_metabolites_charge_presence		passed	0.0	1	Metabolites without Charge
+test	test_metabolites_formula_presence		failed	0.0898876404494382	0.910112359551	Metabolites without Formula
+test	test_metabolites_presence		passed	1.0	0	Total Metabolites
+test	test_model_id_presence		passed	0.0	1	Model Identifier
+test	test_ngam_presence		failed	1.0	0	Non-Growth Associated Maintenance Reaction
+test	test_number_independent_conservation_relations		passed	0.8314606741573034	0.168539325843	Independent Conservation Relations
+test	test_protein_complex_presence		failed	0.0	1	Enzyme Complexes
+test	test_reaction_annotation_overview	bigg.reaction	failed	0.5333333333333333	0.466666666667	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	biocyc	failed	0.8	0.2	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	brenda	failed	1.0	0	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	ec-code	failed	1.0	0	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	kegg.reaction	failed	1.0	0	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	metanetx.reaction	failed	0.5333333333333333	0.466666666667	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	reactome	failed	0.8	0.2	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	rhea	failed	0.8	0.2	Reaction Annotations Per Database
+test	test_reaction_annotation_overview	seed.reaction	failed	0.7333333333333333	0.266666666667	Reaction Annotations Per Database
+test	test_reaction_annotation_presence		passed	0.0	1	Presence of Reaction Annotation
+test	test_reaction_annotation_wrong_ids	bigg.reaction	passed	0.0	1	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	biocyc	passed	0.0	1	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	brenda	failed	1.0	0	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	ec-code	failed	1.0	0	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	kegg.reaction	failed	1.0	0	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	metanetx.reaction	passed	0.0	1	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	reactome	passed	0.0	1	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	rhea	passed	0.0	1	Reaction Annotation Conformity Per Database
+test	test_reaction_annotation_wrong_ids	seed.reaction	passed	0.0	1	Reaction Annotation Conformity Per Database
+test	test_reaction_charge_balance		failed	1.0	0	Charge Balance
+test	test_reaction_id_namespace_consistency		passed	0.0	1	Uniform Reaction Identifier Namespace
+test	test_reaction_mass_balance		failed	1.0	0	Mass Balance
+test	test_reaction_sbo_presence		failed	0.0	1	Reaction General SBO Presence
+test	test_reactions_presence		passed	1.0	0	Total Reactions
+test	test_sbml_level		passed	0.0	1	SBML Level and Version
+test	test_sink_specific_sbo_presence		skipped	1.0	0	Sink Reactions SBO:0000632 Presence
+test	test_stoichiometric_consistency		passed	0.0	1	Stoichiometric Consistency
+test	test_transport_reaction_gpr_presence		failed	1.0	0	Fraction of Transport Reactions without GPR
+test	test_transport_reaction_specific_sbo_presence		skipped	1.0	0	Transport Reaction SBO:0000185 Presence
+test	test_unconserved_metabolites		passed	0	1	Unconserved Metabolites

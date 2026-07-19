@@ -1,0 +1,67 @@
+{
+  "condition": "wild_type_48h",
+  "differential_expression_status": "not_applicable_single_condition_no_control",
+  "inputs": {
+    "model_sha256": "b62bbeadb825c5870346dd025f5a017394c7a3c275d9189d0a2a4f4dd95f8410",
+    "rna_qc_summary_sha256": "0a6b49cd69870073356d4a4caab8bf0381a736b8be8b6386fe4fc3d63f7ffd4c",
+    "tpm_matrix_sha256": "717ac950dfa05de4f46ad5e4f6d9f319bc2a0894e253b2efad732ed19574c0d6"
+  },
+  "integration_policy": {
+    "gpr_proxy": "AND=min, OR=max",
+    "interpretation": "transcript abundance is soft support, not enzyme activity or flux",
+    "low_expression_policy": "never delete or close a reaction from one condition and two untyped parallel samples",
+    "model_change": "none; evidence tables are linked without changing topology, GPRs, or bounds"
+  },
+  "model_gene_count": 1648,
+  "model_gene_detection": {
+    "both_samples_tpm_ge_0_1": 1630,
+    "both_samples_tpm_ge_1": 1594
+  },
+  "model_gene_mapping_fraction": 1.0,
+  "model_genes_quantified": 1648,
+  "model_path": "models/hx308/stage1/v0.3/iHX308-GEM-v0.3-simulation-ready.xml",
+  "model_reactions": {
+    "all_gpr_genes_quantified": 2116,
+    "supported_both_tpm_ge_0_1": 2113,
+    "supported_both_tpm_ge_1": 2110,
+    "total": 3015,
+    "with_gpr": 2116
+  },
+  "pufa_system_gene_support": {
+    "A1117": {
+      "detected_both_tpm_ge_0_1": true,
+      "detected_both_tpm_ge_1": true,
+      "quantified": true
+    },
+    "A1592": {
+      "detected_both_tpm_ge_0_1": true,
+      "detected_both_tpm_ge_1": true,
+      "quantified": true
+    },
+    "A1593": {
+      "detected_both_tpm_ge_0_1": true,
+      "detected_both_tpm_ge_1": true,
+      "quantified": true
+    },
+    "A4585": {
+      "detected_both_tpm_ge_0_1": true,
+      "detected_both_tpm_ge_1": true,
+      "quantified": true
+    }
+  },
+  "quantified_reference_gene_count": 9326,
+  "replicate_interpretation": "parallel samples; biological versus technical replicate status is not independently documented",
+  "restricted_outputs": {
+    "gene_evidence": "data/processed/hx308/v03/omics/model_expression_evidence/model_gene_expression_evidence.tsv",
+    "gene_evidence_sha256": "6711135c6ffc7550971393fe98b90c8b832e5a486adcc551eb4d264f92796bbe",
+    "reaction_evidence": "data/processed/hx308/v03/omics/model_expression_evidence/model_reaction_expression_evidence.tsv",
+    "reaction_evidence_sha256": "2927250e28952626712ccfbe5f306e0b74a094ed840148769d3daa5c28ed60cb",
+    "redistribution_status": "restricted_project_derived_data_not_committed"
+  },
+  "sample_ids": [
+    "HX308_WT_48H_R2",
+    "HX308_WT_48H_R3"
+  ],
+  "schema_version": "hx308-v0.3-expression-evidence-1",
+  "status": "PASS"
+}

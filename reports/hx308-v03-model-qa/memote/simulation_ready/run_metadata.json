@@ -1,0 +1,34 @@
+{
+  "model_path": "/data/p232701007/projectsAgents/research/GSMM-fermentation-medium/models/hx308/stage1/v0.3/iHX308-GEM-v0.3-simulation-ready.xml",
+  "model_sha256": "b62bbeadb825c5870346dd025f5a017394c7a3c275d9189d0a2a4f4dd95f8410",
+  "baseline_only": false,
+  "acceptance_scope": "candidate_model_qa",
+  "command_argv": [
+    "/data/p232701007/projectsAgents/research/GSMM/.venv/modeling/bin/memote",
+    "run",
+    "--ignore-git",
+    "--filename",
+    "/data/p232701007/projectsAgents/research/GSMM-fermentation-medium/reports/hx308-v03-model-qa/memote/simulation_ready/memote.json.gz",
+    "--solver",
+    "glpk",
+    "--solver-timeout",
+    "10",
+    "/data/p232701007/projectsAgents/research/GSMM-fermentation-medium/models/hx308/stage1/v0.3/iHX308-GEM-v0.3-simulation-ready.xml"
+  ],
+  "exit_code": 0,
+  "versions": {
+    "memote": "0.17.0",
+    "cobra": "0.31.1",
+    "python": "3.12.13"
+  },
+  "memote_total_score": 0.9136879924853742,
+  "gate_interpretation": "informational; never sufficient without SBML, chemistry, energy, GPR and metabolic-task gates",
+  "artifacts": {
+    "memote.json.gz": "2078758741dc6928299452b4e42989331d2441e472af2f3ddef6dc0e3cf710b3",
+    "memote.scored.json.gz": "a44ae3c1727901bf0bec3edadd1394717f2897483ef8563bfcadce657e8f20c1",
+    "memote.html": "48183d2592ef850febe26627469931ebd8eeb57fca6ed06794ab04536a8e5065",
+    "memote_scorecard.tsv": "f69df7ee26e1a0a204f09c8fe77d3cec3b076196b65f5ab913593760ca83a073",
+    "memote_stdout.txt": "d43bb4fe61e70fe49ce921d87bf8c7a791bd39d1437c8486d9ae8d1d056ab1ad",
+    "memote_stderr.txt": "cabb338ac38fb27d60bd69f7d010a443386f0218c9082bb764dd55d33c3bd7e0"
+  }
+}
