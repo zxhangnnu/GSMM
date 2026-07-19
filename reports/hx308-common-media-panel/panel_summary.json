@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "run_status": "COMPLETED_WITH_DECLARED_LIMITATIONS",
+  "model_id": "iHX308-GEM-v0.2-simulation-ready",
+  "model_path": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
+  "model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
+  "config_sha256": "81471f70754592326ede4972f1f79fbbcc90ae81512f897a9be877959e6e08fb",
+  "source_registry_path": "references/common-media-panel-sources.tsv",
+  "source_registry_sha256": "fd2c344b57fe6a497fdce3cb4f6b6aea33f80cbba9128f865f1460c217eb99a5",
+  "biomass_reaction_id": "biomass",
+  "growth_threshold": 1e-07,
+  "medium_count": 31,
+  "variant_count": 4,
+  "prediction_count": 124,
+  "reference_medium_id": "HX308_seed_v2",
+  "reference_biomass_flux_model_units": 0.5662252,
+  "status_counts": {
+    "aerobic:growth": 29,
+    "aerobic:no_growth": 2,
+    "anoxic:no_growth": 31,
+    "carbon_free:no_growth": 31,
+    "nitrogen_free:no_growth": 31
+  },
+  "light_input_exchange_present": false,
+  "interpretation": "Biomass fluxes are unit-consistent model screening values under finite assumed uptake caps. They are not measured specific growth rates (h^-1), yields or titers.",
+  "complex_medium_policy": "Undefined digests/extracts/infusions are bounded amino-acid, vitamin and ion proxies; predictions are lower-confidence than exact chemically defined mappings.",
+  "negative_control_policy": "Carbon-free and nitrogen-free controls close every enabled uptake whose boundary formula contains C or N, respectively.",
+  "software": {
+    "python": "3.12.13",
+    "cobra": "0.31.1",
+    "solver": "optlang.glpk_interface"
+  }
+}

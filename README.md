@@ -28,20 +28,18 @@
 
 ## 当前状态
 
-HX-308 二代基因组及 9,326 个蛋白的 KOfam、eggNOG、Swiss-Prot、InterPro、WoLF PSORT 和 TMbed 全量证据层已经完成。按照 Nature Protocol 的“基因组注释 → 生化数据库 → 高召回草图 → 人工审校”顺序，当前同步生成三个不混淆的 Stage 1 工件：全面重建草图、关闭高风险反应后的 simulation-ready 草图，以及高置信人工审校子集。
+iHX308 v0.2 已完成内部技术构建。Full GENRE 含 4,073 reactions/3,659 metabolites；simulation-ready GEM 含 3,015 reactions/2,576 metabolites/1,648 genes，并通过 17/17 隔离代谢任务、无底物能量循环、SBML round-trip 和网络不变量检查。其 MEMOTE 0.17.0 分数为 `0.913686685419`，相同版本下高于 iVS1191 的 `0.901243475014`。
 
-Stage 1.1 已把全面 GENRE 与 simulation-ready GEM 真正分层。化学修复后的 full GENRE 含 4,046 reactions/3,646 metabolites，保留全部候选及逐反应决定；simulation-ready GEM 含 2,988 reactions/2,553 metabolites，只保留已接纳的正式网络。两者均有 1,650 HX genes/2,126 GPR reactions，simulation-ready 中 2,750 条反应有非零默认 bounds，238 条已接纳反应按条件保持关闭。原来的 1,058 条 repair-disabled 反应全部得到唯一裁决：首批确定性标准化 5 条，`ACALD` 识别为标准化后的活跃化学重复，剩余 1,052 条继续留在 full GENRE 修复队列，不再作为正式 simulation-ready/MEMOTE 输入。1,650-gene 正式酶目录中 1,021 个基因暂可进入下一阶段酶参数化，629 个因基因模型、分子量、复合体或定位冲突暂缓。OrthoFinder 和 DeepECtransformer 官方同源 fallback 已作为增量证据实际运行；未执行的工具不写成结果。
+公开仓库发布可复用的 [标准 benchmark 代码与聚合结果](reports/hx308-v02-standard-benchmark/README.md)、[31 种培养基筛选](reports/hx308-common-media-panel/README.md)、配置、来源登记和固定环境。DHA/EPA 等数值是有限 uptake bounds 下的理论通量，不是实测滴度、生长速率或发酵产量。
 
-两个 Stage 1.1 模型、JSON 互操作格式、完整模型参数、逐反应裁决、数据库交叉核对表、QA 摘要及重建命令统一发布在 [`models/hx308/stage1/v0.1/`](models/hx308/stage1/v0.1/README.md)。
-
-常用 `HX308_seed_v2` 种子培养基作为当前默认生理验证条件；17 项任务仍为 10 PASS、0 FAIL、7 NOT_CONFIGURED，种子培养基生长、DHA/EPA 可达性及无底物能量/还原力负对照均未回归。Stage 1.1 simulation-ready 草图在 MEMOTE 0.17.0 中得分 0.895874（模型 SHA-256 `45b1161c…e51b`；89 passed/118 failed/11 skipped），较旧 alias 模型的 0.708706 明显提高；stoichiometric-consistency 与 charge-balance 已通过，consistency section 为 0.953460，仍有 7 条活跃反应未通过 MEMOTE mass-balance。7 个未配置自定义任务、实测 biomass、TAG/DPA、代表性脂肪酸合成、两区室 β-氧化和净脂肪酸降解仍使总门禁保持 INCOMPLETE，因此当前模型仍是可审计草图，不是已验收发布版。脂质/PUFA 是强制专项审校模块，但不是模型范围边界。
+v0.2 canonical 模型载荷暂不公开：当前重建包含来自不允许再分发改编内容的参考模型脚手架。公开记录保留模型规模、精确 SHA-256 和验收结论，使拥有合法本地副本的人能够复现 benchmark，但不发布 SBML/JSON/MAT、逐实体 crosswalk、受限定位工具输出、序列或许可证信息。边界见 [公开发布说明](docs/releases/ihx308-v0.2-public-release.md) 和 [模型发布记录](models/hx308/stage1/v0.2-public/README.md)。这项限制与文件大小无关，私有 canonical 模型没有为 10 MiB 阈值删减任何科学信息。
 
 ## 协作原则
 
-- GitHub 仓库在项目完成并通过公开发布审查前保持私有。
+- GitHub 公开树只保存通过公开发布审查且许可允许再分发的内容。
 - `main` 只保存双方验收通过的内容；禁止直接提交或直接推送。
-- 每项独立修改使用独立分支；每次提交前必须由独立子智能体复核差异、验证结果和提交备注。
-- 子智能体通过后可以提交和创建 PR，但只有项目所有者能够决定分支是否最终合并。
+- 每项独立修改使用独立分支；影响模型、数据、代码、科学结论、协议、治理或发布的重大提交必须由独立子智能体复核，小型非实质修正通过自动范围检查后可直接提交。
+- 重大提交通过子智能体审查后可以提交和创建 PR；所有分支合并前仍需独立累计验收，且只有项目所有者能够决定是否最终合并。
 - 研究数据、模型参数和结论必须保留来源、处理方式及验证证据。
 
 详细流程见 [CONTRIBUTING.md](CONTRIBUTING.md)、[版本控制规范](docs/governance/version-control.md) 和 [Loop Engineering 工作流](docs/governance/loop-engineering.md)。

@@ -6,6 +6,9 @@
 
 ### Added
 
+- 增加 iHX308 v0.2 公开发布子集：公开标准 benchmark、31 培养基面板、聚合结果、固定 CPU 环境、引用和双许可边界；以 SHA-256 绑定完整私有 canonical 模型，但不上传 SBML/JSON/MAT、逐实体 crosswalk、逐基因/GPR/反应决定配置、受限定位输出、序列、许可证或本地路径。因 iVS1191/iCS1079 的 CC BY-NC-ND 记录不允许再分发改编内容，v0.1 旧模型载荷、详细逐实体报告及依赖这些私有工件的测试从当前公开树移除；既有远端历史仍需单独获批后重写清理。
+- 将提交门禁改为 `routine`/`major` 风险分级：小型非实质文字修正通过自动范围检查，影响代码、模型、数据、结论、协议、治理或发布的提交继续执行独立子智能体审查，所有分支合并前仍须累计验收。
+- 移除仓库自定义 10 MiB 拒绝门禁与 SBML 强制 Git LFS 规则；模型精度和证据分辨率不因文件大小降低，是否公开由许可、敏感性、可重建性和托管平台实际限制决定。
 - 增加与 `main` 分支保护同名的 GitHub Actions 检查，验证 PR/push 提交的 Conventional Commit 字段、独立审查 tree/message 绑定、diff hygiene、敏感路径、大文件和 Git LFS pointer，避免缺失状态检查永久阻塞受审查 PR。
 - 将 Stage 1.1 的 full GENRE 与 simulation-ready GEM 及 JSON、逐反应/代谢物/基因完整参数、1,058 行反应裁决、MNXref/任务/MEMOTE 表格、QA 摘要和可复现步骤统一冻结到 `models/hx308/stage1/v0.1/`，并生成逐文件 SHA-256 manifest；旧 Stage 1.0 根目录模型保留为历史快照。
 - 初始化 GSMM 研究与代码项目目录。

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use the public iHX308 workflow or benchmark results, please cite this repository and the source methods listed in the registries."
+title: "iHX308: auditable reconstruction and benchmarking workflow for an HX-308 genome-scale metabolic model"
+type: software
+version: "0.2.0-public"
+date-released: 2026-07-19
+authors:
+  - family-names: "GSMM contributors"
+repository-code: "https://github.com/zxhangnnu/GSMM"
+license: MIT
+keywords:
+  - genome-scale metabolic model
+  - Schizochytrium
+  - DHA
+  - EPA
+  - COBRApy

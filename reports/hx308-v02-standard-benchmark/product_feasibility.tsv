@@ -1,0 +1,7 @@
+product_id	target_type	target_id	growth_solver_status	maximum_growth	product_solver_status	maximum_product_flux	theoretical_carbon_yield	experimentally_calibrated
+DHA	exchange	EX_c2263_e	optimal	0.2483444	optimal	2.0100503	0.7370184	false
+EPA	exchange	EX_c2053_e	optimal	0.2483444	optimal	2.2038567	0.7346189	false
+DPA_n6	metabolite	c225(6)[c]	optimal	0.2483444	optimal	1.9851117	0.7278743	false
+TAG	metabolite	tagly[c]	optimal	0.2483444	optimal	0.7460195		false
+squalene	metabolite	sql[c]	optimal	0.2483444	optimal	1.322314	0.661157	false
+cholesterol	metabolite	chtrol[c]	optimal	0.2483444	optimal	1.1940299	0.5373134	false

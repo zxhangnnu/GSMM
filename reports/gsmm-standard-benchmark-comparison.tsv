@@ -1,0 +1,2 @@
+model_id	model_sha256	run_status	reactions	metabolites	genes	internal_gpr_coverage	metabolite_formula_coverage	metabolite_charge_coverage	baseline_growth	open_exchange_blocked_reactions	strict_essential_genes	strict_essential_reactions	synthetic_lethal_pairs	dha_max_flux	epa_max_flux	tag_max_flux	experimental_validation_status
+iHX308-GEM-v0.2-simulation-ready	a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd	COMPLETED_WITH_DECLARED_LIMITATIONS	3015	2576	1648	0.8265625	0.9937888	1.0	0.2483444	1007	42	234	33	2.0100503	2.2038567	0.7460195	NOT_AVAILABLE

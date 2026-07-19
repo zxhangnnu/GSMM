@@ -1,0 +1,5 @@
+condition_id	task_id	solver_status	growth_flux	growth_positive	interpretation
+HX308_GPYS_GLC50	GROWTH_HX308_GPYS_GLC50	optimal	0.2856325	true	complex-medium connectivity proxy; not a quantitative growth-rate fit
+HX308_SD_GLC40	GROWTH_HX308_SD_GLC40	optimal	0.2483444	true	defined-core connectivity proxy used for normalized perturbation analyses
+HX308_YPD_GLC20	GROWTH_HX308_YPD_GLC20	optimal	0.2856325	true	complex-medium connectivity proxy; not a quantitative growth-rate fit
+HX308_seed_v2	GROWTH_HX308_SEED_V2	optimal	0.5662252	true	finite connectivity-smoke bounds; not measured uptake rates

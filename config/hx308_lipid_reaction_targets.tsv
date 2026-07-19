@@ -1,7 +1,0 @@
-target_id	pathway_scope	representation_policy	automatic_equation_policy	required_evidence
-PUFA_PKS_ORFABC	ORF-A/B/C PUFA synthase/PKS	keep one overall lumped candidate plus module-level partial gene evidence	no automatic equation when a balanced DHA/EPA overall reaction is absent	ORF-A/B/C identity, domains, ACP loading, product profile, atom/charge balance
-TYPE_I_FAS	type I fatty acid synthase	represent iterative modules separately from net palmitate/stearate synthesis	only accept curated balanced chemistry	KS/AT/KR/DH/ER/ACP domains, compartment, chain termination
-ELONGASE_DESATURASE	elongase and desaturase network	discrete chain-specific reactions	no generic fatty-acid pool substitution	substrate chain, double-bond position, electron donor, localization
-TAG_PHOSPHOLIPID	TAG and phospholipid synthesis	discrete backbone/acyl-chain reactions compatible with later SLIMEr layer	no sn-position or species resolution beyond measurements	EC/KO, lipid class, acyl donor, ER/lipid-droplet localization
-LIPOLYSIS	TAG/phospholipid lipolysis	discrete hydrolysis/re-esterification candidates	no substrate assignment from generic lipase name alone	catalytic family, substrate class, localization, phenotype
-BETA_OXIDATION	mitochondrial and peroxisomal beta oxidation	compartment-specific cycle and transport reactions	no merging of organelles	acyl-CoA oxidase/dehydrogenase, hydratase, dehydrogenase, thiolase, carnitine/ABC transport, localization
