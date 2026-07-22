@@ -35,6 +35,7 @@ def main() -> int:
         / "reports/hx308-ecgsmm-v04-provisional/geckopy_compatibility.json",
     )
     parser.add_argument("--expected-canonical-objective", type=float, required=True)
+    parser.add_argument("--expected-protein-count", type=int, required=True)
     args = parser.parse_args()
 
     model_path = Path(args.model)
@@ -86,7 +87,7 @@ def main() -> int:
     }
     report["status"] = (
         "PASS"
-        if report["counts"]["proteins"] == 1480
+        if report["counts"]["proteins"] == args.expected_protein_count
         and aligned_flux.status == "optimal"
         and aligned_protein.status == "optimal"
         and report["aligned_explicit_draw_semantics"]["absolute_difference"]

@@ -115,6 +115,33 @@ def _list_annotation(value: object) -> tuple[str, ...]:
     return (str(value),)
 
 
+def _normalise_branch_genes(value: object) -> tuple[str, ...]:
+    if isinstance(value, str):
+        genes = value.split(";")
+    elif isinstance(value, Iterable):
+        genes = [str(gene) for gene in value]
+    else:
+        genes = [str(value)]
+    return tuple(sorted(gene.strip() for gene in genes if gene.strip()))
+
+
+def _ml_consensus_branch_index(
+    ml_consensus: Mapping[str, Mapping[str, str]] | None,
+) -> dict[tuple[str, str, tuple[str, ...]], Mapping[str, str]]:
+    indexed: dict[tuple[str, str, tuple[str, ...]], Mapping[str, str]] = {}
+    for row in (ml_consensus or {}).values():
+        genes = _normalise_branch_genes(row.get("genes", ""))
+        reaction_id = str(row.get("base_reaction_id", ""))
+        direction = str(row.get("direction", ""))
+        if not genes or not reaction_id or not direction:
+            continue
+        key = (reaction_id, direction, genes)
+        if key in indexed:
+            raise ValueError(f"Duplicate ML consensus branch key: {key}")
+        indexed[key] = row
+    return indexed
+
+
 def _substrate_names(reaction: cobra.Reaction, direction: str) -> tuple[str, ...]:
     sign = -1 if direction == "forward" else 1
     return tuple(
@@ -162,6 +189,15 @@ def prepare_parameters(
     readiness_rows: list[dict[str, object]] = []
     candidate_rows: list[dict[str, object]] = []
     applicable_sbo = {"SBO:0000176", "SBO:0000185"}
+    branch_policy = str(
+        config.get("gpr_branch_policy", "legacy_drop_blocked_readiness_branches")
+    )
+    if branch_policy not in {
+        "legacy_drop_blocked_readiness_branches",
+        "retain_all_accepted_branches",
+    }:
+        raise ValueError(f"Unsupported gpr_branch_policy: {branch_policy}")
+    ml_by_branch = _ml_consensus_branch_index(ml_consensus)
 
     for reaction in model.reactions:
         if not reaction.gene_reaction_rule or reaction.annotation.get("sbo") not in applicable_sbo:
@@ -196,23 +232,77 @@ def prepare_parameters(
                 }
             )
             continue
-        usable = []
-        blocked = []
-        for branch in branches:
-            unavailable = [
-                gene
+        missing_sequence_branches = [
+            (branch, [gene for gene in branch if gene not in proteins])
+            for branch in branches
+            if any(gene not in proteins for gene in branch)
+        ]
+        blocked_readiness_branches = [
+            (
+                branch,
+                [
+                    gene
+                    for gene in branch
+                    if gene in proteins and proteins[gene].readiness == "blocked"
+                ],
+            )
+            for branch in branches
+            if any(
+                gene in proteins and proteins[gene].readiness == "blocked"
                 for gene in branch
-                if gene not in proteins or proteins[gene].readiness == "blocked"
-            ]
-            if unavailable:
-                blocked.append((branch, unavailable))
-            else:
-                usable.append(branch)
-        status = "ready" if usable and all(
-            proteins[gene].readiness == "ready" for branch in usable for gene in branch
-        ) else "provisional"
-        if not usable:
-            status = "blocked"
+            )
+        ]
+        if branch_policy == "retain_all_accepted_branches":
+            # Partial GPR pruning changes genetic redundancy. If a sequence is
+            # genuinely unavailable, retain the complete conventional reaction
+            # instead of constructing an incomplete enzyme-constrained variant.
+            usable = [] if missing_sequence_branches else list(branches)
+            blocked = missing_sequence_branches
+            status = (
+                "blocked"
+                if not usable
+                else "ready"
+                if all(
+                    proteins[gene].readiness == "ready"
+                    for branch in usable
+                    for gene in branch
+                )
+                else "provisional"
+            )
+            reason = (
+                "whole_reaction_retained_missing_sequence_no_partial_gpr_pruning"
+                if not usable
+                else (
+                    f"all_gpr_branches_retained={len(usable)};"
+                    f"provisional_readiness_branches={len(blocked_readiness_branches)};"
+                    "missing_sequence_branches=0"
+                )
+            )
+        else:
+            usable = []
+            blocked = []
+            for branch in branches:
+                unavailable = [
+                    gene
+                    for gene in branch
+                    if gene not in proteins or proteins[gene].readiness == "blocked"
+                ]
+                if unavailable:
+                    blocked.append((branch, unavailable))
+                else:
+                    usable.append(branch)
+            status = "ready" if usable and all(
+                proteins[gene].readiness == "ready"
+                for branch in usable
+                for gene in branch
+            ) else "provisional"
+            if not usable:
+                status = "blocked"
+            reason = (
+                "all_GPR_branches_blocked"
+                if not usable
+                else f"usable_branches={len(usable)};blocked_branches={len(blocked)}"
+            )
         readiness_rows.append(
             {
                 "reaction_id": reaction.id,
@@ -220,11 +310,7 @@ def prepare_parameters(
                 if reaction.annotation.get("sbo") == "SBO:0000185"
                 else "enzymatic",
                 "parameterisation_status": status,
-                "reason": (
-                    "all_GPR_branches_blocked"
-                    if not usable
-                    else f"usable_branches={len(usable)};blocked_branches={len(blocked)}"
-                ),
+                "reason": reason,
             }
         )
         for direction, allowed in (
@@ -251,7 +337,19 @@ def prepare_parameters(
                 selected_source = selection.source_category
                 selected_rule = selection.selection_rule
                 selected_count = selection.candidate_count
-                override = (ml_consensus or {}).get(prediction_id)
+                override = ml_by_branch.get((reaction.id, direction, tuple(branch)))
+                if (
+                    override is None
+                    and branch_policy == "legacy_drop_blocked_readiness_branches"
+                ):
+                    indexed_override = (ml_consensus or {}).get(prediction_id)
+                    indexed_genes = _normalise_branch_genes(
+                        (indexed_override or {}).get("genes", "")
+                    )
+                    if indexed_override is not None and (
+                        not indexed_genes or indexed_genes == tuple(branch)
+                    ):
+                        override = indexed_override
                 if (
                     selection.source_category == "provisional_biochemical_default"
                     and override is not None
@@ -290,6 +388,101 @@ def prepare_parameters(
                     )
                 )
     return parameters, readiness_rows, candidate_rows
+
+
+def gpr_branch_retention_rows(
+    model: cobra.Model,
+    proteins: Mapping[str, ProteinParameter],
+    config: Mapping[str, object],
+) -> list[dict[str, object]]:
+    """Describe whether every accepted base-model GPR branch is retained.
+
+    Readiness is parameter provenance, not evidence that an annotated isozyme is
+    biologically absent.  The preservation policy therefore keeps provisional
+    branches whenever sequence-derived molecular weight is available.  If any
+    branch lacks sequence, the complete conventional reaction is retained so a
+    partial split cannot alter the Boolean gene-deletion semantics.
+    """
+
+    policy = str(
+        config.get("gpr_branch_policy", "legacy_drop_blocked_readiness_branches")
+    )
+    rows: list[dict[str, object]] = []
+    applicable_sbo = {"SBO:0000176", "SBO:0000185"}
+    for reaction in model.reactions:
+        if not reaction.gene_reaction_rule or reaction.annotation.get("sbo") not in applicable_sbo:
+            continue
+        try:
+            branches = gpr_to_dnf(reaction.gene_reaction_rule)
+        except (SyntaxError, ValueError):
+            continue
+        explicitly_blocked = reaction.annotation.get(
+            "hx308.enzyme_constraint_status", ""
+        ).startswith("blocked")
+        reaction_has_missing_sequence = any(
+            gene not in proteins for branch in branches for gene in branch
+        )
+        for branch_index, branch in enumerate(branches, start=1):
+            missing = [gene for gene in branch if gene not in proteins]
+            blocked = [
+                gene
+                for gene in branch
+                if gene in proteins and proteins[gene].readiness == "blocked"
+            ]
+            provisional = [
+                gene
+                for gene in branch
+                if gene in proteins and proteins[gene].readiness != "ready"
+            ]
+            if explicitly_blocked:
+                retained = False
+                treatment = "conventional_reaction_retained"
+                reason = reaction.annotation["hx308.enzyme_constraint_status"]
+            elif policy == "retain_all_accepted_branches":
+                if reaction_has_missing_sequence:
+                    retained = False
+                    treatment = "conventional_reaction_retained"
+                    reason = "missing_sequence_no_partial_gpr_pruning"
+                else:
+                    retained = True
+                    treatment = (
+                        "enzyme_constrained_provisional_fallback"
+                        if provisional
+                        else "enzyme_constrained_ready"
+                    )
+                    reason = (
+                        "readiness_not_used_to_remove_accepted_gpr_branch"
+                        if provisional
+                        else "all_branch_proteins_ready"
+                    )
+            else:
+                retained = not missing and not blocked
+                treatment = (
+                    "enzyme_constrained"
+                    if retained
+                    else "gpr_branch_dropped_legacy_policy"
+                )
+                reason = (
+                    "legacy_readiness_filter_pass"
+                    if retained
+                    else "missing_or_blocked_protein_parameter"
+                )
+            rows.append(
+                {
+                    "reaction_id": reaction.id,
+                    "branch_index": branch_index,
+                    "branch_genes": ";".join(branch),
+                    "branch_size": len(branch),
+                    "gpr_branch_policy": policy,
+                    "retained_in_enzyme_split": retained,
+                    "treatment": treatment,
+                    "missing_sequence_genes": ";".join(missing),
+                    "blocked_readiness_genes": ";".join(blocked),
+                    "nonready_genes": ";".join(provisional),
+                    "reason": reason,
+                }
+            )
+    return rows
 
 
 def write_tsv(path: Path, rows: Sequence[Mapping[str, object]]) -> None:
@@ -394,6 +587,7 @@ def build_bundle(
     parameters, readiness_rows, candidate_rows = prepare_parameters(
         base_model, all_proteins, database, config, ml_consensus
     )
+    branch_rows = gpr_branch_retention_rows(base_model, all_proteins, config)
     used_gene_ids = sorted({gene for parameter in parameters for gene in parameter.genes})
     used_proteins = {gene: all_proteins[gene] for gene in used_gene_ids}
     pool = config["protein_pool_scenarios"][config["canonical_scenario"]]
@@ -410,6 +604,36 @@ def build_bundle(
         model_id=config["model_id"],
     )
     result = builder.build()
+    split_base_reactions = {
+        str(row["base_reaction_id"]) for row in result.crosswalk
+    }
+    capacity_arm_ids = {
+        str(row["capacity_reaction_id"]) for row in result.crosswalk
+    }
+    expected_reaction_count = (
+        len(base_model.reactions)
+        - len(split_base_reactions)
+        + len(result.crosswalk)
+        + len(capacity_arm_ids)
+        + len(used_proteins)
+        + 1
+    )
+    expected_metabolite_count = (
+        len(base_model.metabolites)
+        + len(capacity_arm_ids)
+        + len(used_proteins)
+        + 1
+    )
+    if len(result.model.reactions) != expected_reaction_count:
+        raise ValueError(
+            "Unexpected explicit reaction expansion: "
+            f"observed={len(result.model.reactions)};expected={expected_reaction_count}"
+        )
+    if len(result.model.metabolites) != expected_metabolite_count:
+        raise ValueError(
+            "Unexpected explicit metabolite expansion: "
+            f"observed={len(result.model.metabolites)};expected={expected_metabolite_count}"
+        )
     write_sbml_model(result.model, str(output_model_path))
     canonicalize_sbml_group_members(output_model_path)
 
@@ -549,6 +773,7 @@ def build_bundle(
     write_tsv(report_dir / "base_to_ec_reaction_crosswalk.tsv", list(result.crosswalk))
     write_tsv(report_dir / "enzyme_usage_registry.tsv", list(result.usage_registry))
     write_tsv(report_dir / "blocked_parameterisation.tsv", blocked_rows)
+    write_tsv(report_dir / "gpr_branch_retention.tsv", branch_rows)
 
     protein_pool_config = {
         "canonical_scenario": config["canonical_scenario"],
@@ -566,6 +791,14 @@ def build_bundle(
         str(row["parameterisation_status"]) for row in readiness_rows
     )
     source_counts = Counter(parameter.source_category for parameter in parameters)
+    branch_reaction_counts: dict[str, list[bool]] = {}
+    for row in branch_rows:
+        branch_reaction_counts.setdefault(str(row["reaction_id"]), []).append(
+            bool(row["retained_in_enzyme_split"])
+        )
+    partially_pruned_reactions = sum(
+        any(states) and not all(states) for states in branch_reaction_counts.values()
+    )
 
     manifest = {
         "schema_version": config.get(
@@ -590,6 +823,9 @@ def build_bundle(
             "sha256": file_sha256(framework_registry_path),
         },
         "canonical_scenario": config["canonical_scenario"],
+        "gpr_branch_policy": config.get(
+            "gpr_branch_policy", "legacy_drop_blocked_readiness_branches"
+        ),
         "protein_pool_bound_g_per_gdw": pool_bound,
         "base_model": {
             "path": manifest_path(base_model_path),
@@ -634,11 +870,40 @@ def build_bundle(
             ),
             "protein_entities": len(used_proteins),
         },
+        "explicit_expansion_ledger": {
+            "base_reactions": len(base_model.reactions),
+            "split_base_reactions_removed": len(split_base_reactions),
+            "derived_direction_isozyme_reactions": len(result.crosswalk),
+            "shared_direction_capacity_arm_reactions": len(capacity_arm_ids),
+            "protein_draw_reactions": len(used_proteins),
+            "protein_pool_exchange_reactions": 1,
+            "base_metabolites": len(base_model.metabolites),
+            "capacity_pseudo_metabolites": len(capacity_arm_ids),
+            "protein_pseudo_metabolites": len(used_proteins),
+            "protein_pool_metabolites": 1,
+            "reaction_count_formula": (
+                "base - split_base + derived_direction_isozyme + "
+                "capacity_arms + protein_draws + protein_pool_exchange"
+            ),
+            "metabolite_count_formula": (
+                "base + capacity_pseudo + protein_pseudo + protein_pool"
+            ),
+            "count_invariants_passed": True,
+        },
         "parameterisation_summary": {
             "readiness_status_counts": dict(sorted(readiness_counts.items())),
             "kcat_source_category_counts": dict(sorted(source_counts.items())),
             "blocked_reactions": len(blocked_rows),
             "complex_parameter_rows": len(complex_rows),
+            "gpr_branch_rows": len(branch_rows),
+            "gpr_branches_in_enzyme_splits": sum(
+                bool(row["retained_in_enzyme_split"]) for row in branch_rows
+            ),
+            "gpr_branches_with_provisional_fallback": sum(
+                row["treatment"] == "enzyme_constrained_provisional_fallback"
+                for row in branch_rows
+            ),
+            "partially_pruned_gpr_reactions": partially_pruned_reactions,
         },
         "environment": {
             "python": platform.python_version(),
@@ -652,6 +917,7 @@ def build_bundle(
             "no_quantitative_independent_ecGSMM_validation_dataset",
             "complex subunit stoichiometry assumed one per Boolean AND leaf",
             "ML kcat predictions do not overwrite BRENDA-selected values",
+            "low-readiness accepted GPR branches use provisional sequence-MW and reaction-level kinetic fallbacks",
         ],
     }
     manifest_path = report_dir / "manifest.json"

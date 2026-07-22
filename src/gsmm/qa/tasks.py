@@ -308,6 +308,32 @@ def _optimize_metabolite(model: object, metabolite_id: str) -> tuple[float, str,
     return _optimize_reaction(model, demand.id)
 
 
+def _positive_flux_feasibility(
+    model: object, reaction_id: str, threshold: float
+) -> tuple[float, str, object]:
+    """Find a witness strictly above a positive-flux task threshold."""
+
+    target = model.reactions.get_by_id(reaction_id)
+    # Fixing the target avoids both an unnecessary global maximum and GLPK's
+    # numerically unreliable zero-objective feasibility primal on this model.
+    witness = threshold + max(threshold * 0.01, 1e-12)
+    witness = max(target.lower_bound, witness)
+    if witness > target.upper_bound:
+        raise ValueError(
+            f"Positive-flux witness exceeds upper bound for {reaction_id}: "
+            f"{witness}>{target.upper_bound}"
+        )
+    target.bounds = (witness, witness)
+    model.objective = target
+    solution = model.optimize()
+    flux = (
+        float(solution.fluxes[reaction_id])
+        if solution.status == "optimal"
+        else float("nan")
+    )
+    return flux, solution.status, solution
+
+
 def _target_diagnostics(
     solution: object,
     model: object,
@@ -386,6 +412,7 @@ def run_task(
     *,
     model_scope: str,
     model_sha256: str,
+    positive_flux_feasibility: bool = False,
 ) -> dict[str, str]:
     base = {
         "model_scope": model_scope,
@@ -419,6 +446,11 @@ def run_task(
         if not math.isfinite(threshold) or threshold < 0:
             raise ValueError("Task threshold must be finite and nonnegative")
         target_type = _binding_text(binding, "target_type")
+        feasibility_enabled = (
+            positive_flux_feasibility
+            and definition["expected"] == "positive_flux"
+            and not _binding_text(binding, "carbon_recovery_rule")
+        )
         with model as task_model:
             close_all_uptake(task_model)
             apply_condition_bounds(task_model, _binding_text(binding, "condition_bounds"))
@@ -440,7 +472,16 @@ def run_task(
                         threshold,
                         label=f"{definition['task_id']}_{target}",
                     )
-                    if target_type == "reaction":
+                    if target_type == "reaction" and feasibility_enabled:
+                        flux, solver_status, solution = _positive_flux_feasibility(
+                            target_model, target, threshold
+                        )
+                    elif target_type == "metabolite" and feasibility_enabled:
+                        demand = _ensure_demand(target_model, target)
+                        flux, solver_status, solution = _positive_flux_feasibility(
+                            target_model, demand.id, threshold
+                        )
+                    elif target_type == "reaction":
                         flux, solver_status, solution = _optimize_reaction(target_model, target)
                     elif target_type == "metabolite":
                         flux, solver_status, solution = _optimize_metabolite(target_model, target)
@@ -487,7 +528,12 @@ def run_task(
                 "details": (
                     f"aggregate={aggregate:.12g}; each target evaluated in an isolated "
                     "model context with required, forbidden, net-product, and carbon "
-                    "constraints reapplied"
+                    "constraints reapplied; solve_mode="
+                    + (
+                        "positive_flux_threshold_feasibility"
+                        if feasibility_enabled
+                        else "objective_maximization"
+                    )
                 ),
             })
     except Exception as error:  # Keep a complete task ledger instead of aborting at the first mapping error.

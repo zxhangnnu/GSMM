@@ -1,0 +1,26 @@
+{
+  "task_schema_version": "2.1.0",
+  "target_solve_mode": "independent_isolated_model_context",
+  "constraint_capabilities": [
+    "required_reaction_ids",
+    "required_reverse_reaction_ids",
+    "forbidden_reaction_ids",
+    "forbidden_uptake_ids",
+    "net_product_ids",
+    "carbon_recovery_rule"
+  ],
+  "model_scope": "eciHX308-v0.5.1-gpr-preserved-candidate",
+  "model_path": "models/hx308/ecgsmm/v0.5.1-gpr-preserved-candidate/eciHX308-v0.5.1-gpr-preserved-candidate.xml",
+  "model_sha256": "0b3d1f807ae9a15075447426a8583b8eba11f8544213d54ae448c1d76f86f8e0",
+  "definition_sha256": "5e62b7a656b52b29ad713ad031f097e293d0e9569c7bbbe738eb4331af764684",
+  "binding_sha256": "e53a514101743516089b1c71fa7fb8fd88210be469cf3352c4126846cb6a371d",
+  "task_count": 17,
+  "status_counts": {
+    "PASS": 17,
+    "FAIL": 0,
+    "NOT_CONFIGURED": 0,
+    "ERROR": 0
+  },
+  "required_task_gate": "PASS",
+  "gate_rule": "FAIL on required FAIL/ERROR; INCOMPLETE on required NOT_CONFIGURED; PASS only when every required task passes"
+}

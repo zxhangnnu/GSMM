@@ -10,6 +10,8 @@ from typing import Mapping, Sequence
 from cobra.io import read_sbml_model
 from cobra.util.solver import linear_reaction_coefficients
 
+from .construction import gpr_to_dnf
+
 
 def _close(left: float, right: float, tolerance: float = 1e-9) -> bool:
     return abs(left - right) <= tolerance
@@ -48,6 +50,7 @@ def validate_bundle(
     chemistry_errors = []
     objective_errors = []
     capacity_errors = []
+    gpr_branch_errors = []
     base_objective_coefficients = linear_reaction_coefficients(base)
     ec_objective_coefficients = linear_reaction_coefficients(ec_model)
     capacity_groups: dict[tuple[str, str], list[Mapping[str, str]]] = {}
@@ -75,6 +78,22 @@ def validate_bundle(
 
     for (base_reaction_id, direction), rows in sorted(capacity_groups.items()):
         base_reaction = base.reactions.get_by_id(base_reaction_id)
+        expected_gpr_branches = set(gpr_to_dnf(base_reaction.gene_reaction_rule))
+        observed_gpr_branches = {
+            branch
+            for row in rows
+            for branch in gpr_to_dnf(
+                ec_model.reactions.get_by_id(row["ec_reaction_id"]).gene_reaction_rule
+            )
+        }
+        if observed_gpr_branches != expected_gpr_branches:
+            gpr_branch_errors.append(
+                {
+                    "reaction_direction": f"{base_reaction_id}:{direction}",
+                    "expected": [";".join(branch) for branch in sorted(expected_gpr_branches)],
+                    "observed": [";".join(branch) for branch in sorted(observed_gpr_branches)],
+                }
+            )
         expected_bounds = (
             (max(0.0, base_reaction.lower_bound), max(0.0, base_reaction.upper_bound))
             if direction == "forward"
@@ -113,6 +132,47 @@ def validate_bundle(
             ):
                 capacity_errors.append(f"{row['ec_reaction_id']}:crosswalk_bounds")
 
+    constrained_base_ids = {base_reaction_id for base_reaction_id, _ in capacity_groups}
+    for base_reaction in base.reactions:
+        if not base_reaction.gene_reaction_rule:
+            continue
+        if base_reaction.id in constrained_base_ids:
+            if base_reaction.id in ec_model.reactions:
+                gpr_branch_errors.append(
+                    {
+                        "reaction_direction": f"{base_reaction.id}:split",
+                        "expected": ["base_reaction_removed_after_complete_split"],
+                        "observed": ["base_reaction_still_present"],
+                    }
+                )
+            continue
+        if base_reaction.id not in ec_model.reactions:
+            gpr_branch_errors.append(
+                {
+                    "reaction_direction": f"{base_reaction.id}:conventional",
+                    "expected": ["conventional_reaction_retained"],
+                    "observed": ["reaction_missing"],
+                }
+            )
+            continue
+        observed = ec_model.reactions.get_by_id(base_reaction.id)
+        if set(gpr_to_dnf(observed.gene_reaction_rule)) != set(
+            gpr_to_dnf(base_reaction.gene_reaction_rule)
+        ):
+            gpr_branch_errors.append(
+                {
+                    "reaction_direction": f"{base_reaction.id}:conventional",
+                    "expected": [
+                        ";".join(branch)
+                        for branch in gpr_to_dnf(base_reaction.gene_reaction_rule)
+                    ],
+                    "observed": [
+                        ";".join(branch)
+                        for branch in gpr_to_dnf(observed.gene_reaction_rule)
+                    ],
+                }
+            )
+
     protein_mets = [
         met
         for met in ec_model.metabolites
@@ -143,6 +203,7 @@ def validate_bundle(
         "crosswalk_chemistry_preserved": not chemistry_errors,
         "split_objective_coefficients_preserved": not objective_errors,
         "aggregate_direction_bounds_preserved": not capacity_errors,
+        "gpr_branch_semantics_preserved": not gpr_branch_errors,
         "no_orphan_protein_entities": not orphan_proteins,
         "all_pool_scenarios_optimal": all(
             value["status"] == "optimal" for value in sensitivity.values()
@@ -163,6 +224,7 @@ def validate_bundle(
         "chemistry_error_reactions": chemistry_errors,
         "objective_error_reactions": objective_errors,
         "capacity_structure_errors": capacity_errors,
+        "gpr_branch_errors": gpr_branch_errors,
         "capacity_direction_groups": len(capacity_groups),
         "orphan_proteins": orphan_proteins,
         "roundtrip_counts": {

@@ -1,0 +1,104 @@
+{
+  "gene_count": 1648,
+  "gene_set_differences": {},
+  "inputs": {
+    "base_model": {
+      "path": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
+      "sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd"
+    },
+    "config": {
+      "path": "config/hx308_ecgsmm_v051.json",
+      "sha256": "a1839795f8107dd16f26975feab996b4ae2f7cde0a0016cff6e26e7d79b27ccd"
+    },
+    "ec_model": {
+      "path": "models/hx308/ecgsmm/v0.5.1-gpr-preserved-candidate/eciHX308-v0.5.1-gpr-preserved-candidate.xml",
+      "sha256": "0b3d1f807ae9a15075447426a8583b8eba11f8544213d54ae448c1d76f86f8e0"
+    },
+    "parallel_scenarios": 5,
+    "requested_total_workers": 128,
+    "solver_presolve": true,
+    "workers_per_scenario": 25
+  },
+  "interpretation": "Only finite-pool essentials absent from the infinite-pool set are classified as enzyme-resource-conditional. Base versus infinite-pool differences indicate a structural ecModel defect. Non-optimal deletions are excluded from classification and fail the gate.",
+  "nonoptimal_deletions": {},
+  "schema_version": "hx308-gene-essentiality-comparison-2",
+  "solver_status_counts": {
+    "optimal": 8240
+  },
+  "status": "PASS",
+  "thresholds": {
+    "0.01": {
+      "base_vs_infinite_pool": {
+        "base_only": [],
+        "infinite_pool_only": [],
+        "jaccard": 1.0,
+        "shared": 42
+      },
+      "essential_counts": {
+        "base": 42,
+        "conservative": 42,
+        "infinite_pool": 42,
+        "mid": 42,
+        "permissive": 42
+      },
+      "resource_conditional_essential": {
+        "conservative": [],
+        "mid": [],
+        "permissive": []
+      }
+    },
+    "0.1": {
+      "base_vs_infinite_pool": {
+        "base_only": [],
+        "infinite_pool_only": [],
+        "jaccard": 1.0,
+        "shared": 42
+      },
+      "essential_counts": {
+        "base": 42,
+        "conservative": 42,
+        "infinite_pool": 42,
+        "mid": 42,
+        "permissive": 42
+      },
+      "resource_conditional_essential": {
+        "conservative": [],
+        "mid": [],
+        "permissive": []
+      }
+    },
+    "0.5": {
+      "base_vs_infinite_pool": {
+        "base_only": [],
+        "infinite_pool_only": [],
+        "jaccard": 1.0,
+        "shared": 69
+      },
+      "essential_counts": {
+        "base": 69,
+        "conservative": 42,
+        "infinite_pool": 69,
+        "mid": 42,
+        "permissive": 42
+      },
+      "resource_conditional_essential": {
+        "conservative": [],
+        "mid": [],
+        "permissive": []
+      }
+    }
+  },
+  "topology_equivalence_gate": {
+    "all_deletion_solves_optimal": true,
+    "base_and_infinite_pool_essential_sets_identical": true,
+    "gene_sets_identical": true,
+    "threshold": 0.01
+  },
+  "wild_type_growth": {
+    "base": 0.5662252452469363,
+    "conservative": 0.0007301356008001447,
+    "infinite_pool": 0.5662252452469304,
+    "mid": 0.0029243355411078644,
+    "permissive": 0.009460574611383958
+  }
+}

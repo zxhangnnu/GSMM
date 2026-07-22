@@ -3,6 +3,16 @@
 Status: **provisional_parameterized**
 Engineering validation: **PASS_WITH_DECLARED_GAPS**
 
+> **Gene-deletion warning (superseded by v0.5.1):** this historical build used
+> enzyme-readiness status to remove individual GPR OR branches before explicit
+> splitting. That changes genetic redundancy for 283 partially retained
+> reactions and can create false essential genes. Its positional `E001/E002`
+> ML-kcat identifiers are internally consistent in this frozen artifact, but are
+> not safe keys for reuse after branches are restored or inserted. Keep this
+> artifact for reproducibility and historical comparison, but use the
+> GPR-preserved v0.5.1 candidate for gene deletion and new biological
+> interpretation.
+
 This is the canonical global enzyme-constrained derivative of the reviewed
 `iHX308-GEM-v0.2-simulation-ready` model. It advances v0.4 by integrating a
 reaction-specific, applicability-audited CatPred/TurNuP consensus only where the

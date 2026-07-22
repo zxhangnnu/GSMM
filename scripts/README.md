@@ -19,3 +19,4 @@
 - `run_hx308_ecgsmm_sensitivity.py`：并行构建全局和 ML-only kcat 端点，联合三档蛋白池运行目标函数及 17 项任务敏感性。
 - `run_hx308_ecgsmm_energy_cycle.py`：关闭真实营养/产物边界，同时按 crosswalk 留开内部酶耦合伪边界，运行统一能量耗散循环门禁。
 - `run_hx308_ecgsmm_independent_validation.py`：把未用于参数拟合的 HX-308 文献观察映射到预声明代谢任务，输出严格限定为定性通路能力的独立验证结果。
+- `run_hx308_gene_essentiality_comparison.py`：并行运行底模、三档有限蛋白池和无限蛋白池的单基因删除；按各自野生型目标归一化，并强制底模与无限池必需基因集合一致，只有有限池新增项才可解释为酶资源条件必需。入口显式启用 GLPK presolve，并将总 worker 分配到五个并行场景以减少长尾等待。

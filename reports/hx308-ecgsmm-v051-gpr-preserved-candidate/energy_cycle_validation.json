@@ -1,0 +1,192 @@
+{
+  "bounds_policy": "Nutrient and product boundary reactions are closed while reviewed internal bounds are preserved. Explicitly listed pseudo-boundaries needed for internal coupling remain open (count=2947); the caller records the source registry used to derive them.",
+  "ec_internal_pseudo_boundary_count": 2947,
+  "ec_internal_pseudo_boundary_policy": "Capacity arms and the protein-pool supply are internal coupling constructs, not environmental nutrients; they remain open while every other COBRA boundary is closed.",
+  "ec_internal_pseudo_boundary_registry": {
+    "path": "reports/hx308-ecgsmm-v051-gpr-preserved-candidate/base_to_ec_reaction_crosswalk.tsv",
+    "sha256": "51d22cdc5f4f4b870d0fbd55fb80f717e60502431f50676181c483433d0d9cf4"
+  },
+  "layers": {
+    "ec_model": {
+      "detected_cycles": {},
+      "errors": {},
+      "not_applicable_count": 10,
+      "results": [
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM7",
+          "energy_metabolite_mnx": "MNXM3",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "modelseed_alias:MNXM2 has no suitable candidate; a coherent namespace-specific dissipation reaction cannot be built",
+          "discharged_metabolite_mnx": "MNXM7",
+          "energy_metabolite_mnx": "MNXM3",
+          "namespace_family": "modelseed_alias",
+          "objective_value": null,
+          "status": "NOT_APPLICABLE_INCOMPLETE_DISSIPATION_MAPPING"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM220",
+          "energy_metabolite_mnx": "MNXM63",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "modelseed_alias:MNXM2 has no suitable candidate; a coherent namespace-specific dissipation reaction cannot be built",
+          "discharged_metabolite_mnx": "MNXM220",
+          "energy_metabolite_mnx": "MNXM63",
+          "namespace_family": "modelseed_alias",
+          "objective_value": null,
+          "status": "NOT_APPLICABLE_INCOMPLETE_DISSIPATION_MAPPING"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM30",
+          "energy_metabolite_mnx": "MNXM51",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "modelseed_alias:MNXM2 has no suitable candidate; a coherent namespace-specific dissipation reaction cannot be built",
+          "discharged_metabolite_mnx": "MNXM30",
+          "energy_metabolite_mnx": "MNXM51",
+          "namespace_family": "modelseed_alias",
+          "objective_value": null,
+          "status": "NOT_APPLICABLE_INCOMPLETE_DISSIPATION_MAPPING"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM17",
+          "energy_metabolite_mnx": "MNXM121",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "modelseed_alias:MNXM2 has no suitable candidate; a coherent namespace-specific dissipation reaction cannot be built",
+          "discharged_metabolite_mnx": "MNXM17",
+          "energy_metabolite_mnx": "MNXM121",
+          "namespace_family": "modelseed_alias",
+          "objective_value": null,
+          "status": "NOT_APPLICABLE_INCOMPLETE_DISSIPATION_MAPPING"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM495",
+          "energy_metabolite_mnx": "MNXM423",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM5",
+          "energy_metabolite_mnx": "MNXM6",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM8",
+          "energy_metabolite_mnx": "MNXM10",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM33",
+          "energy_metabolite_mnx": "MNXM38",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "No coherent cytosolic namespace family contains both metabolites.",
+          "discharged_metabolite_mnx": "MNXM119",
+          "energy_metabolite_mnx": "MNXM208",
+          "status": "NOT_APPLICABLE_MISSING_METABOLITE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "No coherent cytosolic namespace family contains both metabolites.",
+          "discharged_metabolite_mnx": "MNXM232",
+          "energy_metabolite_mnx": "MNXM191",
+          "status": "NOT_APPLICABLE_MISSING_METABOLITE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "No coherent cytosolic namespace family contains both metabolites.",
+          "discharged_metabolite_mnx": "MNXM509",
+          "energy_metabolite_mnx": "MNXM223",
+          "status": "NOT_APPLICABLE_MISSING_METABOLITE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "No coherent cytosolic namespace family contains both metabolites.",
+          "discharged_metabolite_mnx": "MNXM12235",
+          "energy_metabolite_mnx": "MNXM7517",
+          "status": "NOT_APPLICABLE_MISSING_METABOLITE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "No coherent cytosolic namespace family contains both metabolites.",
+          "discharged_metabolite_mnx": "MNXM12236",
+          "energy_metabolite_mnx": "MNXM12233",
+          "status": "NOT_APPLICABLE_MISSING_METABOLITE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "No coherent cytosolic namespace family contains both metabolites.",
+          "discharged_metabolite_mnx": "MNXM2178",
+          "energy_metabolite_mnx": "MNXM558",
+          "status": "NOT_APPLICABLE_MISSING_METABOLITE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM12",
+          "energy_metabolite_mnx": "MNXM21",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        },
+        {
+          "cycle_reaction_ids": [],
+          "detail": "",
+          "discharged_metabolite_mnx": "MNXM20",
+          "energy_metabolite_mnx": "MNXM89557",
+          "namespace_family": "canonical",
+          "objective_value": 0.0,
+          "status": "PASS_NO_CYCLE"
+        }
+      ],
+      "status": "PASS",
+      "tested_dissipation_variant_count": 10
+    }
+  },
+  "method": "closed_uptake_operational_bound_energy_couple_dissipation_screen_with_namespace_family_disambiguation",
+  "namespace_policy": "BiGG/canonical, ModelSEED-alias, and ICS-alias pools are tested as separate coherent dissipation variants; ambiguous cross-namespace hybrid reactions are not fabricated.",
+  "schema_version": "1.0.0",
+  "status": "PASS"
+}

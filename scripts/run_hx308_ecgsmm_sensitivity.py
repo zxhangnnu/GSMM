@@ -41,6 +41,7 @@ def run_task_definition(
         binding,
         model_scope=_TASK_MODEL_SCOPE,
         model_sha256=f"sensitivity:{_TASK_GROUP_NAME}_mid",
+        positive_flux_feasibility=True,
     )
     return {
         "scenario": f"{_TASK_GROUP_NAME}_mid",
@@ -128,6 +129,13 @@ def run_group(payload: dict[str, object]) -> dict[str, object]:
     }
 
     model = read_sbml_model(str(payload["model"]))
+    if hasattr(model.solver.configuration, "presolve"):
+        model.solver.configuration.presolve = True
+    model.solver.configuration.tolerances.feasibility = 1e-9
+    if hasattr(model.solver.configuration, "_smcp"):
+        from swiglpk import GLP_DUAL
+
+        model.solver.configuration._smcp.meth = GLP_DUAL
     changed_parameter_rows = 0
     if kcat != "point" or ml_only:
         changed_parameter_rows = apply_kcat_scenario(
@@ -284,6 +292,10 @@ def main() -> int:
     output_dir = Path(args.output_dir)
     write_rows(output_dir / "parameter_sensitivity.tsv", objective_rows)
     write_rows(output_dir / "task_sensitivity.tsv", task_rows)
+    task_status_counts = {
+        status: sum(row["status"] == status for row in task_rows)
+        for status in ("PASS", "FAIL", "NOT_CONFIGURED", "ERROR")
+    }
     summary = {
         "schema_version": "hx308-ecgsmm-sensitivity-1",
         "model_sha256": sha256_file(Path(args.model)),
@@ -296,6 +308,10 @@ def main() -> int:
         "parallel_worker_count": worker_count,
         "worker_pids": sorted({result["worker_pid"] for result in group_results}),
         "task_workers_per_group": args.task_workers_per_group,
+        "solver_presolve": True,
+        "solver_feasibility_tolerance": 1e-9,
+        "glpk_simplex_method": "dual",
+        "positive_flux_task_solve_mode": "threshold_feasibility",
         "maximum_concurrent_task_workers": sum(
             result["task_worker_count"] for result in group_results
         ),
@@ -303,10 +319,10 @@ def main() -> int:
             result["group_name"]: result["changed_parameter_rows"]
             for result in group_results
         },
-        "task_status_counts": {
-            status: sum(row["status"] == status for row in task_rows)
-            for status in ("PASS", "FAIL", "NOT_CONFIGURED", "ERROR")
-        },
+        "task_status_counts": task_status_counts,
+        "task_gate": (
+            "PASS" if task_status_counts["PASS"] == len(task_rows) else "FAIL"
+        ),
         "interpretation": (
             "Global lower/upper scenarios move every parameter to its recorded interval "
             "bound and are deliberately correlated worst cases; ML-only scenarios isolate "
@@ -317,7 +333,10 @@ def main() -> int:
         json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print(json.dumps(summary, sort_keys=True))
-    return 0 if summary["objective_nonoptimal_count"] == 0 else 1
+    return 0 if (
+        summary["objective_nonoptimal_count"] == 0
+        and summary["task_gate"] == "PASS"
+    ) else 1
 
 
 if __name__ == "__main__":

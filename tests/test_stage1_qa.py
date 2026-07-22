@@ -424,6 +424,41 @@ class Stage1QATests(unittest.TestCase):
         self.assertEqual(result["status"], "ERROR")
         self.assertIn("no uptake capacity", result["details"])
 
+    def test_positive_flux_feasibility_mode_returns_threshold_witness(self) -> None:
+        definition = {
+            "task_id": "FEASIBILITY_WITNESS",
+            "area": "topology",
+            "test_type": "metabolite_production",
+            "condition_id": "toy_medium",
+            "expected": "positive_flux",
+            "threshold": "1e-6",
+            "required_for_release": "true",
+        }
+        binding = {
+            "target_type": "metabolite",
+            "target_ids": "biomass_c",
+            "condition_bounds": "EX_glc_e=-10,1000",
+            "mapping_status": "ready",
+            "required_reaction_ids": "GLCt;BIOMASS_SYN",
+            "required_reverse_reaction_ids": "",
+            "forbidden_reaction_ids": "",
+            "forbidden_uptake_ids": "",
+            "net_product_ids": "biomass_c",
+            "carbon_recovery_rule": "",
+            "notes": "",
+        }
+        result = run_task(
+            _build_toy_model(),
+            definition,
+            binding,
+            model_scope="toy",
+            model_sha256="test",
+            positive_flux_feasibility=True,
+        )
+        self.assertEqual(result["status"], "PASS")
+        self.assertGreater(float(result["objective_flux"]), 1e-6)
+        self.assertIn("positive_flux_threshold_feasibility", result["details"])
+
     def test_task_runner_requires_reversible_reaction_in_negative_direction(self) -> None:
         definition = {
             "task_id": "REVERSE_BETA",

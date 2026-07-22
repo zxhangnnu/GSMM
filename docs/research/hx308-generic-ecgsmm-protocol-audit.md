@@ -149,3 +149,34 @@ The attempted full Conda clone of `opensyn4090` was rolled back after shared-pat
 `ClobberError` conflicts among mixed channels. No original CUDA, SQLite, X11, or
 scientific package was downgraded. CatPred/TurNuP instead use independent venv
 site directories while inheriting the existing CUDA-enabled PyTorch runtime.
+
+## v0.5.1 GPR-preservation correction
+
+Post-build gene-deletion analysis exposed a semantic defect not detected by the
+v0.5 objective and task gates. The readiness filter could retain one accepted
+OR branch while removing another, so the explicit ecModel no longer represented
+the base model's genetic redundancy. The frozen v0.5 ML assignments themselves
+are internally consistent, but their positional enzyme indexes are not stable
+identities once branches are restored or inserted.
+
+The v0.5.1 policy separates annotation acceptance from parameter confidence.
+Every accepted branch with sequence is constrained; low-readiness branches use
+sequence molecular weight plus the same reaction-level BRENDA/default hierarchy
+and remain explicitly provisional. A missing sequence causes the complete
+conventional reaction to remain unsplit. ML rows are matched by reaction,
+direction and genes, preventing positional reuse during the structural revision.
+A new branch-level ledger and validator require zero
+partially pruned reactions and exact DNF equality for each constrained
+direction.
+
+The corrected model contains 16,005 reactions, of which 10,505 are explicit
+direction–isozyme reactions and 2,946 are shared capacity arms. The remaining
+increase over the 3,015-reaction base consists of 1,644 protein draws and one
+pool exchange after 2,106 base reactions are replaced. These are bookkeeping
+entities, not additional biochemical claims.
+
+The required gene-essentiality comparison uses each scenario's own wild-type
+objective and an infinite-pool topology control. At 1% and 10%, base and all ec
+scenarios share the same 42 essential genes; base versus infinite pool is exact.
+This removes the three v0.5 pruning artifacts while retaining the existing
+experimental-data limitations on any quantitative ecGSMM claim.

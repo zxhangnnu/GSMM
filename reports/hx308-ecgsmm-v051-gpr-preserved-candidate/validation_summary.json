@@ -1,0 +1,54 @@
+{
+  "base_objective": 0.5662252452469316,
+  "canonical_objective": 0.0029243359249923806,
+  "capacity_direction_groups": 2946,
+  "capacity_structure_errors": [],
+  "checks": {
+    "aggregate_direction_bounds_preserved": true,
+    "all_pool_scenarios_optimal": true,
+    "base_optimal": true,
+    "canonical_not_above_base": true,
+    "canonical_optimal": true,
+    "crosswalk_chemistry_preserved": true,
+    "gpr_branch_semantics_preserved": true,
+    "infinite_pool_optimal": true,
+    "infinite_pool_recovers_base": true,
+    "no_orphan_protein_entities": true,
+    "split_objective_coefficients_preserved": true
+  },
+  "chemistry_error_reactions": [],
+  "declared_gaps": [
+    "No HX-308 total protein measurement or absolute proteomics",
+    "No 13C-MFA files were present for reaction-group registration",
+    "No quantitative independent ecGSMM phenotype validation dataset",
+    "Unknown complex stoichiometries use one copy per GPR AND leaf"
+  ],
+  "gpr_branch_errors": [],
+  "infinite_pool_objective": 0.5662252452469287,
+  "objective_error_reactions": [],
+  "orphan_proteins": [],
+  "pool_sensitivity": {
+    "conservative": {
+      "objective": 0.0007281666243099166,
+      "pool_bound_g_per_gdw": 0.0084,
+      "status": "optimal"
+    },
+    "mid": {
+      "objective": 0.0029243359249923797,
+      "pool_bound_g_per_gdw": 0.03375,
+      "status": "optimal"
+    },
+    "permissive": {
+      "objective": 0.009460574864164741,
+      "pool_bound_g_per_gdw": 0.1092,
+      "status": "optimal"
+    }
+  },
+  "roundtrip_counts": {
+    "genes": 1648,
+    "metabolites": 7167,
+    "reactions": 16005
+  },
+  "schema_version": "hx308-ecgsmm-validation-1",
+  "status": "PASS_WITH_DECLARED_GAPS"
+}

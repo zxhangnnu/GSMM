@@ -21,12 +21,12 @@ from gsmm.enzyme.prediction import (
 )
 
 
-def _protein(gene_id, mw=50_000.0):
+def _protein(gene_id, mw=50_000.0, readiness="ready"):
     return ProteinParameter(
         gene_id=gene_id,
         molecular_weight_da=mw,
         sequence_sha256="a" * 64,
-        readiness="ready",
+        readiness=readiness,
         readiness_reason="test",
     )
 
@@ -266,6 +266,134 @@ def test_ml_consensus_only_replaces_biochemical_default_rows():
     )
     assert measured[0].kcat_s == 7
     assert measured[0].source_category == "brenda_exact_ec_substrate_eukaryote"
+
+
+def test_gpr_preservation_policy_retains_low_readiness_isozyme():
+    model = _tiny_model()
+    proteins = {
+        "g1": _protein("g1"),
+        "g2": _protein("g2"),
+        "g3": _protein("g3", readiness="blocked"),
+    }
+    config = {
+        "gpr_branch_policy": "retain_all_accepted_branches",
+        "kcat_defaults_s": {
+            "biochemical": {"low": 1, "mid": 10, "high": 100},
+            "transport": {"low": 0.5, "mid": 5, "high": 50},
+        },
+    }
+    parameters, readiness, _ = prepare_parameters(
+        model, proteins, BrendaDatabase([]), config
+    )
+    assert [parameter.genes for parameter in parameters] == [
+        ("g1", "g2"),
+        ("g3",),
+    ]
+    assert next(row for row in readiness if row["reaction_id"] == "R1")[
+        "parameterisation_status"
+    ] == "provisional"
+
+    result = EnzymeConstraintBuilder(
+        model,
+        proteins,
+        parameters,
+        protein_pool_bound_g_gdw=1000,
+        model_id="ec_tiny_preserved",
+    ).build()
+    result.model.genes.g3.knock_out()
+    assert result.model.slim_optimize() > 0
+
+
+def test_gpr_preservation_policy_retains_whole_reaction_if_sequence_missing():
+    model = _tiny_model()
+    proteins = {"g1": _protein("g1"), "g2": _protein("g2")}
+    config = {
+        "gpr_branch_policy": "retain_all_accepted_branches",
+        "kcat_defaults_s": {
+            "biochemical": {"low": 1, "mid": 10, "high": 100},
+            "transport": {"low": 0.5, "mid": 5, "high": 50},
+        },
+    }
+    parameters, readiness, _ = prepare_parameters(
+        model, proteins, BrendaDatabase([]), config
+    )
+    assert parameters == []
+    row = next(row for row in readiness if row["reaction_id"] == "R1")
+    assert row["parameterisation_status"] == "blocked"
+    assert row["reason"] == (
+        "whole_reaction_retained_missing_sequence_no_partial_gpr_pruning"
+    )
+
+
+def test_ml_consensus_matches_stable_reaction_direction_gene_branch_key():
+    model = _tiny_model()
+    proteins = {
+        "g1": _protein("g1"),
+        "g2": _protein("g2"),
+        "g3": _protein("g3", readiness="blocked"),
+    }
+    config = {
+        "gpr_branch_policy": "retain_all_accepted_branches",
+        "kcat_defaults_s": {
+            "biochemical": {"low": 1, "mid": 10, "high": 100},
+            "transport": {"low": 0.5, "mid": 5, "high": 50},
+        },
+    }
+    override = {
+        "historical:index": {
+            "prediction_id": "R1:forward:E001",
+            "base_reaction_id": "R1",
+            "direction": "forward",
+            "genes": "g3",
+            "selection_status": "selected_single_model",
+            "models": "CatPred",
+            "kcat_consensus_s": "42",
+            "kcat_lower_s": "4.2",
+            "kcat_upper_s": "420",
+        }
+    }
+    parameters, _, _ = prepare_parameters(
+        model, proteins, BrendaDatabase([]), config, override
+    )
+    assert parameters[0].genes == ("g1", "g2")
+    assert parameters[0].kcat_s == 10
+    assert parameters[1].genes == ("g3",)
+    assert parameters[1].kcat_s == 42
+
+
+def test_gpr_preservation_policy_rejects_position_only_ml_fallback():
+    model = _tiny_model()
+    proteins = {gene: _protein(gene) for gene in ("g1", "g2", "g3")}
+    config = {
+        "gpr_branch_policy": "retain_all_accepted_branches",
+        "kcat_defaults_s": {
+            "biochemical": {"low": 1, "mid": 10, "high": 100},
+            "transport": {"low": 0.5, "mid": 5, "high": 50},
+        },
+    }
+    position_only_override = {
+        "R1:forward:E002": {
+            "selection_status": "selected_single_model",
+            "models": "CatPred",
+            "kcat_consensus_s": "42",
+            "kcat_lower_s": "4.2",
+            "kcat_upper_s": "420",
+        }
+    }
+
+    parameters, _, _ = prepare_parameters(
+        model,
+        proteins,
+        BrendaDatabase([]),
+        config,
+        position_only_override,
+    )
+
+    assert [parameter.kcat_s for parameter in parameters] == [10, 10]
+    assert all(
+        parameter.source_category == "provisional_biochemical_default"
+        for parameter in parameters
+    )
 
 
 def test_turnup_side_falls_back_to_inchi_when_packaged_kegg_is_missing():

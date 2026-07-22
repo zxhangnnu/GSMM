@@ -1,0 +1,37 @@
+{
+  "changed_parameter_rows_by_group": {
+    "global_lower": 8411,
+    "global_point": 0,
+    "global_upper": 8386,
+    "ml_only_lower": 710,
+    "ml_only_upper": 710
+  },
+  "glpk_simplex_method": "dual",
+  "interpretation": "Global lower/upper scenarios move every parameter to its recorded interval bound and are deliberately correlated worst cases; ML-only scenarios isolate the newly integrated prediction uncertainty.",
+  "maximum_concurrent_task_workers": 96,
+  "model_sha256": "0b3d1f807ae9a15075447426a8583b8eba11f8544213d54ae448c1d76f86f8e0",
+  "objective_nonoptimal_count": 0,
+  "objective_scenario_count": 11,
+  "parallel_worker_count": 5,
+  "positive_flux_task_solve_mode": "threshold_feasibility",
+  "schema_version": "hx308-ecgsmm-sensitivity-1",
+  "solver_feasibility_tolerance": 1e-09,
+  "solver_presolve": true,
+  "task_gate": "PASS",
+  "task_result_count": 68,
+  "task_scenario_count": 4,
+  "task_status_counts": {
+    "ERROR": 0,
+    "FAIL": 0,
+    "NOT_CONFIGURED": 0,
+    "PASS": 68
+  },
+  "task_workers_per_group": 24,
+  "worker_pids": [
+    3644351,
+    3644352,
+    3644353,
+    3644354,
+    3644355
+  ]
+}

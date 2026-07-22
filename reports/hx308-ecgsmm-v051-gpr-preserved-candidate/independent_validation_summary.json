@@ -1,0 +1,15 @@
+{
+  "calibration_overlap": false,
+  "evidence_count": 4,
+  "interpretation": "The cited HX-308 observations were not used to fit kcat or protein-pool parameters. Passing results establish qualitative pathway capability, not agreement with time-resolved fermentation magnitudes or 13C fluxes.",
+  "metabolic_tasks_sha256": "61344c2b0666a5b4584fba05a271e6674a4a11a43a5908e7623c235a18690e74",
+  "model_sha256": "0b3d1f807ae9a15075447426a8583b8eba11f8544213d54ae448c1d76f86f8e0",
+  "quantitative_growth_exchange_or_flux_validation": false,
+  "registry_sha256": "ae338fc9a10fe8019bb9c5c894d04b31b99fe11a6a0e3aeb0eeaf174bbb90434",
+  "schema_version": "hx308-ecgsmm-independent-validation-1",
+  "status_counts": {
+    "PASS": 4
+  },
+  "validation_level": "independent_qualitative_pathway_capability",
+  "verdict": "PASS_QUALITATIVE_WITH_QUANTITATIVE_GAPS"
+}

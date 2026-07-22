@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- 建立 `eciHX308-v0.5.1-gpr-preserved-candidate`，修复 v0.5 将 enzyme-readiness 误作生物学缺失依据而逐支删除 GPR OR 分支的问题：7,887 个可约束分支全部保留，5,786 个低 readiness 分支明确使用 provisional fallback，1 个显式 blocked 反应以完整常规反应保留，部分裁剪反应数降为 0；ML kcat 从易漂移的 `E001/E002` 位置绑定改为 reaction+direction+gene-branch 稳定绑定，新策略禁止缺少 genes 身份时回退到位置编号，710 个既有 ML 参数仍落在原定分支。新模型为 16,005 reactions、7,167 metabolites、1,648 genes、10,505 direction-isozyme 参数行、1,644 共享蛋白和 2,946 capacity arms，manifest 新增完整膨胀拆账及计数不变量。相对 v0.5 的目标值降低主要来自新增 1,214 个 direction-isozyme 参数行并多约束 252 条底模反应，而非已经证实的历史 ML 参数错绑；9,291 个共享参数行的 kcat 和来源完全一致。结构验证逐方向证明 GPR-DNF 等价；128 总 worker 的五场景单基因删除共 8,240 次求解全部 optimal，底模与无限池在 1%/10% 阈值下均为同一组 42 个必需基因，确认 v0.5 新增的 `A1893`、`A8211`、`A8521` 为分支裁剪伪阳性。删除比较 schema v2 对任一非 optimal 结果硬失败，并只在两侧均 optimal 时计算跨场景差集。11/11 敏感性目标场景和 68/68 端点任务通过；普通正向端点使用阈值可行性见证，负对照与碳回收任务继续最大化。GLPK 显式启用 presolve、dual simplex 和严格可行性容差，并按场景外层并行，避免单任务长尾让其余 CPU 空闲。历史 v0.5 工件保留但标为不应继续用于基因删除结论。
+
 ### Added
 
 - 建立 `eciHX308-v0.5-ml-global-candidate`：在不覆盖 BRENDA/运输参数、不改变 iHX308 v0.2 拓扑、GPR、bounds 或 objective 的前提下，仅对 998 个 provisional biochemical-default enzyme-direction-isozyme 条目执行 CatPred/TurNuP 反应特异适用域审计；CatPred 官方 10-checkpoint ensemble 完成 316/316，TurNuP 完成 675/675，冻结政策在 log10 尺度整合 281 个双模型与 429 个单模型参数，288 个无适用预测条目继续保留默认值及区间。canonical 模型保持 14,540 reactions、6,664 metabolites、1,648 genes、9,291 参数行、1,480 共享蛋白和 2,607 个方向 capacity arms；canonical objective 为 `0.02267686008982419`，无限蛋白池恢复底模，17/17 代谢任务及全部 10 个可构造能量耗散测试通过。11/11 敏感性目标场景 optimal，4 个端点的 68/68 任务通过；只移动 710 个 ML 参数时 mid objective 为 `0.0195069206–0.0232406958`，全参数相关端点则为 `0.0007311016–0.0287982850`，因此保留绝对生长值的全局不确定性。CatPred/TurNuP/ESM 权重和序列型原始载荷保留在 Git 外；逐行序列/化学输入哈希、输入输出绑定收据和版本化 run manifest 将冻结政策、准备输入、原始预测及共识输出串成可核验 SHA-256 证据链，canonical manifest 另绑定构建配置、两项 readiness 输入和 framework registry。缺少 HX-308 总蛋白、绝对蛋白组、`13C`-MFA 及定量生理留出数据时，模型仍严格保持 provisional，外部 HX-308 发酵文献只用于独立定性通路能力验证。

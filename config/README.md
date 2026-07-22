@@ -16,3 +16,4 @@
 - `hx308_v02_reference_supporting_resources.tsv`：论文关联代码、数据、模型仓库和补充材料的冻结登记。
 - `hx308_v02_localization_runs.tsv`：v0.2 定位工具版本、模式、授权、canonical 运行状态、输入限制和证据角色。
 - `hx308_v02_localization_conflict_rules.tsv`：WoLF PSORT 区室与 TMbed 拓扑的版本化冲突/复核规则。
+- `hx308_ecgsmm_v051.json`：v0.5.1 GPR-preserved ecGSMM 的三档蛋白池、kcat 默认值和 `retain_all_accepted_branches` 分支保留政策；旧配置未声明该字段时仍使用历史兼容行为以保证 v0.5 可重建。
