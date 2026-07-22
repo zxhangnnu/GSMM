@@ -1,0 +1,77 @@
+{
+  "catpred": {
+    "input": {
+      "bytes": 261498,
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/catpred_input.csv",
+      "sha256": "c3a850d671bb77baab37034d69f268f47b32b754206368dfa9a76f45c78c5668"
+    },
+    "output": {
+      "bytes": 315369,
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/catpred-results/catpred_input_input_output.csv",
+      "sha256": "1dde210d45910ee3ae19fc8073b6a57c977e8076cefc59a9dcb4b3e238210bcd"
+    },
+    "receipt": {
+      "bytes": 4407,
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/catpred_run.json",
+      "sha256": "120f36a73fb4e649fa67ae0b09f33846fb2e2227781c8219da645d4f67c14356"
+    }
+  },
+  "policy": {
+    "bytes": 2084,
+    "path": "config/hx308_kcat_ml_consensus_v05.json",
+    "sha256": "ff6af5c086edff62d1b5bbd799693c7f0178c688920d09766ef80a9df73e0af2"
+  },
+  "preparation_receipt": {
+    "bytes": 2051,
+    "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/preparation_manifest.json",
+    "sha256": "b7072faaad4dfef85569be2a571eb0b5055561a246f34be5ceb7a16f01a2c22d"
+  },
+  "prepared_inputs": {
+    "catpred_input": {
+      "bytes": 261498,
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/catpred_input.csv",
+      "sha256": "c3a850d671bb77baab37034d69f268f47b32b754206368dfa9a76f45c78c5668"
+    },
+    "prediction_applicability": {
+      "bytes": 243562,
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/prediction_applicability.tsv",
+      "sha256": "f6d97dc8b6159c245b8c32be502d04808f0f360ec1d11e61be119946499158c8"
+    },
+    "turnup_input": {
+      "bytes": 546862,
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/turnup_input.tsv",
+      "sha256": "6ed74615f955e3b131788f7200ce708e50817ea4c97891c30369db7510c97efa"
+    }
+  },
+  "schema_version": "hx308-kcat-ml-run-manifest-1",
+  "sequence_handling": "Raw sequence-bearing predictor inputs remain outside Git; versioned rows retain sequence and chemical-input SHA-256 values.",
+  "turnup": {
+    "input": {
+      "bytes": 546862,
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/turnup_input.tsv",
+      "sha256": "6ed74615f955e3b131788f7200ce708e50817ea4c97891c30369db7510c97efa"
+    },
+    "output": {
+      "bytes": 176048,
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/turnup_predictions.tsv",
+      "sha256": "efc22f5d14cb4bdb38f8ed80c440720727ffce9c8e69e0f3645b1949cc08ff8f"
+    },
+    "receipt": {
+      "bytes": 1884,
+      "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/turnup_run.json",
+      "sha256": "888e15fb8ba427eb5df20cada53f4cd93bfddaf463be225b7ac3c2805ce7b8ed"
+    }
+  },
+  "versioned_outputs": {
+    "kcat_ml_consensus": {
+      "bytes": 394523,
+      "path": "reports/hx308-kcat-ml-v05/kcat_ml_consensus.tsv",
+      "sha256": "7bb7fef1a45505303ca8555d24b3e4b7707fa5127028ac9d270ffa5ad473e1c0"
+    },
+    "prediction_applicability": {
+      "bytes": 243562,
+      "path": "reports/hx308-kcat-ml-v05/prediction_applicability.tsv",
+      "sha256": "f6d97dc8b6159c245b8c32be502d04808f0f360ec1d11e61be119946499158c8"
+    }
+  }
+}

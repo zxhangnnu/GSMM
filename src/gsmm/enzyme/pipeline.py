@@ -152,6 +152,7 @@ def prepare_parameters(
     proteins: Mapping[str, ProteinParameter],
     database: BrendaDatabase,
     config: Mapping[str, object],
+    ml_consensus: Mapping[str, Mapping[str, str]] | None = None,
 ) -> tuple[
     list[ReactionParameter],
     list[dict[str, object]],
@@ -243,19 +244,49 @@ def prepare_parameters(
             )
             ec_numbers = _list_annotation(reaction.annotation.get("ec-code"))
             for index, branch in enumerate(usable, start=1):
+                prediction_id = f"{reaction.id}:{direction}:E{index:03d}"
+                selected_value = selection.value_s
+                selected_lower = selection.lower_s
+                selected_upper = selection.upper_s
+                selected_source = selection.source_category
+                selected_rule = selection.selection_rule
+                selected_count = selection.candidate_count
+                override = (ml_consensus or {}).get(prediction_id)
+                if (
+                    selection.source_category == "provisional_biochemical_default"
+                    and override is not None
+                    and str(override.get("selection_status", "")).startswith("selected_")
+                ):
+                    selected_value = float(override["kcat_consensus_s"])
+                    selected_lower = float(override["kcat_lower_s"])
+                    selected_upper = float(override["kcat_upper_s"])
+                    models = tuple(
+                        part for part in override.get("models", "").split("+") if part
+                    )
+                    selected_source = (
+                        "ml_kcat_correlated_two_model_consensus"
+                        if len(models) == 2
+                        else "ml_kcat_single_model"
+                    )
+                    selected_rule = (
+                        "frozen_log10_median_and_uncertainty_envelope"
+                        if len(models) == 2
+                        else "frozen_single_model_point_and_interval"
+                    )
+                    selected_count = len(models)
                 parameters.append(
                     ReactionParameter(
                         base_reaction_id=reaction.id,
                         direction=direction,
                         enzyme_index=index,
                         genes=branch,
-                        kcat_s=selection.value_s,
-                        kcat_lower_s=selection.lower_s,
-                        kcat_upper_s=selection.upper_s,
+                        kcat_s=selected_value,
+                        kcat_lower_s=selected_lower,
+                        kcat_upper_s=selected_upper,
                         ec_numbers=ec_numbers,
-                        source_category=selection.source_category,
-                        selection_rule=selection.selection_rule,
-                        candidate_count=selection.candidate_count,
+                        source_category=selected_source,
+                        selection_rule=selected_rule,
+                        candidate_count=selected_count,
                     )
                 )
     return parameters, readiness_rows, candidate_rows
@@ -268,7 +299,9 @@ def write_tsv(path: Path, rows: Sequence[Mapping[str, object]]) -> None:
         return
     fieldnames = list(rows[0])
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, delimiter="\t", fieldnames=fieldnames)
+        writer = csv.DictWriter(
+            handle, delimiter="\t", fieldnames=fieldnames, lineterminator="\n"
+        )
         writer.writeheader()
         for row in rows:
             serialised = {
@@ -324,6 +357,8 @@ def build_bundle(
     protein_fasta_path: str | Path,
     brenda_path: str | Path,
     readiness_paths: Sequence[str | Path],
+    framework_registry_path: str | Path,
+    ml_consensus_path: str | Path | None = None,
     output_model_path: str | Path,
     report_dir: str | Path,
 ) -> dict[str, object]:
@@ -332,6 +367,9 @@ def build_bundle(
     base_model_path = Path(base_model_path)
     protein_fasta_path = Path(protein_fasta_path)
     brenda_path = Path(brenda_path)
+    readiness_paths = [Path(path) for path in readiness_paths]
+    framework_registry_path = Path(framework_registry_path)
+    ml_consensus_path = Path(ml_consensus_path) if ml_consensus_path else None
     output_model_path = Path(output_model_path)
     report_dir = Path(report_dir)
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -347,8 +385,14 @@ def build_bundle(
     base_model = read_sbml_model(str(base_model_path))
     all_proteins = apply_readiness(load_proteins(protein_fasta_path), readiness_paths)
     database = BrendaDatabase.from_gecko_file(brenda_path)
+    ml_consensus_rows = (
+        _read_tsv(ml_consensus_path) if ml_consensus_path is not None else []
+    )
+    ml_consensus = {
+        row["prediction_id"]: row for row in ml_consensus_rows
+    }
     parameters, readiness_rows, candidate_rows = prepare_parameters(
-        base_model, all_proteins, database, config
+        base_model, all_proteins, database, config, ml_consensus
     )
     used_gene_ids = sorted({gene for parameter in parameters for gene in parameter.genes})
     used_proteins = {gene: all_proteins[gene] for gene in used_gene_ids}
@@ -436,14 +480,25 @@ def build_bundle(
             "kcat_consensus_s": parameter.kcat_s,
             "kcat_lower_s": parameter.kcat_lower_s,
             "kcat_upper_s": parameter.kcat_upper_s,
-            "consensus_method": "BRENDA_hierarchy_or_declared_default",
+            "consensus_method": (
+                "frozen_ML_consensus_policy"
+                if parameter.source_category.startswith("ml_kcat_")
+                else "BRENDA_hierarchy_or_declared_default"
+            ),
             "source_category": parameter.source_category,
             "candidate_count": parameter.candidate_count,
-            "ml_prediction_status": "not_integrated_pending_structure_or_substrate_mapping",
+            "ml_prediction_status": (
+                "integrated"
+                if parameter.source_category.startswith("ml_kcat_")
+                else "not_selected_or_not_applicable"
+            ),
         }
         for parameter in parameters
     ]
     brenda_sha256 = file_sha256(brenda_path)
+    ml_consensus_sha256 = (
+        file_sha256(ml_consensus_path) if ml_consensus_path is not None else ""
+    )
     provenance_rows = [
         {
             "parameter_id": (
@@ -457,8 +512,12 @@ def build_bundle(
             "source_category": parameter.source_category,
             "selection_rule": parameter.selection_rule,
             "candidate_count": parameter.candidate_count,
-            "source_file": str(brenda_path),
-            "source_sha256": brenda_sha256,
+            "source_file": str(ml_consensus_path)
+            if parameter.source_category.startswith("ml_kcat_")
+            else str(brenda_path),
+            "source_sha256": ml_consensus_sha256
+            if parameter.source_category.startswith("ml_kcat_")
+            else brenda_sha256,
             "status": "provisional_parameterized",
         }
         for parameter in parameters
@@ -509,10 +568,27 @@ def build_bundle(
     source_counts = Counter(parameter.source_category for parameter in parameters)
 
     manifest = {
-        "schema_version": "hx308-ecgsmm-v0.4-provisional-1",
+        "schema_version": config.get(
+            "manifest_schema_version", "hx308-ecgsmm-v0.4-provisional-1"
+        ),
         "status": "provisional_parameterized",
         "freeze_date": date.today().isoformat(),
         "model_id": result.model.id,
+        "build_config": {
+            "path": manifest_path(config_path),
+            "sha256": file_sha256(config_path),
+        },
+        "readiness_inputs": [
+            {
+                "path": manifest_path(path),
+                "sha256": file_sha256(path),
+            }
+            for path in readiness_paths
+        ],
+        "ec_framework_registry": {
+            "path": manifest_path(framework_registry_path),
+            "sha256": file_sha256(framework_registry_path),
+        },
         "canonical_scenario": config["canonical_scenario"],
         "protein_pool_bound_g_per_gdw": pool_bound,
         "base_model": {
@@ -531,6 +607,17 @@ def build_bundle(
             "path": manifest_path(brenda_path),
             "sha256": brenda_sha256,
             "records": len(database.records),
+        },
+        "ml_kcat_consensus": {
+            "path": manifest_path(ml_consensus_path)
+            if ml_consensus_path is not None
+            else None,
+            "sha256": ml_consensus_sha256 or None,
+            "audited_rows": len(ml_consensus_rows),
+            "integrated_parameter_rows": sum(
+                parameter.source_category.startswith("ml_kcat_")
+                for parameter in parameters
+            ),
         },
         "output": {
             "path": manifest_path(output_model_path),
@@ -562,9 +649,9 @@ def build_bundle(
             "no_HX308_total_protein_measurement; literature-derived scenarios used",
             "no_absolute_proteomics; all constrained proteins share a common pool",
             "no_13C_MFA_payload present in intake directory",
-            "no_independent_ecGSMM_validation dataset",
+            "no_quantitative_independent_ecGSMM_validation_dataset",
             "complex subunit stoichiometry assumed one per Boolean AND leaf",
-            "ML kcat predictions are deployed separately and do not overwrite BRENDA values",
+            "ML kcat predictions do not overwrite BRENDA-selected values",
         ],
     }
     manifest_path = report_dir / "manifest.json"

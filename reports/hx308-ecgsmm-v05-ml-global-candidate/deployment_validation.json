@@ -1,0 +1,56 @@
+{
+  "schema_version": "hx308-ecgsmm-deployment-validation-2",
+  "date": "2026-07-22",
+  "status": "PASS_WITH_SEPARATE_CONFLICT_ENVIRONMENTS",
+  "opensyn4090": {
+    "environment": "/home/p232701007/.conda/envs/opensyn4090",
+    "status": "PASS_UNCHANGED",
+    "versions": {
+      "python": "3.10.12",
+      "cobra": "0.31.1",
+      "libsbml": "5.21.1",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "torch": "2.7.1",
+      "cuda": "12.6"
+    }
+  },
+  "modeling": {
+    "environment": "/data/p232701007/projectsAgents/research/GSMM/.venv/modeling",
+    "status": "PASS_REUSED_ISOLATED_ENVIRONMENT",
+    "role": "MEMOTE and full repository QA",
+    "worktree_link": ".venv/modeling"
+  },
+  "geckopy_paper": {
+    "environment": "/home/p232701007/.conda/envs/hx308-geckopy3",
+    "code_commit": "483936200ff0090bcea09944f882549f61c9fe3f",
+    "status": "PASS_ALIGNED_EXPLICIT_DRAW_SEMANTICS",
+    "proteins_read": 1480,
+    "aligned_objective_absolute_difference": 7.786759396999354e-10
+  },
+  "catpred": {
+    "environment": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/envs/catpred",
+    "code_commit": "b314a28a84d388755237de90d9f336f951b291b3",
+    "status": "PASS_PRODUCTION_10_CHECKPOINT_ENSEMBLE",
+    "applicable_rows": 316,
+    "complete_rows": 316,
+    "receipt": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/catpred_run.json",
+    "esm2_sha256": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+    "license": "code MIT; payload has no separate license file"
+  },
+  "turnup": {
+    "environment": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/envs/turnup",
+    "code_commit": "164a646385e333a984886ac9eef44320c8ddfdef",
+    "status": "PASS_PRODUCTION_BATCH",
+    "applicable_rows": 675,
+    "complete_rows": 675,
+    "sequences_above_native_1022_aa_limit": 59,
+    "receipt": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-predictions/v0.5/turnup_run.json",
+    "license": "code MIT; Zenodo payload CC-BY-4.0"
+  },
+  "conflict_resolution": {
+    "attempted_full_conda_clone": "rolled_back",
+    "reason": "mixed-channel shared-path ClobberError for X11, SQLite and CUDA package files",
+    "result": "opensyn4090 was not downgraded; incompatible tools use isolated environments"
+  }
+}

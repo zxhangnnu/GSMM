@@ -1,0 +1,41 @@
+{
+  "schema_version": "hx308-ecgsmm-config-2",
+  "manifest_schema_version": "hx308-ecgsmm-v0.5-ml-global-candidate-1",
+  "model_id": "eciHX308_v0_5_ml_global_candidate",
+  "base_model_id": "iHX308-GEM-v0.2-simulation-ready",
+  "canonical_scenario": "mid",
+  "kcat_unit": "1 / second",
+  "protein_pool_basis": "gram_protein / gram_dry_weight",
+  "kcat_defaults_s": {
+    "biochemical": {"low": 1.0, "mid": 10.0, "high": 100.0},
+    "transport": {"low": 0.5, "mid": 5.0, "high": 50.0}
+  },
+  "protein_pool_scenarios": {
+    "conservative": {
+      "total_protein_g_per_gdw": 0.08,
+      "metabolic_fraction": 0.35,
+      "saturation_factor": 0.3,
+      "effective_pool_g_per_gdw": 0.0084
+    },
+    "mid": {
+      "total_protein_g_per_gdw": 0.15,
+      "metabolic_fraction": 0.45,
+      "saturation_factor": 0.5,
+      "effective_pool_g_per_gdw": 0.03375
+    },
+    "permissive": {
+      "total_protein_g_per_gdw": 0.24,
+      "metabolic_fraction": 0.65,
+      "saturation_factor": 0.7,
+      "effective_pool_g_per_gdw": 0.1092
+    }
+  },
+  "protein_pool_evidence": {
+    "interpretation": "Provisional literature envelope, not an HX-308 measurement",
+    "lower_reference": "Aurantiochytrium sp. SC145 protein 7.93 percent DCW; PMCID PMC9787583",
+    "mid_reference": "Whole Aurantiochytrium biomass protein 15.3 plus or minus 0.7 percent DCW; PMCID PMC8701938",
+    "upper_reference": "Aurantiochytrium sp. medium study protein 14 to 24 percent DCW; DOI 10.3390/app10072500",
+    "metabolic_fraction_status": "assumption",
+    "saturation_factor_status": "assumption"
+  }
+}

@@ -22,7 +22,12 @@ def main() -> int:
     )
     parser.add_argument("--protein-fasta", required=True)
     parser.add_argument("--brenda", required=True)
+    parser.add_argument("--ml-consensus")
     parser.add_argument("--readiness", action="append", required=True)
+    parser.add_argument(
+        "--framework-registry",
+        default=ROOT / "config/hx308_ec_framework_registry.tsv",
+    )
     parser.add_argument(
         "--output-model",
         default=ROOT / "models/hx308/ecgsmm/v0.4-provisional/eciHX308-v0.4-provisional.xml",
@@ -37,6 +42,8 @@ def main() -> int:
         protein_fasta_path=args.protein_fasta,
         brenda_path=args.brenda,
         readiness_paths=args.readiness,
+        framework_registry_path=args.framework_registry,
+        ml_consensus_path=args.ml_consensus,
         output_model_path=args.output_model,
         report_dir=args.report_dir,
     )

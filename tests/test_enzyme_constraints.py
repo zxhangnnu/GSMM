@@ -12,6 +12,13 @@ from gsmm.enzyme.construction import (
 )
 from gsmm.enzyme.kinetics import BrendaDatabase, BrendaRecord
 from gsmm.enzyme.pipeline import canonicalize_sbml_group_members
+from gsmm.enzyme.pipeline import prepare_parameters
+from gsmm.enzyme.prediction import (
+    kegg_side,
+    prepare_prediction_inputs,
+    reaction_side,
+    turnup_side,
+)
 
 
 def _protein(gene_id, mw=50_000.0):
@@ -215,6 +222,63 @@ def test_brenda_selection_keeps_explicit_default_when_ec_missing():
     assert selected.source_category == "provisional_transport_default"
 
 
+def test_ml_consensus_only_replaces_biochemical_default_rows():
+    model = _tiny_model()
+    proteins = {gene: _protein(gene) for gene in ("g1", "g2", "g3")}
+    config = {
+        "kcat_defaults_s": {
+            "biochemical": {"low": 1, "mid": 10, "high": 100},
+            "transport": {"low": 0.5, "mid": 5, "high": 50},
+        }
+    }
+    override = {
+        "R1:forward:E002": {
+            "selection_status": "selected_two_model_consensus",
+            "models": "CatPred+TurNuP",
+            "kcat_consensus_s": "42",
+            "kcat_lower_s": "4.2",
+            "kcat_upper_s": "420",
+        }
+    }
+    parameters, _, _ = prepare_parameters(
+        model, proteins, BrendaDatabase([]), config, override
+    )
+    assert parameters[0].source_category == "provisional_biochemical_default"
+    assert parameters[1].kcat_s == 42
+    assert parameters[1].source_category == "ml_kcat_correlated_two_model_consensus"
+
+    measured, _, _ = prepare_parameters(
+        model,
+        proteins,
+        BrendaDatabase(
+            [BrendaRecord("1.1.1.1", "alpha substrate", "x//eukaryotes//x", 7, "*")]
+        ),
+        config,
+        {
+            "R1:forward:E001": {
+                "selection_status": "selected_single_model",
+                "models": "CatPred",
+                "kcat_consensus_s": "99",
+                "kcat_lower_s": "9",
+                "kcat_upper_s": "999",
+            }
+        },
+    )
+    assert measured[0].kcat_s == 7
+    assert measured[0].source_category == "brenda_exact_ec_substrate_eukaryote"
+
+
+def test_turnup_side_falls_back_to_inchi_when_packaged_kegg_is_missing():
+    metabolite = Metabolite("a_c")
+    metabolite.annotation = {
+        "kegg.compound": "C00662",
+        "inchi": "InChI=1S/H2O/h1H2",
+    }
+    representation, reason = turnup_side((metabolite,), frozenset({"C00001"}))
+    assert representation == "InChI=1S/H2O/h1H2"
+    assert reason == "complete"
+
+
 def test_sbml_group_canonicalization_sorts_member_references(tmp_path: Path):
     import libsbml
 
@@ -243,3 +307,54 @@ def test_sbml_group_canonicalization_sorts_member_references(tmp_path: Path):
         "M_prot_m",
         "M_prot_z",
     ]
+
+
+def test_prediction_reaction_sides_and_kegg_representations_are_directional():
+    model = _tiny_model(reversible=True)
+    reaction = model.reactions.R1
+    model.metabolites.a_c.annotation["kegg.compound"] = "C00031"
+    model.metabolites.b_c.annotation["kegg.compound"] = "C00022"
+    forward_substrates = reaction_side(reaction, "forward", substrates=True)
+    reverse_substrates = reaction_side(reaction, "reverse", substrates=True)
+    assert [met.id for met in forward_substrates] == ["a_c"]
+    assert [met.id for met in reverse_substrates] == ["b_c"]
+    assert kegg_side(forward_substrates) == ("C00031", "complete")
+    assert kegg_side(reverse_substrates) == ("C00022", "complete")
+
+
+def test_prediction_applicability_retains_sequence_and_chemical_hashes(monkeypatch):
+    monkeypatch.setattr(
+        "gsmm.enzyme.prediction.smiles_side",
+        lambda metabolites: ("O", "complete"),
+    )
+    model = _tiny_model()
+    model.metabolites.a_c.annotation.update(
+        {"kegg.compound": "C00031", "inchi": "InChI=1S/H2O/h1H2"}
+    )
+    model.metabolites.b_c.annotation.update(
+        {"kegg.compound": "C00022", "inchi": "InChI=1S/H2O/h1H2"}
+    )
+    catpred, turnup, applicability = prepare_prediction_inputs(
+        model,
+        [
+            {
+                "source_category": "provisional_biochemical_default",
+                "base_reaction_id": "R1",
+                "direction": "forward",
+                "enzyme_index": "1",
+                "genes": "g1",
+            }
+        ],
+        {"g1": "ACDEFGHIK"},
+        frozenset({"C00031", "C00022"}),
+    )
+    assert applicability[0]["sequence_sha256"] == catpred[0]["sequence_sha256"]
+    assert (
+        applicability[0]["catpred_chemical_input_sha256"]
+        == catpred[0]["chemical_input_sha256"]
+    )
+    assert (
+        applicability[0]["turnup_chemical_input_sha256"]
+        == turnup[0]["chemical_input_sha256"]
+    )
+    assert "sequence" not in applicability[0]

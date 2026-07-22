@@ -1609,7 +1609,9 @@ def _qa_schema(
     }
 
 
-def _energy_cycle_qa(models: Mapping[str, Any]) -> dict[str, object]:
+def _energy_cycle_qa(
+    models: Mapping[str, Any], *, open_boundary_ids: Sequence[str] = ()
+) -> dict[str, object]:
     """Run a namespace-aware form of MEMOTE's closed-uptake EGC screen."""
     from memote.support.consistency import ENERGY_COUPLES
     from memote.support.helpers import METANETX_SHORTLIST
@@ -1814,8 +1816,10 @@ def _energy_cycle_qa(models: Mapping[str, Any]) -> dict[str, object]:
                     continue
                 try:
                     with model:
+                        kept_open = set(open_boundary_ids)
                         for boundary in model.boundary:
-                            boundary.bounds = (0.0, 0.0)
+                            if boundary.id not in kept_open:
+                                boundary.bounds = (0.0, 0.0)
                         dissipation = Reaction(
                             "__HX308_EGC_DISSIPATION_" + energy_id + "_" + family
                         )
@@ -1872,7 +1876,14 @@ def _energy_cycle_qa(models: Mapping[str, Any]) -> dict[str, object]:
         "schema_version": "1.0.0",
         "method": "closed_uptake_operational_bound_energy_couple_dissipation_screen_with_namespace_family_disambiguation",
         "namespace_policy": "BiGG/canonical, ModelSEED-alias, and ICS-alias pools are tested as separate coherent dissipation variants; ambiguous cross-namespace hybrid reactions are not fabricated.",
-        "bounds_policy": "All boundary reactions are closed while reviewed internal bounds are preserved. This tests the operational simulation model; MEMOTE's separate normalized-reversibility structural screen is reported independently.",
+        "bounds_policy": (
+            "Nutrient and product boundary reactions are closed while reviewed internal "
+            "bounds are preserved. Explicitly listed pseudo-boundaries needed for internal "
+            f"coupling remain open (count={len(open_boundary_ids)}); the caller records "
+            "the source registry used to derive them."
+            if open_boundary_ids
+            else "All boundary reactions are closed while reviewed internal bounds are preserved. This tests the operational simulation model; MEMOTE's separate normalized-reversibility structural screen is reported independently."
+        ),
         "status": "PASS" if all(row["status"] == "PASS" for row in layers.values()) else "FAIL",
         "layers": layers,
     }

@@ -1,7 +1,8 @@
-"""Structural, numerical, and provenance validation for explicit ecGSMMs."""
+"""Structural, numerical, provenance, and independent ecGSMM validation."""
 
 from __future__ import annotations
 
+from collections import Counter
 import json
 from pathlib import Path
 from typing import Mapping, Sequence
@@ -172,7 +173,7 @@ def validate_bundle(
         "declared_gaps": [
             "No HX-308 total protein measurement or absolute proteomics",
             "No 13C-MFA files were present for reaction-group registration",
-            "No independent ecGSMM phenotype validation dataset",
+            "No quantitative independent ecGSMM phenotype validation dataset",
             "Unknown complex stoichiometries use one copy per GPR AND leaf",
         ],
     }
@@ -182,3 +183,70 @@ def write_validation(path: str | Path, report: Mapping[str, object]) -> None:
     Path(path).write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
+
+
+def evaluate_independent_evidence(
+    evidence_rows: Sequence[Mapping[str, str]],
+    task_rows: Sequence[Mapping[str, str]],
+) -> list[dict[str, str]]:
+    """Map independent observations to predeclared metabolic-task outcomes."""
+
+    tasks = {row["task_id"]: row for row in task_rows}
+    results: list[dict[str, str]] = []
+    for evidence in evidence_rows:
+        task_ids = tuple(
+            part.strip()
+            for part in evidence["model_task_ids"].split(";")
+            if part.strip()
+        )
+        missing = [task_id for task_id in task_ids if task_id not in tasks]
+        failed = [
+            task_id
+            for task_id in task_ids
+            if task_id in tasks and tasks[task_id].get("status") != "PASS"
+        ]
+        if missing:
+            status = "ERROR"
+            details = "missing_tasks=" + ";".join(missing)
+        elif failed:
+            status = "FAIL"
+            details = "nonpassing_tasks=" + ";".join(failed)
+        else:
+            status = "PASS"
+            details = "all_mapped_tasks_pass=" + ";".join(task_ids)
+        results.append(
+            {
+                **dict(evidence),
+                "validation_status": status,
+                "model_task_statuses": ";".join(
+                    f"{task_id}:{tasks[task_id]['status']}"
+                    for task_id in task_ids
+                    if task_id in tasks
+                ),
+                "details": details,
+            }
+        )
+    return results
+
+
+def validation_summary(rows: Sequence[Mapping[str, str]]) -> dict[str, object]:
+    counts = Counter(row["validation_status"] for row in rows)
+    all_pass = bool(rows) and counts["PASS"] == len(rows)
+    return {
+        "schema_version": "hx308-ecgsmm-independent-validation-1",
+        "validation_level": "independent_qualitative_pathway_capability",
+        "verdict": (
+            "PASS_QUALITATIVE_WITH_QUANTITATIVE_GAPS"
+            if all_pass
+            else "FAIL"
+        ),
+        "evidence_count": len(rows),
+        "status_counts": dict(sorted(counts.items())),
+        "calibration_overlap": False,
+        "quantitative_growth_exchange_or_flux_validation": False,
+        "interpretation": (
+            "The cited HX-308 observations were not used to fit kcat or protein-pool "
+            "parameters. Passing results establish qualitative pathway capability, not "
+            "agreement with time-resolved fermentation magnitudes or 13C fluxes."
+        ),
+    }

@@ -1,0 +1,12 @@
+scenario	kcat_scenario	kcat_scope	protein_pool_scenario	protein_pool_bound_g_per_gdw	solver_status	objective
+global_lower_conservative	lower	all_parameters	conservative	0.0084	optimal	0.00018216339685093677
+global_lower_mid	lower	all_parameters	mid	0.03375	optimal	0.0007311015836796444
+global_lower_permissive	lower	all_parameters	permissive	0.1092	optimal	0.0023633361777718417
+global_point_conservative	point	all_parameters	conservative	0.0084	optimal	0.005647040413896554
+global_point_mid	point	all_parameters	mid	0.03375	optimal	0.022676860089824127
+global_point_permissive	point	all_parameters	permissive	0.1092	optimal	0.07309929244704237
+global_upper_conservative	upper	all_parameters	conservative	0.0084	optimal	0.007169520988765724
+global_upper_mid	upper	all_parameters	mid	0.03375	optimal	0.028798285044772085
+global_upper_permissive	upper	all_parameters	permissive	0.1092	optimal	0.09278043360156789
+ml_only_lower_mid	lower	ml_only	mid	0.03375	optimal	0.01950692061333835
+ml_only_upper_mid	upper	ml_only	mid	0.03375	optimal	0.02324069584996515

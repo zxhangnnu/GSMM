@@ -1,0 +1,47 @@
+{
+  "schema_version": "hx308-kcat-ml-consensus-1",
+  "frozen_before_prediction_review": "2026-07-22",
+  "scope": {
+    "replace_only_source_category": "provisional_biochemical_default",
+    "preserve_higher_tier_measurements": true,
+    "supported_enzyme_form": "single_gene_monomer",
+    "multisubunit_complex_policy": "retain_declared_default",
+    "missing_reaction_representation_policy": "retain_declared_default"
+  },
+  "predictors": {
+    "CatPred": {
+      "version": "b314a28a84d388755237de90d9f336f951b291b3",
+      "checkpoint_ensemble_size": 10,
+      "point_estimate": "Prediction_log10",
+      "lower_log10": "Prediction_log10 - 1.96 * SD_total",
+      "upper_log10": "Prediction_log10 + 1.96 * SD_total",
+      "interval_interpretation": "uncalibrated_model_uncertainty_interval_not_measurement_confidence_interval"
+    },
+    "TurNuP": {
+      "version": "164a646385e333a984886ac9eef44320c8ddfdef",
+      "point_estimate": "log10(kcat_s)",
+      "lower_log10": "log10(kcat_s) - 0.69",
+      "upper_log10": "log10(kcat_s) + 0.69",
+      "interval_interpretation": "published_test_set_log10_MAE_envelope_not_per_query_confidence_interval",
+      "protein_length_limit_aa": 1022,
+      "long_sequence_policy": "allow_documented_model_native_truncation_and_flag"
+    }
+  },
+  "consensus": {
+    "independence_assumption": "correlated_machine_learning_evidence",
+    "both_available_point_log10": "median_of_model_point_predictions",
+    "both_available_lower_log10": "minimum_of_model_lower_bounds",
+    "both_available_upper_log10": "maximum_of_model_upper_bounds",
+    "single_available_policy": "use_single_model_point_and_interval_with_low_confidence_flag",
+    "invalid_prediction_policy": "retain_declared_default",
+    "finite_positive_requirement": true,
+    "minimum_kcat_s": 1e-06,
+    "maximum_kcat_s": 10000000.0
+  },
+  "review": {
+    "flag_absolute_log10_disagreement_at_or_above": 1.0,
+    "flag_interval_width_log10_at_or_above": 2.0,
+    "require_pathway_and_growth_sensitivity": true,
+    "do_not_treat_prediction_as_experimental_validation": true
+  }
+}

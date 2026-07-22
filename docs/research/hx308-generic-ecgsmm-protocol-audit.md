@@ -72,17 +72,64 @@ included for compatibility with the published geckopy reader.
 The base-to-ec crosswalk, enzyme usage, protein molecular weights, complexes,
 selected and candidate kcat values, consensus status, blocked reactions, pool
 scenarios, and parameter provenance are all machine-readable. The complete
-bundle is described in
-`models/hx308/ecgsmm/v0.4-provisional/README.md`.
+v0.4 baseline is described in
+`models/hx308/ecgsmm/v0.4-provisional/README.md`; the current integrated bundle
+is described in
+`models/hx308/ecgsmm/v0.5-ml-global-candidate/README.md`.
+
+## v0.5 execution update
+
+The protocol's prediction branch has now been executed rather than left as a
+deployment-only option. A policy file was frozen before production outputs were
+inspected. It limits replacement to monomeric provisional biochemical defaults,
+preserves all higher-priority BRENDA/database selections, rejects chemically or
+sequence-inapplicable rows, combines accepted predictions on the log scale, and
+retains model-specific uncertainty envelopes.
+
+CatPred completed its official ten-checkpoint ensemble for all 316 applicable
+rows. TurNuP completed all 675 applicable rows; 59 proteins exceed its native
+1,022-aa input limit and are explicitly labeled as truncated. Of 998 audited
+default rows, 281 have both predictions, 429 have one prediction and 288 retain
+the prior default. This evidence produces `eciHX308-v0.5-ml-global-candidate`
+without changing the base topology, GPR, objective or bounds.
+
+The committed applicability and consensus rows retain sequence and chemical
+input SHA-256 values without committing raw sequences. A versioned run manifest
+binds the frozen policy and preparation receipt to both predictor inputs,
+hash-bound raw outputs, predictor receipts and the committed consensus outputs;
+the canonical model manifest separately binds its build config, both readiness
+tables and the ec-framework registry.
+
+The protocol wording around CatPred should be interpreted against the released
+implementation: the production kcat path accepts a unique structure identifier,
+but does not consume coordinate-derived features. It therefore supplies
+sequence-plus-substrate evidence, not an independently validated protein
+structure channel. Multisubunit GPR branches were excluded from both prediction
+routes because neither production model establishes complex-level kinetics.
+
+The canonical v0.5 model passes all 17 translated metabolic tasks and the energy
+cycle gate. Sensitivity results use direct replacement of catalytic
+stoichiometric coefficients in the already frozen ecModel structure. A unit test
+confirms this produces the same endpoint as rebuilding the full explicit model;
+the optimized method avoids repeatedly reconstructing 14,540 reactions.
+
+Independent public HX-308 observations of aerobic glucose growth, DHA and
+neutral-lipid formation, and post-glucose lipid turnover are reserved as a
+qualitative holdout. They were not used to fit kcat or the protein pool. The
+validation therefore checks predeclared pathway capabilities and does not claim
+quantitative agreement with lipid composition, time-resolved turnover, growth
+rate or exchange flux.
 
 ## Interpretation boundary
 
-The current result is `provisional_parameterized` and its validation verdict is
-`PASS_WITH_DECLARED_GAPS`. It is suitable for reproducible software development,
-parameter sensitivity, and planning the missing experiments. It is not yet a
-validated predictor of HX-308 growth, lipid productivity, or intracellular flux.
-Promotion requires HX-308 protein-pool evidence, registered `13C` inputs, and an
-independent phenotype or ecGSMM validation set that was not used for calibration.
+The current result is `provisional_parameterized` and its engineering validation
+verdict remains `PASS_WITH_DECLARED_GAPS`. It is suitable for reproducible
+software development, parameter sensitivity, pathway-capability analysis and
+planning the missing experiments. It is not yet a quantitatively validated
+predictor of HX-308 growth, lipid productivity, fermentation dynamics or
+intracellular flux. Promotion requires HX-308 protein-pool evidence, registered
+`13C` inputs, and an uptake-normalized quantitative phenotype or ecGSMM
+validation set that was not used for calibration.
 
 ## Deployed runtimes
 
@@ -92,11 +139,11 @@ independent phenotype or ecGSMM validation set that was not used for calibration
   COBRApy 0.27.0, NumPy 1.23.1, pandas 1.1.5.
 - `/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/envs/catpred`:
   isolated venv inheriting the read-only `opensyn4090` CUDA stack, with CatPred,
-  fair-esm 2.0.0 and PyG CUDA extensions; a verified official kcat checkpoint
-  loads on `cuda:0`.
+  fair-esm 2.0.0 and PyG CUDA extensions; all ten official kcat checkpoints and
+  the ESM2 dependency completed the 316-row production batch on `cuda:0`.
 - `/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/envs/turnup`:
-  isolated venv with fair-esm 0.4.0, XGBoost 1.6.1 and pandas 1.5.3; a complete
-  local KEGG-ID prediction passed on the RTX 4090.
+  isolated venv with fair-esm 0.4.0, XGBoost 1.6.1 and pandas 1.5.3; the complete
+  675-row production batch passed on the RTX 4090.
 
 The attempted full Conda clone of `opensyn4090` was rolled back after shared-path
 `ClobberError` conflicts among mixed channels. No original CUDA, SQLite, X11, or

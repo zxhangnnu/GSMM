@@ -4,22 +4,26 @@
 
 - 分支：`loop/08-hx308-ecgsmm`
 - 验收对象：本分支 major 提交的独立 tree/message 绑定审查
-- 目标：审查通用 ecGSMM 协议，构建并验证 provisional eciHX308，部署可复用的外部参数工具
-- 不在范围内：HX-308 蛋白池拟合、`13C`-MFA 校准、独立表型验证、模型发布或合并
+- 目标：审查通用 ecGSMM 协议，构建并验证 provisional eciHX308，部署并实际运行可复用的外部参数工具，完成不确定性与独立定性验收
+- 不在范围内：HX-308 蛋白池实验拟合、`13C`-MFA 校准、定量表型拟合、模型发布或合并
 
 ## 验证证据
 
 | 检查 | 命令或方法 | 结果 | 日期 |
 | --- | --- | --- | --- |
 | 工作区范围 | `git diff --check` 与明确路径暂存 | 通过 | 2026-07-22 |
-| 新增单元测试 | `PYTHONPATH=src opensyn4090/bin/python -m pytest -q tests/test_enzyme_constraints.py` | 9 passed；包含双同工酶共享上界与正/反向非零下界回归 | 2026-07-22 |
-| 全仓自动化测试 | `PYTHONPATH=src .venv/modeling/bin/python -m pytest -q` | 307 passed；7 subtests passed；2 warnings | 2026-07-22 |
+| 新增单元测试 | prediction/consensus/task translation/sensitivity/independent validation 聚焦测试 | 通过；含 ML 适用域、冻结共识、端点原位替换与完整 builder 数值等价、独立证据失败/缺失回归 | 2026-07-22 |
+| 全仓自动化测试 | `PYTHONPATH=src .venv/modeling/bin/python -m pytest -q` | 320 passed；7 subtests passed；2 expected warnings | 2026-07-22 |
 | canonical 数值验证 | `opensyn4090/bin/python scripts/validate_hx308_ecgsmm.py` | `PASS_WITH_DECLARED_GAPS` | 2026-07-22 |
 | bounds/目标/化学结构 | crosswalk 与 SBML arm 逐方向核验 | 2,607 个方向组均保留聚合 bounds；目标系数、化学计量均通过 | 2026-07-22 |
-| geckopy 表示对齐 | `hx308-geckopy3/bin/python scripts/validate_hx308_geckopy_compatibility.py ...` | `PASS`；1,480 proteins；差值 `3.13e-17` | 2026-07-22 |
-| 字节级重建 | 连续两次运行 `build_hx308_ecgsmm.py` 并计算 SHA-256 | 两次均为 `1c7afc1311a6fb11a119675079b0c962fbcc99c00fcdebb1487b92609768093a` | 2026-07-22 |
-| CatPred 部署 | 官方归档 SHA-256、GPU import、production kcat checkpoint load | `PASS_CHECKPOINT_GPU_LOAD` | 2026-07-22 |
-| TurNuP 部署 | Zenodo MD5/SHA-256、GPU import、单条本地预测 | `PASS_GPU_PREDICTION`；6.728155 s^-1 self-test | 2026-07-22 |
+| canonical 代谢任务 | v0.2 任务翻译到 direction-capacity arms 后运行 | 17/17 PASS；负对照 4/4 为零；无 FAIL/ERROR | 2026-07-22 |
+| 能量安全 | 关闭真实边界并仅留开 2,608 个登记的内部伪边界 | 10/10 可构造耗散测试 PASS_NO_CYCLE；0 error | 2026-07-22 |
+| kcat 生产预测 | CatPred 官方 10-checkpoint ensemble 与 TurNuP 完整批次 | CatPred 316/316、TurNuP 675/675；710 参数整合、288 默认保留 | 2026-07-22 |
+| kcat 证据链 | 校验准备/预测收据、逐行序列与化学摘要、版本化 run manifest | 冻结政策、底模/参数/FASTA、两套预测输入输出及共识输出均由 SHA-256 串联；raw sequence payload 不入 Git | 2026-07-22 |
+| 参数敏感性 | 5 个并行端点、三档蛋白池、任务/target 并行 | 11/11 objective optimal；68/68 endpoint tasks PASS | 2026-07-22 |
+| 独立文献验证 | 未参与参数拟合的 HX-308 发酵观察映射预声明任务 | 4/4 PASS；`PASS_QUALITATIVE_WITH_QUANTITATIVE_GAPS` | 2026-07-22 |
+| geckopy 表示对齐 | `hx308-geckopy3/bin/python scripts/validate_hx308_geckopy_compatibility.py ...` | `PASS`；1,480 proteins；差值 `7.79e-10` | 2026-07-22 |
+| 字节级重建 | 最终配置重新运行 `build_hx308_ecgsmm.py` 并计算 SHA-256 | 重建前后均为 `d5fb8ec3319574ae680613a67b8874f63ddc5b2fd82e3415fbe2ea777c11b5f4` | 2026-07-22 |
 
 ## 提交审查概况
 
@@ -28,7 +32,7 @@
 - `routine` 提交数及自动范围检查结果：0
 - `major` 提交数：计划 1
 - 含有效 `Review-Agent` / `Review-Verdict` / `Reviewed-Tree` / `Reviewed-Message` 的 `major` 提交数：提交完成后由钩子和提交元数据确认
-- 异常：无；Conda 克隆冲突已回滚并改用隔离 venv
+- 异常：无；Conda 克隆冲突已回滚并改用隔离 venv；全量测试所需 worktree-local modeling 路径以 Git 忽略符号链接复用既有环境
 
 ## 分支级检查
 
@@ -36,7 +40,7 @@
 - 验收方：待定
 - 日期：待定
 - 检查结论：待定
-- 已知限制：无 HX-308 总蛋白/绝对蛋白组、`13C`-MFA 登记和独立 ecGSMM 验证数据
+- 已知限制：无 HX-308 总蛋白/绝对蛋白组、`13C`-MFA 登记和 uptake-normalized 定量 ecGSMM 验证数据；现有独立验证仅支持定性通路能力
 
 ## 项目所有者合并决定
 

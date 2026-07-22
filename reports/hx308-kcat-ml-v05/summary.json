@@ -1,0 +1,27 @@
+{
+  "audited_default_rows": 998,
+  "disagreement_review_flags": 37,
+  "model_coverage_counts": {
+    "CatPred": 35,
+    "CatPred+TurNuP": 281,
+    "TurNuP": 394,
+    "none": 288
+  },
+  "policy": {
+    "bytes": 2084,
+    "path": "config/hx308_kcat_ml_consensus_v05.json",
+    "sha256": "ff6af5c086edff62d1b5bbd799693c7f0178c688920d09766ef80a9df73e0af2"
+  },
+  "run_manifest": {
+    "bytes": 3492,
+    "path": "reports/hx308-kcat-ml-v05/run_manifest.json",
+    "sha256": "b73294a40b0cf1f64b83b8b15c9d83c3ea74b2859baa4e5d568bc0f0310686ae"
+  },
+  "schema_version": "hx308-kcat-ml-consensus-summary-1",
+  "selection_status_counts": {
+    "retain_declared_default": 288,
+    "selected_single_model": 429,
+    "selected_two_model_consensus": 281
+  },
+  "wide_interval_review_flags": 307
+}

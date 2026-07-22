@@ -1,0 +1,32 @@
+{
+  "changed_parameter_rows_by_group": {
+    "global_lower": 7360,
+    "global_point": 0,
+    "global_upper": 7353,
+    "ml_only_lower": 710,
+    "ml_only_upper": 710
+  },
+  "interpretation": "Global lower/upper scenarios move every parameter to its recorded interval bound and are deliberately correlated worst cases; ML-only scenarios isolate the newly integrated prediction uncertainty.",
+  "maximum_concurrent_task_workers": 32,
+  "model_sha256": "d5fb8ec3319574ae680613a67b8874f63ddc5b2fd82e3415fbe2ea777c11b5f4",
+  "objective_nonoptimal_count": 0,
+  "objective_scenario_count": 11,
+  "parallel_worker_count": 5,
+  "schema_version": "hx308-ecgsmm-sensitivity-1",
+  "task_result_count": 68,
+  "task_scenario_count": 4,
+  "task_status_counts": {
+    "ERROR": 0,
+    "FAIL": 0,
+    "NOT_CONFIGURED": 0,
+    "PASS": 68
+  },
+  "task_workers_per_group": 8,
+  "worker_pids": [
+    3516916,
+    3516917,
+    3516918,
+    3516919,
+    3516920
+  ]
+}
