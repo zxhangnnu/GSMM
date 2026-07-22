@@ -1,0 +1,33 @@
+{
+  "canonical_scenario": "mid",
+  "formula": "total_protein_g_per_gdw * metabolic_fraction * saturation_factor",
+  "literature_sources": {
+    "interpretation": "Provisional literature envelope, not an HX-308 measurement",
+    "lower_reference": "Aurantiochytrium sp. SC145 protein 7.93 percent DCW; PMCID PMC9787583",
+    "metabolic_fraction_status": "assumption",
+    "mid_reference": "Whole Aurantiochytrium biomass protein 15.3 plus or minus 0.7 percent DCW; PMCID PMC8701938",
+    "saturation_factor_status": "assumption",
+    "upper_reference": "Aurantiochytrium sp. medium study protein 14 to 24 percent DCW; DOI 10.3390/app10072500"
+  },
+  "scenarios": {
+    "conservative": {
+      "effective_pool_g_per_gdw": 0.0084,
+      "metabolic_fraction": 0.35,
+      "saturation_factor": 0.3,
+      "total_protein_g_per_gdw": 0.08
+    },
+    "mid": {
+      "effective_pool_g_per_gdw": 0.03375,
+      "metabolic_fraction": 0.45,
+      "saturation_factor": 0.5,
+      "total_protein_g_per_gdw": 0.15
+    },
+    "permissive": {
+      "effective_pool_g_per_gdw": 0.1092,
+      "metabolic_fraction": 0.65,
+      "saturation_factor": 0.7,
+      "total_protein_g_per_gdw": 0.24
+    }
+  },
+  "status": "provisional_literature_bracket_pending_HX308_measurement"
+}

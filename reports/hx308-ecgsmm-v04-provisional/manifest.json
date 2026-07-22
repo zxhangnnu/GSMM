@@ -1,0 +1,67 @@
+{
+  "base_model": {
+    "genes": 1648,
+    "metabolites": 2576,
+    "path": "models/hx308/stage1/v0.2/iHX308-GEM-v0.2-simulation-ready.xml",
+    "reactions": 3015,
+    "sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd"
+  },
+  "brenda_snapshot": {
+    "path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/software/GECKO-3.2.5/databases/max_KCAT.txt",
+    "records": 30162,
+    "sha256": "1e0aa18bb9079cbbe00a8f1b0bb75b949f43d1624ae7464af1236ab4d9e1ceb3"
+  },
+  "canonical_scenario": "mid",
+  "declared_gaps": [
+    "no_HX308_total_protein_measurement; literature-derived scenarios used",
+    "no_absolute_proteomics; all constrained proteins share a common pool",
+    "no_13C_MFA_payload present in intake directory",
+    "no_independent_ecGSMM_validation dataset",
+    "complex subunit stoichiometry assumed one per Boolean AND leaf",
+    "ML kcat predictions are deployed separately and do not overwrite BRENDA values"
+  ],
+  "environment": {
+    "cobra": "0.31.1",
+    "python": "3.10.12",
+    "solver": "<module 'optlang.glpk_interface' from '/home/p232701007/.conda/envs/opensyn4090/lib/python3.10/site-packages/optlang/glpk_interface.py'>"
+  },
+  "freeze_date": "2026-07-22",
+  "model_id": "eciHX308_v0_4_provisional",
+  "output": {
+    "genes": 1648,
+    "metabolites": 6664,
+    "parameterized_enzyme_directions": 9291,
+    "path": "models/hx308/ecgsmm/v0.4-provisional/eciHX308-v0.4-provisional.xml",
+    "protein_entities": 1480,
+    "reactions": 14540,
+    "sha256": "1c7afc1311a6fb11a119675079b0c962fbcc99c00fcdebb1487b92609768093a",
+    "shared_direction_capacity_arms": 2607
+  },
+  "parameterisation_summary": {
+    "blocked_reactions": 253,
+    "complex_parameter_rows": 145,
+    "kcat_source_category_counts": {
+      "brenda_exact_ec_eukaryote": 2851,
+      "brenda_exact_ec_global": 597,
+      "brenda_exact_ec_substrate_eukaryote": 1839,
+      "brenda_exact_ec_substrate_global": 711,
+      "brenda_partial_ec_global": 184,
+      "provisional_biochemical_default": 998,
+      "provisional_transport_default": 2111
+    },
+    "readiness_status_counts": {
+      "blocked": 253,
+      "not_applicable": 899,
+      "provisional": 1499,
+      "ready": 364
+    }
+  },
+  "protein_fasta": {
+    "path": "/data/p232701007/projectsAgents/research/GSMM/data/raw/hx308/intake/02_genome_annotation/HX.308.pep",
+    "sequences": 9326,
+    "sha256": "e784a0c31d93e619097caaccc66a4a50d33b780f02b10aea57822ee360575bec"
+  },
+  "protein_pool_bound_g_per_gdw": 0.03375,
+  "schema_version": "hx308-ecgsmm-v0.4-provisional-1",
+  "status": "provisional_parameterized"
+}

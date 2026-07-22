@@ -1,0 +1,62 @@
+{
+  "catpred": {
+    "archive_bytes": 10207582747,
+    "archive_sha256": "38d4f30215adc3538a10e7baee4df7be6c77dfe16db99f3c202c0497b985349b",
+    "checkpoint_parameters": 2490879,
+    "code_commit": "b314a28a84d388755237de90d9f336f951b291b3",
+    "environment": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/envs/catpred",
+    "extracted_data_bytes": 16951894779,
+    "kcat_production_checkpoints": 10,
+    "license": "code MIT; payload has no separate license file",
+    "payload_path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/kcat-models/catpred/runtime/data",
+    "status": "PASS_CHECKPOINT_GPU_LOAD",
+    "validation": "official verified kcat model_0 checkpoint loaded on cuda:0"
+  },
+  "conda_clone_attempt": {
+    "action": "rolled_back",
+    "reason": "mixed-channel shared-path ClobberError for X11, SQLite and CUDA package files",
+    "result": "opensyn4090 was not downgraded; isolated inheriting venvs were used"
+  },
+  "date": "2026-07-22",
+  "geckopy_paper": {
+    "code_commit": "483936200ff0090bcea09944f882549f61c9fe3f",
+    "environment": "/home/p232701007/.conda/envs/hx308-geckopy3",
+    "status": "PASS_ALIGNED_EXPLICIT_DRAW_SEMANTICS",
+    "versions": {
+      "cobra": "0.27.0",
+      "geckopy": "0.0.1",
+      "libsbml": "5.19.2",
+      "numpy": "1.23.1",
+      "pandas": "1.1.5",
+      "python": "3.9.23"
+    }
+  },
+  "opensyn4090": {
+    "status": "PASS",
+    "versions": {
+      "cobra": "0.31.1",
+      "cuda": "12.6",
+      "libsbml": "5.21.1",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "python": "3.10.12",
+      "torch": "2.7.1"
+    }
+  },
+  "schema_version": "hx308-ecgsmm-deployment-validation-1",
+  "status": "PASS_WITH_SEPARATE_CONFLICT_ENVIRONMENTS",
+  "turnup": {
+    "archive_bytes": 8628320504,
+    "archive_md5": "e59ea4cbd0b44c8dd266f119dfcf957b",
+    "archive_sha256": "d5f024faac10e1a16a0dbdc363bd0df540f063018d88bfe34bef52e45ee257d5",
+    "code_commit": "164a646385e333a984886ac9eef44320c8ddfdef",
+    "compatibility_patch_diff_sha256": "9ffe5cb9ea7bf630d17d8c9a1b04d82eb58a71386f2d98a08d3c668847a886bd",
+    "environment": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/envs/turnup",
+    "extracted_data_bytes": 10532639601,
+    "license": "code MIT; Zenodo payload CC-BY-4.0",
+    "payload_path": "/data/p232701007/projectsAgents/research/GSMM/data/external/hx308/software/TurNuP/data",
+    "self_test_kcat_s": 6.728155,
+    "status": "PASS_GPU_PREDICTION",
+    "validation": "one local KEGG-ID reaction and test sequence produced a complete prediction"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "aligned_explicit_draw_semantics": {
+    "absolute_difference": 3.122502256758253e-17,
+    "expected_canonical_objective": 0.022815666801580228,
+    "flux_status": "optimal",
+    "objective": 0.02281566680158026,
+    "protein_status": "optimal"
+  },
+  "counts": {
+    "genes": 1648,
+    "metabolites_excluding_proteins": 5184,
+    "proteins": 1480,
+    "reactions": 14540
+  },
+  "model": {
+    "path": "models/hx308/ecgsmm/v0.4-provisional/eciHX308-v0.4-provisional.xml",
+    "sha256": "1c7afc1311a6fb11a119675079b0c962fbcc99c00fcdebb1487b92609768093a"
+  },
+  "published_geckopy_version": "0.0.1",
+  "schema_version": "hx308-geckopy-compatibility-1",
+  "status": "PASS",
+  "unaligned_native_protein_sources": {
+    "flux_status": "optimal",
+    "interpretation": "not comparable; native protein sources bypass explicit draw reactions",
+    "objective": 0.5662252452469337,
+    "protein_status": "optimal"
+  }
+}
