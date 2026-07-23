@@ -1,7 +1,7 @@
 # 非模式物种 ecGSMM 通用构建协议
 
 > 文档状态：通用可执行协议（skill-ready source）
-> 适用对象：已经具有可验证基础 GSMM、冻结蛋白组和目标物种 GPR 的物种
+> 适用对象：已经按 Stage 1 协议发布 Simulation-qualified GEM、Evidence-complete reconstruction、冻结蛋白组和目标物种 GPR 的物种
 > 阶段目标：在基础 GSMM 上加入酶催化容量和蛋白资源限制，构建可追溯的 enzyme-constrained GSMM（ecGSMM）
 > 上游协议：[非模式物种基础 GSMM 通用构建协议](generic-gsmm-reconstruction.md)
 
@@ -18,7 +18,7 @@
 → 最终 ecGSMM
 ```
 
-基础 GSMM 回答“有哪些反应、由哪些基因控制、在什么区室发生”；ecGSMM 进一步回答“在有限酶资源和催化能力下，这些反应能够运行多快”。不能用放宽蛋白池或批量调大 `kcat` 掩盖基础 GSMM 的网络错误。
+Stage 1 的 Simulation-qualified GEM 回答“哪些反应已满足模拟准入条件、由哪些基因控制、在什么区室发生”；Evidence-complete reconstruction 保留候选和未决证据。ecGSMM 进一步回答“在有限酶资源和催化能力下，这些已准入反应能够运行多快”。不能把 Evidence-complete 中尚未通过的候选直接酶约束化，也不能用放宽蛋白池或批量调大 `kcat` 掩盖基础 GSMM 的网络错误。
 
 ### 1.1 方法学依据和实现选择
 
@@ -37,7 +37,8 @@
 
 ### 2.1 必须满足的上游条件
 
-- 基础 GSMM 已通过化学、拓扑、培养基、能量安全和代谢任务验证；
+- Stage 1 Simulation-qualified GEM 已通过化学、拓扑、培养基、正负表型、能量安全和代谢任务验证；
+- Evidence-complete reconstruction 及其候选、冲突和拒绝账本已冻结，可供回查但不直接作为 ecModel 底模；
 - canonical SBML、模型版本和 SHA-256 已冻结；
 - 目标物种 Protein FASTA 和 gene/protein ID 对照已冻结；
 - 正式 GPR 可解析，并区分同工酶、复合体和无基因反应；
@@ -50,7 +51,8 @@
 
 | 数据 | 最低要求 | 用途 |
 | --- | --- | --- |
-| 基础 GSMM | canonical SBML、版本、哈希 | 化学计量底模 |
+| Simulation-qualified GEM | canonical SBML、版本、哈希 | 化学计量底模 |
+| Evidence-complete reconstruction | canonical 工件、证据账本、版本和哈希 | 回查未决反应和 Stage 1 裁决，不直接施加酶容量 |
 | Protein FASTA | 与 GPR gene ID 可映射 | 分子量和序列相似性 |
 | GPR | 同工酶/复合体逻辑可解析 | 酶反应映射 |
 | EC 与功能证据 | 允许有缺口，但需有状态 | `kcat` 检索和迁移 |
