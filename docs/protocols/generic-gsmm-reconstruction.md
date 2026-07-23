@@ -280,42 +280,76 @@ gene structure
 
 单一自动工具、单一模板或单一数据库命中只能生成 candidate，不能独立形成 simulation-qualified 结论。
 
-不同实体不能机械使用同一个证据数。默认规则由 `entity_attribute_acceptance.yaml` 冻结：
+不同实体不能机械使用同一个证据数。默认规则由 `entity_attribute_profile.yaml` 冻结，目标物种的实际应用决定另存为 `entity_attribute_application.yaml`：
 
 | 对象/属性 | 常规独立证据组合 | 不能被投票覆盖的冲突 |
 | --- | --- | --- |
 | gene structure | 原始/重建结构注释，加 CDS 翻译、转录或亲缘蛋白中的至少一类正交支持 | 坐标越界、frame 错误、大范围版本错配 |
 | protein/enzyme function | 人工审校同源、KO/profile、domain/active-site、专门功能模型中至少两类独立支持 | 关键位点缺失、完整底物范围冲突、严重截短 |
 | substrate-specific reaction | enzyme 证据、精确反应数据库、模板通路和目标物种表型中的至少两类支持 | 代谢物身份或化学计量冲突 |
-| Boolean GPR | target gene/orthology、复合体组成和物种适用性至少两类支持 | 必需亚基缺失、`AND/OR` 语义冲突 |
-| metabolite identity | 结构、人工审校化学数据库和一致公共 cross-reference 中至少两类支持 | 立体化学、链长、载体或结构冲突 |
+| Boolean GPR | target gene/orthology、复合体组成和物种适用性证据；每个必需 `AND` 亚基逐一通过 | 必需亚基缺失、`AND/OR` 语义冲突 |
+| metabolite identity | 唯一结构身份优先；仅有 cross-reference 时才要求至少两个独立化学来源一致 | 立体化学、链长、载体或结构冲突 |
 | compartment | 至少两个独立定位证据组一致，或一项直接实验/强同源定位 | 信号肽、跨膜拓扑或目标物种细胞结构冲突 |
 | direction | curated direction、热力学、培养条件和高能力模板中的至少两类支持 | 已知不可逆方向或能量安全冲突 |
-| transport | transporter family、膜拓扑/定位、复合体和表型中的至少两类支持 | 底物未定、膜方向或区室拓扑冲突 |
+| transport | transporter family、膜/区室拓扑、底物与方向三个必要维度全部通过；复合体和表型作为附加证据 | 底物未定、膜方向或区室拓扑冲突 |
 
 ### 6.4 属性准入函数
 
-对实体 \(e\) 的属性 \(a\)，先按独立来源组计算有效支持：
+对实体 \(e\) 的属性 \(a\)，先在每个来源依赖组内聚合相关工具，避免把同一生物信息重复计票：
 
 \[
-N^{\mathrm{eff}}_{e,a}
+\bar{s}_{g,e,a}
 =
-\sum_{g\in\mathcal{G}}
-\omega_{g,a}
-\mathbf{1}
+\operatorname{Aggregate}
 \left(
-s_{g,e,a}\ge\tau_{g,a}
+\{s_{i,e,a}:i\in g\}
 \right)
 \]
 
-常规自动准入可写为：
+对每个独立组定义是否达到该组阈值：
+
+\[
+z_{g,e,a}
+=
+\mathbf{1}
+\left(
+\bar{s}_{g,e,a}\ge\tau_{g,a}
+\right)
+\]
+
+将“独立组数量”和“加权支持强度”分开，避免 \(k\) 与 \(\omega\) 的尺度混淆：
+
+\[
+m_{e,a}
+=
+\sum_{g\in\mathcal G^{\mathrm{avail}}_{e,a}}
+z_{g,e,a},
+\qquad
+Q_{e,a}
+=
+\frac{
+\sum_{g\in\mathcal G^{\mathrm{avail}}_{e,a}}
+\omega_{g,a}\bar{s}_{g,e,a}
+}{
+\sum_{g\in\mathcal G^{\mathrm{avail}}_{e,a}}
+\omega_{g,a}
+}
+\]
+
+上式只在 \(\sum_g\omega_{g,a}>0\) 时定义；否则 \(Q_{e,a}=\mathrm{not\_estimable}\)，禁止 `auto_accept`。
+
+对 count-and-score 型属性，常规自动准入可写为：
 
 \[
 A_{e,a}
 =
 \mathbf{1}
 \left(
-N^{\mathrm{eff}}_{e,a}\ge k_{e,a}
+m_{e,a}\ge k^{\min}_{e,a}
+\right)
+\mathbf{1}
+\left(
+Q_{e,a}\ge\kappa_{e,a}
 \right)
 \prod_{h\in\mathcal{H}_{e,a}}
 \mathbf{1}(h=\mathrm{pass})
@@ -323,15 +357,18 @@ N^{\mathrm{eff}}_{e,a}\ge k_{e,a}
 
 其中：
 
-- \(\mathcal{G}\)：方法或来源相互独立的证据组；
+- \(\mathcal G^{\mathrm{avail}}\)：实际完成并对该属性有信息的独立证据组；
+- \(m_{e,a}\)：达到各自组阈值的独立组数量；
+- \(k^{\min}_{e,a}\)：最低独立组数量，只具有 count 单位；
 - \(\omega_{g,a}\)：根据来源质量和相关性校正的权重；
 - \(\tau_{g,a}\)：该证据组的最低质量阈值；
-- \(k_{e,a}\)：该实体—属性所需的有效证据量；
+- \(Q_{e,a}\)：归一化加权支持强度，权重整体缩放不会改变其数值；
+- \(\kappa_{e,a}\)：加权支持 operating threshold；
 - \(\mathcal{H}_{e,a}\)：不能由总分覆盖的硬约束。
 
-对常规区室预测，\(k_{e,a}\) 可配置为两个独立工具组；对直接实验定位，允许通过显式 `strong_evidence_override` 接受。所有 override 必须记录依据，不能由智能体为满足预期通路临时触发。
+对常规区室预测，\(k^{\min}_{e,a}\) 可配置为两个独立机制组；对直接实验定位，允许通过显式 `strong_evidence_override` 绕过证据数量要求。override 永远不能绕过硬约束，且必须记录依据，不能由智能体为满足预期通路临时触发。
 
-\(k\)、\(\tau\) 和 \(\omega\) 优先从外部 benchmark 学习；数据不足时使用预注册保守规则，并标记为 `rule_based_uncalibrated`。这样“两个工具一致”是可配置的准入策略，而不是适用于所有实体的固定口号。
+\(k^{\min}\)、\(\tau\)、\(\kappa\) 和 \(\omega\) 优先从外部 benchmark 学习。数据不足时采用 `decision_mode=boolean_rule`，只执行预注册组通过规则、必要维度和硬约束，不计算伪精确 \(Q\)；状态标记为 `rule_based_unvalidated`。transport 的三个必要维度、复合体 `AND` 亚基和唯一化学身份属于 conjunction，不参与任意 \(k\) 搜索。若 \(\mathcal G^{\mathrm{avail}}\) 为空、分母为零或必要维度未完成，结果必须为 `deferred`/`not_estimable`，不能把“未运行”当作零分或阴性证据。
 
 ### 6.5 来源依赖校正
 
@@ -344,24 +381,19 @@ N^{\mathrm{eff}}_{e,a}\ge k_{e,a}
 - 同一工具的不同版本；
 - 同一训练集或模型家族。
 
-若多个来源属于同一依赖组，其总支持不得线性累加。可采用有效证据量、相关性矩阵、层级贝叶斯模型或保守的组内最大值：
-
-\[
-S^{\mathrm{ind}}_{e,a}
-=
-\sum_{g \in \mathcal{G}}
-\omega_g
-\operatorname{Aggregate}
-\left(
-\{s_{i,e,a}:i\in g\}
-\right)
-\]
-
-其中 \(\mathcal{G}\) 是独立来源组，\(\omega_g\) 由外部校准确定。若尚无足够数据学习 \(\omega_g\)，使用保守规则并标记 `uncalibrated_fallback`。
+若多个来源属于同一依赖组，其总支持不得线性累加。可采用相关性矩阵、层级贝叶斯模型或保守的组内最大值来得到第 6.4 节的 \(\bar{s}_{g,e,a}\)、\(m_{e,a}\) 和归一化 \(Q_{e,a}\)。旧实现若需要保留 `S_ind` 兼容字段，必须定义为 `S_ind=Q`，只能作为归一化诊断量，不能与 count 单位的 \(k^{\min}\) 比较。若尚无足够数据学习 \(\omega_g\)，采用 `decision_mode=boolean_rule`，并标记 `threshold_validation_status=rule_based_unvalidated`、`score_calibration_status=not_probabilistic`。
 
 ### 6.6 工具输出如何进入公式
 
-工具必须为某个明确的实体属性、证据变量或硬约束提供输入，不能因为“常见”或“较新”就加入流程。每个工具的原始输出先转换为同一证据接口：
+工具必须为某个明确角色服务，不能因为“常见”或“较新”就加入流程。每个工具都要登记角色，但不是每个工具都进入证据评分：
+
+1. 输入和结构质控工具进入 `input_validity`、适用域或硬冲突；
+2. 候选生成工具只扩大候选池；
+3. 实体证据工具才进入 \(s\)、\(\bar s\)、\(m\)、\(Q\) 或 \(E\)；
+4. 化学、区室拓扑和网络安全工具可进入硬约束 \(\mathcal H\)；
+5. MEMOTE、表型和其他验证工具进入质量或 held-out 指标，不形成实体支持票。
+
+只有能够对实体 \(e\) 的属性 \(a\) 产生支持、冲突或不确定性观察的输出，才转换为证据接口：
 
 \[
 s_{i,e,a}
@@ -374,22 +406,22 @@ s_{i,e,a}
 \right)
 \]
 
-其中 `raw` 保留工具原分数，`coverage` 表示全长/局部覆盖，`applicability` 表示物种、序列长度、亚细胞结构和训练域是否适用。只有经过外部 benchmark 校准时，\(s_{i,e,a}\) 才能解释为概率；否则只能是冻结规则分，并标记 `uncalibrated`。不同工具的原始 score、e-value 或概率不得直接相加。
+其中 `raw` 保留工具原分数，`coverage` 表示全长/局部覆盖，`applicability` 表示物种、序列长度、亚细胞结构和训练域是否适用。只有经过外部 benchmark 概率校准时，\(s_{i,e,a}\) 才能解释为概率；否则只能是冻结规则分，并标记 `score_calibration_status=not_probabilistic`。不同工具的原始 score、e-value 或概率不得直接相加。
 
 | 工具或证据来源 | 原始输出 | 进入的实体属性/变量 | 公式中的角色 | 不能支持的结论 |
 | --- | --- | --- | --- | --- |
 | seqkit、gffread、AGAT | FASTA/GFF 统计、ID/Parent、CDS 重提取和翻译一致性 | `input_validity`、`gene_structure` | 形成结构 \(s_{i,e,a}\)；文件错配、frame/翻译错误进入 \(\mathcal H\) | 不能直接证明酶功能 |
 | RepeatModeler/RepeatMasker | repeat family、mask 坐标和比例 | `repeat_context`、结构注释适用域 | 进入 `applicability`，高影响 repeat/gene 冲突进入 \(\mathcal H\) | repeat mask 本身不是基因或酶证据 |
-| Bakta、Prokka、PGAP | 原核 gene/CDS 坐标、蛋白和初始功能 | `gene_structure`、候选 `protein_function` | 与翻译、同源和其他来源去相关后进入 \(s\) 与 \(S^{ind}\) | 同源数据库派生功能不能视为独立实验 |
-| BRAKER3、MAKER、AUGUSTUS、原始 GFF、RNA-seq/全长转录本 | 坐标、剪接、CDS、翻译、转录和亲缘蛋白支持 | `gene_structure` | 去相关后进入 \(N^{eff}\)、\(A_{e,a}\)；结构硬错误进入 \(\mathcal H\) | 多个共享证据的 gene callers 不是多个独立组 |
+| Bakta、Prokka、PGAP | 原核 gene/CDS 坐标、蛋白和初始功能 | `gene_structure`、候选 `protein_function` | 与翻译、同源和其他来源去相关后进入 \(s\)、\(m\)、\(Q\) | 同源数据库派生功能不能视为独立实验 |
+| BRAKER3、MAKER、AUGUSTUS、原始 GFF、RNA-seq/全长转录本 | 坐标、剪接、CDS、翻译、转录和亲缘蛋白支持 | `gene_structure` | 去相关后进入 \(m\)、\(Q\)、\(A_{e,a}\)；结构硬错误进入 \(\mathcal H\) | 多个共享证据的 gene callers 不是多个独立组 |
 | BUSCO | lineage marker 的 complete/duplicated/fragmented/missing 统计和实体命中 | `annotation_completeness`、候选结构异常 | 作为输入适用域和验证指标；具体 marker 命中只辅助相应 gene structure \(s\) | 单个 BUSCO 总分不能决定整体重注释或酶功能 |
-| KOfam、eggNOG、Mantis、OrthoFinder | KO/profile/orthology 命中 | `protein_function`、部分 `enzyme_function` | 独立组内聚合后进入 \(S^{ind}\) | 不能单独确定精确底物反应 |
+| KOfam、eggNOG、Mantis、OrthoFinder | KO/profile/orthology 命中 | `protein_function`、部分 `enzyme_function` | 独立组内聚合后进入 \(m\) 与 \(Q\) | 不能单独确定精确底物反应 |
 | DIAMOND/BLAST RBH、Swiss-Prot 和实验酶参考集 | 双向/单向同源、identity、coverage、实验功能和位点保守 | `orthology`、`protein_function`、`enzyme_function`、`substrate_scope` | \(s_{i,e,a}\)；强一对一实验同源可触发显式 override；模板 RBH 进入迁移证据 \(E\) | 不能无条件迁移模板区室和 GPR |
-| InterProScan 的 InterPro/Pfam、催化位点和结构/Foldseek | domain、active site、fold match | `enzyme_function`、`complex_subunit` | 与同源/EC 工具去相关后进入 \(S^{ind}\) | 只有结构域不能激活完整反应 |
+| InterProScan 的 InterPro/Pfam、催化位点和结构/Foldseek | domain、active site、fold match | `enzyme_function`、`complex_subunit` | 与同源/EC 工具去相关后进入 \(m\) 与 \(Q\) | 只有结构域不能激活完整反应 |
 | PRIAM、EFICAz、CLEAN、DeepEC/DeepECtransformer | EC 候选及模型分数 | `enzyme_function`、EC 层级 | 经适用域和 benchmark 校准后形成 \(s_{i,e,a}\) | 共享训练集的模型不能算多个独立组 |
-| antiSMASH、fungiSMASH、DeepBGC、PRISM | cluster 边界、domain、BGC/产物类别和候选酶 | `gene_cluster_membership`、候选 `enzyme_function` 和目标路线覆盖 | 经物种适用域和来源去相关后进入 \(s\)、\(S^{ind}\) 与 \(C(x)\) 的候选覆盖；不直接进入正式反应 | BGC 命中不能证明平衡反应、方向或最终 GPR |
-| TCDB/TransportDB、TMbed 和定位证据 | family、跨膜拓扑、定位 | `transport_relation`、`compartment` | \(N^{eff}\)、运输硬约束 | family 命中不能单独确定底物和方向 |
-| DeepLoc、TargetP、SignalP、WoLF PSORT、直接定位实验 | 标签、概率、信号肽和区室 | `compartment` | 去相关后形成 \(N^{eff}\)；直接实验可 override | 两个相关模型不能伪装成两份独立证据 |
+| antiSMASH、fungiSMASH、DeepBGC、PRISM | cluster 边界、domain、BGC/产物类别和候选酶 | `gene_cluster_membership`、候选 `enzyme_function` 和目标路线覆盖 | 经物种适用域和来源去相关后进入 \(s\)、\(m\)、\(Q\) 与 \(C(x)\) 的候选覆盖；不直接进入正式反应 | BGC 命中不能证明平衡反应、方向或最终 GPR |
+| TCDB/TransportDB、TMbed 和定位证据 | family、跨膜拓扑、定位 | `transport_relation`、`compartment` | 独立组通过状态进入 \(m/Q\)，必要维度和冲突进入运输硬约束 | family 命中不能单独确定底物和方向 |
+| DeepLoc、TargetP、SignalP、WoLF PSORT、直接定位实验 | 标签、概率、信号肽和区室 | `compartment` | 去相关后形成 \(m/Q\)；直接实验可触发属性特异 override | 两个相关模型不能伪装成两份独立证据 |
 | ChEBI、Rhea、MetaNetX、KEGG、BiGG 和结构标识 | 结构、公式、电荷、反应式和 cross-reference | `metabolite_identity`、`stoichiometry`、`reaction_identity` | \(s_{i,e,a}\)；身份/平衡冲突进入 \(\mathcal H\) | 名称相同不能证明化学身份相同 |
 | eQuilibrator、人工审校方向和培养条件 | \(\Delta_rG\)、方向和条件范围 | `direction` | 方向 \(s_{i,e,a}\) 与硬冲突 | 标准条件估计不能替代条件特异 TFA |
 | RAVEN、CarveMe、ModelSEED、gapseq、AlphaGEM | 草图反应、候选 GPR、区室、方向和来源 | 各候选 `reaction_*` 属性 | 作为独立候选源进入 \(E_{r,a}\)，并按工具谱系去相关 | 自动草图不能直接成为 Simulation-qualified GEM |
@@ -406,7 +438,7 @@ s_{i,e,a}
 - 目标 `entity_type` 和 `attribute`；
 - `independence_group`；
 - score 转换和校准文件；
-- 进入 \(s\)、\(S^{ind}\)、\(W\)、\(E\)、\(\mathcal H\) 或验证指标中的哪一项；
+- 进入 \(s\)、\(\bar{s}\)、\(m\)、\(Q\)、\(A\)、\(W\)、\(E\)、\(\mathcal H\) 或验证指标中的哪一项；旧工件的 `S_ind` 只能作为 `Q` 的兼容别名，不是新 schema 主字段；
 - 未覆盖属性和失败回退。
 
 工具选择遵循“先复用、后补缺”：
@@ -416,6 +448,366 @@ s_{i,e,a}
 3. 只有属性缺失、证据组高度相关、工具不适用于目标物种，或外部 benchmark 明确显示必要增益时才引入新工具；
 4. 新工具必须先登记版本、许可证、训练来源、适用域和 benchmark，再进入正式公式；
 5. 工具失败或无命中保持显式状态，不能通过换工具直到得到期望答案来选择性报告。
+
+### 6.7 阈值状态、外部校准和敏感性分析
+
+#### 当前项目状态
+
+本节区分三件不能混写的内容：
+
+1. **阈值设计原则**：第 6.3–6.6 节定义的 \(k^{\min}\)、\(\tau\)、\(\kappa\)、\(\omega\)、必要维度、硬约束和 override 结构；
+2. **现有 HX308 v0.2 工程规则**：为候选排序、人工复核和已冻结工程构建服务的离散分数与经验边界；
+3. **新方法的已验证参数**：必须通过目标物种外部数据学习并在留出物种验证后才能获得；是否具有概率含义另行校准和标记。
+
+在首次实现本协议时，不得假定第 3 类参数已经存在。当前 HX308 v0.2 使用的主要工程规则包括：
+
+| 项目 | 现有规则 | 允许的解释 |
+| --- | --- | --- |
+| gene 证据权重 | evolution `0.30`；structure/function/mechanism 各 `0.20`；context `0.10` | HX308 v0.2 人工冻结权重 |
+| reaction 证据权重 | species `0.35`；phylogeny/pathway 各 `0.20`；reference `0.15`；mechanism `0.10` | HX308 v0.2 人工冻结权重 |
+| 离散证据分 | `0/0.25/0.50/0.75/1.00` | 有序规则分，不是校准概率 |
+| 等级边界 | A：score/coverage 均不低于 `0.80`；B：均不低于 `0.65`；C：score 不低于 `0.45` | 候选分层和人工复核 |
+| 独立组 | 建议支持通常要求至少两个 score 不低于 `0.50` 的可用独立组 | 不是任意两个工具投票 |
+| PBOX 特例 | score 不低于 `0.45`、coverage 不低于 `0.65`、至少两个独立组；严格 orphan 阈值 `0.75` | 仅为显式 Candidate 拓扑补全；不验证 GPR，不进入 ecGSMM 酶解释 |
+
+这些值分别冻结在 [`hx308_v02_evidence_scoring_policy.tsv`](../../config/hx308_v02_evidence_scoring_policy.tsv) 和 [`hx308_v02_peroxisomal_activation_policy.tsv`](../../config/hx308_v02_peroxisomal_activation_policy.tsv)。现有校准记录的独立正例、负例和留出例均为零，状态为 `not_performed_no_independent_labels`，见 [`evidence_score_calibration.tsv`](../../reports/hx308-v02-evidence/evidence_score_calibration.tsv)。因此：
+
+\[
+0.65 \ne 65\%\text{ correct probability},
+\qquad
+0.80 \ne 80\%\text{ correct probability}
+\]
+
+现有值最多标记为 `threshold_validation_status=rule_based_unvalidated` 和 `score_calibration_status=not_probabilistic`，可以作为新实现的对照和候选队列起点，但不能直接称为新方法的通用阈值，也不能用于证明新方法已经完成统计校准。
+
+#### 阈值和裁决状态
+
+“阈值规则有没有在外部物种上验证”和“分数能不能解释为概率”是两件不同的事，必须使用两个正交字段，不能用一个 `calibrated` 混写。
+
+| `threshold_validation_status` | 含义 |
+| --- | --- |
+| `rule_based_unvalidated` | 按预注册生物学规则冻结，但尚未通过独立外层物种验证 |
+| `externally_validated` | 全流程在目标物种外开发，并在物种/谱系留出数据上达到预注册性能 |
+| `provisional_ood_transfer` | 来源 profile 已冻结，但当前目标位于边界或域外，只能保守迁移 |
+| `not_estimable` | 缺少适用数据，不能给出可靠自动阈值 |
+
+| `score_calibration_status` | 含义 |
+| --- | --- |
+| `not_probabilistic` | 分数只是有序规则分、相对支持或 operating score，不能解释为正确概率 |
+| `probability_calibrated` | score–label 关系在独立外层数据上完成概率校准，并报告 calibration curve、Brier/ECE 和适用范围 |
+
+\(\tau\) 和 \(\kappa\) 是 operating thresholds；即便一条阈值规则已 `externally_validated`，也不表示 `0.80` 等于 80% 正确概率。只有 `score_calibration_status=probability_calibrated` 时，模型输出概率才可在声明的适用域内按概率解释。
+
+来源 profile 的验证状态与目标物种的应用状态也必须分开保存，例如 `source_profile_validation_status=externally_validated`、`target_applied_validation_status=provisional_ood_transfer`。每个实体—属性还必须给出机器可执行的 `decision_status`：
+
+- `auto_accept`；
+- `candidate`；
+- `deferred`；
+- `manual_accept`；
+- `manual_reject`；
+- `strong_override`；
+- `rejected_hard_conflict`。
+
+`strong_evidence_override` 是属性特异的准入路径，不是阈值状态。它只能由 allowlist 中的目标物种直接实验、同菌株高质量证据或实验表征的一对一同源触发，并记录实验类型、identity、双向 coverage、关键位点、底物范围、区室、适用边界和复核者。它只可绕过 `evidence_count`，永远不能绕过化学、区室、GPR、能量安全等硬约束；一对一实验同源对酶家族的强支持不能自动覆盖底物特异性、区室或复合体 GPR。自动工具不得触发 override。
+
+#### 无外部校准时的初始保守规则
+
+首次实现但尚无 benchmark 时，优先使用布尔准入和等权独立组，不把人工小数包装成概率：
+
+| 属性 | `rule_based_unvalidated` 初始规则 |
+| --- | --- |
+| gene structure | 一个可追溯结构注释路径，加 CDS 翻译、转录证据或亲缘蛋白中的至少一类正交支持；坐标、frame 或版本硬冲突直接失败 |
+| protein/enzyme family | 至少两个独立机制组支持，或一个符合 allowlist 的实验表征一对一同源 |
+| substrate-specific reaction | 已准入的酶家族证据，加底物/链长/辅因子/催化位点中的特异证据；普通 EC 或家族命中不能单独准入 |
+| Boolean GPR | 每个必需 `AND` 亚基分别通过；`OR` 只用于已证明催化同一反应且区室一致的同工酶 |
+| metabolite identity | 优先采用唯一结构身份；只有 cross-reference 时至少需要两个独立化学来源一致，立体化学、链长和载体冲突不能投票解决 |
+| compartment | 常规自动结论至少需要两个独立机制组兼容，或一项 allowed strong evidence；全序列定位、N 端靶向/信号肽、膜拓扑、直接实验/审校同源分别分组 |
+| direction | curated direction 加热力学/培养条件中的至少一类正交支持，或直接反应证据；能量安全冲突直接失败 |
+| transport | 必须同时解决 transporter family、膜/区室拓扑和底物/方向；这三项是必要维度，不是任意两票 |
+
+DeepLoc 与 WoLF PSORT 等全序列定位器可以保留为不同观察，但若训练来源或输出高度相关，应先在“全序列定位”组内聚合。TargetP/SignalP 属于 N 端靶向和信号机制，TMbed 属于膜拓扑；它们不能被机械解释成“四个工具中两个相同即通过”。
+
+#### 外部标签和数据划分
+
+校准集必须按属性分别建立正例和负例：
+
+- gene structure：经转录本、蛋白或人工审校支持的正确与错误 gene model；
+- enzyme/substrate：实验表征的同源功能、底物范围和明确阴性功能；
+- GPR：已知同工酶、复合体和缺失亚基；
+- metabolite/reaction：结构、计量、方向和物种存在性真值；
+- compartment/transport：实验定位、审校定位、底物和膜拓扑；
+- phenotype：未参与候选生成的生长/不生长、必需性、摄取和分泌。
+
+数据划分必须同时实施：
+
+1. leave-one-species-out；
+2. 数据允许时的 leave-one-clade-out；
+3. model-ancestry holdout；
+4. 工具训练集或数据库衍生关系去重；
+5. nested validation：内层选择 \(k^{\min}\)、\(\tau\)、\(\kappa\)、\(\omega\) 和超参数，外层只报告性能。
+
+外层留出必须包住完整方法开发，而不只是最后的阈值拟合。一个 outer-test species 及其模型祖先、数据库衍生记录和表型不能参与：
+
+- 工具或注释源的比较与筛选；
+- 证据组、必要维度和硬约束 schema 的数据驱动修改；
+- template × subsystem × attribute 能力矩阵 \(W\)；
+- profile/OOD selector 的特征、距离、边界、优先级或 tie-break；
+- score calibration、\(P_r\)、功能覆盖 \(f_{p,r}\)；
+- 组装 \(\lambda\)、Pareto tie-break 或消融后方法选择。
+
+每条标签或证据必须在 `evidence_role_registry.tsv` 中只登记一个角色：
+
+| `evidence_role` | 允许用途 |
+| --- | --- |
+| `candidate_generation` | 生成候选，不用于证明最终方法性能 |
+| `threshold_training` | 内层训练阈值、权重或 calibration mapping |
+| `override_or_curation` | 对明确属性进行人工/强证据裁决 |
+| `heldout_validation` | 仅在所有规则冻结后评价性能 |
+
+同一实验记录不能跨角色重复使用。用于 override 的直接实验不能再作为 held-out validation；override 必须逐属性登记，不能从“酶家族已验证”外推到底物、区室或 GPR。
+
+HX308 v0.2 暴露的问题已经参与了方法问题定义，因此 HX308 应被称为“方法开发后的目标应用与前瞻实验验证”，不能冒充完全盲的 outer species。它的最终反应、人工裁决和实验表型不得参与阈值选择。阈值、代码、参考快照和哈希必须在第一次运行完整 HX308 新方法之前冻结。真正的跨物种泛化结论必须来自完全未参与方法设计的物种或时间冻结后的新证据；若选择解脂耶氏酵母作为外部验证，其所有模型版本、模型祖先、标签和表型也必须退出工具选择、阈值/权重训练、\(W\)、OOD selector 和组装参数选择。
+
+#### 一次校准、多物种复用和适用域
+
+阈值校准是 calibration release 级任务，不是每个目标物种都重新执行的任务。未来 skill 应提供一组版本化 profile：
+
+1. `global_core`：跨物种稳定的化学身份、质量/电荷、GPR 语义和能量安全规则；
+2. `domain`：真核、原核及必要的细胞结构差异；
+3. `clade_or_tool_domain`：仅在外部 benchmark 证明需要时，为特定谱系、蛋白类型或工具适用域增加部分池化修正；
+4. `attribute`：enzyme family、substrate specificity、compartment、transport 等属性各自的阈值；
+5. `pathway_risk`：只调整错误代价和验证强度，不因为用户想得到某条目标通路而降低证据阈值。
+
+可使用层级校准表达共享与差异：
+
+\[
+\operatorname{link}
+\left(
+\theta_{g,a,d,c}
+\right)
+=
+\mu_{g,a}
++
+u_{a,d}
++
+v_{g,a,c},
+\]
+
+其中 \(g\) 是独立证据组或工具域，\(a\) 是属性，\(d\) 是真核/原核或细胞结构域，\(c\) 是有足够数据支持的谱系/工具适用域修正。对限制在 \([0,1]\) 的概率或 score mapping 使用 logit link；对正权重使用 log link，对归一化组权重使用 softmax；\(k^{\min}\) 是离散 count 参数，必须单独选择，不能放进连续层级回归。数据稀疏时，\(u\) 和 \(v\) 向全局或 domain profile 收缩；只有独立物种数达到预注册下限时才允许谱系修正，不能把同一物种中的数千条反应行当作数千个独立样本，更不能为单个目标物种自由拟合。
+
+一个新目标物种的正常 skill 路径是：
+
+```text
+物种和菌株核验
+  ↓
+真核/原核、细胞结构和目标属性判定
+  ↓
+preflight compatibility：排除硬不兼容 profile，冻结候选 profile 和工具计划
+  ↓
+运行 profile-independent baseline tools 与候选 profile 所需工具的并集，优先读取缓存
+  ↓
+post-evidence OOD：计算 score/no-hit/domain/conflict 分布漂移
+  ↓
+选择一个已冻结 profile 和 release
+  ↓
+不重新搜索 k_min、τ、κ、ω，直接应用冻结参数
+```
+
+preflight 先用 taxonomy、真核/原核、细胞结构、细胞器集合和工具版本做硬兼容检查；真核/原核不得跨域复用 enzyme、compartment 或 transport 阈值，`global_core` 只能共享质量/电荷平衡、GPR 语义、能量安全等结构不变量。不兼容 profile 在统计 OOD 前直接排除。随后运行与阈值无关的 baseline 注释工具，或候选 profiles 所需工具并集，再比较蛋白长度/结构域分布、工具 score、no-hit/冲突比例、训练标签覆盖和相对于 calibration species 的分布漂移。
+
+profile selector 自身也属于需要冻结和外部验证的方法组件。其特征定义与预处理、缺失值策略、距离函数、OOD 边界、profile 优先级、tie-break、`borderline_action`、`out_of_domain_action`、`fallback_profile_id`、`auto_accept_allowed` 和 `manual_review_policy` 必须写入 `profile_selection_policy.yaml`，通过 `profile_selection_policy.schema.json` 验证，绑定 release 与参数哈希，并在 outer species 上验证。没有预注册且适用的 fallback 时，域外实体只能进入 `candidate`/`deferred`，不得自动准入。不能使用目标物种的 accepted reaction 数、模型能否生长、MEMOTE 分数、产物可达性或是否得到预期生物学结果来选择 profile。
+
+输出：
+
+- `calibration_release_manifest.json`；
+- `calibration_profile_registry.tsv`；
+- `profile_selection_policy.yaml`；
+- `profile_selection_policy.schema.json`；
+- `profile_applicability.tsv`；
+- `profile_selection_decision.tsv`；
+- `ood_diagnostics.tsv`。
+
+只有 `in_domain` 才能按来源 profile 的 `externally_validated` 含义应用。`borderline` 必须把 `target_applied_validation_status` 降为 `provisional_ood_transfer`，并把 `target_applied_score_calibration_status` 默认降为 `not_probabilistic`，提高人工复核比例并单独报告敏感性；`out_of_domain` 必须执行 selector 中预注册的 rule-based fallback，或保持 `not_estimable + deferred`，不得自动准入，也不能使用目标物种最终结果现场调参。`source_profile_validation_status` 和 `source_score_calibration_status` 必须原样保留，不能因为迁移降级而覆盖来源状态；只有独立 target-domain 概率校准已预先存在时，边界/域外目标才可保留概率含义。
+
+新物种本身不触发完整再校准。只有达到 `calibration_release_manifest.json` 中预注册的 `min_new_independent_species`、`min_consistent_ood_failures`，或触发明确的 tool/database/schema incompatibility rule 时，才离线训练新的 calibration release；这些门槛可以按 profile 不同，但不能在看到结果后再决定。新 release 必须：
+
+1. 增加版本号，不能静默覆盖旧 profile；
+2. 重放全部历史 calibration/holdout species；
+3. 比较新旧 profile 的实体变化和预测性能；
+4. 通过外部留出与敏感性验收；
+5. 冻结后才供后续目标物种调用。
+
+当前新物种产生的标签只能进入下一次 calibration release，不能在同一次运行中回写当前 profile 或 selector。这样昂贵的多物种标注和 benchmark 只在版本发布时完成一次，成本由后续所有物种摊销。每个新物种仍需运行自身的序列、功能、定位和模型证据工具，但基于已保存证据表进行 profile 选择和阈值应用通常是轻量计算，不应重新搜索全部阈值。
+
+未来 skill 必须把两种运行模式分开：
+
+| 模式 | 何时运行 | 允许的计算 | 禁止事项 |
+| --- | --- | --- | --- |
+| `apply_frozen_profile` | 每个新物种 | 运行目标物种必需注释工具；从缓存证据生成 OOD 特征；选择冻结 profile；一次性应用规则 | 不搜索 \(k^{\min}/\tau/\kappa/\omega\)，不以生长、MEMOTE 或目标产物结果挑 profile |
+| `build_calibration_release` | 维护者显式启动新版本 | 多物种 nested benchmark、层级估计、selector 训练、敏感性和历史重放 | 不覆盖旧 release，不使用当前待评价物种的 held-out 结果反向优化当前 release |
+
+`build_calibration_release` 只能由上述预注册触发器启动。manifest 还必须记录 parent release、训练/留出物种、代码、容器、参数和输入索引哈希。单个新物种表现不好不能触发现场重调。所有原子证据按 `input_artifact_hashes + entity_map_hash + tool/container/model_release + database_release + parameters_hash + evidence_schema_release` 缓存；若这些键未变化，profile 更新只重算证据聚合、OOD 和裁决，不重复运行昂贵工具。跨物种复用的核心是 calibration profile，不是把一个物种的原始注释结果复制给另一个物种；缓存主要避免相同输入、相同蛋白或相同中间工件重复计算。
+
+#### \(k^{\min}\)、\(\tau\)、\(\kappa\) 和 \(\omega\) 的选择
+
+只对 count-and-score 型属性比较最低独立组数：
+
+\[
+k^{\min}_{a}\in\{1,2,3\}
+\]
+
+transport 的 transporter family/膜拓扑/底物方向、复合体 `AND` 亚基和唯一化学身份属于 required conjunction，不能用 \(k^{\min}\) 搜索替代。工具或证据组阈值 \(\tau_{g,a}\) 应从该工具的原始 score–label 关系选择，不能让所有工具共享一个 `0.65`；归一化加权支持使用独立的 \(\kappa_a\)。可根据错误代价预注册 operating point，例如：
+
+\[
+\max_{\tau,\kappa,k^{\min}}\operatorname{Recall}
+\quad
+\text{s.t.}
+\quad
+\operatorname{Precision}\ge P_{\min,a},
+\quad
+\operatorname{FPR}\le F_{\max,a}
+\]
+
+或者在预注册约束下最大化 MCC。\(P_{\min,a}\) 和 \(F_{\max,a}\) 必须按属性风险决定；底物特异性、transport、Boolean GPR 和定位敏感反应通常应比酶家族候选采用更严格的假阳性限制。
+
+权重至少比较：
+
+1. 独立组等权；
+2. HX308 v0.2 经验权重，仅作为基线；
+3. 在训练物种中学习的非负权重或层级模型；
+4. 来源相关性校正前后。
+
+在 \(Q\) 中，权重必须归一化为和为 1，或使用对整体缩放不变的显式分母；不得把权重和再与 count 单位的 \(k^{\min}\) 比较。只有学习权重在外层留出物种上稳定改善预注册指标时才采用；只有模型输出是概率时才同时要求改善概率校准度。若与等权无显著差异，应选择更简单、可解释的等权方案。不得因为学习权重使 HX308 结果更符合预期而采用。`decision_mode=boolean_rule` 时不计算 \(Q\)，也不伪造 \(\omega\) 或 \(\kappa\)。
+
+#### 敏感性、消融和校准验收
+
+阈值报告至少包括：
+
+- 对 count-and-score 型属性执行 \(k^{\min}=1/2/3\) 的独立组消融；
+- 每个候选 \(\tau\) 附近的阈值曲线；对旧 `0.65/0.80` 边界可额外报告 `0.55–0.80` 的工程敏感性，但不能用该扫描选择 HX308 最优结果；
+- \(\kappa\) 的 operating-point 敏感性；
+- 等权、旧经验权重和外部学习权重比较；
+- 来源去相关开/关；
+- hard constraints 开/关；关闭硬约束只能在隔离 benchmark 副本中量化其作用，任何 hard-off 模型均不得成为 release candidate；
+- strong override 开/关及逐项影响；
+- profile selector 特征、OOD 边界和 fallback 的预注册敏感性；
+- accepted/candidate/rejected 数量和变化实体；
+- precision、recall、MCC、AUPRC 和 bootstrap 置信区间；仅对概率输出报告 Brier score、ECE 和 calibration curve；
+- 按中心代谢、目标通路、区室、transport 和最差子系统分层结果；
+- 正负表型和必需基因的 held-out 性能。
+
+一个阈值版本只有同时满足以下条件才能标记 `threshold_validation_status=externally_validated`：
+
+1. 独立正负标签数量和覆盖范围已报告；
+2. 从工具/证据组设计、profile selector、能力矩阵到组装参数的完整流程无物种、模型祖先和工具训练来源泄漏；
+3. 外层留出性能达到预注册标准；
+4. 主要结论在合理阈值邻域内稳定，或不稳定性被显式报告；
+5. 阈值文件、profile selector、训练数据索引、代码、环境和结果哈希全部冻结。
+
+只有在另行满足外层 calibration curve、Brier/ECE 和预注册概率校准标准时，才把 `score_calibration_status` 标记为 `probability_calibrated`；否则即使 operating threshold 已外部验证，也必须保持 `not_probabilistic`。
+
+#### 组装超参数
+
+在缺少外部训练物种时，不先拍值设置 \(\alpha,\lambda_g,\lambda_b,\lambda_f,\lambda_s\)。初版采用分层或 Pareto 顺序：
+
+\[
+\text{化学、区室、GPR 和能量硬约束}
+\succ
+\text{高可信正负表型}
+\succ
+\text{实体证据}
+\succ
+\text{最少低可信补全}
+\succ
+\text{最小网络}
+\]
+
+只有在外部训练物种中完成敏感性分析并在留出物种验证后，才允许把上述目标标量化。所有标量权重必须进入 `assembly_objectives_and_parameters.yaml`，分别记录 `parameter_validation_status`、是否具有概率含义、适用范围和冻结哈希。
+
+#### `entity_attribute_profile.yaml` 与应用决定的最低字段
+
+profile 定义与目标物种应用决定必须分层保存。每个 attribute profile 至少记录：
+
+```yaml
+schema_version: "1.0"
+profile_id: eukaryotic_non_plastid_rule_v1
+profile_release: "1.0.0"
+attribute_id: compartment
+decision_mode: boolean_rule
+threshold_validation_status: rule_based_unvalidated
+score_calibration_status: not_probabilistic
+applicability_scope: eukaryotic_non_plastid_proteins
+allowed_domains:
+  - eukaryote
+required_cell_structures:
+  - nucleus
+forbidden_domains:
+  - prokaryote
+compatible_tool_releases:
+  DeepLoc: ">=2.1,<3.0"
+  TargetP: ">=2.0,<3.0"
+group_rule_registry_release: "1.0.0"
+group_rule_registry_hash: "sha256:<verified-rule-registry-hash>"
+evidence_groups:
+  - group_id: whole_sequence_localization
+    aggregation_rule_id: aggregate.conservative_after_dependency_collapse.v1
+    group_pass_rule_id: compartment.compatible_completed_call.v1
+    weight: null
+  - group_id: n_terminal_targeting_or_signal
+    aggregation_rule_id: aggregate.mechanism_specific_consensus.v1
+    group_pass_rule_id: compartment.compatible_targeting_or_signal.v1
+    weight: null
+  - group_id: membrane_topology
+    aggregation_rule_id: aggregate.topology_consistency.v1
+    group_pass_rule_id: compartment.compatible_topology.v1
+    weight: null
+  - group_id: direct_or_curated_localization
+    aggregation_rule_id: aggregate.highest_applicable_evidence.v1
+    group_pass_rule_id: compartment.allowlisted_direct_support.v1
+    weight: null
+weight_normalization: not_applicable_boolean_rule
+aggregation_rule: count_passed_independent_groups
+count_rule:
+  k_min: 2
+weighted_rule:
+  kappa: null
+required_dimensions: []
+hard_constraints:
+  - target_compartment_exists
+  - no_unresolved_targeting_topology_conflict
+override:
+  allowlist:
+    - target_species_direct_localization
+    - experimentally_characterized_one_to_one_ortholog_for_compartment
+  bypasses: evidence_count_only
+  must_pass_hard_constraints: true
+source_dependency_release: dependency_graph_v1
+training_dataset_release: null
+selection_metric: pre_registered_boolean_rule
+parameter_hash: "sha256:<computed-at-profile-freeze>"
+```
+
+每次目标物种应用另存决定，例如：
+
+```yaml
+schema_version: "1.0"
+target_id: target_species_strain
+selected_profile_id: eukaryotic_non_plastid_rule_v1
+selected_profile_release: "1.0.0"
+selected_profile_parameter_hash: "sha256:<verified-profile-hash>"
+profile_selection_policy_release: "1.0.0"
+profile_selection_policy_hash: "sha256:<verified-selector-hash>"
+ood_status: not_evaluated
+source_profile_validation_status: rule_based_unvalidated
+source_score_calibration_status: not_probabilistic
+target_applied_validation_status: not_estimable
+target_applied_score_calibration_status: not_probabilistic
+decision_status: deferred
+parameters_frozen_before_target_application: true
+target_outcomes_used_for_profile_selection: false
+```
+
+`entity_attribute_profile.schema.json` 和 `entity_attribute_application.schema.json` 必须分别验证 profile 定义与目标应用的枚举、必填字段和条件依赖；group aggregation/pass 必须引用通过 `group_rule_registry.schema.json` 验证的版本化 rule ID，不能使用执行语义未冻结的自由文本。`boolean_rule` 不得声明伪造权重，只检查版本化 group pass rules、count/conjunction、required dimensions 和 hard constraints；`count_and_score` 必须具有可执行的 group threshold、归一化规则、\(\kappa\) 和权重，并在 \(\mathcal G^{\mathrm{avail}}=\varnothing\) 或 \(\sum_g\omega_g\le0\) 时强制 `deferred`。override 必须声明 `bypasses=evidence_count_only` 与 `must_pass_hard_constraints=true`。包含占位哈希、`ood_status=not_evaluated` 或 `target_applied_validation_status=not_estimable` 的应用配置只能生成 `deferred`，不能自动准入。其他属性采用同一 schema，但必须具有自己的独立证据组、必要维度、硬约束和 override 条件。
 
 ## 7. 模板 × 通路 × 属性能力模型
 
@@ -559,7 +951,7 @@ S^{\mathrm{phenotype}}_{r,a}
 - \(S^{\mathrm{database}}\)：公共化学和人工审校数据库证据；
 - \(S^{\mathrm{phenotype}}\)：与该属性直接相关的正负表型证据。
 
-不存在独立 benchmark 时不得把 `Calibrate` 写成已经校准的概率，只能输出规则分和 `uncalibrated` 状态。
+不存在独立 benchmark 时不得把 `Calibrate` 写成已经校准的概率，只能输出规则分，并明确记录 `threshold_validation_status=rule_based_unvalidated` 与 `score_calibration_status=not_probabilistic`。
 
 ## 9. 七步执行协议
 
@@ -1085,7 +1477,7 @@ Simulation-qualified GEM 至少满足：
 
 通用协议可以服务于不同物种和产物，但本文不以“覆盖尽可能多的应用类型”为结果。论文以裂殖壶菌 HX308 的完整重建和脂质代谢预测为主体；若需要跨物种外部验证，最多加入解脂耶氏酵母这一具有高质量资源和产油表型数据的真核产油微生物。抗生素、BGC 或其他产品类型只用于解释未来 skill 的通用交互逻辑，不进入本文主要 Results。
 
-HX308 是方法应用和实验验证对象，不是模板能力矩阵的唯一训练来源。
+HX308 是方法应用和前瞻实验验证对象，不是完全盲的外层测试物种：iHX308 v0.2 暴露的问题已经帮助定义了新方法要解决的错误类型。任何“跨物种泛化”主张必须另由未参与方法设计的物种或时间冻结后的新证据支持。若解脂耶氏酵母承担这一角色，其模型、祖先模型、标签和表型必须完全退出阈值、权重、能力矩阵、profile selector 和组装超参数开发。
 
 ### 11.1 需要重点学习的子系统
 
@@ -1143,7 +1535,7 @@ Stage 1 不要求 `13C`-MFA。温度、时间转录组和发酵阶段数据留�
 | EC/酶功能 | 完整/部分 EC、底物特异性、来源和不确定性 |
 | 区室 | protein 定位证据、reaction compartment 和冲突 |
 | 反应类型 | enzymatic、transport、spontaneous、exchange、demand、biomass、gap-fill |
-| 证据概率或规则分 | calibrated/uncalibrated 状态和适用范围 |
+| 证据概率或规则分 | threshold validation、score calibration 双状态和适用范围 |
 | 未决表 | gene model、复合体、GPR、区室、方向和 transport 风险 |
 
 ecGSMM 只能对 Simulation-qualified GEM 中具有合法 GPR 和酶映射的反应施加容量。若第二阶段发现基础反应、GPR、区室或方向错误，必须回到 Stage 1 形成新版本，不能在 ecGSMM 层静默修复。
@@ -1161,7 +1553,10 @@ stage1/
   evidence/
     protein_function_evidence.tsv
     gene_enzyme_candidates.tsv
-    entity_attribute_acceptance.yaml
+    entity_attribute_profile.yaml
+    entity_attribute_profile.schema.json
+    group_rule_registry.yaml
+    group_rule_registry.schema.json
     ec_tool_registry.tsv
     tool_to_evidence_map.tsv
     annotation_source_dependency.tsv
@@ -1169,10 +1564,29 @@ stage1/
     candidate_reaction_attribute_evidence.tsv
     protein_localization_evidence.tsv
     source_dependency_graph.tsv
+    evidence_cache_manifest.tsv
+  calibration/
+    calibration_release_manifest.json
+    threshold_label_registry.tsv
+    threshold_data_splits.tsv
+    evidence_role_registry.tsv
+    calibration_profile_registry.tsv
+    profile_selection_policy.yaml
+    profile_selection_policy.schema.json
+    profile_applicability.tsv
+    profile_selection_decision.tsv
+    ood_diagnostics.tsv
+    threshold_selection.yaml
+    threshold_sensitivity.tsv
+    threshold_weight_comparison.tsv
+    threshold_holdout_metrics.tsv
+    threshold_calibration_metrics.tsv
   competence/
     template_subsystem_attribute_competence.tsv
     competence_calibration.tsv
   decisions/
+    entity_attribute_application.yaml
+    entity_attribute_application.schema.json
     gpr_decisions.tsv
     reaction_compartment_decisions.tsv
     reaction_direction_decisions.tsv
@@ -1200,11 +1614,15 @@ stage1/
 ```text
 gsmm-intake
   输入：物种/菌株 + 目标产物或表型 + genome + optional GFF/GTF/CDS/protein
-  输出：物种/真核原核判定、目标产物分类、通路映射、参考检索计划、冻结序列集、ID map、QC 和输入路径决定
+  输出：物种/真核原核判定、目标产物分类、通路映射、参考检索计划、冻结序列集、ID map、QC、硬兼容 preflight、候选 profiles 和冻结工具计划
 
 gsmm-annotate
-  输入：protein set + original annotation + frozen databases
-  输出：gene/protein/enzyme/transporter 原子证据和来源依赖
+  输入：protein set + original annotation + frozen databases + baseline/candidate-profile 工具并集
+  输出：gene/protein/enzyme/transporter 原子证据、来源依赖和 post-evidence OOD 所需分布
+
+gsmm-calibration-profile
+  输入：taxonomy/cell structure + target attributes + frozen profile registry + target evidence distributions
+  输出：在注释证据生成后以冻结 selector 选择 profile/release，给出 in-domain/borderline/out-of-domain、来源/应用双状态和预注册降级策略；不按目标结果重调阈值，新标签只进入下一 release
 
 gsmm-reference-competence
   输入：reference models + held-out truth sets
@@ -1236,9 +1654,27 @@ gsmm-validate-release
 - [ ] 目标产物/表型、产物类别、重点模块、预期预测和禁止能力已确认；
 - [ ] 执行智能体已按亲缘、通用质量和目标功能专家三类检索参考模型；
 - [ ] 基因、蛋白、酶、转运和定位注释步骤完整；
-- [ ] 每个正式工具输出均已映射到实体属性、独立证据组和公式变量，没有只列工具名；
+- [ ] 每个工具均已映射到输入质控、候选生成、实体证据、硬约束或验证角色；只有实体证据进入评分；
 - [ ] 每项正式属性通常具有至少两个独立证据组或一项可解释强证据；
 - [ ] 工具、数据库、训练集和模型谱系依赖已校正；
+- [ ] 每个 count-and-score 属性的 \(k^{\min}\)、\(\tau\)、\(\kappa\)、归一化 \(\omega\)、硬约束和 override 均已冻结；必要维度仍按 conjunction 执行；
+- [ ] threshold validation 与 score probability calibration 使用两个正交状态，实体决定具有机器可执行 `decision_status`；
+- [ ] 新目标物种只选择冻结 calibration profile，没有逐物种重新搜索阈值；
+- [ ] 新目标默认运行 `apply_frozen_profile`；只有预注册批量/域外/工具数据库版本触发器才能启动 `build_calibration_release`；
+- [ ] 原子证据按输入工件、实体映射、工具/容器/模型、数据库、参数和 schema 哈希复用，profile 更新未重复运行无变化的昂贵注释步骤；
+- [ ] profile 先通过真核/原核、细胞结构和工具版本硬兼容检查，再在 baseline/候选工具证据产生后完成 OOD 选择；
+- [ ] profile selector 的特征/预处理、缺失值、距离、边界、优先级、tie-break 和 fallback 已冻结、通过 schema 并经 outer species 验证，未使用模型生长、MEMOTE 或预期产物结果选择 profile；
+- [ ] profile 选择具有 taxonomy、细胞结构、工具分布和标签覆盖的适用域/OOD 证据，并分别保留来源 profile 与目标应用状态；
+- [ ] borderline/out-of-domain 物种已执行预注册 fallback，降级为 `provisional_ood_transfer` 或 `not_estimable + deferred`，且目标概率状态按规则降级；
+- [ ] calibration release 已版本化，更新触发器已参数化，并能重放历史训练与留出物种；
+- [ ] 每条证据只有 candidate generation、threshold training、override/curation 或 held-out validation 中的一个角色；
+- [ ] 旧 HX308 v0.2 的 `0.65/0.80` 和经验权重没有被冒充为通用校准概率；
+- [ ] externally validated 阈值具有独立正负标签、完整流程 nested 外部验证和置信区间；只有概率输出才声明 Brier/ECE；
+- [ ] HX308 最终裁决和表型未参与阈值、权重或组装超参数选择；
+- [ ] 若解脂耶氏酵母用作外部验证，其模型祖先、标签和表型未进入方法开发或 OOD selector；
+- [ ] \(k^{\min}\)、\(\tau\)、\(\kappa\)、权重、来源去相关、硬约束、profile selector 和 override 的敏感性/消融已报告；
+- [ ] hard-constraint-off 仅在隔离 benchmark 副本运行，未进入 release candidate；
+- [ ] 无外部校准时采用规则型布尔准入和 Pareto/分层组装，没有伪精确 \(\lambda\)；
 - [ ] 模板能力按 subsystem 和 attribute 学习或明确标记未校准；
 - [ ] 产物—通路映射覆盖目标路线的前体、辅因子、能量、区室和运输；
 - [ ] GPR 使用目标物种 gene ID，Boolean 逻辑经语义验证；
@@ -1273,5 +1709,8 @@ gsmm-validate-release
 - AlphaGEM：结构比对、蛋白语言模型和深度学习功能挖掘先例。[Han et al., 2026](https://doi.org/10.1038/s41467-026-75549-w)
 - Lichtheimia GEM：多真菌模板和顺序式人工校订先例。[Dimitriew et al., 2026](https://doi.org/10.1093/femsml/uqag025)
 - MultiFac：正负表型和多目标/Pareto gap filling 先例。[2026 preprint](https://arxiv.org/abs/2604.25233)
+- Nested validation：超参数选择与误差估计必须分层，避免把同一交叉验证同时用于选择和性能声明。[Varma and Simon, 2006](https://doi.org/10.1186/1471-2105-7-91)
+- Probability calibration：分类正确率/operating threshold 与概率校准是不同评价问题。[Guo et al., 2017](https://proceedings.mlr.press/v70/guo17a.html)
+- Dataset shift：分布漂移会削弱概率与不确定性解释，因此 profile 必须声明适用域并在 OOD 时降级。[Ovadia et al., 2019](https://proceedings.neurips.cc/paper_files/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html)
 
 这些工作说明单个技术模块多数已有先例。本协议的贡献必须通过“能力学习、来源去相关、跨层传播、联合安全组装和严格外部验证”的整体性能证明，而不能通过重新命名已有步骤获得。
