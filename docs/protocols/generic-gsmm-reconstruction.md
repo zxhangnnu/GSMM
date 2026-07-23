@@ -9,6 +9,8 @@
 > 阶段边界：不加入蛋白分子量、`kcat`、酶丰度、总蛋白池、动态表达或温度容量约束；这些内容进入后续 ecGSMM 和条件模型
 >
 > 正式交付：`Evidence-complete reconstruction` 与 `Simulation-qualified GEM` 两个模型层，不再维护第三个独立 high-confidence 模型
+>
+> 方法学验证伴随协议：[`stage1-comparative-build-and-ablation.md`](stage1-comparative-build-and-ablation.md)，集中规定 Stage 1 所需的传统/现代基线、完整方法、消融模型和 benchmark；旧论文大纲不作为该执行协议的输入
 
 ## 1. Stage 1 要解决的科学问题
 
