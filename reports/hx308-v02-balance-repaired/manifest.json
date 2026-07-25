@@ -1,0 +1,30 @@
+{
+  "status": "V02_BALANCE_REPAIR_COMPARISON_COMPLETE",
+  "release_candidate": true,
+  "release_eligible": false,
+  "release_eligibility_reason": "Scientific candidate complete; project-owner acceptance and branch-level merge/release audit remain required.",
+  "version": "v0.2-balance-repaired",
+  "target_reactions": [
+    "AUR0568",
+    "AUR1079",
+    "AUR1150",
+    "AUR1161",
+    "AUR2031",
+    "AUR2032"
+  ],
+  "reactions_deleted": [],
+  "swap_constraints_added": false,
+  "source_model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
+  "repaired_model_sha256": "c59c751c7aaa0595d554ea3d193816996e41929c7deb6ec4977273d138e8d6c1",
+  "memote": {
+    "v0.2": 0.913686685419,
+    "v0.2-balance-repaired": 0.913847610517
+  },
+  "tasks": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0,
+    "error": 0
+  },
+  "local_build_manifest_sha256": "0fe79df19f4b22e439b6155690fc86e814333b1e7e21589b574a86358fcafa9b"
+}

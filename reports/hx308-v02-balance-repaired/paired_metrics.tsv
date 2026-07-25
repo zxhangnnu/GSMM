@@ -1,0 +1,12 @@
+metric	unit	v0.2	v0.2-balance-repaired	delta
+reactions	count	3015	3015	+0
+metabolites	count	2576	2576	+0
+genes	count	1648	1648	+0
+default_biomass_flux	mmol gDW^-1 h^-1	0.566225245247	0.566225245247	+0
+memote_total_score	fraction	0.913686685419	0.913847610517	+0.000160925098
+memote_mass_balance_failures	count	7	1	-6
+memote_charge_balance_failures	count	1	0	-1
+target_six_formal_imbalances	count	6	0	-6
+metabolic_tasks_pass	count	17	17	+0
+metabolic_tasks_fail	count	0	0	+0
+metabolic_tasks_error	count	0	0	+0
