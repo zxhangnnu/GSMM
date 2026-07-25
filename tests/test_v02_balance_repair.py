@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from gsmm.model_build.v02_balance_repair import (
     LIPID_PSEUDO_METABOLITE_IDS,
+    MEMOTE_BALANCE_REACTION_IDS,
+    TAG_POOL_METABOLITE_IDS,
     TARGET_REACTION_IDS,
     replace_acyl_placeholder,
     scaled_pool_formula,
@@ -18,6 +20,8 @@ def test_target_set_is_exact_and_reactions_are_retained() -> None:
         "AUR2032",
     )
     assert len(set(TARGET_REACTION_IDS)) == 6
+    assert MEMOTE_BALANCE_REACTION_IDS == TARGET_REACTION_IDS + ("tag_te",)
+    assert TAG_POOL_METABOLITE_IDS == ("tag[c]", "tag[e]")
 
 
 def test_average_acyl_formula_substitution() -> None:

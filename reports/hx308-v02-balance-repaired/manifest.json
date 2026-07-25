@@ -10,15 +10,16 @@
     "AUR1150",
     "AUR1161",
     "AUR2031",
-    "AUR2032"
+    "AUR2032",
+    "tag_te"
   ],
   "reactions_deleted": [],
   "swap_constraints_added": false,
   "source_model_sha256": "a12fa1be096477dc36d80191ad56f3ddfb3c1e85fbaca853e3f3cd832ad9a3bd",
-  "repaired_model_sha256": "c59c751c7aaa0595d554ea3d193816996e41929c7deb6ec4977273d138e8d6c1",
+  "repaired_model_sha256": "297c4087c04b80773d36bef81b190a4dee85e0ddcd5ceb1606fe7925331d6233",
   "memote": {
     "v0.2": 0.913686685419,
-    "v0.2-balance-repaired": 0.913847610517
+    "v0.2-balance-repaired": 0.913792499178
   },
   "tasks": {
     "total": 17,
@@ -26,5 +27,5 @@
     "fail": 0,
     "error": 0
   },
-  "local_build_manifest_sha256": "0fe79df19f4b22e439b6155690fc86e814333b1e7e21589b574a86358fcafa9b"
+  "local_build_manifest_sha256": "2c5a459844a2d54de7868ae198951175e58e1bc304e6eb1c5c55e5cdd0ea3ce9"
 }

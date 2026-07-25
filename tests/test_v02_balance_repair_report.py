@@ -48,7 +48,7 @@ def test_report_shows_balance_gain_without_function_loss() -> None:
     ] == "0"
     assert metrics["memote_mass_balance_failures"][
         "v0.2-balance-repaired"
-    ] == "1"
+    ] == "0"
     assert metrics["memote_charge_balance_failures"][
         "v0.2-balance-repaired"
     ] == "0"
