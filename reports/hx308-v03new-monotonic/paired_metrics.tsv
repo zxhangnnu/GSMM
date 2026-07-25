@@ -1,0 +1,5 @@
+model	reactions	metabolites	genes	gpr_reactions	memote	consistency	metabolite_annotation	reaction_annotation	gene_annotation	sbo	mass_balance_failures	charge_balance_failures	tasks_pass	tasks_total	executable
+manual_v0.2	3015	2576	1648	2116	0.913686685419	0.964687	0.673207	0.861489	0.333333	0.997358	7	1	17	17	true
+v0.2_balance_repaired	3015	2576	1648	2116	0.913792499178	0.965134990166	0.673207227555	0.861488852036	0.333333333333	0.997189811081	0	0	17	17	true
+v0.3new_simulation_qualified	3016	2576	1648	2117	0.913827205791	0.965156794425	0.673533667420	0.861516357206	0.333333333333	0.997189833239	0	0	17	17	true
+v0.3new_evidence_review	3018	2577	1649	2119										false
