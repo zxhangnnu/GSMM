@@ -1,0 +1,100 @@
+{
+  "status": "BUILT_V04NEW_HONDAEA_EVIDENCE",
+  "version": "v0.4new-hondaea-evidence",
+  "interpretation": "FCC1311 accessions are near-species homolog evidence only and are not asserted as HX-308 public accessions.",
+  "sources": {
+    "hx308_fasta": {
+      "path": "data/processed/hx308/orthology/orthofinder3.1.5_hx308_aurli1/input_proteomes/HX308.faa",
+      "sha256": "d15b529eb22a82076a8be6c666532160d56d9c07eebffc19b9a9dd60e4778f85",
+      "proteins": 9326
+    },
+    "hondaea_fasta": {
+      "path": "data/external/hx308/hondaea-fermentalgiana/UP000241890/2026-07-25/UP000241890.fasta",
+      "sha256": "de1659036e71f26f0499dac62dd500204065b7b02fefce2cc595326b648d9feb",
+      "proteins": 11849,
+      "uniprot_proteome": "UP000241890",
+      "ncbi_taxonomy_id": 2315210,
+      "wgs_accession": "BEYU01",
+      "retrieval_date": "2026-07-25",
+      "uniprot_release": "2026_02",
+      "uniprot_release_date": "2026-06-10",
+      "url": "https://rest.uniprot.org/uniprotkb/stream?format=fasta&query=%28proteome%3AUP000241890%29",
+      "license": "UniProt database copyrightable elements: CC BY 4.0",
+      "license_url": "https://www.uniprot.org/help/license"
+    },
+    "hondaea_annotations": {
+      "path": "data/external/hx308/hondaea-fermentalgiana/UP000241890/2026-07-25/UP000241890.annotations.tsv",
+      "sha256": "3c0648343a85c11eff44a2d72bfd4fbf17e93ccbf1766ba6e01251c2df25b11e",
+      "url": "https://rest.uniprot.org/uniprotkb/stream?format=tsv&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Clength%2Cxref_refseq%2Cxref_embl%2Cec%2Cgo_id&query=%28proteome%3AUP000241890%29"
+    }
+  },
+  "whole_proteome": {
+    "hx308_proteins": 9326,
+    "hondaea_proteins": 11849,
+    "classification_counts": {
+      "ambiguous_near_best_or_tied": 397,
+      "full_length_sequence_identical_rbh": 160,
+      "high_confidence_rbh": 1964,
+      "no_hit": 112,
+      "one_way_best_hit": 414,
+      "partial_or_divergent_rbh": 1594,
+      "strict_near_identical_rbh": 2660,
+      "supported_rbh": 2025
+    },
+    "hx308_queries_with_any_hit": 9214,
+    "full_length_sequence_identical_pairs": 168
+  },
+  "model_gene_layer": {
+    "total_model_genes": 1648,
+    "classification_counts": {
+      "ambiguous_near_best_or_tied": 41,
+      "full_length_sequence_identical_rbh": 42,
+      "high_confidence_rbh": 283,
+      "one_way_best_hit": 42,
+      "partial_or_divergent_rbh": 178,
+      "strict_near_identical_rbh": 747,
+      "supported_rbh": 315
+    },
+    "unique_rbh_evidence_genes": 1565,
+    "full_length_sequence_identical_reference_genes": 42,
+    "full_length_sequence_identical_pairs": 42,
+    "genes_annotated_with_homolog_only_evidence": 1565,
+    "standard_HX308_accessions_created": 0
+  },
+  "model": {
+    "input_path": "data/processed/hx308/v0.3new-monotonic/iHX308-GEM-v0.3new-simulation-qualified.xml",
+    "input_sha256": "875b3bfde717c33f7b80c60ada651455620c2469dfba9465cac353974c9b72b2",
+    "output_path": "data/processed/hx308/hondaea-orthology-v0.1/iHX308-GEM-v0.4new-hondaea-evidence.xml",
+    "output_sha256": "e4be198b78533e63557b8ac02711ec7e5c547c7fbf40d66d360f57a17a020210",
+    "reactions": 3016,
+    "metabolites": 2576,
+    "genes": 1648,
+    "gpr_reactions": 2117,
+    "invariants": {
+      "entity_id_sets_identical": true,
+      "reaction_stoichiometry_bounds_and_gprs_identical": true,
+      "objective_identical": true,
+      "standard_uniprot_accessions_added": 0
+    }
+  },
+  "gpr_policy": {
+    "new_reactions": 0,
+    "new_genes": 0,
+    "changed_gprs": 0,
+    "reason": "Sequence similarity alone supports gene provenance but does not establish reaction chemistry, compartment, direction, complex stoichiometry, or isoenzyme Boolean logic."
+  },
+  "memote": {
+    "version": "0.17.0",
+    "model_sha256": "e4be198b78533e63557b8ac02711ec7e5c547c7fbf40d66d360f57a17a020210",
+    "total_score": 0.9138272057906794,
+    "sections": {
+      "consistency": 0.965156794425,
+      "annotation_met": 0.67353366742,
+      "annotation_rxn": 0.861516357206,
+      "annotation_gene": 0.333333333333,
+      "annotation_sbo": 0.997189833239
+    },
+    "delta_vs_v0.3new": 0.0,
+    "interpretation": "The homolog-only namespace is scientifically useful provenance but is intentionally not scored as an HX-308 UniProt, NCBI Protein, RefSeq, or KEGG Genes accession."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "species": "Hondaea fermentalgiana",
+  "strain": "FCC1311",
+  "ncbi_taxonomy_id": 2315210,
+  "uniprot_proteome": "UP000241890",
+  "wgs_accession": "BEYU01",
+  "retrieval_date": "2026-07-25",
+  "uniprot_release": "2026_02",
+  "uniprot_release_date": "2026-06-10",
+  "license": "UniProt database copyrightable elements: CC BY 4.0",
+  "license_url": "https://www.uniprot.org/help/license",
+  "fasta": {
+    "url": "https://rest.uniprot.org/uniprotkb/stream?format=fasta&query=%28proteome%3AUP000241890%29",
+    "sha256": "de1659036e71f26f0499dac62dd500204065b7b02fefce2cc595326b648d9feb",
+    "proteins": 11849
+  },
+  "annotations": {
+    "url": "https://rest.uniprot.org/uniprotkb/stream?format=tsv&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Clength%2Cxref_refseq%2Cxref_embl%2Cec%2Cgo_id&query=%28proteome%3AUP000241890%29",
+    "sha256": "3c0648343a85c11eff44a2d72bfd4fbf17e93ccbf1766ba6e01251c2df25b11e"
+  },
+  "hx308_fasta": {
+    "sha256": "d15b529eb22a82076a8be6c666532160d56d9c07eebffc19b9a9dd60e4778f85",
+    "proteins": 9326
+  }
+}
