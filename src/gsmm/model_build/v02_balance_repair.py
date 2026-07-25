@@ -1,4 +1,4 @@
-"""Repair the six formal balance defects in iHX308 v0.2 without deletion."""
+"""Repair all MEMOTE balance defects in iHX308 v0.2 without deletion."""
 
 from __future__ import annotations
 
@@ -26,6 +26,8 @@ TARGET_REACTION_IDS = (
     "AUR2031",
     "AUR2032",
 )
+MEMOTE_BALANCE_REACTION_IDS = TARGET_REACTION_IDS + ("tag_te",)
+TAG_POOL_METABOLITE_IDS = ("tag[c]", "tag[e]")
 
 # AUR2031/AUR2032 define an average acyl pool from weights that sum to one.
 # R in the connected pseudo-lipid formulas therefore represents the acyl
@@ -123,6 +125,12 @@ REPAIR_RATIONALES = {
     "AUR2032": (
         "Replace the generic fatty-acid R group with the exact weighted mean "
         "composition of the same eight registered fatty-acid outputs."
+    ),
+    "tag_te": (
+        "Resolve the formula-indeterminate generic TAG transport by assigning "
+        "both compartment copies the existing exact tagly[c] 125-molecule "
+        "pool formula and charge; transport stoichiometry and bounds stay "
+        "unchanged."
     ),
 }
 
@@ -310,11 +318,11 @@ def _repair_model(model: Any) -> tuple[list[dict[str, str]], list[dict[str, str]
     repair_rows: list[dict[str, str]] = []
     before_equations = {
         rid: model.reactions.get_by_id(rid).reaction
-        for rid in TARGET_REACTION_IDS
+        for rid in MEMOTE_BALANCE_REACTION_IDS
     }
     before_balances = {
         rid: _json_balance(model.reactions.get_by_id(rid))
-        for rid in TARGET_REACTION_IDS
+        for rid in MEMOTE_BALANCE_REACTION_IDS
     }
 
     lipid_rows: list[dict[str, str]] = []
@@ -347,6 +355,17 @@ def _repair_model(model: Any) -> tuple[list[dict[str, str]], list[dict[str, str]
 
     # KEGG C04748; v0.2 contained an erroneous extra C2H2NOR group.
     model.metabolites.get_by_id("pcsfcysme[c]").formula = "C21H35N2O3SR"
+
+    # The inherited tag[c]/tag[e] placeholders have no formula, so MEMOTE
+    # cannot assess their otherwise identity-preserving transport. Use the
+    # already composition-resolved tagly[c] pool as the shared representative
+    # in both compartments. This changes metadata only: tag_te remains closed
+    # and no stoichiometry, bound, GPR, or objective coefficient is changed.
+    tag_template = model.metabolites.get_by_id("tagly[c]")
+    for metabolite_id in TAG_POOL_METABOLITE_IDS:
+        metabolite = model.metabolites.get_by_id(metabolite_id)
+        metabolite.formula = tag_template.formula
+        metabolite.charge = tag_template.charge
 
     # R04313 uses generic polymers. In this model one protein pseudo-pool unit
     # is the aggregate cleavage coproduct, so one water and one protein unit
@@ -420,7 +439,7 @@ def _repair_model(model: Any) -> tuple[list[dict[str, str]], list[dict[str, str]
             reaction.upper_bound / float(reaction_scale),
         )
 
-    for rid in TARGET_REACTION_IDS:
+    for rid in MEMOTE_BALANCE_REACTION_IDS:
         reaction = model.reactions.get_by_id(rid)
         repair_rows.append(
             {
@@ -475,6 +494,8 @@ def build_v02_balance_repaired(
     for rid in TARGET_REACTION_IDS:
         if not source.reactions.get_by_id(rid).check_mass_balance():
             raise ValueError(f"{rid} is not imbalanced in the frozen source")
+    if _strict_mass_balance(source.reactions.get_by_id("tag_te")):
+        raise ValueError("tag_te is unexpectedly formula-complete in the source")
 
     model = source.copy()
     repair_rows, lipid_rows = _repair_model(model)
@@ -539,7 +560,7 @@ def build_v02_balance_repaired(
         if before_properties[rid][:2] != (0.0, 0.0)
     ):
         raise AssertionError("Bound unit-normalization scope drift")
-    for rid in TARGET_REACTION_IDS:
+    for rid in MEMOTE_BALANCE_REACTION_IDS:
         reaction = model.reactions.get_by_id(rid)
         if not _strict_mass_balance(reaction):
             raise AssertionError(f"{rid} remains formally unbalanced")
@@ -588,7 +609,7 @@ def build_v02_balance_repaired(
     )
     write_sbml_model(model, str(model_path))
     roundtrip = read_sbml_model(str(model_path))
-    for rid in TARGET_REACTION_IDS:
+    for rid in MEMOTE_BALANCE_REACTION_IDS:
         reaction = roundtrip.reactions.get_by_id(rid)
         if not _strict_mass_balance(reaction):
             raise AssertionError(f"{rid} failed SBML round-trip balance")
@@ -616,7 +637,7 @@ def build_v02_balance_repaired(
             "formal_unbalanced_reactions": sorted(before_bad),
         },
         "intervention": {
-            "target_reaction_ids": list(TARGET_REACTION_IDS),
+            "target_reaction_ids": list(MEMOTE_BALANCE_REACTION_IDS),
             "reactions_deleted": [],
             "swap_constraints_added": False,
             "bounds_changed_for_unit_normalization": changed_bounds,
@@ -624,7 +645,9 @@ def build_v02_balance_repaired(
             "objective_changed": False,
             "stoichiometry_changed_reactions": changed_stoichiometry,
             "formula_changed_metabolites": (
-                len(LIPID_PSEUDO_METABOLITE_IDS) + 2
+                len(LIPID_PSEUDO_METABOLITE_IDS)
+                + len(TAG_POOL_METABOLITE_IDS)
+                + 2
             ),
             "lipid_pseudo_metabolites_reparameterized": len(
                 LIPID_PSEUDO_METABOLITE_IDS
@@ -821,7 +844,7 @@ def write_comparison_report(
         "status": "V02_BALANCE_REPAIR_COMPARISON_COMPLETE",
         "release_candidate": (
             all(row["status"] == "PASS" for row in repaired_tasks.values())
-            and repaired_mass == ["tag_te"]
+            and not repaired_mass
             and not repaired_charge
         ),
         "release_eligible": False,
@@ -830,7 +853,7 @@ def write_comparison_report(
             "branch-level merge/release audit remain required."
         ),
         "version": "v0.2-balance-repaired",
-        "target_reactions": list(TARGET_REACTION_IDS),
+        "target_reactions": list(MEMOTE_BALANCE_REACTION_IDS),
         "reactions_deleted": [],
         "swap_constraints_added": False,
         "source_model_sha256": EXPECTED_SOURCE_SHA256,
