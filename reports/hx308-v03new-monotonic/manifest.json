@@ -1,0 +1,31 @@
+{
+  "status": "V03NEW_MONOTONIC_CANDIDATE_COMPLETE",
+  "release_candidate": true,
+  "release_eligible": false,
+  "release_eligibility_reason": "Scientific candidate complete; independent major-change review, project-owner acceptance, and branch-level merge/release audit remain required.",
+  "version": "v0.3new",
+  "method_name": "monotonic_evidence_constrained_augmentation",
+  "method_novelty_status": "innovation_candidate_not_literature_priority_claim",
+  "simulation_model_sha256": "875b3bfde717c33f7b80c60ada651455620c2469dfba9465cac353974c9b72b2",
+  "evidence_model_sha256": "92bb140e1dea16fd41e37554f92cd69fb191131357be4a6cbc413f8dce3f2dc0",
+  "memote": {
+    "manual_v0.2": 0.913686685419,
+    "v0.2_balance_repaired": 0.913792499178,
+    "v0.3new_simulation_qualified": 0.913827205791
+  },
+  "tasks": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0,
+    "error": 0
+  },
+  "monotonicity": {
+    "core_reactions_deleted": 0,
+    "core_metabolites_deleted": 0,
+    "core_genes_deleted": 0,
+    "swap_constraints_added": false
+  },
+  "annotation_xrefs_added": 103,
+  "annotation_entities_enriched": 37,
+  "reaction_xrefs_propagated": 0
+}
