@@ -1,0 +1,15 @@
+metric	unit	v0.4new_hondaea_evidence	v0.5new_phenotype_gated	delta
+reactions	count	3016	3016	0
+metabolites	count	2576	2576	0
+genes	count	1648	1648	0
+gpr_reactions	count	2117	2117	0
+default_objective_flux	model_flux	0.566225245247	0.566225245247	0
+required_tasks_pass	count	17	17	0
+memote_total_score	fraction	0.913827205791	0.914186386518	+0.000359180727
+memote_consistency	fraction	0.965156794425	0.966080402010	+0.000923607585
+metabolite_annotation	fraction	0.673533667420	0.673533667420	0
+reaction_annotation	fraction	0.861516357206	0.861516357206	0
+gene_annotation	fraction	0.333333333333	0.333333333333	0
+sbo	fraction	0.997189833239	0.997189833239	0
+xylose_growth_60_C_mmol	model_flux	0.248344405810	0	-0.248344405810
+ribose_growth_60_C_mmol	model_flux	0.248344405810	0	-0.248344405810

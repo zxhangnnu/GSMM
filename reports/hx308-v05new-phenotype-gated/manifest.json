@@ -1,0 +1,75 @@
+{
+  "status": "V05NEW_PHENOTYPE_GATED_CANDIDATE_COMPLETE",
+  "version": "v0.5new-phenotype-gated",
+  "input_model": {
+    "path": "data/processed/hx308/hondaea-orthology-v0.1/iHX308-GEM-v0.4new-hondaea-evidence.xml",
+    "sha256": "e4be198b78533e63557b8ac02711ec7e5c547c7fbf40d66d360f57a17a020210"
+  },
+  "output_model": {
+    "path": "data/processed/hx308/v0.5new-phenotype-gated/iHX308-GEM-v0.5new-phenotype-gated.xml",
+    "sha256": "36198572c0ef3cd6d7de0f6495f77c5d242f7d4ee9c7f0ade7cc2cdf45a56922",
+    "reactions": 3016,
+    "metabolites": 2576,
+    "genes": 1648,
+    "gpr_reactions": 2117,
+    "default_objective_flux": 0.566225245247
+  },
+  "gate_config": {
+    "path": "config/hx308_sugar_phenotype_gates.tsv",
+    "sha256": "c31aac59a1728b4a34e1b41d0a757bc8451b33068cd8599ad9679c17d09ef0aa"
+  },
+  "report_artifacts": {
+    "sugar_growth_comparison.tsv": "cff5d50665557d122245d729f612dec5ad35d171e59f29eecfadfd3e0fb1e70f",
+    "paired_metrics.tsv": "ca778ef01b59cce5aaa40dc9198ca5c09bcc0760761434b7532dffebaa43ae9c"
+  },
+  "phenotype_gate": {
+    "reviewed_sugars": 7,
+    "reviewed_transport_reactions": 13,
+    "uptake_gated_transport_reactions": 11,
+    "positive_override_transport_reactions": 2,
+    "reaction_deletions": 0,
+    "gpr_changes": 0,
+    "stoichiometry_changes": 0,
+    "swap_constraints_added": false,
+    "reversible_export_directions_preserved": true
+  },
+  "sugar_screen": {
+    "carbon_input_bases": [
+      "60_C_mmol",
+      "6_C_mmol"
+    ],
+    "carbon_free_growth": 0.0,
+    "reported_negative_false_positives": 0,
+    "reported_positive_false_negatives": 0,
+    "xylose_growth": 0.0,
+    "ribose_growth": 0.0,
+    "glucose_growth_60_C_mmol": 0.24834440581
+  },
+  "tasks": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0,
+    "error": 0
+  },
+  "memote": {
+    "version": "0.17.0",
+    "model_sha256": "36198572c0ef3cd6d7de0f6495f77c5d242f7d4ee9c7f0ade7cc2cdf45a56922",
+    "total_score": 0.914186386518,
+    "consistency": 0.96608040201,
+    "metabolite_annotation": 0.67353366742,
+    "reaction_annotation": 0.861516357206,
+    "gene_annotation": 0.333333333333,
+    "sbo": 0.997189833239
+  },
+  "evidence_boundary": {
+    "xylose_ribose_status": "owner_reported_qualitative_no_growth",
+    "report_date": "2026-07-27",
+    "raw_assay_metadata": "pending",
+    "unknown_sugars": [
+      "fructose",
+      "galactose",
+      "mannose"
+    ],
+    "unknown_sugar_interpretation": "closed_pending_positive_evidence_not_experimentally_negative"
+  }
+}

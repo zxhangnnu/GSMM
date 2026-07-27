@@ -1,0 +1,8 @@
+sugar_id	sugar_class	phenotype_status	v04_permissive_growth_60_C_mmol	v05_gated_growth_60_C_mmol	v05_gated_growth_6_C_mmol	v05_interpretation
+glucose	hexose	positive	0.248344405810	0.248344405810	0.109983329573	consistent_with_reported_positive
+fructose	hexose	unknown	0.248344405810	0	0	closed_pending_positive_evidence
+galactose	hexose	unknown	0.248344405810	0	0	closed_pending_positive_evidence
+mannose	hexose	unknown	0.248344405810	0	0	closed_pending_positive_evidence
+xylose	pentose	negative	0.248344405810	0	0	consistent_with_reported_negative
+ribose	pentose	negative	0.248344405810	0	0	consistent_with_reported_negative
+L-arabinose	pentose	unsupported	0	0	0	transport_unresolved_and_catabolic_dead_end
